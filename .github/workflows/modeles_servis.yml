@@ -1,0 +1,68 @@
+name: Modèles servis par le fournisseur courant
+
+# Diagnostic manuel, COÛT NUL en tokens : un GET sur <LLM_BASE_URL>/models.
+#
+# Pourquoi il existe (29/11) : sur le run 46237882481, le juge de pertinence est
+# tombé en APIStatusError sur 36 sujets sur 36 — « [PERTINENCE] interrompu, tri
+# par qualité seul ». Cause : JUGE_SOURCES_MODELE retombe par défaut sur
+# `openai/gpt-oss-20b`, un nom de modèle GROQ, alors que la production tourne
+# sur l'endpoint NVIDIA, qui ne le sert pas. Le juge était donc mort à chaque
+# sujet, en silence (le garde-fou renonce proprement et laisse le tri par
+# qualité : c'est voulu, mais ça masque la panne).
+#
+# Choisir un remplaçant de mémoire serait exactement l'erreur du 17/08 sur
+# `groq/compound` — « choisir un modèle sans vérifier ce que l'API sert ».
+# Ce workflow donne la liste réelle, et c'est elle qui fait foi.
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Base URL à interroger (défaut : la variable LLM_BASE_URL)"
+        required: false
+        default: ""
+
+jobs:
+  lister:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Lister les modèles
+        env:
+          BASE: ${{ inputs.base_url || vars.LLM_BASE_URL }}
+          K_NVIDIA: ${{ secrets.NVIDIA_API_KEY }}
+          K_LLM: ${{ secrets.LLM_API_KEY }}
+          K_GROQ: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          echo "=== $(date -u +'%Y-%m-%d %H:%M UTC') ==="
+          BASE="${BASE:-https://api.groq.com/openai/v1}"
+          echo "base_url : $BASE"
+          case "$BASE" in
+            *nvidia*) KEY="$K_NVIDIA"; echo "clé : NVIDIA_API_KEY" ;;
+            *groq*)   KEY="$K_GROQ";   echo "clé : GROQ_API_KEY" ;;
+            *)        KEY="$K_LLM";    echo "clé : LLM_API_KEY" ;;
+          esac
+          if [ -z "$KEY" ]; then echo "AUCUNE CLÉ pour cette base"; exit 1; fi
+          curl -sS "${BASE%/}/models" -H "Authorization: Bearer $KEY" > /tmp/m.json
+          echo "--- ids servis ---"
+          python3 - <<'PY'
+          import json
+          try:
+              d = json.load(open("/tmp/m.json"))
+          except Exception as exc:
+              print("  lecture JSON impossible :", exc)
+              print(open("/tmp/m.json", encoding="utf-8", errors="replace").read()[:800])
+              raise SystemExit(1)
+          ids = sorted(m.get("id", "?") for m in d.get("data", []))
+          print(f"  {len(ids)} modèle(s)")
+          for i in ids:
+              print("   ", i)
+          print()
+          print("--- candidats PETITS pour le juge de pertinence ---")
+          # La tâche du juge demande UN mot de réponse : le plus petit modèle
+          # servi suffit, et il doit rester DISTINCT du modèle de rédaction
+          # (garde-fou de pipeline.py). On affiche, on ne choisit pas.
+          for i in ids:
+              b = i.lower()
+              if any(t in b for t in ("8b", "7b", "4b", "3b", "mini", "small", "nano", "lite")):
+                  print("   ", i)
+          PY

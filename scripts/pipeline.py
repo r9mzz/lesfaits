@@ -3318,7 +3318,17 @@ SEUILS_FORMAT = {
     # dire le remplissage qu'on veut supprimer. 2 reste le minimum : avec une
     # seule source, le journal reprend le cadrage de ce media sans aucun
     # contrepoint, ce qui n'est pas neutre meme quand chaque phrase est exacte.
-    "breve":   {"cible": 130, "plancher": 100, "sources": 2},
+    # 29/11 — plancher 100 -> 0 (decision de Romeo). Mesure du run 46237882481 :
+    # sur 11 rejets « matiere », 5 breves etaient BIEN sourcees et mouraient sur
+    # 3 a 12 mots manquants (88 mots pour 8 sources citees, 97 pour 3, 95 / 91 /
+    # 75 pour 2). Ce plancher datait de l'epoque ou l'etoffement comblait
+    # l'ecart ; depuis que l'etoffement est coupe en mode breves (c'est en
+    # comblant que le redacteur inventait), il ne protege plus rien et jette du
+    # texte entierement ancre. Une breve est breve : sa longueur suit la
+    # matiere, et les garde-fous qui restent portent sur le FOND (2 sources
+    # distinctes, ancrage phrase par phrase, angle, hierarchie des sources).
+    # Seul le cas degenere — zero mot — est encore rejete.
+    "breve":   {"cible": 130, "plancher": 0, "sources": 2},
 }
 
 
@@ -10036,13 +10046,18 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         # moment où l'on dépense un aller-retour Groq.
         SEUIL_RELANCE_MOTS = MIN_MOTS_CORPS - TOLERANCE_MOTS  # 350
         if (BREVES_UNIQUEMENT and article_type == "breve"
-                and (mots < SEUIL_RELANCE_MOTS or nb_src < MIN_SOURCES)):
-            # Pas d'etoffement en mode breves : la longueur suit la matiere.
-            # Sous le plancher, la matiere manque — on rejette au lieu de faire
-            # combler, puisque c'est en comblant que le redacteur inventait.
+                and (mots == 0 or mots < SEUIL_RELANCE_MOTS
+                     or nb_src < MIN_SOURCES)):
+            # Pas d'etoffement en mode breves : la longueur suit la matiere, et
+            # c'est en comblant que le redacteur inventait. Depuis le 29/11 le
+            # plancher de mots de la breve vaut 0 : ce rejet ne porte donc plus
+            # que sur le SOURCING (moins de 2 sources distinctes) ou sur le cas
+            # degenere d'un texte vide.
+            _motif = ("texte vide" if mots == 0
+                      else f"{nb_src} source(s) au lieu de {MIN_SOURCES}")
             print(f"     [REJET MATIÈRE] Brève de {mots} mots, {nb_src} source(s) citée(s) "
-                  f"(plancher {SEUIL_RELANCE_MOTS} mots, {MIN_SOURCES} sources) — "
-                  "les sources ne donnent pas la matière, aucun étoffement")
+                  f"— {_motif}, les sources ne donnent pas la matière, "
+                  "aucun étoffement")
             return False
         if mots < SEUIL_RELANCE_MOTS or nb_src < MIN_SOURCES:
             manque_mots = max(0, MIN_MOTS_CORPS - mots)
