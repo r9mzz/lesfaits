@@ -1116,3 +1116,16 @@ textarea{border-radius:16px}
 .card img,.art__hero img,.art figure img{border-radius:16px}
 .nl-band,.newsletter-block,.nl-compact,.support,.art__pourquoi{border-radius:24px}
 .footer{border-top-color:var(--rule)}
+
+/* Menu burger v2 : petite carte flottante en verre, sous la barre */
+.nav-mobile{top:72px!important;right:12px!important;left:auto!important;width:min(260px,calc(100vw - 24px))!important;height:auto!important;max-height:calc(100dvh - 90px);overflow:auto;
+  padding:8px!important;gap:0!important;justify-content:flex-start!important;align-items:stretch!important;
+  border-radius:24px!important;border:1px solid rgba(255,255,255,.55)!important;
+  background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  box-shadow:0 18px 50px rgba(14,14,16,.16),inset 0 1px 0 rgba(255,255,255,.7)!important;transform-origin:top right;animation:navv2 .22s cubic-bezier(.2,.7,.2,1)}
+[data-theme="dark"] .nav-mobile{background:rgba(22,22,26,.62)!important;border-color:rgba(255,255,255,.09)!important;box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)!important}
+.nav-mobile a{text-align:left!important;font-size:15px!important;font-weight:500;padding:10px 14px!important;border:0!important;border-radius:14px;color:var(--ink)!important;width:auto!important}
+.nav-mobile a:hover{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.nav-mobile .nav-cta{margin:6px 0 0!important;text-align:center!important;background:var(--blue)!important;color:#fff!important;border:0!important;border-radius:999px!important}
+.nav-overlay{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@keyframes navv2{from{opacity:0;transform:scale(.94) translateY(-6px)}to{opacity:1;transform:none}}
