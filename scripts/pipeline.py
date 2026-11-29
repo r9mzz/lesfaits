@@ -64,6 +64,13 @@ BASE_URL = "https://lesfaits.info"
 # préavis, et ça se reproduirait à l'identique en pointant Mistral avec des
 # noms Groq. Les défauts suivent donc la base d'API, et restent surchargeables.
 _MISTRAL = "mistral.ai" in os.getenv("LLM_BASE_URL", "")
+# 29/11 — ce drapeau manquait, et l'avertissement ci-dessus décrivait donc
+# exactement la panne en cours : le juge de pertinence retombait sur un nom de
+# modèle GROQ alors que la production tourne sur NVIDIA depuis la bascule.
+# Seul le modèle de RÉDACTION suivait le fournisseur (via `modele_redaction`
+# et la variable de dépôt `GROQ_MODEL_OVERRIDE`) ; les modèles auxiliaires,
+# non.
+_NVIDIA = "nvidia" in os.getenv("LLM_BASE_URL", "")
 GROQ_MODEL     = modele_redaction()
 GROQ_KEY       = os.getenv("GROQ_API_KEY", "")
 # Liste dynamique (23/07, Nahil : 23 clés après nettoyage à 1 clé/compte) :
@@ -640,7 +647,27 @@ def qualite_source(url: str) -> str:
 # par le modèle qui rédige coûterait le prix d'un article pour une question à
 # trois issues.
 JUGE_SOURCES_MODELE = (os.getenv("JUGE_SOURCES_MODELE", "")
-                       or ("mistral-small-latest" if _MISTRAL else "openai/gpt-oss-20b"))
+                       or ("mistral-small-latest" if _MISTRAL
+                           else "nvidia/nemotron-3.5-lightning-30b-a3b" if _NVIDIA
+                           else "openai/gpt-oss-20b"))
+# 29/11 — LE JUGE ÉTAIT MORT DEPUIS LA BASCULE NVIDIA, et en silence.
+# Run 46237882481 : « [PERTINENCE] interrompu (APIStatusError) — tri par
+# qualité seul » sur 36 sujets sur 36. La valeur par défaut était un nom de
+# modèle GROQ (`openai/gpt-oss-20b`) envoyé à l'endpoint NVIDIA, qui ne le
+# sert pas. Le garde-fou d'innocuité a fait son travail — il renonce dès la
+# première erreur et laisse le tri par qualité — mais c'est précisément ce qui
+# a rendu la panne invisible : le run réussit, le tri par pertinence n'a
+# simplement jamais eu lieu.
+# ⚠ Le modèle n'est PAS choisi de mémoire : `modeles_servis.yml` (GET /models,
+# coût nul en tokens) a listé les 30 modèles réellement servis par NVIDIA le
+# 29/11, et `nemotron-3.5-lightning-30b-a3b` en fait partie — modèle de chat
+# rapide (3 B actifs), distinct du modèle de rédaction comme le garde-fou
+# l'exige. C'est l'erreur du 17/08 sur `groq/compound` qu'on évite ici : ne
+# jamais retenir un modèle sans vérifier ce que l'API sert.
+# ⚠ Reste à vérifier au prochain run, sur la ligne `[PERTINENCE]` du journal :
+# le juge RÉPOND-il ? Qu'il soit servi ne dit pas qu'il rend un verdict
+# exploitable sur cette question. S'il échoue encore, les autres candidats
+# mesurés sont `google/gemma-3-4b-it` et `nvidia/nemotron-3.5-bolt-e4b`.
 # `llama-3.1-8b-instant` a été retiré par Groq le 17/08 en même temps que le
 # modèle de rédaction : le juge est tombé sur NotFoundError aux 20 sujets du
 # run de 18h58. `openai/gpt-oss-20b` est servi (vérifié sur GET /models) et
