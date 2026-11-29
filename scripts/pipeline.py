@@ -904,6 +904,43 @@ _AXES_PAR_CATEGORIE = {
 }
 
 
+def _empreinte_texte(txt: str) -> set:
+    """5-grammes de mots, pour reconnaitre DEUX FOIS LE MEME TEXTE."""
+    mots = re.findall(r"\w+", (txt or "").lower())
+    return {" ".join(mots[i:i + 5]) for i in range(max(0, len(mots) - 4))}
+
+
+def _texte_quasi_identique(a: str, b: str, seuil: float = 0.5) -> bool:
+    """True si les deux textes sont la MEME depeche republiee.
+
+    29/11 — distinction qui decide du sourcing. Jusqu'ici la recherche
+    dedupliquait sur le TITRE normalise : « meme oeuvre sur plusieurs sites =
+    UNE source ». Mais deux redactions qui couvrent le meme evenement ecrivent
+    des titres tres proches et des TEXTES differents — c'est exactement la
+    corroboration qu'on cherche, et elle etait jetee. Mesure du 28/11 :
+    redondance de 0 % entre les 8 sources injectees dans 18 sujets sur 36, et
+    23 generations sur 56 ne citant qu'une source, faute d'une deuxieme disant
+    la meme chose. On compare donc les CORPS : une depeche AFP republiee telle
+    quelle reste une seule source (elle ne corrobore rien), deux articles
+    ecrits separement comptent pour deux."""
+    ga, gb = _empreinte_texte(a), _empreinte_texte(b)
+    if len(ga) < 10 or len(gb) < 10:
+        return True   # trop court pour juger : on garde l'ancienne prudence
+    return len(ga & gb) / len(ga | gb) >= seuil
+
+
+def _mots_evenement(titre: str) -> set:
+    """Mots porteurs d'un titre, pour reconnaitre DEUX TITRES DU MEME FAIT.
+
+    Distinct de `_mots_distinctifs` (mots > 4 lettres tronques a 8), qui sert a
+    ecarter deux depeches jumelles et se montre trop strict ici : « refoule » et
+    « refoulee » ne s'y rejoignent pas, et « Rica » y est perdu (4 lettres). On
+    prend donc les mots de 4 lettres et plus, tronques a 6 — assez pour absorber
+    les accords, assez long pour ne pas confondre deux sujets."""
+    t = _ancrage_norm(titre)
+    return {m[:6] for m in re.findall(r"[a-z0-9]{4,}", t) if m not in _MOTS_VIDES}
+
+
 def _requetes_recherche(query: str, categorie: str = "") -> list[tuple[str, str]]:
     """Construit les requêtes de recherche documentaire pour un sujet.
 
@@ -924,8 +961,9 @@ def duckduckgo_search(query: str, max_results: int = 8, categorie: str = "") -> 
             return []
 
     seen = set()
-    seen_titles = set()
+    seen_titles: dict[str, list[str]] = {}
     results = []
+    _mots_sujet = _mots_evenement(query)
 
     def _titre_norm(t: str) -> str:
         import unicodedata
@@ -947,19 +985,29 @@ def duckduckgo_search(query: str, max_results: int = 8, categorie: str = "") -> 
                         continue
                     if not _est_source_citables(url):
                         continue
-                    # Même œuvre/dépêche sur plusieurs sites = UNE source :
-                    # dédupliquer sur le titre normalisé, pas seulement l'URL
+                    # Même DÉPÊCHE republiée = UNE source ; deux rédactions
+                    # qui couvrent le même événement = DEUX sources. Le titre
+                    # ne distingue pas les deux cas, le corps si (voir
+                    # `_texte_quasi_identique`).
                     tn = _titre_norm(r.get("title", ""))
+                    corps = r.get("body", "")
                     if tn and tn in seen_titles:
-                        continue
+                        if any(_texte_quasi_identique(corps, c)
+                               for c in seen_titles[tn]):
+                            continue
+                        seen_titles[tn].append(corps)
+                    elif tn:
+                        seen_titles[tn] = [corps]
                     seen.add(url)
-                    if tn:
-                        seen_titles.add(tn)
                     results.append({
                         "title":   r.get("title", ""),
                         "url":     url,
-                        "snippet": r.get("body", ""),
+                        "snippet": corps,
                         "_axe":    nom_axe,
+                        # Parle-t-il de L'ÉVÉNEMENT du sujet, ou du thème en
+                        # général ? Mesuré sur les mots porteurs du titre.
+                        "_meme_fait": len(_mots_evenement(r.get("title", ""))
+                                          & _mots_sujet) >= 3,
                     })
         except Exception:
             pass
@@ -9287,8 +9335,25 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         MIN_SOURCES_INJ, MAX_SOURCES_INJ = 6, 8
     if (ETOFFER_AU_LIEU_DE_CONVERTIR or ANCRAGE_STRICT) and article_type != "breve":
         extra = _equilibrer_hierarchie_sources(extra)
+    # ── RÉPARTITION DEMANDÉE LE 29/11 : l'ÉVÉNEMENT D'ABORD ─────────────────
+    # Sur 8 sources injectées, 6 places vont aux documents qui parlent du MÊME
+    # FAIT (la corroboration, donc la neutralité : un fait rapporté par un seul
+    # média, c'est son cadrage qu'on reprend), 2 au thème général (définitions,
+    # contexte). Avant, les 8 places allaient aux meilleures sources par
+    # qualité de domaine, sans regarder si elles parlaient du même événement :
+    # redondance de 0 % dans 18 sujets sur 36 le 28/11, donc aucune deuxième
+    # source à citer. Ce n'est PAS un seuil deviné, c'est une répartition de
+    # budget ; aucun rejet n'en dépend.
+    _reprises = [x for x in extra if x.get("_meme_fait")]
+    _general  = [x for x in extra if not x.get("_meme_fait")]
+    if article_type == "breve" and _reprises:
+        _ordre = _reprises[:6] + _general[:2] + _reprises[6:] + _general[2:]
+    else:
+        _ordre = extra
+    print(f"     [FAIT] {len(_reprises)} source(s) sur le même événement, "
+          f"{len(_general)} sur le thème général")
     _retenues, _budget = [], 0
-    for _s in extra:
+    for _s in _ordre:
         if len(_retenues) >= MAX_SOURCES_INJ:
             break
         if len(_retenues) >= MIN_SOURCES_INJ and _budget >= BUDGET_MATIERE:
