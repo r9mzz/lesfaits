@@ -8159,7 +8159,11 @@ def rebuild_index():
     list_html  = "\n".join(list_card(i, a) for i, a in enumerate(list_arts))
 
     index_path = ROOT / "index.html"
-    html = build_index_html(main_art, side_html, grid_html, list_html)
+    if ACCUEIL_VERSION == "v2":
+        html = build_accueil_v2(articles, articles_longs, main_art, side_arts)
+    else:
+        # Ancien accueil (avant le 29/11/2026), gardé en sauvegarde.
+        html = build_index_html(main_art, side_html, grid_html, list_html)
     index_path.write_text(html, encoding="utf-8")
     print(f"  ✓ index.html reconstruit ({len(articles)} articles)")
     build_category_pages()
@@ -8297,6 +8301,342 @@ def build_index_html(main, side_html, grid_html, list_html):
 </body>
 </html>"""
 
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# ACCUEIL V2 (en ligne depuis le 29/11/2026)
+# Nouveau design : barre flottante en verre, police système Apple, fil du jour,
+# brèves en cartes sur téléphone. L'ancien gabarit `build_index_html` est GARDÉ
+# tel quel comme sauvegarde : pour revenir en arrière, mettre
+# ACCUEIL_VERSION = "ancien" ci-dessous.
+# Toutes les classes de ce gabarit sont préfixées `a2-` et définies dans le
+# <style> de la page (exigé par scripts/check_seo.py, classes_sans_css).
+# ══════════════════════════════════════════════════════════════════════════════
+
+ACCUEIL_VERSION = "v2"
+
+_A2_CSS = """
+body.a2{--a2-bg:#F7F7F4;--a2-card:#FFFFFF;--a2-ink:#0E0E10;--a2-ink2:#55555C;--a2-rule:#E4E3DE;--a2-acc:#2F54FF;--a2-soft:rgba(47,84,255,.09);--a2-dark:#0E0E10;--a2-dark-ink:#F4F4F1;--a2-dark2:#A3A3AB;--a2-r:24px;--a2-rs:16px;--a2-g:clamp(16px,4.5vw,96px);--a2-ease:cubic-bezier(.2,.7,.2,1);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",system-ui,sans-serif;background:var(--a2-bg);color:var(--a2-ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[data-theme="dark"] body.a2{--a2-bg:#0B0B0D;--a2-card:#16161A;--a2-ink:#F4F4F1;--a2-ink2:#A3A3AB;--a2-rule:#26262C;--a2-acc:#5B78FF;--a2-soft:rgba(91,120,255,.14);--a2-dark:#F4F4F1;--a2-dark-ink:#0B0B0D;--a2-dark2:#55555C}
+.a2 h1,.a2 h2,.a2 h3{font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0}
+.a2 p{margin:0}
+.a2-wrap{padding-left:var(--a2-g);padding-right:var(--a2-g)}
+.a2-entete{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:400;width:min(1180px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(14,14,16,.06);box-shadow:0 6px 24px rgba(14,14,16,.06)}
+[data-theme="dark"] .a2-entete{background:rgba(22,22,26,.7);border-color:rgba(255,255,255,.07);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.a2-entete.verre-liquide{background:rgba(255,255,255,.5)}
+[data-theme="dark"] .a2-entete.verre-liquide{background:rgba(22,22,26,.5)}
+.a2-logo{font-weight:800;font-size:19px;letter-spacing:-.04em;display:flex;align-items:center;gap:6px;color:var(--a2-ink)}
+.a2-point{width:8px;height:8px;border-radius:50%;background:var(--a2-acc);display:inline-block;transform:translateY(3px)}
+.a2-menu{display:flex;gap:2px}
+.a2-menu a{font-size:14px;font-weight:500;padding:9px 13px;border-radius:999px;color:var(--a2-ink2);transition:background .2s,color .2s}
+.a2-menu a:hover{background:var(--a2-soft);color:var(--a2-ink)}
+.a2-actions{display:flex;align-items:center;gap:4px}
+.a2-rond{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--a2-ink)}
+.a2-rond:hover{background:var(--a2-soft)}
+.a2-actions .dark-toggle{background:none;border:0;cursor:pointer;font-size:16px;width:40px;height:40px;border-radius:50%;padding:0}
+.a2-actions .burger{display:flex;align-items:center;width:40px;height:40px;padding:9px}
+.a2-actions .burger span{background:var(--a2-ink)}
+.a2-btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:12px 20px;border-radius:999px;background:var(--a2-acc);color:#fff!important;transition:filter .2s}
+.a2-btn:hover{filter:brightness(1.08)}
+.a2-btn-g{padding:16px 24px;font-size:16px}
+.a2-fl{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:13px}
+.a2-lien{font-weight:600;font-size:15px;display:inline-flex;gap:8px;align-items:center;padding:12px 4px;border-bottom:1.5px solid currentColor;color:var(--a2-ink)}
+.a2-hero{padding-top:clamp(96px,14vh,150px);padding-bottom:clamp(32px,6vh,72px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,4vw,72px);align-items:center}
+.a2-hero>*{min-width:0}
+.a2-surtitre{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--a2-ink2);margin-bottom:18px}
+.a2-direct{width:8px;height:8px;border-radius:50%;background:#16B364;animation:a2pouls 2.2s infinite}
+@keyframes a2pouls{0%{box-shadow:0 0 0 0 rgba(22,179,100,.5)}70%{box-shadow:0 0 0 9px rgba(22,179,100,0)}100%{box-shadow:0 0 0 0 rgba(22,179,100,0)}}
+.a2-hero h1{font-size:clamp(34px,1.5rem + 2.6vw,66px);max-width:16ch}
+.a2-acc{color:var(--a2-acc)}
+.a2-chapo{margin-top:18px!important;font-size:clamp(16px,.95rem + .3vw,19px);color:var(--a2-ink2);max-width:46ch;line-height:1.5}
+.a2-cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:26px}
+.a2-preuves{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;padding-top:20px;border-top:1px solid var(--a2-rule)}
+.a2-preuve b{display:block;font-size:clamp(20px,1.1rem + .5vw,26px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.a2-preuve span{font-size:13px;color:var(--a2-ink2)}
+.a2-fil{background:var(--a2-card);border:1px solid var(--a2-rule);border-radius:var(--a2-r);padding:10px}
+.a2-fil-tete{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 8px;font-size:13px;font-weight:700;color:var(--a2-ink2)}
+.a2-fil-tete a{color:var(--a2-acc)}
+.a2-f{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:10px;border-radius:16px;transition:background .2s;color:var(--a2-ink)}
+.a2-f:hover{background:var(--a2-soft)}
+.a2-f img{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--a2-rule);display:block}
+.a2-f h3{font-size:16px;letter-spacing:-.015em;line-height:1.3;margin:2px 0 4px}
+.a2-f+.a2-f{border-top:1px solid var(--a2-rule);border-radius:0 0 16px 16px}
+.a2-fil-tel,.a2-defiler,.a2-fil-tete-tel{display:none}
+.a2-cat{font-size:13px;font-weight:700;color:var(--a2-acc)}
+.a2-meta{font-size:13px;color:var(--a2-ink2);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.a2-src{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--a2-ink)}
+.a2-src::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--a2-acc)}
+.a2-sec{padding-top:clamp(48px,8vh,96px);padding-bottom:clamp(48px,8vh,96px)}
+.a2-sec-tete{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+.a2-sec-tete h2{font-size:clamp(34px,1.6rem + 2.6vw,64px)}
+.a2-sec-tete p{color:var(--a2-ink2);max-width:44ch}
+.a2-bento{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.a2-une{position:relative;border-radius:var(--a2-r);overflow:hidden;min-height:560px;display:flex;align-items:flex-end;color:#fff;background:#111}
+.a2-une img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--a2-ease)}
+.a2-une:hover img{transform:scale(1.03)}
+.a2-une::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82) 100%)}
+.a2-une-txt{position:relative;z-index:1;padding:clamp(22px,3vw,40px)}
+.a2-une .a2-cat{color:#fff;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:7px 12px;border-radius:999px;display:inline-block;margin-bottom:16px;border:1px solid rgba(255,255,255,.2)}
+.a2-une h3{font-size:clamp(28px,1.3rem + 2vw,52px);max-width:20ch}
+.a2-une p{margin-top:14px;color:rgba(255,255,255,.82);max-width:56ch}
+.a2-une .a2-meta{color:rgba(255,255,255,.75);margin-top:18px}
+.a2-une .a2-src{color:#fff}
+.a2-cote{display:grid;gap:16px;grid-template-rows:repeat(3,1fr)}
+.a2-mini{background:var(--a2-card);border-radius:var(--a2-rs);padding:16px;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;border:1px solid var(--a2-rule);transition:transform .25s var(--a2-ease),border-color .25s;color:var(--a2-ink)}
+.a2-mini:hover{transform:translateY(-2px);border-color:var(--a2-acc)}
+.a2-mini img{width:96px;height:96px;border-radius:12px;object-fit:cover;background:var(--a2-rule);display:block}
+.a2-mini h3{font-size:18px;letter-spacing:-.02em;line-height:1.25;margin:4px 0 8px}
+.a2-puces{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:26px;scrollbar-width:none}
+.a2-puces::-webkit-scrollbar{display:none}
+.a2-puce{flex:none;font:inherit;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--a2-rule);background:var(--a2-card);color:var(--a2-ink2);cursor:pointer}
+.a2-puce[aria-pressed="true"]{background:var(--a2-ink);color:var(--a2-bg);border-color:var(--a2-ink)}
+.a2-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.a2-carte{background:var(--a2-card);border:1px solid var(--a2-rule);border-radius:var(--a2-rs);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s var(--a2-ease),border-color .25s;color:var(--a2-ink)}
+.a2-carte:hover{transform:translateY(-3px);border-color:var(--a2-acc)}
+.a2-img{aspect-ratio:16/10;background:var(--a2-rule);overflow:hidden}
+.a2-img img{width:100%;height:100%;object-fit:cover;display:block}
+.a2-corps{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.a2-carte h3{font-size:20px;letter-spacing:-.025em;line-height:1.22}
+.a2-corps .a2-meta{margin-top:auto;padding-top:8px}
+.a2-plus{display:flex;justify-content:center;margin-top:30px}
+.a2-plus button{font:inherit;font-weight:600;padding:14px 24px;border-radius:999px;border:1px solid var(--a2-rule);background:var(--a2-card);color:var(--a2-ink);cursor:pointer}
+.a2-sombre{background:var(--a2-dark);color:var(--a2-dark-ink);border-radius:32px;padding:clamp(28px,5vw,72px);margin-left:var(--a2-g);margin-right:var(--a2-g)}
+.a2-sombre h2{font-size:clamp(34px,1.6rem + 2.8vw,72px);max-width:14ch}
+.a2-sombre .a2-acc{color:#5B78FF}
+.a2-intro{color:var(--a2-dark2);max-width:50ch;margin-top:20px!important;font-size:18px}
+.a2-regles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px}
+.a2-regle{border-top:1px solid rgba(128,128,128,.3);padding-top:20px}
+.a2-regle b{display:block;font-size:clamp(30px,1.5rem + 1.2vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.a2-regle h3{font-size:18px;letter-spacing:-.02em;margin:14px 0 8px}
+.a2-regle p{color:var(--a2-dark2);font-size:15px}
+.a2-sombre .a2-lien{margin-top:40px;color:var(--a2-dark-ink)}
+.a2-breves{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 40px}
+.a2-breve{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--a2-rule);color:var(--a2-ink)}
+.a2-breve time{font-size:13px;font-weight:700;color:var(--a2-ink2);min-width:52px;padding-top:3px}
+.a2-breve h3{font-size:17px;letter-spacing:-.015em;line-height:1.35;font-weight:600}
+.a2-breve:hover h3{color:var(--a2-acc)}
+.a2-nl{margin-left:var(--a2-g);margin-right:var(--a2-g)}
+.a2-nl .nl-compact{border-radius:32px;overflow:hidden;margin:0}
+.a2-apparait{opacity:0;transform:translateY(18px);transition:opacity .7s var(--a2-ease),transform .7s var(--a2-ease)}
+.a2-apparait.a2-vu{opacity:1;transform:none}
+.a2-pied .footer{margin-top:40px}
+@media (max-width:980px){.a2-menu{display:none}}
+@media (max-width:900px){
+ .a2-hero{grid-template-columns:1fr;padding-top:112px;gap:36px;min-height:100svh;align-content:start}
+ .a2-hero h1{font-size:34px}
+ .a2-chapo{font-size:16px}
+ .a2-cta,.a2-preuves,.a2-fil-pc{display:none!important}
+ .a2-fil{background:none;border:0;padding:0}
+ .a2-fil-tete{padding:0 0 6px}
+ .a2-fil-tete.a2-fil-tete-tel{display:flex}
+ .a2-fil-tel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--a2-g));padding:8px var(--a2-g) 28px;scrollbar-width:none}
+ .a2-fil-tel::-webkit-scrollbar{display:none}
+ .a2-fil-tel .a2-f{flex:0 0 80%;scroll-snap-align:center;display:block;padding:0;background:var(--a2-card);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(14,14,16,.12),0 2px 6px rgba(14,14,16,.05);border:1px solid var(--a2-rule);animation:a2flotte 6s ease-in-out infinite}
+ .a2-fil-tel .a2-f:nth-child(2){animation-delay:-2s}.a2-fil-tel .a2-f:nth-child(3){animation-delay:-4s}
+ .a2-fil-tel .a2-f img{width:100%;height:auto;aspect-ratio:16/10;border-radius:0}
+ .a2-fil-tel .a2-f>div{padding:14px 16px 18px}
+ .a2-fil-tel .a2-f h3{font-size:18px;margin:6px 0 8px}
+ .a2-defiler{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--a2-ink2);margin-top:8px}
+ .a2-bento{grid-template-columns:1fr}.a2-une{min-height:380px}
+ .a2-cote{grid-template-rows:none}.a2-mini:nth-child(3){display:none}
+ #a2-breves{display:none}
+ .a2-sec{padding-top:36px;padding-bottom:36px}
+ .a2-sec-tete{margin-bottom:18px}.a2-sec-tete p{display:none}
+ .a2-carte{flex-direction:row}.a2-img{flex:0 0 104px;aspect-ratio:auto}.a2-corps{padding:12px 14px}.a2-carte h3{font-size:16px}
+ .a2-regles{grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}.a2-regle p{display:none}.a2-regle h3{font-size:15px;margin:8px 0 0}
+ .a2-intro{font-size:16px}
+}
+@keyframes a2flotte{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.a2 *{transition:none!important;animation:none!important}.a2-apparait{opacity:1;transform:none}}
+"""
+
+_A2_JS = """<script>
+(function(){
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('a2-vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.a2-apparait').forEach(function(el){io?io.observe(el):el.classList.add('a2-vu')});
+  document.querySelectorAll('.a2 img').forEach(function(im){im.addEventListener('error',function(){im.style.visibility='hidden'},{once:true})});
+  var cartes=[].slice.call(document.querySelectorAll('#a2-grille .a2-carte')),plus=document.getElementById('a2-plus');
+  var PAS=matchMedia('(max-width:900px)').matches?4:8,filtre='',montres=PAS;
+  function dessiner(){var n=0;cartes.forEach(function(c){var ok=!filtre||c.getAttribute('data-cat')===filtre;if(ok)n++;c.hidden=!(ok&&n<=montres)});if(plus)plus.parentNode.hidden=n<=montres}
+  function choisir(cat){filtre=cat;montres=PAS;document.querySelectorAll('.a2-puce').forEach(function(p){p.setAttribute('aria-pressed',String(p.getAttribute('data-cat')===cat))});dessiner()}
+  document.querySelectorAll('.a2-puce').forEach(function(p){p.addEventListener('click',function(){choisir(p.getAttribute('data-cat'))})});
+  document.querySelectorAll('.a2-menu a[data-cat]').forEach(function(m){m.addEventListener('click',function(){choisir(m.getAttribute('data-cat'))})});
+  if(plus)plus.addEventListener('click',function(){montres+=PAS;dessiner()});
+  dessiner();
+})();
+</script>
+<script type="module">
+import { verre } from "/src/verre-liquide.js";
+verre(".a2-entete");
+</script>"""
+
+
+def _a2_jour(a: dict) -> str:
+    return _esc(str(a.get("date", "")).split(",")[0])
+
+
+def _a2_src(a: dict) -> str:
+    n = a.get("nb_sources") or 0
+    return f'<span class="a2-src">{n} sources</span>' if n > 0 else ""
+
+
+def _a2_img(a: dict, petit: bool = True) -> str:
+    return f"assets/images/{_slug_ascii(a['slug'])}{'-480' if petit else ''}.webp"
+
+
+def _a2_cat(a: dict) -> str:
+    return _esc(CAT_LABELS.get(a.get("categorie", ""), a.get("categorie", "")))
+
+
+def _a2_resume(a: dict) -> str:
+    r = a.get("resume")
+    r = r[0] if isinstance(r, list) and r else (r or "")
+    return _esc(r if isinstance(r, str) else "")
+
+
+def _a2_f(a: dict, eager: bool = False) -> str:
+    return (f'<a class="a2-f" href="articles/{a["slug"]}.html">'
+            f'<img src="{_a2_img(a)}" alt="" loading="{"eager" if eager else "lazy"}">'
+            f'<div><span class="a2-cat">{_a2_cat(a)}</span><h3>{_esc(a["titre"])}</h3>'
+            f'<div class="a2-meta">{_a2_src(a)}<span>{_a2_jour(a)}</span></div></div></a>')
+
+
+def build_accueil_v2(articles: list, articles_longs: list, main: dict, side: list) -> str:
+    breves = [a for a in articles if a.get("format") == "breve"]
+    fil_pc = "".join(_a2_f(a, True) for a in articles_longs[:5])
+    fil_tel_src = breves[:3] if len(breves) >= 3 else articles_longs[:3]
+    titre_tel = "Les brèves du jour" if len(breves) >= 3 else "Aujourd'hui sur Les Faits"
+    fil_tel = "".join(_a2_f(a, True) for a in fil_tel_src)
+    derniere = _esc(str(articles_longs[0].get("date", "")).replace(",", " à")) if articles_longs else ""
+
+    une = (f'<a class="a2-une" href="articles/{main["slug"]}.html"><img src="{_a2_img(main, False)}" alt="{_esc(main["titre"])}" loading="eager">'
+           f'<div class="a2-une-txt"><span class="a2-cat">{_a2_cat(main)}</span><h3>{_esc(main["titre"])}</h3>'
+           f'<p>{_a2_resume(main)}</p><div class="a2-meta">{_a2_src(main)}<span>{_a2_jour(main)}</span></div></div></a>')
+    minis = "".join(
+        f'<a class="a2-mini" href="articles/{a["slug"]}.html"><img src="{_a2_img(a)}" alt="" loading="lazy">'
+        f'<div><span class="a2-cat">{_a2_cat(a)}</span><h3>{_esc(a["titre"])}</h3>'
+        f'<div class="a2-meta">{_a2_src(a)}<span>{_a2_jour(a)}</span></div></div></a>' for a in side[:3])
+    deja = {main["slug"]} | {a["slug"] for a in side}
+    reste = [a for a in articles_longs if a["slug"] not in deja][:48]
+    cartes = "".join(
+        f'<a class="a2-carte" data-cat="{_esc(a.get("categorie", ""))}" href="articles/{a["slug"]}.html">'
+        f'<div class="a2-img"><img src="{_a2_img(a)}" alt="" loading="lazy"></div>'
+        f'<div class="a2-corps"><span class="a2-cat">{_a2_cat(a)}</span><h3>{_esc(a["titre"])}</h3>'
+        f'<div class="a2-meta">{_a2_src(a)}<span>{_a2_jour(a)}</span></div></div></a>' for a in reste)
+    puces = '<button class="a2-puce" aria-pressed="true" data-cat="">Tout</button>' + "".join(
+        f'<button class="a2-puce" aria-pressed="false" data-cat="{c}">{l}</button>' for c, l in CAT_LABELS.items())
+    menu = "".join(f'<a href="/categories/{c}.html">{l}</a>' for c, l in CAT_LABELS.items())
+    liste_breves = "".join(
+        f'<a class="a2-breve" href="articles/{b["slug"]}.html"><time>{_a2_jour(b)}</time>'
+        f'<div><span class="a2-cat">{_a2_cat(b)}</span><h3>{_esc(b["titre"])}</h3></div></a>' for b in breves[:6])
+    bloc_breves = (f'''<section class="a2-sec a2-wrap" id="a2-breves">
+    <div class="a2-sec-tete a2-apparait"><h2>En bref</h2><a class="a2-lien" href="breves.html">Toutes les brèves</a></div>
+    <div class="a2-breves">{liste_breves}</div>
+  </section>''' if len(breves) >= 3 else "")
+
+    return f"""<!DOCTYPE html>
+<html lang="fr" data-theme="">
+<head>
+  <meta charset="UTF-8"/>
+  {CSP_META}
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Les Faits — Journal numérique français rédigé par IA. Juste les faits. Aucun parti pris."/>
+  <meta property="og:title" content="Les Faits — Juste les faits. Aucun parti pris."/>
+  <meta property="og:description" content="Journal numérique français rédigé par IA. Sans publicité. Sans actionnaires."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://lesfaits.info/"/>
+  <meta property="og:image" content="https://lesfaits.info/assets/images/og-home.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Les Faits — Juste les faits. Aucun parti pris."/>
+  <meta name="twitter:description" content="Journal numérique français rédigé par IA. Sans publicité. Sans actionnaires."/>
+  <meta name="twitter:image" content="https://lesfaits.info/assets/images/og-home.jpg"/>
+  <link rel="canonical" href="https://lesfaits.info/"/>
+  <link rel="alternate" type="application/rss+xml" title="Les Faits — RSS" href="/feed.xml"/>
+  <title>Les Faits — Juste les faits. Aucun parti pris.</title>
+  <base href="/"/>
+  <link rel="stylesheet" href="/src/style.css?v=2"/>
+  {FAVICON_LINKS}
+  {_DARK_INIT_HEAD}
+  <style>{_A2_CSS}</style>
+</head>
+<body class="a2">
+{BURGER_HTML}
+<header class="a2-entete">
+  <a class="a2-logo" href="index.html" aria-label="Les Faits, accueil">lesfaits<span class="a2-point"></span></a>
+  <div class="a2-menu">{menu}</div>
+  <div class="a2-actions">
+    <a class="a2-rond" href="recherche.html" aria-label="Rechercher un article"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    {DARK_TOGGLE}
+    {BURGER_BTN}
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="a2-hero a2-wrap">
+    <div>
+      <div class="a2-surtitre"><span class="a2-direct"></span><span>Dernière publication : {derniere}</span></div>
+      <h1>Juste les faits. <span class="a2-acc">Aucun parti pris.</span></h1>
+      <p class="a2-chapo">Un journal français rédigé par IA sous un protocole strict&nbsp;: chaque affirmation attribuée à sa source, aucune opinion, aucune publicité.</p>
+      <div class="a2-cta">
+        <a class="a2-btn a2-btn-g" href="#a2-une">À la une <span class="a2-fl">↓</span></a>
+        <a class="a2-lien" href="methode.html">Comment on travaille</a>
+      </div>
+      <div class="a2-preuves">
+        <div class="a2-preuve"><b>{len(articles)}</b><span>articles publiés</span></div>
+        <div class="a2-preuve"><b>0</b><span>publicité</span></div>
+        <div class="a2-preuve"><b>0</b><span>actionnaire</span></div>
+        <div class="a2-preuve"><b>2×</b><span>par jour, week-end compris</span></div>
+      </div>
+    </div>
+    <aside class="a2-fil" aria-label="Dernières publications">
+      <div class="a2-fil-tete a2-fil-pc"><span>Aujourd'hui sur Les Faits</span><a href="archive.html">Tout voir</a></div>
+      <div class="a2-fil-pc">{fil_pc}</div>
+      <div class="a2-fil-tete a2-fil-tete-tel"><span>{titre_tel}</span><a href="breves.html">Tout voir</a></div>
+      <div class="a2-fil-tel">{fil_tel}</div>
+      <a class="a2-defiler" href="#a2-une">Glisser pour voir les brèves, défiler pour la suite <span aria-hidden="true">↓</span></a>
+    </aside>
+  </section>
+
+  <section class="a2-sec a2-wrap" id="a2-une">
+    <div class="a2-sec-tete a2-apparait"><h2>À la une</h2><p>Les sujets les mieux sourcés du moment, choisis pour leur importance et non pour le clic.</p></div>
+    <div class="a2-bento a2-apparait">{une}<div class="a2-cote">{minis}</div></div>
+  </section>
+
+  <section class="a2-sec a2-wrap" id="a2-articles">
+    <div class="a2-sec-tete a2-apparait"><h2>Derniers articles</h2><a class="a2-lien" href="archive.html">Tous les articles</a></div>
+    <div class="a2-puces" role="group" aria-label="Filtrer par rubrique">{puces}</div>
+    <div class="a2-grille" id="a2-grille">{cartes}</div>
+    <div class="a2-plus"><button id="a2-plus" type="button">Voir plus d'articles</button></div>
+  </section>
+
+  <section class="a2-sec">
+    <div class="a2-sombre a2-apparait">
+      <h2>Un journal construit sur <span class="a2-acc">une seule règle.</span></h2>
+      <p class="a2-intro">Pas d'opinion, pas de conclusion politique. Chaque affirmation est attribuée à sa source, et une personne répond de chaque erreur.</p>
+      <div class="a2-regles">
+        <div class="a2-regle"><b>0</b><h3>Opinion</h3><p>Aucun éditorialiste, aucune tribune, aucun article d'humeur.</p></div>
+        <div class="a2-regle"><b>3 à 5</b><h3>Sources par article</h3><p>Au moins une source primaire ou deux secondaires indépendantes.</p></div>
+        <div class="a2-regle"><b>Tous</b><h3>Les camps</h3><p>Chaque article cartographie la position des acteurs, sans trancher.</p></div>
+        <div class="a2-regle"><b>1</b><h3>Personne qui répond</h3><p>En cas d'erreur, c'est un humain qui corrige, publiquement.</p></div>
+      </div>
+      <a class="a2-lien" href="methode.html">Lire notre méthode complète</a>
+    </div>
+  </section>
+
+  {bloc_breves}
+
+  <div class="a2-nl">{_build_newsletter_section()}</div>
+</main>
+
+<div class="a2-pied">{_build_footer()}</div>
+{_A2_JS}
+{_DARK_MODE_JS}
+{_ANALYTICS_JS}
+</body>
+</html>"""
 
 # ══════════════════════════════════════════════════════════════════════════════
 # PAGES CATÉGORIES
