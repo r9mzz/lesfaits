@@ -9,7 +9,7 @@ Usage:
     python pipeline.py --text "..."     # article depuis texte libre
 """
 
-import os, re, json, time, hashlib, argparse, sys, unicodedata
+import os, re, json, time, hashlib, argparse, sys, unicodedata, tempfile
 from collections import Counter
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -4963,6 +4963,48 @@ def _phrase_ancree(phrase: str, reference: str,
     return True, ""
 
 
+# ── INSTRUMENT DE MESURE DE L'ANCRAGE (30/11) ────────────────────────────────
+# Mesure, elle ne décide RIEN. Elle répond à une question qu'on ne pouvait pas
+# trancher : `_filtrer` compare une phrase SANS appel « [n] » à `tout`, la
+# concaténation des extraits de toutes les sources injectées. Reproduction
+# hors ligne du 30/11 : un « 29 » emprunté à une source SANS RAPPORT valide une
+# phrase que la source citée seule faisait retirer (« nombre absent de la
+# source : 29 »). Et aucun texte produit ne porte d'appel « [n] » dans son
+# corps : la branche union n'est donc pas un cas limite, c'est le chemin normal.
+#
+# La règle candidate est « au moins UNE source porte la phrase ENTIÈRE », qui
+# interdit la béquille croisée sans rien exiger du rédacteur (la règle 6 des
+# brèves attribue en prose, jamais par numéro). On ne la pose pas : on
+# journalise les DEUX verdicts, phrase par phrase, et on lira les chiffres.
+#
+# ⚠ Coût : zéro jeton. L'ancrage est du code déterministe, aucun appel au
+# fournisseur. Aucun rejet, aucune publication, aucun seuil ne change — c'est
+# verrouillé par `scripts/test_ancrage_mesure.py`.
+#
+# ⚠ Elle écrit aussi les EXTRAITS utilisés. C'est le vrai manque découvert ce
+# soir : les `snippet` ne sont persistés nulle part (ni artefact, ni
+# `verification_log.json`, ni journal), donc la question n'était pas rejouable
+# sur les runs passés. Elle le sera sur les suivants.
+ANCRAGE_MESURE = os.getenv("ANCRAGE_MESURE", "1") != "0"
+
+
+def _ancrage_mesure_fichier() -> str:
+    base = os.getenv("RUNNER_TEMP") or tempfile.gettempdir()
+    return os.path.join(base, "ancrage-mesure.jsonl")
+
+
+def _ancrage_verdict_par_source(phrase: str, references: list,
+                                noms_sources: frozenset) -> tuple[bool, str]:
+    """Vrai si AU MOINS UNE source porte la phrase entière. Mesure seulement."""
+    dernier = "aucune source ne porte la phrase entière"
+    for ref in references:
+        ok, motif = _phrase_ancree(phrase, ref, noms_sources)
+        if ok:
+            return True, ""
+        dernier = motif
+    return False, dernier
+
+
 def ancrer_article(art: dict, sources_fournies: list,
                    contenu_origine: str = "", url_origine: str = "") -> tuple[bool, list[str]]:
     """Supprime les phrases non ancrées dans les extraits ; False si trop.
@@ -5043,6 +5085,12 @@ def ancrer_article(art: dict, sources_fournies: list,
                            f"exploitable (n° {_vides})")
 
     mots_total = mots_retires = 0
+    # Mesure seule (voir ANCRAGE_MESURE) : les extraits pris UN PAR UN,
+    # au lieu de `tout` qui les met en commun.
+    _sources_separees = [r for r in par_url.values()
+                         if len(_ancrage_norm(r)) >= 200]
+    _mesure = {"phrases": 0, "union": 0, "par_source": 0, "bascule": 0}
+    _mesure_phrases: list[dict] = []
 
     def _filtrer(texte: str, lieu: str) -> str:
         nonlocal mots_total, mots_retires
@@ -5060,6 +5108,24 @@ def ancrer_article(art: dict, sources_fournies: list,
                 else:
                     reference = tout
                 ok, motif = _phrase_ancree(sans_appels, reference, noms_sources)
+                if ANCRAGE_MESURE:
+                    # Verdict de la regle CANDIDATE, journalise et jamais appliqué.
+                    if appels:
+                        _ok2, _motif2 = ok, motif
+                    else:
+                        _ok2, _motif2 = _ancrage_verdict_par_source(
+                            sans_appels, _sources_separees, noms_sources)
+                    _mesure["phrases"] += 1
+                    _mesure["union"] += 1 if ok else 0
+                    _mesure["par_source"] += 1 if _ok2 else 0
+                    if ok and not _ok2:
+                        _mesure["bascule"] += 1
+                    _mesure_phrases.append({
+                        "lieu": lieu, "appels": appels,
+                        "phrase": sans_appels[:300],
+                        "union_ancree": bool(ok), "union_motif": motif,
+                        "par_source_ancree": bool(_ok2), "par_source_motif": _motif2,
+                    })
                 if ok:
                     gardees.append(ph)
                 else:
@@ -5082,6 +5148,28 @@ def ancrer_article(art: dict, sources_fournies: list,
     part = (mots_retires / mots_total) if mots_total else 0.0
     for d in diagnostics:
         print(f"     [ANCRAGE] diagnostic : {d}")
+    if ANCRAGE_MESURE and _mesure["phrases"]:
+        print(f"     [ANCRAGE-MESURE] {_mesure['phrases']} phrase(s) — "
+              f"ancrées : {_mesure['union']} par le vivier mis en commun, "
+              f"{_mesure['par_source']} par au moins une source entière "
+              f"— basculeraient : {_mesure['bascule']} "
+              "(MESURE SEULE, aucun rejet modifié)")
+        try:
+            # Les extraits sont tronqués : on veut pouvoir rejouer la question,
+            # pas archiver le web. Un echec d'ecriture ne doit JAMAIS couter un
+            # article — c'est une mesure, pas un garde-fou.
+            with open(_ancrage_mesure_fichier(), "a", encoding="utf-8") as fh:
+                fh.write(json.dumps({
+                    "slug": art.get("slug") or "",
+                    "titre": art.get("titre") or "",
+                    "format": "breve" if not str(
+                        (art.get("corps") or {}).get("contexte") or "").strip() else "article",
+                    "resume": _mesure,
+                    "phrases": _mesure_phrases,
+                    "extraits": {u: r[:1200] for u, r in par_url.items()},
+                }, ensure_ascii=False) + chr(10))
+        except Exception as _e:  # noqa: BLE001
+            print(f"     [ANCRAGE-MESURE] journal non ecrit ({type(_e).__name__})")
     return part <= _ANCRAGE_REJET_PART, journal
 
 

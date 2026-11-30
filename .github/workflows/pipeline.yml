@@ -331,6 +331,7 @@ jobs:
             ${{ runner.temp }}/lesfaits-pipeline.log
             ${{ runner.temp }}/pipeline-report.json
             ${{ runner.temp }}/pipeline-report.md
+            ${{ runner.temp }}/ancrage-mesure.jsonl
           if-no-files-found: warn
           retention-days: 14
 
