@@ -109,6 +109,9 @@ MIN_DISTINCT_DOMAINS = 3
 # réussie. On l'accepte donc COMME BRÈVE, avec une grille propre au format —
 # pas la grille article assouplie. Ce qui suit est exigeant à sa mesure :
 #   · chapeau + faits ≥ 125 mots au TOTAL, faits ≥ 100, chapeau ≥ 15.
+#     ⚠ RETIRÉ LE 30/11 — voir MIN_WORDS_BREVE plus bas. Ce qui suit décrit le
+#     calibrage de l'été et reste utile pour comprendre POURQUOI il a sauté ;
+#     ce n'est plus ce que le code applique.
 #     RECALIBRÉ le 12/08 sur les 12 brèves réellement publiées, mesurées une à
 #     une plutôt qu'estimées :
 #         chapeau   min 15   médiane 20   max 50
@@ -126,19 +129,62 @@ MIN_DISTINCT_DOMAINS = 3
 #     retire 30 à 35 mots au total, ce que les seuils ci-dessus intègrent ;
 #   · contexte et nuances VIDES — c'est la définition du format, pas une
 #     dispense : une brève qui les remplit n'est pas une brève ;
-#   · 3 URLs et 3 domaines distincts — la charte exige 3 sources pour la brève
-#     comme pour l'article ; exiger davantage ici serait plus strict qu'elle ;
+#   · autant d'URLs et de domaines distincts que la charte exige de sources —
+#     3 jusqu'au 27/11, 2 depuis, pour la brève seule ; exiger davantage ici
+#     serait plus strict que la charte, c'est la règle qui a valu le 4 → 3 du
+#     12/08 puis le 3 → 2 du 30/11 ;
 #   · même hiérarchie de sources et même contrôle de dépêche recyclée que
 #     l'article : plus court ne veut pas dire moins sourcé.
-MIN_WORDS_BREVE = {"total": 125, "faits": 100, "resume": 15}
+# ⚠ 30/11 — PLANCHER DE MOTS RETIRÉ (décision de Roméo, 29/11 : « une brève est
+# brève, donc pas de limite ; si c'est bien écrit, neutre, bien sourcé, bon
+# titre, bonne photo, ça part »). Les seuils 125/100/15 ci-dessus datent du
+# 12/08, calibrés sur les 12 brèves publiées à l'époque, quand l'ÉTOFFEMENT
+# comblait l'écart. Il est coupé en mode brèves depuis le 27/11 — c'est en
+# comblant que le rédacteur inventait — donc ce plancher ne protège plus rien
+# et jette du texte entièrement ancré.
+#
+# Mesure du run 46237882481 : 5 brèves BIEN sourcées mouraient sur 3 à 12 mots
+# manquants — 88 mots pour 8 sources citées, 97 pour 3, 95 / 91 / 75 pour 2.
+# Le plancher de `pipeline.py` était déjà tombé le 29/11 ; celui-ci est resté,
+# et il aurait simplement déplacé leur mort d'un cran en aval
+# (`[REJET VITRINE] brève trop courte`). Deux portes du même tunnel.
+#
+# Seul le cas DÉGÉNÉRÉ est encore refusé : un chapeau vide ou des faits vides
+# ne sont pas une brève courte, c'est une page blanche. Les garde-fous qui
+# restent portent tous sur le FOND, et aucun n'est touché : 2 sources
+# distinctes, hiérarchie (≥1 primaire OU ≥2 secondaires), dépêche recyclée,
+# chapeau d'une seule phrase, titre 6-15 mots, remplissage, chapeau qui répète
+# les faits, citations valides, compteur cohérent.
+#
+# ⚠ Ne jamais reposer un chiffre ici « à la mesure du format » : c'est
+# exactement l'erreur de calibrage du 12/08 consignée ci-dessus (seuils posés
+# sur le HAUT de la distribution, six brèves publiables sur douze rejetées).
+MIN_WORDS_BREVE = {"total": 1, "faits": 1, "resume": 1}
 # 4 → 3 (12/08). La charte exige 3 sources pour une brève ET pour un article ;
 # exiger 4 ici était plus strict que la charte elle-même, sans mesure pour le
 # justifier. Deux sujets du run du 12/08 ont été refusés sur « 3 URL distinctes,
 # minimum 4 » alors qu'ils respectaient la règle éditoriale. La hiérarchie des
 # sources (≥1 primaire OU ≥2 secondaires) reste, elle, inchangée : c'est elle
 # qui protège la qualité, pas le compte brut.
-MIN_SOURCES_BREVE = 3
-MIN_DISTINCT_DOMAINS_BREVE = 3
+# 30/11 — 3 → 2, pour la même raison qu'au 12/08 (« exiger davantage ici
+# serait plus strict que la charte ») : la charte a changé le 27/11 et la
+# brève publie désormais à 2 sources distinctes. Rester à 3 revenait à
+# interdire ce que la règle éditoriale autorise, et à le faire au DERNIER
+# filtre, sans relance possible. Mesure sur les trois runs du 29-30/11 :
+# 23 sujets ont été tués avec exactement 2 sources jugées pertinentes.
+#
+# ⚠ 2 est le plancher ÉDITORIAL, et il n'est pas négociable à la baisse : avec
+# une seule source, le journal reprend le cadrage de ce média sans aucun
+# contrepoint, ce qui n'est pas neutre même quand chaque phrase est exacte.
+# La hiérarchie des sources (≥1 primaire OU ≥2 secondaires) reste intacte :
+# c'est elle qui protège la qualité, pas le compte brut.
+MIN_SOURCES_BREVE = 2
+# Suit le compte de sources : exiger 3 domaines pour 2 sources est
+# arithmétiquement impossible, et aurait rendu le changement ci-dessus
+# inopérant tout en le faisant passer pour appliqué. Deux sources distinctes
+# doivent toujours venir de deux maisons différentes — c'est tout l'objet du
+# plancher à 2.
+MIN_DISTINCT_DOMAINS_BREVE = 2
 
 _GENERIC_HEADINGS = {
     "les faits", "faits", "contexte", "le contexte", "debat et nuances",
