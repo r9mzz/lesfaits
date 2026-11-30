@@ -681,6 +681,42 @@ JUGE_SOURCES_MAX = int(os.getenv("JUGE_SOURCES_MAX", "10"))
 # sur le plancher de PUBLICATION (charte règle 7 : 3 sources citées minimum) —
 # ce n'est pas un seuil inventé, c'est le même nombre, appliqué en amont.
 PERTINENCE_MIN_POUR_GENERER = 3
+# 30/11 — CE NOMBRE EST DÉRIVÉ, PAS CHOISI : il doit valoir le plancher
+# EFFECTIVEMENT appliqué au format qu'on est en train d'écrire — c'est-à-dire
+# le plus haut des deux planchers que l'article doit franchir, pas le plus bas.
+#
+# ⚠ PIÈGE ÉVITÉ, et il faut le lire avant de « réaligner » quoi que ce soit.
+# `SEUILS_FORMAT["breve"]["sources"]` vaut 2 depuis le 27/11, mais la grille
+# vitrine — DERNIER filtre, sans relance — exige `MIN_SOURCES_BREVE = 3` URLs
+# distinctes (showcase_quality, recalibré le 12/08 sur les 12 brèves
+# réellement publiées). Caler cette porte sur 2 ne publierait donc PAS une
+# brève de plus : elle paierait la génération, puis mourrait en
+# `[REJET VITRINE] sourcing trop court`. Ce serait exactement « deux portes
+# du même tunnel qui se contredisent », et c'est le second qui gagne.
+#
+# Le plancher effectif vaut donc 3 aujourd'hui, et cette porte ne change pas
+# de comportement. Ce qui change : elle le LIT au lieu de le recopier. Le jour
+# où la grille vitrine descend à 2 pour la brève, la porte suit toute seule.
+def _plancher_sources_vitrine(article_type: str) -> int:
+    """Plancher de sources CITÉES de la grille vitrine, ou 0 si illisible."""
+    try:
+        import showcase_quality as _sq
+        return int(_sq.MIN_SOURCES_BREVE if article_type == "breve"
+                   else _sq.MIN_SOURCES)
+    except Exception:  # noqa: BLE001
+        return 0
+
+
+def _pertinence_min_pour_generer(article_type: str) -> int:
+    """Plancher de sources pertinentes = plancher de sources CITÉES du format.
+
+    Dérivé de `SEUILS_FORMAT` ET de la grille vitrine, jamais recopié : on
+    exige le MAXIMUM des deux, puisque l'article doit franchir les deux. Ne
+    jamais remplacer par un littéral — c'est le défaut recensé sept fois dans
+    ce dépôt (un test qui gèle une VALEUR au lieu d'une PROPRIÉTÉ).
+    """
+    return max(_seuils(article_type)["sources"],
+               _plancher_sources_vitrine(article_type))
 
 _PROMPT_PERTINENCE = """Tu vérifies si un document peut servir de source à un article de presse.
 
@@ -9643,11 +9679,13 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         # ⚠ Même prudence que pour le seuil 0 : un lot partiellement jugé ne
         # déclenche rien. Et le juge peut être éteint (JUGE_SOURCES=0), auquel
         # cas aucune source ne porte `_pertinence` et le garde-fou se tait.
-        elif _n_pert < PERTINENCE_MIN_POUR_GENERER:
+        elif _n_pert < _pertinence_min_pour_generer(article_type):
             if _lot_entierement_juge_sans_source_precise(extra, JUGE_SOURCES_MAX):
+                _min_src = _pertinence_min_pour_generer(article_type)
                 print(f"     [REJET] {_n_pert} source(s) seulement traitent le sujet "
-                      f"précis (plancher de publication : 3 citées) — génération "
-                      f"évitée, sujet structurellement voué au rejet")
+                      f"précis (plancher de publication du format {article_type} : "
+                      f"{_min_src} citées) — génération évitée, sujet "
+                      f"structurellement voué au rejet")
                 return False
             print(f"     [PERTINENCE] {_n_pert} source(s) pertinente(s), mais "
                   "jugement partiel — sujet conservé (avertissement seul)")

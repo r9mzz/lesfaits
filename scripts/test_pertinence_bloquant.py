@@ -65,24 +65,48 @@ print("\n6. Le seuil de sources pertinentes est aligné sur le plancher de publi
 import os as _os  # noqa: E402
 import pipeline as _P  # noqa: E402
 
-assert _P.PERTINENCE_MIN_POUR_GENERER == 3, (
-    "le plancher de sources pertinentes doit rester égal au plancher de "
-    "publication de la charte (règle 7 : 3 sources citées)")
-print("  OK   seuil = 3, comme le plancher de publication")
+# ⚠ 30/11 — CE BLOC GELAIT LA VALEUR 3 (`== 3`, « plancher de publication de la
+# charte »). C'est le défaut recensé SEPT fois dans ce dépôt : un test qui fige
+# une VALEUR au lieu de verrouiller une PROPRIÉTÉ rend indolore et invisible le
+# jour où la valeur dont elle dérive change. Elle a changé le 27/11 (la brève
+# publie à 2 sources) sans que rien ne le signale ici.
+# La PROPRIÉTÉ est : la porte de pré-génération exige exactement le plancher de
+# sources CITÉES que l'article devra franchir — le plus haut des deux, puisqu'il
+# y a deux portes (SEUILS_FORMAT et la grille vitrine). Elle vaut donc pour
+# n'importe quelles valeurs futures, sans qu'on touche à ce test.
+import showcase_quality as _SQ  # noqa: E402
+
+for _fmt, _vitrine in (("breve", _SQ.MIN_SOURCES_BREVE), ("actu", _SQ.MIN_SOURCES)):
+    _attendu = max(_P._seuils(_fmt)["sources"], _vitrine)
+    _obtenu = _P._pertinence_min_pour_generer(_fmt)
+    assert _obtenu == _attendu, (
+        f"format {_fmt} : la porte exige {_obtenu} sources pertinentes alors que "
+        f"le plancher effectif est {_attendu} (SEUILS_FORMAT "
+        f"{_P._seuils(_fmt)['sources']}, vitrine {_vitrine}). Plus BAS, on paie "
+        f"une génération que la vitrine rejettera ; plus HAUT, on jette un sujet "
+        f"qui pouvait être publié.")
+    print(f"  OK   {_fmt} : porte = {_obtenu} = plancher effectif (dérivé, non figé)")
+
+# La grille vitrine ne doit jamais être PLUS stricte sans que cette porte le
+# sache : c'est elle qui décide de payer la génération.
+assert _P._pertinence_min_pour_generer("breve") >= _SQ.MIN_SOURCES_BREVE, (
+    "la porte laisse générer des brèves que la grille vitrine refusera sur le "
+    "compte de sources — deux portes du même tunnel qui se contredisent")
+print("  OK   aucune génération payée pour un sourcing que la vitrine refusera")
 
 _src = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "pipeline.py"),
             encoding="utf-8").read()
 
-assert "PERTINENCE_MIN_POUR_GENERER" in _src and "_n_pert < PERTINENCE_MIN_POUR_GENERER" in _src, (
-    "le garde-fou de pré-génération n'utilise plus le seuil")
+assert "_pertinence_min_pour_generer(article_type)" in _src, (
+    "le garde-fou de pré-génération n'utilise plus le plancher dérivé")
 print("  OK   le garde-fou compare bien au seuil, pas à une valeur en dur")
 
 # La prudence du 15/08 doit valoir pour le NOUVEAU seuil aussi : un lot
 # partiellement jugé ne doit jamais rejeter un sujet jamais vraiment évalué.
-_i = _src.index("elif _n_pert < PERTINENCE_MIN_POUR_GENERER")
+_i = _src.index("elif _n_pert < _pertinence_min_pour_generer(article_type)")
 _bloc = _src[_i:_i + 900]
 assert "_lot_entierement_juge_sans_source_precise" in _bloc, (
-    "le seuil 3 rejette sans vérifier que le lot a été entièrement jugé — "
+    "le plancher dérivé rejette sans vérifier que le lot a été entièrement jugé — "
     "un juge interrompu condamnerait un sujet jamais évalué")
 assert "jugement partiel" in _bloc
 print("  OK   un lot partiellement jugé ne déclenche aucun rejet")
