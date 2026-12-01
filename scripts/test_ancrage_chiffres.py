@@ -1,0 +1,155 @@
+# -*- coding: utf-8 -*-
+"""Les chiffres d'une phrase viennent d'UNE SEULE source (01/12).
+
+Mandat de Roméo : « qu'il n'y ait pas de trucs faux ». Le défaut réel, sur une
+brève produite le 30/11 : « après 29 auditions » quand la source du Sénat dit
+« plus de 30 auditions ». La phrase passait parce qu'une phrase SANS appel
+« [n] » est confrontée à `tout`, les extraits de toutes les sources mis en
+commun — un chiffre n'avait qu'à traîner quelque part dans le vivier.
+
+Ce test verrouille des PROPRIÉTÉS, jamais des valeurs :
+
+  1. un chiffre emprunté à une source SANS RAPPORT fait retirer la phrase ;
+  2. une phrase dont tous les chiffres viennent d'une même source est gardée ;
+  3. la règle ne peut QUE retirer : jamais garder ce que l'ancrage refusait ;
+  4. elle ne touche pas aux phrases sans chiffre, ni aux noms propres, ni à la
+     couverture de mots — c'est la mesure du 01/12 qui l'a cadrée ainsi, la
+     quatrième bascule observée étant une phrase de synthèse légitime ;
+  5. extraits absents → on ne tranche pas (un extrait manquant est un défaut
+     de collecte, traité ailleurs, pas une raison de jeter du texte exact).
+
+Aucun appel réseau, aucun jeton.
+
+    python scripts/test_ancrage_chiffres.py
+"""
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, str(Path(__file__).parent))
+
+import pipeline as P  # noqa: E402
+
+echecs: list[str] = []
+
+
+def verifier(label: str, condition: bool, detail: str = "") -> None:
+    if condition:
+        print(f"  OK   {label}")
+    else:
+        print(f"  ÉCHEC {label}  {detail}")
+        echecs.append(label)
+
+
+SENAT = ("Rapport d'information depose le 7 juillet 2026 sur la diplomatie "
+         "climatique francaise. President Rachid Temal, rapporteur Teva "
+         "Rohfritsch. La mission d'information propose 34 recommandations "
+         "portant sur la strategie nationale quinquennale, la dimension "
+         "oceanique et ultramarine et la gouvernance europeenne des oceans. "
+         "Avec plus de 30 auditions menees, la mission a travaille six mois.")
+SANS_RAPPORT = ("Conference de presse du 29 novembre sur la gouvernance "
+                "europeenne. Les 29 Etats observateurs ont examine la "
+                "strategie quinquennale et les objectifs climatiques "
+                "internationaux pendant la session pleniere consacree au "
+                "developpement durable des territoires ultramarins.")
+
+# ── 1. Le cas réel : un chiffre emprunté ailleurs ───────────────────────────
+print("\n1. Un chiffre emprunté à une source sans rapport fait retirer la phrase")
+
+FAUTIVE = ("Selon le rapport du Senat, la mission d'information a rendu ses "
+           "conclusions apres 29 auditions et propose 34 recommandations.")
+ok, motif = P._chiffres_dune_seule_source(FAUTIVE, [SENAT, SANS_RAPPORT])
+verifier("la phrase du cas réel est refusée", not ok, "elle aurait dû l'être")
+verifier("le motif nomme les chiffres en cause",
+         "29" in (motif or ""), motif)
+
+# ── 2. Ce qui doit RESTER accepté ────────────────────────────────────────────
+print("\n2. Ce que la règle ne doit PAS retirer")
+
+EXACTE = ("Selon le rapport du Senat, la mission propose 34 recommandations "
+          "apres plus de 30 auditions menees en six mois.")
+ok2, m2 = P._chiffres_dune_seule_source(EXACTE, [SENAT, SANS_RAPPORT])
+verifier("tous les chiffres dans une même source : gardée", ok2, m2)
+
+SANS_CHIFFRE = ("Le rapport souligne la vulnerabilite particuliere de la France, "
+                "presente dans tous les bassins oceaniques.")
+ok3, _ = P._chiffres_dune_seule_source(SANS_CHIFFRE, [SENAT, SANS_RAPPORT])
+verifier("phrase sans aucun chiffre : jamais concernée", ok3)
+
+SYNTHESE = ("L'expertise a mobilise une equipe pluridisciplinaire combinant "
+            "archeologie, anthropologie legale et analyses isotopiques.")
+ok4, _ = P._chiffres_dune_seule_source(SYNTHESE, [SENAT, SANS_RAPPORT])
+verifier("phrase de synthèse sans chiffre : jamais concernée", ok4)
+
+ok5, _ = P._chiffres_dune_seule_source(FAUTIVE, [])
+verifier("aucun extrait exploitable : on ne tranche pas", ok5)
+ok6, _ = P._chiffres_dune_seule_source(FAUTIVE, ["trop court"])
+verifier("extraits trop courts : on ne tranche pas", ok6)
+
+# ── 3. La règle ne peut QUE retirer ──────────────────────────────────────────
+print("\n3. La règle ne garde jamais ce que l'ancrage refusait")
+
+def article(faits: str) -> dict:
+    return {
+        "titre": "Le Senat publie 34 recommandations pour la diplomatie climatique",
+        "slug": "senat-diplomatie", "resume": ["La mission propose 34 recommandations."],
+        "corps": {"faits": faits, "contexte": "", "nuances": ""},
+        "sources": [
+            {"url": "https://www.senat.fr/notice-rapport/2025/r25-859-notice.html",
+             "title": "Senat", "snippet": SENAT},
+            {"url": "https://exemple-sans-rapport.fr/c", "title": "Exemple",
+             "snippet": SANS_RAPPORT},
+        ],
+        "nb_sources": 2,
+    }
+
+avant = P.ANCRAGE_CHIFFRES_PAR_SOURCE
+try:
+    for faits, attendu in ((FAUTIVE, "retirée"), (EXACTE, "gardée")):
+        P.ANCRAGE_CHIFFRES_PAR_SOURCE = False
+        a_sans = article(faits)
+        P.ancrer_article(a_sans, [dict(s) for s in a_sans["sources"]])
+        P.ANCRAGE_CHIFFRES_PAR_SOURCE = True
+        a_avec = article(faits)
+        P.ancrer_article(a_avec, [dict(s) for s in a_avec["sources"]])
+        garde_sans = bool(a_sans["corps"]["faits"].strip())
+        garde_avec = bool(a_avec["corps"]["faits"].strip())
+        verifier(f"phrase « {attendu} » : la règle ne peut que retirer",
+                 not (garde_avec and not garde_sans),
+                 "elle a gardé une phrase que l'ancrage refusait")
+        if attendu == "retirée":
+            verifier("le cas réel est bien retiré dans le pipeline complet",
+                     garde_sans and not garde_avec,
+                     f"sans={garde_sans} avec={garde_avec}")
+        else:
+            verifier("la phrase exacte survit dans le pipeline complet",
+                     garde_avec, "elle a été retirée à tort")
+finally:
+    P.ANCRAGE_CHIFFRES_PAR_SOURCE = avant
+
+# ── 4. L'interrupteur et le périmètre ────────────────────────────────────────
+print("\n4. Périmètre")
+
+_src = Path(__file__).with_name("pipeline.py").read_text(encoding="utf-8")
+verifier("la règle ne s'applique qu'aux phrases SANS appel [n]",
+         "ANCRAGE_CHIFFRES_PAR_SOURCE and not appels" in _src,
+         "une phrase avec [n] est déjà confrontée à sa seule source")
+verifier("elle est testée seulement quand l'ancrage a dit oui",
+         "if ok and ANCRAGE_CHIFFRES_PAR_SOURCE" in _src)
+verifier("un interrupteur permet de la couper",
+         isinstance(P.ANCRAGE_CHIFFRES_PAR_SOURCE, bool))
+# ⚠ La règle est COUPÉE par défaut, et ce test le verrouille : le rejeu du
+# 01/12 a donné 19 % de phrases retirées sur un fichier de mesure dont les
+# extraits étaient tronqués à 1 200 caractères quand l'ancrage en lit 8 000.
+# Tant que le taux n'est pas mesuré sur des extraits complets, l'activer
+# risquerait de jeter du texte EXACT. Ce test échouera le jour où quelqu'un
+# changera le défaut — c'est voulu : il faudra alors écrire la mesure ici.
+verifier("coupée par défaut tant que le taux n'est pas mesuré",
+         P.ANCRAGE_CHIFFRES_PAR_SOURCE is False,
+         "activer cette règle demande d'abord un rejeu sur extraits complets")
+
+print("\n" + "=" * 70)
+if echecs:
+    print(f"ÉCHEC — {len(echecs)} test(s) : " + ", ".join(echecs))
+    sys.exit(1)
+print("Tous les tests passent.")

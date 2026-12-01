@@ -79,6 +79,7 @@ jobs:
           scripts/test_plancher_breve.py
           scripts/test_vitrine_breve_alignee.py
           scripts/test_ancrage_mesure.py
+          scripts/test_ancrage_chiffres.py
           scripts/test_run_pipeline_v3.py
           scripts/test_runtime_feed_pubdates_v3.py
           scripts/test_runtime_groq_model_v3.py

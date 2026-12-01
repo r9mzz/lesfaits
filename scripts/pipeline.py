@@ -4993,6 +4993,86 @@ def _ancrage_mesure_fichier() -> str:
     return os.path.join(base, "ancrage-mesure.jsonl")
 
 
+# ── RÈGLE POSÉE LE 01/12 : les chiffres d'une phrase viennent d'UNE SEULE
+# source ──────────────────────────────────────────────────────────────────────
+# Mandat de Roméo, dans ses mots : « je veux juste que ce soit neutre, que ce
+# soit une bonne information, qu'elle soit bien rédigée, qu'il n'y ait pas de
+# trucs faux ». Cette règle ne sert que le dernier point, et rien d'autre.
+#
+# Le défaut, constaté sur une brève réelle : « après 29 auditions » quand la
+# source dit « plus de 30 auditions ». La phrase passait parce qu'une phrase
+# SANS appel « [n] » — c'est-à-dire toutes nos phrases, aucun texte produit
+# n'en porte — est confrontée à `tout`, les extraits de toutes les sources
+# MIS EN COMMUN. Un chiffre n'a qu'à traîner quelque part dans le vivier.
+#
+# ⚠ SEUIL MESURÉ, PAS CHOISI. Run 46518426534, instrument `[ANCRAGE-MESURE]`,
+# 31 phrases réelles sur 6 brèves :
+#
+#     bascules de la règle par source, TOUS motifs confondus   4 / 31  (12 %)
+#        · dont « nombre absent de la source »                 3
+#        · dont « contenu non retrouvé » (couverture de mots)  1
+#
+# On ne garde que les CHIFFRES — 3 phrases sur 31, soit 9 %, loin du seuil de
+# rejet de 25 % — et le vivier continue de servir pour les noms propres et la
+# couverture de mots. Raison : les trois chiffres sont de vraies béquilles
+# croisées (« le 8 juillet 2026 », « depuis 2022 », « février 2024 », qu'aucune
+# source seule ne porte), alors que la quatrième bascule est une phrase de
+# SYNTHÈSE légitime (« une équipe pluridisciplinaire combinant archéologie,
+# anthropologie légale et analyses isotopiques ») que des extraits trop fins ne
+# couvrent pas. Durcir la couverture de mots jetterait du texte exact ; durcir
+# les chiffres jette du faux. Ce n'est pas le même geste.
+#
+# ⚠ Cette règle ne peut que RETIRER des phrases que l'union acceptait : elle
+# n'en garde aucune que l'ancrage refusait. Verrouillé par test.
+# ⚠ COUPÉE PAR DÉFAUT le 01/12, le jour où elle a été écrite, et il faut lire
+# pourquoi avant de l'activer. Le rejeu sur les 31 phrases du run 46518426534
+# donne 19 % de phrases retirées, pas les 9 % attendus — et ce 19 % n'est PAS
+# exploitable : l'instrument de mesure tronquait les extraits à 1 200
+# caractères alors que l'ancrage compare à des extraits de 8 000. Le rejeu
+# voyait donc moins de texte que la production, ce qui gonfle mécaniquement
+# les « chiffres dispersés ». Preuve : sur la brève BEI, « 27 » et « 2022 »
+# n'apparaissent dans AUCUN extrait tronqué, alors que l'ancrage réel les a
+# acceptés — c'est la troncature qui parle, pas le texte.
+#
+# Un cas reste vrai et vérifié DANS la fenêtre tronquée, donc indépendant du
+# défaut : la brève Marion Wagon écrit « les gendarmes fouillent depuis le
+# 30 novembre 2026 » alors que « 30 » n'existe dans les extraits que sous la
+# forme « près de 30 ans plus tard » (BFM) et « 2026 » que sous « en 2026,
+# cette affaire n'est toujours pas résolue » (Wikipédia). La date est
+# fabriquée par recollement de deux faits étrangers : exactement le défaut
+# visé. La règle a donc une vraie prise ; c'est son TAUX qu'on ne connaît pas.
+#
+# Activer avec ANCRAGE_CHIFFRES_PAR_SOURCE=1 quand le rejeu aura tourné sur
+# des extraits complets. Mettre 1 par défaut sans cette mesure reviendrait à
+# jeter peut-être 19 % de texte EXACT pour attraper du faux — le troc que ce
+# dépôt refuse (« ne jamais fixer un seuil non mesuré »).
+ANCRAGE_CHIFFRES_PAR_SOURCE = os.getenv("ANCRAGE_CHIFFRES_PAR_SOURCE", "0") != "0"
+
+
+def _chiffres_dune_seule_source(phrase: str, references: list) -> tuple[bool, str]:
+    """Une même source porte-t-elle TOUS les chiffres de la phrase ?
+
+    Une phrase sans chiffre est toujours acceptée : la règle ne parle que des
+    données chiffrées. Aucune référence exploitable → on ne tranche pas (on
+    accepte), parce qu'un extrait manquant est un défaut de collecte et que
+    l'ancrage principal le traite déjà par ailleurs.
+    """
+    nombres = _ancrage_nombres(phrase)
+    if not nombres:
+        return True, ""
+    refs = [r for r in references if len(_ancrage_norm(r)) >= 200]
+    if not refs:
+        return True, ""
+    for ref in refs:
+        norm = re.sub(r"(?<=\d)[   .](?=\d{3}\b)", "",
+                      _ancrage_norm(ref)).replace(",", ".")
+        if all(re.search(r"(?<![\d.])" + re.escape(n) + r"(?![\d])", norm)
+               for n in nombres):
+            return True, ""
+    return False, ("chiffres dispersés entre plusieurs sources : "
+                   + ", ".join(nombres[:4]))
+
+
 def _ancrage_verdict_par_source(phrase: str, references: list,
                                 noms_sources: frozenset) -> tuple[bool, str]:
     """Vrai si AU MOINS UNE source porte la phrase entière. Mesure seulement."""
@@ -5126,6 +5206,15 @@ def ancrer_article(art: dict, sources_fournies: list,
                         "union_ancree": bool(ok), "union_motif": motif,
                         "par_source_ancree": bool(_ok2), "par_source_motif": _motif2,
                     })
+                # Règle du 01/12 : quand la phrase n'a pas d'appel « [n] », ses
+                # chiffres doivent tous venir d'UNE MÊME source. Ne peut que
+                # retirer ce que l'union acceptait, jamais garder ce qu'elle
+                # refusait — c'est pourquoi le test est dans `if ok`.
+                if ok and ANCRAGE_CHIFFRES_PAR_SOURCE and not appels:
+                    _ok_n, _motif_n = _chiffres_dune_seule_source(
+                        sans_appels, _sources_separees)
+                    if not _ok_n:
+                        ok, motif = False, _motif_n
                 if ok:
                     gardees.append(ph)
                 else:
@@ -5166,7 +5255,12 @@ def ancrer_article(art: dict, sources_fournies: list,
                         (art.get("corps") or {}).get("contexte") or "").strip() else "article",
                     "resume": _mesure,
                     "phrases": _mesure_phrases,
-                    "extraits": {u: r[:1200] for u, r in par_url.items()},
+                    "extraits": {u: r[:8000] for u, r in par_url.items()},
+                    # 01/12 : 1 200 -> 8 000, la taille que `generate`
+                    # injecte vraiment. À 1 200 le rejeu voyait moins de
+                    # texte que la production et inventait des « chiffres
+                    # dispersés » : un instrument qui ne reproduit pas ce
+                    # qu'il mesure ne mesure rien.
                 }, ensure_ascii=False) + chr(10))
         except Exception as _e:  # noqa: BLE001
             print(f"     [ANCRAGE-MESURE] journal non ecrit ({type(_e).__name__})")
