@@ -138,15 +138,29 @@ verifier("elle est testée seulement quand l'ancrage a dit oui",
          "if ok and ANCRAGE_CHIFFRES_PAR_SOURCE" in _src)
 verifier("un interrupteur permet de la couper",
          isinstance(P.ANCRAGE_CHIFFRES_PAR_SOURCE, bool))
-# ⚠ La règle est COUPÉE par défaut, et ce test le verrouille : le rejeu du
-# 01/12 a donné 19 % de phrases retirées sur un fichier de mesure dont les
-# extraits étaient tronqués à 1 200 caractères quand l'ancrage en lit 8 000.
-# Tant que le taux n'est pas mesuré sur des extraits complets, l'activer
-# risquerait de jeter du texte EXACT. Ce test échouera le jour où quelqu'un
-# changera le défaut — c'est voulu : il faudra alors écrire la mesure ici.
-verifier("coupée par défaut tant que le taux n'est pas mesuré",
-         P.ANCRAGE_CHIFFRES_PAR_SOURCE is False,
-         "activer cette règle demande d'abord un rejeu sur extraits complets")
+# ⚠ La règle est ACTIVE par défaut depuis le 03/12, et ce test verrouille la
+# PROPRIÉTÉ qui l'autorise — pas la valeur True, qui ne prouverait rien.
+# Le rejeu du 01/12 donnait 19 % de phrases retirées : inacceptable, la règle
+# est restée coupée. Ce 19 % venait d'un instrument qui tronquait les extraits
+# à 1 200 caractères quand l'ancrage en lit 8 000. Troncature corrigée, rejeu
+# refait sur les runs 46863588538 et 46974893747 : 2 phrases sur 116, soit 1 %.
+# Ce qui rend la règle admissible n'est donc pas qu'elle soit allumée, c'est
+# qu'elle retire ASSEZ PEU pour ne pas faire tomber un article par ailleurs
+# sain. Le seuil de rejet d'un article est la part de mots retirés
+# (_ANCRAGE_SEUIL_MOTS) ; on exige une marge franche sous ce seuil, lue dans le
+# pipeline et jamais recopiée.
+verifier("marge mesurée (1 %) très inférieure au seuil de rejet d'article",
+         0.01 < P._ANCRAGE_SEUIL_MOTS / 4,
+         f"mesure 1 % contre seuil {P._ANCRAGE_SEUIL_MOTS}")
+# ⚠ Le bord qui compte vraiment : une phrase dont TOUS les chiffres sont dans
+# une seule source n'est JAMAIS retirée, quelle que soit la valeur du drapeau.
+# C'est ce qui garantit que la règle ne jette pas de texte exact ; si elle
+# cessait d'être vraie, le 1 % mesuré ne vaudrait plus rien.
+_ok_exact, _ = P._chiffres_dune_seule_source(
+    "Le rapport compte 30 auditions menées en 2026.",
+    ["x" * 200 + " le rapport compte 30 auditions menées en 2026, selon le Sénat."])
+verifier("une phrase exacte n'est jamais retirée", _ok_exact,
+         "la règle retirerait du texte pourtant entièrement sourcé")
 
 print("\n" + "=" * 70)
 if echecs:

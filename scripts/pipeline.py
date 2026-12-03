@@ -5024,29 +5024,37 @@ def _ancrage_mesure_fichier() -> str:
 #
 # ⚠ Cette règle ne peut que RETIRER des phrases que l'union acceptait : elle
 # n'en garde aucune que l'ancrage refusait. Verrouillé par test.
-# ⚠ COUPÉE PAR DÉFAUT le 01/12, le jour où elle a été écrite, et il faut lire
-# pourquoi avant de l'activer. Le rejeu sur les 31 phrases du run 46518426534
-# donne 19 % de phrases retirées, pas les 9 % attendus — et ce 19 % n'est PAS
-# exploitable : l'instrument de mesure tronquait les extraits à 1 200
-# caractères alors que l'ancrage compare à des extraits de 8 000. Le rejeu
-# voyait donc moins de texte que la production, ce qui gonfle mécaniquement
-# les « chiffres dispersés ». Preuve : sur la brève BEI, « 27 » et « 2022 »
-# n'apparaissent dans AUCUN extrait tronqué, alors que l'ancrage réel les a
-# acceptés — c'est la troncature qui parle, pas le texte.
+# ⚠ ACTIVÉE LE 03/12, APRÈS MESURE — et le chemin pour y arriver compte autant
+# que le résultat. Posée le 01/12, elle a été COUPÉE le jour même : le rejeu
+# donnait 19 % de phrases retirées, ce qui aurait jeté du texte exact. Ce
+# 19 % était un artefact de MON instrument, qui tronquait les extraits à
+# 1 200 caractères quand l'ancrage en lit 8 000. Troncature corrigée, rejeu
+# refait sur les runs 46863588538 et 46974893747, extraits complets :
 #
-# Un cas reste vrai et vérifié DANS la fenêtre tronquée, donc indépendant du
-# défaut : la brève Marion Wagon écrit « les gendarmes fouillent depuis le
-# 30 novembre 2026 » alors que « 30 » n'existe dans les extraits que sous la
-# forme « près de 30 ans plus tard » (BFM) et « 2026 » que sous « en 2026,
-# cette affaire n'est toujours pas résolue » (Wikipédia). La date est
-# fabriquée par recollement de deux faits étrangers : exactement le défaut
-# visé. La règle a donc une vraie prise ; c'est son TAUX qu'on ne connaît pas.
+#     phrases distinctes mesurées                             116
+#     ancrées par le vivier mis en commun                     102
+#     ancrées par au moins une source entière                  94
+#     RETIRÉES par cette règle                          2  (1 %)
 #
-# Activer avec ANCRAGE_CHIFFRES_PAR_SOURCE=1 quand le rejeu aura tourné sur
-# des extraits complets. Mettre 1 par défaut sans cette mesure reviendrait à
-# jeter peut-être 19 % de texte EXACT pour attraper du faux — le troc que ce
-# dépôt refuse (« ne jamais fixer un seuil non mesuré »).
-ANCRAGE_CHIFFRES_PAR_SOURCE = os.getenv("ANCRAGE_CHIFFRES_PAR_SOURCE", "0") != "0"
+# 1 %, pas 19 %. Très loin du seuil de rejet d'article (25 % des mots), donc
+# aucune brève par ailleurs saine ne meurt de cette règle.
+#
+# Ce qu'elle attrape, vérifié phrase par phrase : la brève Marion Wagon
+# écrivait « les gendarmes fouillent depuis le 30 novembre 2026 » alors que
+# « 30 » n'existe dans les sources que sous « près de 30 ans plus tard » (BFM)
+# et « 2026 » que sous « en 2026, cette affaire n'est toujours pas résolue »
+# (Wikipédia) : une date FABRIQUÉE en recollant deux faits étrangers. C'est
+# la même famille que le « 29 auditions » du Sénat (la source dit « plus de
+# 30 »), qui a motivé tout ce travail.
+#
+# ⚠ Limite assumée, mesurée elle aussi : sur les 2 phrases retirées, l'une
+# compose des chiffres pris sur PLUSIEURS PAGES DU MÊME MÉDIA (quatre pages du
+# Monde). Elle est probablement exacte et elle sera retirée quand même. On
+# accepte ce coût — une phrase sur cent — plutôt que de regrouper les extraits
+# par domaine : ce regroupement est justement le défaut déjà consigné dans
+# CLAUDE.md (une phrase citant une source validée par une autre du même
+# domaine), et l'élargir ici rouvrirait la porte qu'on ferme.
+ANCRAGE_CHIFFRES_PAR_SOURCE = os.getenv("ANCRAGE_CHIFFRES_PAR_SOURCE", "1") != "0"
 
 
 def _chiffres_dune_seule_source(phrase: str, references: list) -> tuple[bool, str]:
