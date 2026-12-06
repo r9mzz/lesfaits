@@ -26,6 +26,25 @@ et le correctif ne change rien — il faudra alors regarder `_meme_fait`
 (3 mots communs exigés) avant toute autre piste. Lire ce chiffre, puis le
 MOTIF des rejets suivants : le goulot se déplacera, comme à chaque fois.
 
+## ANNÉES RÉÉCRITES — mesure `[DATES-MESURE]` posée le 06/12, ne décide rien
+
+Même run du 06/12 : deux brèves mortes après trois passes de fact-check sur
+une ANNÉE décalée (source OMS « 22 mai 2025 » → brève « 2026 » ; source Sénat
+« 08/07/2025 » → « 2026 »). Les deux reproches paraissent fondés. L'ancrage ne
+pouvait pas les voir : il vérifie chaque nombre séparément, et « 2026 » figure
+presque toujours dans une source, au moins dans sa date de mise en ligne.
+
+`_dates_non_portees` relève chaque date COMPLÈTE (jour, mois, année, tous
+formats) qu'aucune source ne porte en entier. **Mesure seule** : la mesure
+préalable sur le corpus est impossible, faute d'extraits conservés.
+Verrouillé par `test_dates_mesure.py` ; l'innocuité reste couverte par
+`test_ancrage_mesure.py`.
+
+⚠ À lire avant d'en faire une règle : une source qui écrit « le 22 mai » sans
+année fera relever une date peut-être exacte. Lire les cas relevés un par un.
+Si ce sont de vrais décalages et qu'ils restent rares, retirer la phrase AVANT
+le fact-check économiserait ~45 k tokens par sujet ; sinon, ne rien poser.
+
 ## OÙ ÇA BLOQUE APRÈS LE SOURCING — audit des 7 articles arrivés à la vitrine
 
 ⚠ **Déverrouiller `MIN_SOURCES` ne publiera rien à soi seul, et il faut le

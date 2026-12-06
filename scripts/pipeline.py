@@ -4988,6 +4988,64 @@ def _phrase_ancree(phrase: str, reference: str,
 ANCRAGE_MESURE = os.getenv("ANCRAGE_MESURE", "1") != "0"
 
 
+# ── MESURE DES DATES COMPLÈTES (06/12) ─────────────────────────────────────
+# Run du 06/12 07h26 UTC : deux brèves rejetées après trois passes sur un
+# `chiffre_errone` d'ANNÉE — la source OMS dit « 22 mai 2025 », la brève
+# « 2026 » ; la source Sénat « 08/07/2025 », la brève « 2026 ». L'ancrage ne
+# voit pas ce défaut : il vérifie chaque nombre SÉPARÉMENT, et « 2026 » figure
+# presque toujours dans une source, ne serait-ce que dans sa date de mise en
+# ligne. Une année réécrite passe donc l'ancrage et coûte ensuite trois passes
+# de fact-check (~45 k tokens) avant le rejet.
+#
+# MESURE SEULE : aucune phrase retirée, aucun rejet. La mesure préalable sur
+# le corpus est impossible — les extraits des runs passés ne sont conservés
+# nulle part. Question à lire dans le journal `[DATES-MESURE]` : combien de
+# dates complètes écrites par le rédacteur ne figurent EN ENTIER dans aucune
+# source ? Si ce taux est faible et que les cas relevés sont de vrais
+# décalages, une règle se justifie ; sinon (sources qui écrivent « le 22 mai »
+# sans année), elle jetterait du texte exact et il ne faut pas la poser.
+_MOIS_DATES = {
+    "janvier": 1, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6,
+    "juillet": 7, "aout": 8, "septembre": 9, "octobre": 10, "novembre": 11,
+    "decembre": 12,
+}
+_DATE_LONGUE_RE = re.compile(
+    r"\b(\d{1,2})(?:er)?\s+(" + "|".join(_MOIS_DATES) + r")\s+((?:19|20)\d{2})\b")
+_DATE_NUM_RE = re.compile(
+    r"\b(\d{1,2})[/.\-](\d{1,2})[/.\-]((?:19|20)\d{2})\b")
+_DATE_ISO_RE = re.compile(r"\b((?:19|20)\d{2})-(\d{1,2})-(\d{1,2})\b")
+
+
+def _dates_completes(texte: str) -> set[tuple[int, int, int]]:
+    """Dates (jour, mois, année) écrites en entier dans `texte`, tous formats."""
+    t = _ancrage_norm(texte)
+    out: set[tuple[int, int, int]] = set()
+    for j, m, a in _DATE_LONGUE_RE.findall(t):
+        out.add((int(j), _MOIS_DATES[m], int(a)))
+    for j, m, a in _DATE_NUM_RE.findall(t):
+        if 1 <= int(m) <= 12:
+            out.add((int(j), int(m), int(a)))
+    for a, m, j in _DATE_ISO_RE.findall(t):
+        if 1 <= int(m) <= 12:
+            out.add((int(j), int(m), int(a)))
+    return {d for d in out if 1 <= d[0] <= 31}
+
+
+def _dates_non_portees(phrase: str, references: list) -> list[str]:
+    """Dates complètes de `phrase` qu'AUCUNE source ne porte en entier.
+
+    Une source sans date complète du tout ne prouve rien : elle ne compte ni
+    pour ni contre. Le résultat est une mesure, jamais un verdict."""
+    dates = _dates_completes(phrase)
+    if not dates:
+        return []
+    portees: set = set()
+    for r in references:
+        portees |= _dates_completes(r)
+    return [f"{j:02d}/{m:02d}/{a}" for (j, m, a) in sorted(dates - portees,
+                                                         key=lambda d: (d[2], d[1], d[0]))]
+
+
 def _ancrage_mesure_fichier() -> str:
     base = os.getenv("RUNNER_TEMP") or tempfile.gettempdir()
     return os.path.join(base, "ancrage-mesure.jsonl")
@@ -5177,8 +5235,10 @@ def ancrer_article(art: dict, sources_fournies: list,
     # au lieu de `tout` qui les met en commun.
     _sources_separees = [r for r in par_url.values()
                          if len(_ancrage_norm(r)) >= 200]
-    _mesure = {"phrases": 0, "union": 0, "par_source": 0, "bascule": 0}
+    _mesure = {"phrases": 0, "union": 0, "par_source": 0, "bascule": 0,
+               "dates": 0, "dates_non_portees": 0}
     _mesure_phrases: list[dict] = []
+    _dates_relevees: list[str] = []
 
     def _filtrer(texte: str, lieu: str) -> str:
         nonlocal mots_total, mots_retires
@@ -5208,11 +5268,16 @@ def ancrer_article(art: dict, sources_fournies: list,
                     _mesure["par_source"] += 1 if _ok2 else 0
                     if ok and not _ok2:
                         _mesure["bascule"] += 1
+                    _dnp = _dates_non_portees(sans_appels, _sources_separees)
+                    _mesure["dates"] += len(_dates_completes(sans_appels))
+                    _mesure["dates_non_portees"] += len(_dnp)
+                    _dates_relevees.extend(_dnp)
                     _mesure_phrases.append({
                         "lieu": lieu, "appels": appels,
                         "phrase": sans_appels[:300],
                         "union_ancree": bool(ok), "union_motif": motif,
                         "par_source_ancree": bool(_ok2), "par_source_motif": _motif2,
+                        "dates_non_portees": _dnp,
                     })
                 # Règle du 01/12 : quand la phrase n'a pas d'appel « [n] », ses
                 # chiffres doivent tous venir d'UNE MÊME source. Ne peut que
@@ -5251,6 +5316,11 @@ def ancrer_article(art: dict, sources_fournies: list,
               f"{_mesure['par_source']} par au moins une source entière "
               f"— basculeraient : {_mesure['bascule']} "
               "(MESURE SEULE, aucun rejet modifié)")
+        if _mesure["dates"]:
+            print(f"     [DATES-MESURE] {_mesure['dates']} date(s) complète(s) "
+                  f"écrite(s), {_mesure['dates_non_portees']} portée(s) en entier "
+                  f"par aucune source {sorted(set(_dates_relevees))} "
+                  "(MESURE SEULE, aucun rejet modifié)")
         try:
             # Les extraits sont tronqués : on veut pouvoir rejouer la question,
             # pas archiver le web. Un echec d'ecriture ne doit JAMAIS couter un

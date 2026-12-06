@@ -39,6 +39,7 @@ jobs:
           scripts/test_bareme_enjeu_divertissement.py
           scripts/test_citations_ponctuation.py
           scripts/test_fenetre_juge.py
+          scripts/test_dates_mesure.py
           scripts/test_collision_runs.py
           scripts/test_correction_motifs_bloquants.py
           scripts/test_deploy_publication_time_contract.py

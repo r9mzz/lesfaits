@@ -45,6 +45,8 @@ Première priorité du lot précédent : mesurer où les sujets se perdent.
 
 **À mesurer au prochain run.** La ligne `[PERTINENCE] fenêtre du juge` donne le nombre de candidats jugés. Ce correctif ne garantit aucun article : les 13 sujets rédigés ont échoué sur d’autres critères, qu’il ne touche pas.
 
+**Deuxième correction (réalisée, mesure seule).** Sur les 13 sujets rédigés puis rejetés, deux sont morts après trois passes de vérification à cause d’une année décalée (source datée de 2025, brève écrivant 2026). Le contrôle d’ancrage vérifie chaque nombre séparément et ne voyait pas ce défaut. Le run relève désormais chaque date complète qu’aucune source ne contient en entier (`[DATES-MESURE]`). Rien n’est retiré ni rejeté tant que les cas relevés n’ont pas été relus. Fichiers : `scripts/pipeline.py` (`_dates_non_portees`), `scripts/test_dates_mesure.py`.
+
 ### Points qui demandent une décision humaine
 
 - **Format.** Le cahier des charges vise l’article de deux minutes (200 à 350 mots). Les décisions du 5/08 visent des articles longs (cible 800 mots). Le run actuel ne produit déjà que des brèves (« 0 article long »). Il faut choisir le format de référence avant de retoucher les prompts.
