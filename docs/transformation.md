@@ -62,7 +62,7 @@ Première priorité du lot précédent : mesurer où les sujets se perdent.
 | SEO technique | `lang`, un h1 par page, description, canonical, Open Graph, `NewsArticle` sur 174 articles, aucune image sans `alt`, aucun secret dans les pages. | Rien de bloquant. |
 | Confiance | Section « Pourquoi cet article a été publié », page Corrections, registre des retraits. | 156 pages affichaient « ✓ Sources concordantes », retiré du gabarit le 31/07 car jamais mesuré. **Corrigé.** |
 | Fraîcheur | Date de dernière publication exacte. | Point vert « en direct » et promesse de deux publications par jour, alors que rien n’est publié depuis le 14 août. **Corrigé.** |
-| Corpus publié | 153 articles indexés. | 17 articles `non_verifie` et 2 `erreur_verification` (2-12 juillet) sont en ligne alors que la charte interdit d’en publier aujourd’hui. 71 autres, de juin et juillet, sont antérieurs au protocole. Plusieurs articles que le dépôt juge non conformes restent visibles : Lidl (2 sources, publicité déguisée), Obsessed Fest (communication de marque), Rougeole (sources hors sujet). **Décision humaine.** |
+| Corpus publié | 153 articles indexés. | 17 articles `non_verifie` et 2 `erreur_verification` (2-12 juillet) sont en ligne alors que la charte interdit d’en publier aujourd’hui. 71 autres, de juin et juillet, sont antérieurs au protocole. Plusieurs articles que le dépôt juge non conformes restent visibles : Lidl (2 sources, publicité déguisée), Obsessed Fest (communication de marque), Rougeole (sources hors sujet). **Retirés le 6 décembre** ; retrait de l’ensemble du corpus décidé, à une date ultérieure. |
 | Marque | Logo typographique, mode sombre, palette cohérente. | L’en-tête de l’accueil n’a pas le pictogramme « lf » de l’en-tête des articles. |
 | Accessibilité | `main id="contenu"` présent. | Aucun lien d’évitement vers ce contenu. |
 | Juridique | Hébergeur identifié, responsable de publication non professionnel au sens de la LCEN. | Ce statut ne couvre pas une activité commerciale : toute monétisation suppose d’abord un éditeur identifié. **Décision humaine.** |
@@ -86,11 +86,11 @@ Première priorité du lot précédent : mesurer où les sujets se perdent.
 | 12, 15 Croissance et monétisation | Bloqué | Aucune audience à convertir tant que la production est à l’arrêt, et prérequis juridique ci-dessus. |
 | 17 Sécurité | Fait en partie | Aucun secret exposé dans les pages. Reste un audit des jetons utilisés par les workflows et par cron-job.org. |
 
-### Décisions demandées
+### Décisions prises le 6 décembre
 
-1. **Les 19 articles publiés sans vérification valide.** Options : retrait via `data/retirements.json`, retrait de l’accueil seulement, ou mention visible « publié avant le protocole de vérification ». Je recommande la troisième pour les 71 articles antérieurs au protocole, et le retrait des 19.
-2. **Lidl, Obsessed Fest, Rougeole** : retrait ou maintien.
-3. **Fusion de la branche dans `main`.**
+1. **Corpus publié : tous les articles seront retirés du site, plus tard.** Décision de l’éditeur. Rien n’est retiré en bloc pour l’instant ; ma recommandation sur les 19 articles non vérifiés et les 71 antérieurs au protocole devient sans objet. Le retrait en bloc passera par le même mécanisme (`data/retirements.json`) ou par une remise à zéro de l’index, à décider au moment de le faire.
+2. **Lidl, Obsessed Fest, Rougeole : retirés.** Nouveau motif `hors_charte` dans `apply_retirements.py` : la page de retrait dit « ne respectait pas notre charte » et non « informations inexactes », qui aurait été faux pour un communiqué de marque. Motif propre à chaque article, vérifié dans le HTML publié (Lidl : 2 sources ; Rougeole : l’antiviral apparaît en une phrase, sans nom). Verrouillé par `test_retirements.py`.
+3. **Branche fusionnée dans `main`.**
 
 ## Priorités suivantes
 

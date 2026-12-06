@@ -44,7 +44,7 @@ def _validate(entries: list[dict], known_slugs: set[str]) -> None:
         raise ValueError("Un slug figure plusieurs fois dans retirements.json")
 
     redirects = {str(e["slug"]): str(e.get("redirect_to", "")) for e in entries
-                 if str(e.get("type", "")) != "erreur"}
+                 if str(e.get("type", "")) not in _TYPES_SANS_REDIRECTION}
     for slug, target in redirects.items():
         if not target:
             raise ValueError(f"{slug}: redirect_to manquant")
@@ -92,8 +92,21 @@ def _stub(slug: str, target: str, target_title: str, reason: str, date: str) -> 
 '''
 
 
-def _stub_erreur(slug: str, reason: str, date: str) -> str:
-    """Page d'un article RETIRÉ POUR ERREUR : pas de redirection, motif visible."""
+# Retraits sans redirection. « erreur » : le texte contenait des informations
+# inexactes ou non étayées. « hors_charte » : le texte n'est pas faux, mais le
+# sujet ou le sourcing ne respecte pas la charte (communication de marque,
+# sources insuffisantes) — l'écrire « inexact » serait lui-même inexact.
+_TYPES_SANS_REDIRECTION = ("erreur", "hors_charte")
+
+_CHAPO_RETRAIT = {
+    "erreur": "Une vérification après publication a montré que cet article contenait des informations inexactes ou non étayées par ses sources. Nous l’avons retiré plutôt que de laisser en ligne un texte qui ne respecte pas notre charte.",
+    "hors_charte": "Une relecture après publication a montré que cet article ne respectait pas notre charte éditoriale. Nous l’avons retiré plutôt que de le laisser en ligne.",
+}
+
+
+def _stub_erreur(slug: str, reason: str, date: str, type_: str = "erreur") -> str:
+    """Page d'un article RETIRÉ (erreur ou hors charte) : pas de redirection, motif visible."""
+    chapo = _CHAPO_RETRAIT.get(type_, _CHAPO_RETRAIT["erreur"])
     safe_reason = html.escape(reason)
     safe_date = html.escape(date)
     return f'''<!DOCTYPE html>
@@ -111,7 +124,7 @@ def _stub_erreur(slug: str, reason: str, date: str) -> str:
   <main style="max-width:680px;margin:100px auto;padding:0 24px;line-height:1.7">
     <p style="font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Correction</p>
     <h1 style="font-size:2rem;line-height:1.2">Cet article a été retiré</h1>
-    <p>Une vérification après publication a montré que cet article contenait des informations inexactes ou non étayées par ses sources. Nous l’avons retiré plutôt que de laisser en ligne un texte qui ne respecte pas notre charte.</p>
+    <p>{chapo}</p>
     <p style="color:var(--muted);font-size:.9rem"><strong>Motif :</strong> {safe_reason}<br/><strong>Date :</strong> {safe_date}</p>
     <p><a href="/corrections.html" style="font-weight:700;color:var(--blue)">Toutes nos corrections →</a> · <a href="/" style="color:var(--blue)">Accueil</a></p>
   </main>
@@ -166,12 +179,14 @@ def apply_retirements(root: Path | None = None) -> dict:
     stubs = 0
     for entry in entries:
         slug = str(entry["slug"])
-        if str(entry.get("type", "")) == "erreur":
-            target = "(retrait pour erreur)"
+        type_ = str(entry.get("type", ""))
+        if type_ in _TYPES_SANS_REDIRECTION:
+            target = f"(retrait : {type_})"
             desired = _stub_erreur(
                 slug,
                 str(entry.get("reason") or "Informations inexactes ou non sourcées."),
                 str(entry.get("date") or ""),
+                type_,
             )
         else:
             target = str(entry["redirect_to"])

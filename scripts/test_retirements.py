@@ -34,6 +34,30 @@ class RetirementTests(unittest.TestCase):
             self.assertNotIn("http-equiv=\"refresh\"", stub)
             self.assertNotIn("texte faux", stub)
 
+    def test_retrait_hors_charte_ne_dit_pas_inexact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data").mkdir()
+            (root / "articles").mkdir()
+            articles = [{"slug": "pub", "titre": "Pub"}, {"slug": "bon", "titre": "Bon"}]
+            for name in ("articles.json", "search.json"):
+                (root / "data" / name).write_text(json.dumps(articles), encoding="utf-8")
+            (root / "data" / "retirements.json").write_text(json.dumps([{
+                "slug": "pub", "type": "hors_charte", "date": "2026-12-06",
+                "reason": "Communication de marque.",
+            }]), encoding="utf-8")
+            (root / "articles" / "pub.html").write_text("texte pub", encoding="utf-8")
+            apply_retirements(root)
+            kept = json.loads((root / "data" / "articles.json").read_text(encoding="utf-8"))
+            self.assertEqual(["bon"], [a["slug"] for a in kept])
+            stub = (root / "articles" / "pub.html").read_text(encoding="utf-8")
+            self.assertIn("Cet article a été retiré", stub)
+            self.assertIn("charte éditoriale", stub)
+            self.assertNotIn("inexactes", stub)
+            self.assertIn("Communication de marque.", stub)
+            self.assertNotIn("http-equiv=\"refresh\"", stub)
+            self.assertNotIn("texte pub", stub)
+
     def test_consolidation_filters_indexes_and_writes_redirect(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
