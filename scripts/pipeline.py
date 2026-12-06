@@ -5082,36 +5082,42 @@ def _ancrage_mesure_fichier() -> str:
 #
 # ⚠ Cette règle ne peut que RETIRER des phrases que l'union acceptait : elle
 # n'en garde aucune que l'ancrage refusait. Verrouillé par test.
-# ⚠ ACTIVÉE LE 03/12, APRÈS MESURE — et le chemin pour y arriver compte autant
-# que le résultat. Posée le 01/12, elle a été COUPÉE le jour même : le rejeu
-# donnait 19 % de phrases retirées, ce qui aurait jeté du texte exact. Ce
-# 19 % était un artefact de MON instrument, qui tronquait les extraits à
-# 1 200 caractères quand l'ancrage en lit 8 000. Troncature corrigée, rejeu
-# refait sur les runs 46863588538 et 46974893747, extraits complets :
+# ⚠ ACTIVÉE LE 03/12, RECALIBRÉE LE 06/12 — et le chemin compte autant que le
+# résultat, parce que mon instrument s'est trompé DEUX fois sur cette règle.
 #
-#     phrases distinctes mesurées                             116
-#     ancrées par le vivier mis en commun                     102
-#     ancrées par au moins une source entière                  94
-#     RETIRÉES par cette règle                          2  (1 %)
+#   01/12  rejeu « 19 % de phrases retirées »  → faux : l'instrument tronquait
+#          les extraits à 1 200 caractères quand l'ancrage en lit 8 000.
+#   03/12  rejeu « 1 % »                       → faux aussi : le script de
+#          rejeu itérait le dict {url: extrait} du fichier de mesure, donc il
+#          comparait les phrases aux URL et non aux extraits. La règle
+#          s'abstenait presque toujours, d'où un taux plancher.
+#   06/12  cinq runs réels (47188632257, 47240197052, 47420926271,
+#          47495129295, 47622853201), 369 phrases, rejeu recoupé avec les
+#          lignes [ANCRAGE] du journal — les deux comptes concordent.
 #
-# 1 %, pas 19 %. Très loin du seuil de rejet d'article (25 % des mots), donc
-# aucune brève par ailleurs saine ne meurt de cette règle.
+#     phrases examinées                                        369
+#     retirées par cette seule règle, AVANT le correctif   13  (3,5 %)
+#     dont phrases EXACTES, jetées à tort                   7
+#     retirées après le correctif du plancher               6  (1,6 %)
+#     articles rejetés sur l'ancrage, sur ces cinq runs         0
 #
-# Ce qu'elle attrape, vérifié phrase par phrase : la brève Marion Wagon
-# écrivait « les gendarmes fouillent depuis le 30 novembre 2026 » alors que
-# « 30 » n'existe dans les sources que sous « près de 30 ans plus tard » (BFM)
-# et « 2026 » que sous « en 2026, cette affaire n'est toujours pas résolue »
-# (Wikipédia) : une date FABRIQUÉE en recollant deux faits étrangers. C'est
-# la même famille que le « 29 auditions » du Sénat (la source dit « plus de
-# 30 »), qui a motivé tout ce travail.
+# La leçon de méthode, plus utile que le chiffre : les trois mesures venaient
+# du même instrument écrit par moi, et deux étaient fausses. Celle qui tient
+# est celle que deux sources indépendantes confirment — le rejeu ET le journal
+# de production.
 #
-# ⚠ Limite assumée, mesurée elle aussi : sur les 2 phrases retirées, l'une
-# compose des chiffres pris sur PLUSIEURS PAGES DU MÊME MÉDIA (quatre pages du
-# Monde). Elle est probablement exacte et elle sera retirée quand même. On
-# accepte ce coût — une phrase sur cent — plutôt que de regrouper les extraits
-# par domaine : ce regroupement est justement le défaut déjà consigné dans
-# CLAUDE.md (une phrase citant une source validée par une autre du même
-# domaine), et l'élargir ici rouvrirait la porte qu'on ferme.
+# Ce que la règle attrape, vérifié source par source : « le bitcoin a chuté de
+# plus de 14 % […] pour retomber autour de 65 000 dollars » — le 14 % vient de
+# l'AFP, les 65 000 $ de TradingView, aucune source ne porte les deux. Même
+# famille que la date fabriquée de la brève Marion Wagon (« 30 » sous « près de
+# 30 ans plus tard », « 2026 » sous « en 2026, cette affaire n'est toujours pas
+# résolue ») et que le « 29 auditions » du Sénat, où la source dit « plus de 30 ».
+#
+# ⚠ Limite assumée, mesurée : sur les 6 retraits restants, certains composent
+# des chiffres pris sur plusieurs pages du MÊME média. On paie ce faux positif
+# plutôt que de regrouper les extraits par domaine — ce regroupement est le
+# défaut déjà consigné dans CLAUDE.md, et l'élargir rouvrirait la porte qu'on
+# ferme.
 ANCRAGE_CHIFFRES_PAR_SOURCE = os.getenv("ANCRAGE_CHIFFRES_PAR_SOURCE", "1") != "0"
 
 
@@ -5119,14 +5125,27 @@ def _chiffres_dune_seule_source(phrase: str, references: list) -> tuple[bool, st
     """Une même source porte-t-elle TOUS les chiffres de la phrase ?
 
     Une phrase sans chiffre est toujours acceptée : la règle ne parle que des
-    données chiffrées. Aucune référence exploitable → on ne tranche pas (on
-    accepte), parce qu'un extrait manquant est un défaut de collecte et que
-    l'ancrage principal le traite déjà par ailleurs.
+    données chiffrées. Aucune référence → on ne tranche pas (on accepte),
+    parce qu'un extrait manquant est un défaut de collecte et que l'ancrage
+    principal le traite déjà par ailleurs.
+
+    ⚠ AUCUN PLANCHER DE LONGUEUR SUR LES RÉFÉRENCES, et c'est un correctif du
+    06/12 qu'il ne faut pas annuler. La première version écartait les extraits
+    de moins de 200 caractères, par analogie avec le contrôle des MOTS, où un
+    titre seul ne prouve rien. Pour des CHIFFRES, l'analogie est fausse et
+    l'effet s'inverse : un extrait court ne peut pas valider une phrase, donc
+    il ne peut que la faire tomber. Mesuré sur cinq runs (voir le drapeau
+    ci-dessous) : 7 des 13 phrases retirées étaient EXACTES, dont celle-ci,
+    littéralement présente dans un extrait du Monde de 190 caractères —
+    « l'épidémie d'Ebola a fait plus de 6000 morts sur plus de 12000 cas
+    confirmés ». Mon propre plancher jetait la phrase que la source écrit mot
+    pour mot. Élargir les références ne peut JAMAIS ajouter un retrait : une
+    source de plus est une chance de plus de trouver tous les chiffres réunis.
     """
     nombres = _ancrage_nombres(phrase)
     if not nombres:
         return True, ""
-    refs = [r for r in references if len(_ancrage_norm(r)) >= 200]
+    refs = [r for r in references if _ancrage_norm(r).strip()]
     if not refs:
         return True, ""
     for ref in refs:

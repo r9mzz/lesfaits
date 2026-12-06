@@ -83,8 +83,13 @@ verifier("phrase de synthèse sans chiffre : jamais concernée", ok4)
 
 ok5, _ = P._chiffres_dune_seule_source(FAUTIVE, [])
 verifier("aucun extrait exploitable : on ne tranche pas", ok5)
-ok6, _ = P._chiffres_dune_seule_source(FAUTIVE, ["trop court"])
-verifier("extraits trop courts : on ne tranche pas", ok6)
+# ⚠ Ce test disait, jusqu'au 06/12 : « extraits trop courts : on ne tranche
+# pas » — et il GELAIT le défaut. Un extrait court n'est pas une absence de
+# preuve, c'est une preuve courte : le plancher de 200 caractères a jeté
+# 7 phrases exactes sur 13 retraits (voir section 5). La propriété qui tient
+# est l'autre : une référence VIDE ne fait jamais tomber une phrase.
+ok6, _ = P._chiffres_dune_seule_source(FAUTIVE, ["", "   ", "\n"])
+verifier("références vides : on ne tranche pas", ok6)
 
 # ── 3. La règle ne peut QUE retirer ──────────────────────────────────────────
 print("\n3. La règle ne garde jamais ce que l'ancrage refusait")
@@ -149,9 +154,32 @@ verifier("un interrupteur permet de la couper",
 # sain. Le seuil de rejet d'un article est la part de mots retirés
 # (_ANCRAGE_SEUIL_MOTS) ; on exige une marge franche sous ce seuil, lue dans le
 # pipeline et jamais recopiée.
-verifier("marge mesurée (1 %) très inférieure au seuil de rejet d'article",
-         0.01 < P._ANCRAGE_SEUIL_MOTS / 4,
-         f"mesure 1 % contre seuil {P._ANCRAGE_SEUIL_MOTS}")
+verifier("marge mesurée (1,6 %) très inférieure au seuil de rejet d'article",
+         0.016 < P._ANCRAGE_SEUIL_MOTS / 4,
+         f"mesure 1,6 % contre seuil {P._ANCRAGE_SEUIL_MOTS}")
+# ⚠ LE CAS QUI A COÛTÉ 7 PHRASES EXACTES — régression du 06/12, à ne pas
+# annuler. Un extrait COURT doit pouvoir valider une phrase. Celui-ci fait
+# 190 caractères ; la première version de la règle écartait les références de
+# moins de 200 et déclarait donc « dispersés » des chiffres que la source
+# écrit côte à côte. C'est l'extrait réel du Monde sur l'épidémie d'Ebola.
+_court = ("Six mois après son apparition, l'épidémie d'Ebola sévit en République "
+          "démocratique du Congo (RDC). L'épidémie d'Ebola a fait plus de 6 000 "
+          "morts sur plus de 12 000 cas confirmés.")
+_ok_court, _motif_court = P._chiffres_dune_seule_source(
+    "Selon Le Monde, l'épidémie a fait plus de 6 000 morts sur plus de 12 000 cas confirmés.",
+    [_court])
+verifier("un extrait court qui porte tous les chiffres suffit",
+         _ok_court and len(_court) < 200,
+         f"extrait de {len(_court)} caractères rejeté à tort : {_motif_court}")
+# Le bord inverse, sur les MÊMES chiffres : répartis sur deux sources, la
+# phrase tombe. Sans ce bord, le correctif ci-dessus désarmerait la règle.
+_ok_split, _ = P._chiffres_dune_seule_source(
+    "Le bitcoin a chuté de 14 % pour retomber vers 65 000 dollars.",
+    ["bitcoin slumped almost 14 percent thursday after us security agencies.",
+     "la premiere crypto mondiale retombe vers 65 000 $ apres une panique."])
+verifier("des chiffres répartis sur deux sources tombent toujours",
+         not _ok_split,
+         "la règle ne voit plus la composition entre deux sources")
 # ⚠ Le bord qui compte vraiment : une phrase dont TOUS les chiffres sont dans
 # une seule source n'est JAMAIS retirée, quelle que soit la valeur du drapeau.
 # C'est ce qui garantit que la règle ne jette pas de texte exact ; si elle
