@@ -25,6 +25,32 @@ Le [run éditorial du 5 décembre](https://github.com/r9mzz/lesfaits/actions/run
 
 La variable de dépôt `PUBLICATION_SUSPENDUE` était active lors de ce run. Les brouillons ont suivi le parcours de conservation pour relecture, et l’étape d’enregistrement des articles sur la branche principale a été ignorée. La levée de la suspension relève d’une décision éditoriale distincte. Un briefing du jour doit pouvoir rester vide lorsque ces contrôles ne laissent passer aucun article.
 
+## Lot du 6 décembre 2026 (après-midi) — production éditoriale
+
+Première priorité du lot précédent : mesurer où les sujets se perdent.
+
+| Étape du run du 6/12, 07h26 UTC | Sujets |
+| --- | --- |
+| Retenus à la sélection | 36 sur 187 candidats |
+| Rejetés avant rédaction : 0 source jugée sur le fait précis | 7 |
+| Rejetés avant rédaction : 1 seule source jugée sur le fait précis | 16 |
+| Rédigés puis rejetés (chiffres contestés, ancrage, angle, matière, sources) | 13 |
+| Publiés | 0 |
+
+**Diagnostic.** La recherche trouve 35 à 77 documents par sujet. Le juge de pertinence n'en lit que 10. Ces 10 places allaient aux documents les mieux classés par domaine, c'est-à-dire aux pages institutionnelles générales. Dans 35 sujets sur 36, aucun article de presse traitant l'événement n'a été lu par le juge. Les rejets portaient donc sur un échantillon qui ne contenait pas les bons documents.
+
+**Correction (réalisée).** Les documents déjà repérés comme portant sur le même événement passent en tête des 10 documents jugés. Le juge, les seuils et le nombre d'appels ne changent pas. Fichiers : `scripts/pipeline.py` (`_fenetre_du_juge`), `scripts/test_fenetre_juge.py`, `.github/workflows/tests.yml`.
+
+**Tests (réalisés en local).** Nouveau test, suite autonome de `tests.yml` sans échec, tests pytest du workflow (11 réussis), aucun nom indéfini signalé par pyflakes.
+
+**À mesurer au prochain run.** La ligne `[PERTINENCE] fenêtre du juge` donne le nombre de candidats jugés. Ce correctif ne garantit aucun article : les 13 sujets rédigés ont échoué sur d’autres critères, qu’il ne touche pas.
+
+### Points qui demandent une décision humaine
+
+- **Format.** Le cahier des charges vise l’article de deux minutes (200 à 350 mots). Les décisions du 5/08 visent des articles longs (cible 800 mots). Le run actuel ne produit déjà que des brèves (« 0 article long »). Il faut choisir le format de référence avant de retoucher les prompts.
+- **Validation humaine des sujets sensibles.** Le cahier des charges la demande. La charte actuelle affiche « jamais de relecture humaine » et rejette ces sujets à la collecte. Il faut désigner une personne et une procédure avant de changer quoi que ce soit.
+- **Suspension de publication.** La variable `PUBLICATION_SUSPENDUE` n’est pas lisible depuis cette session. Son état actuel reste à confirmer.
+
 ## Priorités suivantes
 
 1. **Production éditoriale.** Rapprocher les derniers runs de génération des journaux de sélection, de vérification et de publication. Mesurer où les sujets sont perdus avant de modifier les consignes rédactionnelles ou les budgets. Le nouvel accueil ne résout pas la rareté des publications.

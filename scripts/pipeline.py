@@ -9643,6 +9643,35 @@ def _lot_entierement_juge_sans_source_precise(extra: list[dict], juge_max: int) 
     return expected_judged > 0 and n_judged >= expected_judged
 
 
+def _fenetre_du_juge(extra: list[dict]) -> list[dict]:
+    """Ordonne `extra` pour que les documents candidats au MÊME ÉVÉNEMENT
+    entrent dans la fenêtre du juge de pertinence.
+
+    06/12 — MESURÉ sur le run du 06/12 (07h26 UTC) : 36 sujets, 23 rejetés
+    avant génération sur « 0 ou 1 source traite le sujet précis », alors que la
+    recherche rendait 35 à 77 sources par sujet. Le juge ne note que les
+    `JUGE_SOURCES_MAX` premières, et elles étaient triées par QUALITÉ DE DOMAINE : avec
+    20 à 47 primaires par sujet (pages institutionnelles des axes
+    documentaires), 35 sujets sur 36 n'ont soumis AUCUNE source de presse au
+    juge. Les documents qui portent sur l'événement — repérés gratuitement par
+    `_meme_fait` à la recherche, ou fournis par la veille — arrivaient en queue
+    et n'étaient jamais jugés. Le rejet « lot entièrement jugé » portait donc
+    sur un lot qui ne contenait pas les candidats.
+
+    Ce n'est PAS un assouplissement : aucun seuil ne change, le juge reste seul
+    à décider ce qui est PERTINENTE, et aucune source n'est retirée. On choisit
+    seulement QUELS documents il lit : les candidats à l'événement d'abord
+    (dans l'ordre de qualité), puis le reste dans l'ordre de qualité.
+    Tri stable : l'ordre de qualité déjà appliqué par l'appelant est conservé
+    à l'intérieur de chaque groupe.
+    """
+    candidats = [s for s in extra if s.get("_meme_fait") or s.get("_reprise_veille")]
+    if not candidats:
+        return list(extra)
+    autres = [s for s in extra if not (s.get("_meme_fait") or s.get("_reprise_veille"))]
+    return candidats + autres
+
+
 def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, date_pub: str,
                     published_topics: set | None = None,
                     budget_formats: dict | None = None) -> bool:
@@ -9749,6 +9778,11 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         _reprises = []
     if _reprises:
         for r in _reprises:
+            # Marqueur distinct de `_meme_fait` : il ne sert qu'à faire entrer
+            # la reprise dans la fenêtre du juge (`_fenetre_du_juge`). Les
+            # grappes de la veille contiennent du hors-sujet, c'est le juge qui
+            # tranche ; l'ordre d'injection des brèves n'en dépend pas.
+            r["_reprise_veille"] = True
             full = "" if _est_presse_protegee(r["url"]) else fetch_full_content(r["url"])
             r["snippet"] = full[:8000] if len(full) > 500 else (r.get("title") or "")
             extra.append(r)
@@ -9801,6 +9835,12 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
     # le PREMIER sujet, avant toute génération, deux jours de publication
     # perdus — voir l'avertissement sur le site d'appel dans
     # `juger_pertinence_sources`.
+    extra = _fenetre_du_juge(extra)
+    _n_cand = sum(1 for s in extra[:JUGE_SOURCES_MAX]
+                  if s.get("_meme_fait") or s.get("_reprise_veille"))
+    print(f"     [PERTINENCE] fenêtre du juge : {_n_cand} candidat(s) au même "
+          f"événement parmi les {min(JUGE_SOURCES_MAX, len(extra))} jugés "
+          f"({len(extra)} trouvés)")
     _pertinence = juger_pertinence_sources(item.get("title", ""), extra)
     _RANG_PERTINENCE = {"pertinente": 0, "generale": 1, "": 1, "hors_sujet": 2}
     if _pertinence:

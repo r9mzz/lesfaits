@@ -1,5 +1,31 @@
 # Les Faits — lesfaits.info
 
+## LE JUGE DE PERTINENCE NE VOYAIT PAS LA PRESSE — run du 06/12, corrigé
+
+Run du 06/12 07h26 UTC : 36 sujets, **23 rejetés avant génération** sur
+« 0 ou 1 source traite le sujet précis » (16 + 7), 0 article. La recherche
+rendait pourtant **35 à 77 sources par sujet**, dont 20 à 47 primaires.
+
+Cause, lue dans le code et non supposée : le juge ne note que les
+`JUGE_SOURCES_MAX = 10` premières sources, et elles étaient triées par
+QUALITÉ DE DOMAINE. Avec 20+ primaires (pages institutionnelles des axes
+documentaires), **35 sujets sur 36 n'ont soumis aucune source de presse au
+juge**. Les documents sur l'événement — `_meme_fait` à la recherche, reprises
+de la veille — arrivaient en queue et n'étaient jamais jugés. Le rejet « lot
+entièrement jugé » tranchait sur un lot qui ne contenait pas les candidats.
+
+`_fenetre_du_juge` place ces candidats en tête de la fenêtre, ordre de
+qualité conservé dans chaque groupe. **Aucun seuil touché**, le juge décide
+seul, aucune source retirée, aucun appel de plus. Verrouillé par
+`scripts/test_fenetre_juge.py`.
+
+⚠ **Ce n'est pas une promesse d'articles.** Le prochain run affiche
+`[PERTINENCE] fenêtre du juge : k candidat(s)…` : si k vaut 0 sur les sujets
+rejetés, la recherche ne ramène simplement pas la couverture de l'événement
+et le correctif ne change rien — il faudra alors regarder `_meme_fait`
+(3 mots communs exigés) avant toute autre piste. Lire ce chiffre, puis le
+MOTIF des rejets suivants : le goulot se déplacera, comme à chaque fois.
+
 ## OÙ ÇA BLOQUE APRÈS LE SOURCING — audit des 7 articles arrivés à la vitrine
 
 ⚠ **Déverrouiller `MIN_SOURCES` ne publiera rien à soi seul, et il faut le
