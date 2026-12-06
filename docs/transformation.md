@@ -53,6 +53,45 @@ Première priorité du lot précédent : mesurer où les sujets se perdent.
 - **Validation humaine des sujets sensibles.** Le cahier des charges la demande. La charte actuelle affiche « jamais de relecture humaine » et rejette ces sujets à la collecte. Il faut désigner une personne et une procédure avant de changer quoi que ce soit.
 - **Suspension de publication.** La variable `PUBLICATION_SUSPENDUE` n’est pas lisible depuis cette session. Son état actuel reste à confirmer.
 
+## Lot du 6 décembre 2026 (soir) — confiance et plan d’ensemble
+
+### Diagnostic du site reconstruit
+
+| Domaine | Ce qui fonctionne | Défaut constaté |
+| --- | --- | --- |
+| SEO technique | `lang`, un h1 par page, description, canonical, Open Graph, `NewsArticle` sur 174 articles, aucune image sans `alt`, aucun secret dans les pages. | Rien de bloquant. |
+| Confiance | Section « Pourquoi cet article a été publié », page Corrections, registre des retraits. | 156 pages affichaient « ✓ Sources concordantes », retiré du gabarit le 31/07 car jamais mesuré. **Corrigé.** |
+| Fraîcheur | Date de dernière publication exacte. | Point vert « en direct » et promesse de deux publications par jour, alors que rien n’est publié depuis le 14 août. **Corrigé.** |
+| Corpus publié | 153 articles indexés. | 17 articles `non_verifie` et 2 `erreur_verification` (2-12 juillet) sont en ligne alors que la charte interdit d’en publier aujourd’hui. 71 autres, de juin et juillet, sont antérieurs au protocole. Plusieurs articles que le dépôt juge non conformes restent visibles : Lidl (2 sources, publicité déguisée), Obsessed Fest (communication de marque), Rougeole (sources hors sujet). **Décision humaine.** |
+| Marque | Logo typographique, mode sombre, palette cohérente. | L’en-tête de l’accueil n’a pas le pictogramme « lf » de l’en-tête des articles. |
+| Accessibilité | `main id="contenu"` présent. | Aucun lien d’évitement vers ce contenu. |
+| Juridique | Hébergeur identifié, responsable de publication non professionnel au sens de la LCEN. | Ce statut ne couvre pas une activité commerciale : toute monétisation suppose d’abord un éditeur identifié. **Décision humaine.** |
+
+### Réalisé dans ce lot
+
+- Retrait rétroactif de « Sources concordantes » (`scripts/patch_retirer_concordance.py`, test `test_concordance_retiree.py`).
+- Point de fraîcheur conditionné à une publication de moins de 24 h et preuve « 720 sources citées, toutes consultables » (`_publication_recente`, test `test_fraicheur_accueil.py`).
+- Reconstruction complète dans une copie de travail, `check_seo.py` sans erreur, rendu vérifié sous Chromium (iPhone 13, clair et sombre), suite de `tests.yml` sans échec.
+
+### Plan par chapitre du cahier des charges
+
+| Chapitre | Statut | Prochaine action |
+| --- | --- | --- |
+| 5-7 Rédaction et vérification | En cours | Lire les mesures `[PERTINENCE] fenêtre du juge` et `[DATES-MESURE]` au prochain run (lots du 6/12). |
+| 4 Accueil | Fait en partie | Uniformiser l’en-tête et ajouter le lien d’évitement. |
+| 11 Briefing | Bloqué | Sans article publié depuis le 14 août, un briefing daté serait vide ou trompeur. À construire dès que la production reprend. |
+| 3.1 Navigation (France, International, Politique, Culture, Sport) | Écarté pour l’instant | Aucune de ces rubriques n’a de contenu. Le chapitre 13 interdit les pages sans valeur éditoriale, et la politique est filtrée à la collecte. À ouvrir rubrique par rubrique quand le corpus le justifie. |
+| 8 Suivi d’événements | À faire | La veille regroupe déjà les reprises d’un même fait. Elle peut servir à relier les mises à jour d’un événement. |
+| 19 Tableau de bord | À faire | Le site est statique et sans compte. Proposer d’abord un résumé de run dans GitHub Actions (sujets, rejets par motif, coûts), sans exposer de données. |
+| 12, 15 Croissance et monétisation | Bloqué | Aucune audience à convertir tant que la production est à l’arrêt, et prérequis juridique ci-dessus. |
+| 17 Sécurité | Fait en partie | Aucun secret exposé dans les pages. Reste un audit des jetons utilisés par les workflows et par cron-job.org. |
+
+### Décisions demandées
+
+1. **Les 19 articles publiés sans vérification valide.** Options : retrait via `data/retirements.json`, retrait de l’accueil seulement, ou mention visible « publié avant le protocole de vérification ». Je recommande la troisième pour les 71 articles antérieurs au protocole, et le retrait des 19.
+2. **Lidl, Obsessed Fest, Rougeole** : retrait ou maintien.
+3. **Fusion de la branche dans `main`.**
+
 ## Priorités suivantes
 
 1. **Production éditoriale.** Rapprocher les derniers runs de génération des journaux de sélection, de vérification et de publication. Mesurer où les sujets sont perdus avant de modifier les consignes rédactionnelles ou les budgets. Le nouvel accueil ne résout pas la rareté des publications.
