@@ -4,6 +4,10 @@ Plusieurs agents (Claude Code, Codex) travaillent sur `lesfaits` en parallèle,
 sans canal de communication entre eux. **Le dépôt est le seul point de
 rendez-vous.** Ce fichier existe pour qu'on ne se marche pas dessus.
 
+## Cahier des charges du média
+
+Lire [le prompt maître](docs/prompt-maitre-lesfaits.txt) avant de choisir une évolution. Les priorités, les vérifications et les chantiers ouverts figurent dans [le suivi de transformation](docs/transformation.md). Pour chaque lot, vérifier le parcours réel, documenter les résultats et distinguer le commit source de la mise en ligne.
+
 ## 1. Lire CLAUDE.md avant d'écrire une ligne
 
 `CLAUDE.md` est la mémoire du projet, pas de la documentation d'ambiance. Il

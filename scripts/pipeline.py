@@ -8769,9 +8769,9 @@ def build_accueil_v2(articles: list, articles_longs: list, main: dict, side: lis
     breves = [a for a in articles if a.get("format") == "breve"]
     fil_pc = "".join(_a2_f(a, True) for a in articles_longs[:5])
     fil_tel_src = breves[:3] if len(breves) >= 3 else articles_longs[:3]
-    titre_tel = "Les brèves du jour" if len(breves) >= 3 else "Aujourd'hui sur Les Faits"
+    titre_tel = "Dernières brèves" if len(breves) >= 3 else "Derniers articles"
     fil_tel = "".join(_a2_f(a, True) for a in fil_tel_src)
-    derniere = _esc(str(articles_longs[0].get("date", "")).replace(",", " à")) if articles_longs else ""
+    derniere = _esc(str(articles[0].get("date", "")).replace(",", " à")) if articles else ""
 
     une = (f'<a class="a2-une" href="articles/{main["slug"]}.html"><img src="{_a2_img(main, False)}" alt="{_esc(main["titre"])}" loading="eager">'
            f'<div class="a2-une-txt"><span class="a2-cat">{_a2_cat(main)}</span><h3>{_esc(main["titre"])}</h3>'
@@ -8841,8 +8841,8 @@ def build_accueil_v2(articles: list, articles_longs: list, main: dict, side: lis
   <section class="a2-hero a2-wrap">
     <div>
       <div class="a2-surtitre"><span class="a2-direct"></span><span>Dernière publication : {derniere}</span></div>
-      <h1>Juste les faits. <span class="a2-acc">Aucun parti pris.</span></h1>
-      <p class="a2-chapo">Un journal français rédigé par IA sous un protocole strict&nbsp;: chaque affirmation attribuée à sa source, aucune opinion, aucune publicité.</p>
+      <h1>Toute l’actualité. <span class="a2-acc">L’essentiel. En 2 minutes.</span></h1>
+      <p class="a2-chapo">Les faits, leur contexte et les sources pour les vérifier. Un journal français rédigé par intelligence artificielle.</p>
       <div class="a2-cta">
         <a class="a2-btn a2-btn-g" href="#a2-une">À la une <span class="a2-fl">↓</span></a>
         <a class="a2-lien" href="methode.html">Comment on travaille</a>
@@ -8851,15 +8851,15 @@ def build_accueil_v2(articles: list, articles_longs: list, main: dict, side: lis
         <div class="a2-preuve"><b>{len(articles)}</b><span>articles publiés</span></div>
         <div class="a2-preuve"><b>0</b><span>publicité</span></div>
         <div class="a2-preuve"><b>0</b><span>actionnaire</span></div>
-        <div class="a2-preuve"><b>2×</b><span>par jour, week-end compris</span></div>
+        <div class="a2-preuve"><b>2×</b><span>créneaux de publication par jour</span></div>
       </div>
     </div>
     <aside class="a2-fil" aria-label="Dernières publications">
-      <div class="a2-fil-tete a2-fil-pc"><span>Aujourd'hui sur Les Faits</span><a href="archive.html">Tout voir</a></div>
+      <div class="a2-fil-tete a2-fil-pc"><span>Derniers articles</span><a href="archive.html">Tout voir</a></div>
       <div class="a2-fil-pc">{fil_pc}</div>
-      <div class="a2-fil-tete a2-fil-tete-tel"><span>{titre_tel}</span><a href="breves.html">Tout voir</a></div>
+      <div class="a2-fil-tete a2-fil-tete-tel"><span>{titre_tel}</span><a href="{'breves.html' if len(breves) >= 3 else 'archive.html'}">Tout voir</a></div>
       <div class="a2-fil-tel">{fil_tel}</div>
-      <a class="a2-defiler" href="#a2-une">Glisser pour voir les brèves, défiler pour la suite <span aria-hidden="true">↓</span></a>
+      <a class="a2-defiler" href="#a2-une">Défiler vers la une <span aria-hidden="true">↓</span></a>
     </aside>
   </section>
 

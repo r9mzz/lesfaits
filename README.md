@@ -60,7 +60,7 @@ Statuts tracés par article (`statut_verification` dans `articles.json` +
 correction, jamais depuis le nombre de sources fournies en entrée.
 
 **Activation** : ajouter le secret `ANTHROPIC_API_KEY` au dépôt (Actions →
-secrets). Sans clé, le pipeline fonctionne comme avant (statut `non_verifie`).
+secrets). Une vérification indisponible ou un statut inconnu bloque la publication automatique.
 Aucune clé n'est codée en dur.
 
 ## Audit rétroactif

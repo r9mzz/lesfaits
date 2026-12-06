@@ -353,11 +353,14 @@ _verification._provider_original_verifier_article = _verification.verifier_artic
 
 def _provider_fail_closed_verifier_article(*args, **kwargs):
     article, statut = _verification._provider_original_verifier_article(*args, **kwargs)
-    if statut in {"erreur_verification", "non_verifie"}:
+    if statut not in ("conforme_du_premier_coup", "corrige_automatiquement",
+                      "rejete_sensible", "rejete_qualite"):
+        raison = ("verification_indisponible" if statut in ("erreur_verification", "non_verifie")
+                  else "statut_verification_inattendu")
         slug = article.get("slug", "?") if isinstance(article, dict) else "?"
         print(f"     [REJET QUALITÉ] vérification indisponible ({statut}) — publication automatique interdite")
         try:
-            _verification._log(slug, "rejete_qualite", {"raison": "verification_indisponible", "statut_verification_initial": statut})
+            _verification._log(slug, "rejete_qualite", {"raison": raison, "statut_verification_initial": statut})
         except Exception:
             pass
         return article, "rejete_qualite"

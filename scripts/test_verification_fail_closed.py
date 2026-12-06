@@ -18,11 +18,12 @@ def _run_with_status(status: str) -> str:
         verification._log = lambda slug, statut, detail=None: logs.append((slug, statut, detail or {}))
         article, final_status = verification.verifier_article(_article())
         assert article["slug"] == "article-test"
-        if status in {"erreur_verification", "non_verifie"}:
+        if status in {"erreur_verification", "non_verifie", "a_corriger_manuellement", "nouveau_statut", ""}:
             assert final_status == "rejete_qualite", (status, final_status)
             assert logs, "le rejet fail-closed doit être journalisé"
             assert logs[-1][1] == "rejete_qualite"
-            assert logs[-1][2]["raison"] == "verification_indisponible"
+            raison = "verification_indisponible" if status in {"erreur_verification", "non_verifie"} else "statut_verification_inattendu"
+            assert logs[-1][2]["raison"] == raison
             assert logs[-1][2]["statut_verification_initial"] == status
         else:
             assert final_status == status, (status, final_status)
@@ -34,6 +35,8 @@ def _run_with_status(status: str) -> str:
 
 
 def main() -> None:
+    for status in ("a_corriger_manuellement", "nouveau_statut", ""):
+        assert _run_with_status(status) == "rejete_qualite"
     assert _run_with_status("erreur_verification") == "rejete_qualite"
     assert _run_with_status("non_verifie") == "rejete_qualite"
     assert _run_with_status("conforme_du_premier_coup") == "conforme_du_premier_coup"

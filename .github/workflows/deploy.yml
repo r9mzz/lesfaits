@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
     paths:
+      - "recherche.html"
+      - "src/recherche.js"
+      - "src/recherche.css"
+      - "methode.html"
       - "src/newsletter.js"
       - "scripts/harden_newsletter.py"
       - "scripts/harden_newsletter_v3.py"
