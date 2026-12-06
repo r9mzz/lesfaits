@@ -17,6 +17,14 @@ Reconstruction sur une copie de travail, application des traitements de déploie
 
 Le lot utilise le moteur et l’index existants. Aucun nouveau service payant. Pour revenir en arrière, rétablir les versions précédentes dans le dépôt source, puis utiliser le même workflow de reconstruction.
 
+## Résultats en exploitation
+
+Le [workflow de tests](https://github.com/r9mzz/lesfaits/actions/runs/47585949884) et le [déploiement vers le dépôt du site](https://github.com/r9mzz/lesfaits/actions/runs/47585949824) ont réussi pour le commit `8781b1a`.
+
+Le [run éditorial du 5 décembre](https://github.com/r9mzz/lesfaits/actions/runs/47564627455) a retenu 36 sujets parmi 199 candidats et terminé avec 0 article publié. Plusieurs sujets ne réunissaient qu’une source traitant précisément l’événement. Pour un autre sujet, une date et son attribution restaient contestées après trois passes. Ces constats portent sur ce run.
+
+La variable de dépôt `PUBLICATION_SUSPENDUE` était active lors de ce run. Les brouillons ont suivi le parcours de conservation pour relecture, et l’étape d’enregistrement des articles sur la branche principale a été ignorée. La levée de la suspension relève d’une décision éditoriale distincte. Un briefing du jour doit pouvoir rester vide lorsque ces contrôles ne laissent passer aucun article.
+
 ## Priorités suivantes
 
 1. **Production éditoriale.** Rapprocher les derniers runs de génération des journaux de sélection, de vérification et de publication. Mesurer où les sujets sont perdus avant de modifier les consignes rédactionnelles ou les budgets. Le nouvel accueil ne résout pas la rareté des publications.
