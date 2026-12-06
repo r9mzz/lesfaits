@@ -8679,6 +8679,7 @@ body.a2{--a2-bg:#F7F7F4;--a2-card:#FFFFFF;--a2-ink:#0E0E10;--a2-ink2:#55555C;--a
 .a2-hero>*{min-width:0}
 .a2-surtitre{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--a2-ink2);margin-bottom:18px}
 .a2-direct{width:8px;height:8px;border-radius:50%;background:#16B364;animation:a2pouls 2.2s infinite}
+.a2-pause{width:8px;height:8px;border-radius:50%;background:#98A2B3}
 @keyframes a2pouls{0%{box-shadow:0 0 0 0 rgba(22,179,100,.5)}70%{box-shadow:0 0 0 9px rgba(22,179,100,0)}100%{box-shadow:0 0 0 0 rgba(22,179,100,0)}}
 .a2-hero h1{font-size:clamp(34px,1.5rem + 2.6vw,66px);max-width:16ch}
 .a2-acc{color:var(--a2-acc)}
@@ -8835,6 +8836,31 @@ def _a2_f(a: dict, eager: bool = False) -> str:
             f'<div class="a2-meta">{_a2_src(a)}<span>{_a2_jour(a)}</span></div></div></a>')
 
 
+_MOIS_PUB = {"janvier": 1, "février": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6,
+             "juillet": 7, "août": 8, "septembre": 9, "octobre": 10,
+             "novembre": 11, "décembre": 12}
+
+
+def _publication_recente(date_str: str, heures: int = 24,
+                         maintenant: datetime | None = None) -> bool:
+    """True si la date affichée (« 14 août 2026, 15h40 ») a moins de `heures`.
+
+    06/12 — l'accueil animait un point vert « en direct » devant « Dernière
+    publication : 14 août » en décembre. Le signal de fraîcheur doit dire
+    vrai : sans publication récente, le point s'éteint. Date illisible →
+    False (on ne prétend jamais à une fraîcheur non établie)."""
+    m = re.match(r"(\d+)\s+(\w+)\s+(\d+),\s*(\d+)h(\d+)", date_str or "")
+    if not m or m.group(2) not in _MOIS_PUB:
+        return False
+    j, mois, an, h, mn = m.groups()
+    try:
+        d = datetime(int(an), _MOIS_PUB[mois], int(j), int(h), int(mn))
+    except ValueError:
+        return False
+    maintenant = maintenant or datetime.now()
+    return timedelta(0) <= maintenant - d <= timedelta(hours=heures)
+
+
 def build_accueil_v2(articles: list, articles_longs: list, main: dict, side: list) -> str:
     breves = [a for a in articles if a.get("format") == "breve"]
     fil_pc = "".join(_a2_f(a, True) for a in articles_longs[:5])
@@ -8842,6 +8868,12 @@ def build_accueil_v2(articles: list, articles_longs: list, main: dict, side: lis
     titre_tel = "Dernières brèves" if len(breves) >= 3 else "Derniers articles"
     fil_tel = "".join(_a2_f(a, True) for a in fil_tel_src)
     derniere = _esc(str(articles[0].get("date", "")).replace(",", " à")) if articles else ""
+    point_pub = ("a2-direct" if articles and _publication_recente(articles[0].get("date", ""))
+                 else "a2-pause")
+    # 06/12 — la promesse « deux publications par jour » était un engagement de
+    # cadence, fausse depuis le 14/08. Le nombre de sources citées est un fait
+    # vérifiable par le lecteur, et c'est l'argument de la marque.
+    nb_sources_citees = sum(int(a.get("nb_sources") or 0) for a in articles)
 
     une = (f'<a class="a2-une" href="articles/{main["slug"]}.html"><img src="{_a2_img(main, False)}" alt="{_esc(main["titre"])}" loading="eager">'
            f'<div class="a2-une-txt"><span class="a2-cat">{_a2_cat(main)}</span><h3>{_esc(main["titre"])}</h3>'
@@ -8910,7 +8942,7 @@ def build_accueil_v2(articles: list, articles_longs: list, main: dict, side: lis
 <main id="contenu">
   <section class="a2-hero a2-wrap">
     <div>
-      <div class="a2-surtitre"><span class="a2-direct"></span><span>Dernière publication : {derniere}</span></div>
+      <div class="a2-surtitre"><span class="{point_pub}"></span><span>Dernière publication : {derniere}</span></div>
       <h1>Toute l’actualité. <span class="a2-acc">L’essentiel. En 2 minutes.</span></h1>
       <p class="a2-chapo">Les faits, leur contexte et les sources pour les vérifier. Un journal français rédigé par intelligence artificielle.</p>
       <div class="a2-cta">
@@ -8921,7 +8953,7 @@ def build_accueil_v2(articles: list, articles_longs: list, main: dict, side: lis
         <div class="a2-preuve"><b>{len(articles)}</b><span>articles publiés</span></div>
         <div class="a2-preuve"><b>0</b><span>publicité</span></div>
         <div class="a2-preuve"><b>0</b><span>actionnaire</span></div>
-        <div class="a2-preuve"><b>2×</b><span>créneaux de publication par jour</span></div>
+        <div class="a2-preuve"><b>{nb_sources_citees}</b><span>sources citées, toutes consultables</span></div>
       </div>
     </div>
     <aside class="a2-fil" aria-label="Dernières publications">
