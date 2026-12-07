@@ -22,6 +22,7 @@ Aucun appel réseau, aucun jeton.
 
     python scripts/test_ancrage_chiffres.py
 """
+import inspect
 import sys
 from pathlib import Path
 
@@ -168,6 +169,53 @@ _court = ("Six mois après son apparition, l'épidémie d'Ebola sévit en Répub
 _ok_court, _motif_court = P._chiffres_dune_seule_source(
     "Selon Le Monde, l'épidémie a fait plus de 6 000 morts sur plus de 12 000 cas confirmés.",
     [_court])
+# ⚠ LES NOMS DE MÉDIAS CHIFFRÉS — mesuré sur les runs du 06/12.
+# « Selon Sciences et Avenir, France 24, Tv5monde… la population a chuté de
+# 70 % » était retirée parce que la règle réclamait « 24 » et « 70 » dans une
+# même source. Le « 24 » est le nom du média, et l'attribution groupée est
+# exigée par la charte (règle 10) : ces noms sont la norme.
+_HOTES = ("france24.com", "ledevoir.com", "sciencesetavenir.fr")
+verifier("le chiffre d'un nom de média cité n'est pas une donnée",
+         P._ancrage_nombres(P._sans_chiffres_de_medias(
+             "Selon France 24 et Le Devoir, la population a chuté de 70 %.",
+             _HOTES)) == ["70"],
+         "le 24 de France 24 compte encore comme un chiffre")
+# Le bord à ne jamais perdre : une vraie composition reste vue.
+verifier("une vraie composition de chiffres reste vue",
+         P._ancrage_nombres(P._sans_chiffres_de_medias(
+             "Le bitcoin a chuté de 14 % vers 65 000 dollars.",
+             ("afp.com", "fr.tradingview.com"))) == ["14", "65000"],
+         "la règle ne voit plus la composition AFP / TradingView")
+# Le même nombre peut être à la fois nom de média et donnée : seule
+# l'occurrence collée au nom disparaît.
+verifier("un nombre identique ailleurs dans la phrase est conservé",
+         P._ancrage_nombres(P._sans_chiffres_de_medias(
+             "Selon 20 Minutes, le seuil de 20 cas est franchi.",
+             ("20minutes.fr",))) == ["20"],
+         "le chiffre de donnée a disparu avec le nom du média")
+# Sans hôte connu, aucun changement de comportement.
+verifier("sans hôte fourni, la phrase est intacte",
+         P._ancrage_nombres(P._sans_chiffres_de_medias(
+             "Selon France 24, la population a chuté de 70 %.", ())) == ["24", "70"],
+         "la fonction modifie la phrase sans savoir ce qui est cité")
+
+# ⚠ LE PLANCHER VIVAIT AU SITE D'APPEL, PAS DANS LA FONCTION — 06/12.
+# Première tentative de correctif : retirer le filtre « >= 200 » de
+# `_chiffres_dune_seule_source`. Inerte, parce que `ancrer_article` lui passait
+# déjà une liste filtrée (`_sources_separees`). Trois runs ont tourné avec un
+# correctif qui ne corrigeait rien. Ce test verrouille donc le SITE D'APPEL :
+# la règle des chiffres reçoit la liste NON filtrée, et la liste à plancher
+# reste réservée à la mesure par source, où un plancher a du sens.
+_src_anc = inspect.getsource(P.ancrer_article)
+_appel_chiffres = _src_anc.split("_chiffres_dune_seule_source(")[-1].split(")")[0]
+verifier("la regle des chiffres recoit la liste NON filtree",
+         "_sources_chiffres" in _appel_chiffres
+         and "_sources_separees" not in _appel_chiffres,
+         f"liste transmise : {_appel_chiffres.strip()}")
+verifier("la liste à plancher existe encore pour la mesure par source",
+         "_sources_separees" in _src_anc and ">= 200" in _src_anc,
+         "le plancher de la mesure par source a disparu")
+
 verifier("un extrait court qui porte tous les chiffres suffit",
          _ok_court and len(_court) < 200,
          f"extrait de {len(_court)} caractères rejeté à tort : {_motif_court}")

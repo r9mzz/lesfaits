@@ -5082,46 +5082,92 @@ def _ancrage_mesure_fichier() -> str:
 #
 # ⚠ Cette règle ne peut que RETIRER des phrases que l'union acceptait : elle
 # n'en garde aucune que l'ancrage refusait. Verrouillé par test.
-# ⚠ ACTIVÉE LE 03/12, RECALIBRÉE LE 06/12 — et le chemin compte autant que le
-# résultat, parce que mon instrument s'est trompé DEUX fois sur cette règle.
+# ⚠ ACTIVÉE LE 03/12, RÉPARÉE DEUX FOIS DEPUIS — et le chemin compte plus que
+# le chiffre, parce que TROIS de mes mesures sur cette règle étaient fausses.
 #
-#   01/12  rejeu « 19 % de phrases retirées »  → faux : l'instrument tronquait
-#          les extraits à 1 200 caractères quand l'ancrage en lit 8 000.
-#   03/12  rejeu « 1 % »                       → faux aussi : le script de
-#          rejeu itérait le dict {url: extrait} du fichier de mesure, donc il
-#          comparait les phrases aux URL et non aux extraits. La règle
-#          s'abstenait presque toujours, d'où un taux plancher.
-#   06/12  cinq runs réels (47188632257, 47240197052, 47420926271,
-#          47495129295, 47622853201), 369 phrases, rejeu recoupé avec les
-#          lignes [ANCRAGE] du journal — les deux comptes concordent.
+#   01/12  « 19 % de phrases retirées »   faux : l'instrument tronquait les
+#          extraits à 1 200 caractères quand l'ancrage en lit 8 000.
+#   03/12  « 1 % »                        faux : le rejeu itérait le dict
+#          {url: extrait} et comparait donc les phrases aux URL.
+#   06/12  « correctif du plancher »       INERTE : le plancher de 200 car. ne
+#          vivait pas dans la fonction mais au SITE D'APPEL, qui lui passait
+#          `_sources_separees` déjà filtré. Trois runs ont tourné avec un
+#          correctif qui ne corrigeait rien.
+#   07/12  mesure qui tient : rejeu sur les fichiers de mesure des runs
+#          47649067606, 47696942581 et 47776403205, recoupé avec les lignes
+#          [ANCRAGE] du journal — les deux comptes concordent.
 #
-#     phrases examinées                                        369
-#     retirées par cette seule règle, AVANT le correctif   13  (3,5 %)
-#     dont phrases EXACTES, jetées à tort                   7
-#     retirées après le correctif du plancher               6  (1,6 %)
-#     articles rejetés sur l'ancrage, sur ces cinq runs         0
+#     phrases examinées                                        270
+#     retraits tels qu'ils ont eu lieu                     3  (1,1 %)
+#     + plancher d'extrait corrigé (site d'appel)          2  (0,7 %)
+#     + chiffres des noms de médias ignorés                1  (0,4 %)
+#     articles rejetés sur l'ancrage, sur ces trois runs       0
 #
-# La leçon de méthode, plus utile que le chiffre : les trois mesures venaient
-# du même instrument écrit par moi, et deux étaient fausses. Celle qui tient
-# est celle que deux sources indépendantes confirment — le rejeu ET le journal
-# de production.
+# Les deux faux positifs corrigés étaient du texte EXACT :
+#   — « plus de 6 000 morts sur plus de 12 000 cas confirmés », littéralement
+#     dans un extrait du Monde de 190 caractères, écarté par mon plancher ;
+#   — « Selon Sciences et Avenir, France 24, Tv5monde… chuté de 70 % », où le
+#     « 24 » réclamé était le nom du média.
 #
-# Ce que la règle attrape, vérifié source par source : « le bitcoin a chuté de
-# plus de 14 % […] pour retomber autour de 65 000 dollars » — le 14 % vient de
-# l'AFP, les 65 000 $ de TradingView, aucune source ne porte les deux. Même
-# famille que la date fabriquée de la brève Marion Wagon (« 30 » sous « près de
-# 30 ans plus tard », « 2026 » sous « en 2026, cette affaire n'est toujours pas
-# résolue ») et que le « 29 auditions » du Sénat, où la source dit « plus de 30 ».
+# Ce qu'elle attrape, vérifié source par source : « 3 595,5 milliards d'euros
+# … dont plus de 80 % porté par l'État » — le stock vient de Vie publique, le
+# 80 % d'Alternatives Économiques et de la Banque de France, aucune source ne
+# porte les deux. Même famille que la date fabriquée de la brève Marion Wagon
+# et que le « 29 auditions » du Sénat, où la source dit « plus de 30 ».
 #
-# ⚠ Limite assumée, mesurée : sur les 6 retraits restants, certains composent
-# des chiffres pris sur plusieurs pages du MÊME média. On paie ce faux positif
-# plutôt que de regrouper les extraits par domaine — ce regroupement est le
-# défaut déjà consigné dans CLAUDE.md, et l'élargir rouvrirait la porte qu'on
-# ferme.
+# ⚠ La leçon de méthode : un correctif n'est pas acquis parce que le test de la
+# FONCTION passe. Les deux tests ajoutés le 07/12 verrouillent le SITE D'APPEL.
 ANCRAGE_CHIFFRES_PAR_SOURCE = os.getenv("ANCRAGE_CHIFFRES_PAR_SOURCE", "1") != "0"
 
 
-def _chiffres_dune_seule_source(phrase: str, references: list) -> tuple[bool, str]:
+def _sans_chiffres_de_medias(phrase: str, hotes: tuple = ()) -> str:
+    """Retire de la phrase les noms de MÉDIAS qui contiennent un chiffre.
+
+    ⚠ Mesuré sur les runs du 06/12 : « Selon Sciences et Avenir, France 24,
+    Tv5monde, Le Devoir, MSN et Yahoo, la population de phoques […] a chuté de
+    70 % » a été retirée parce que la règle réclamait qu'une même source porte
+    « 24 » ET « 70 ». Le « 24 » n'était pas une donnée : c'était le nom du
+    média. Même cas avec « 20 Minutes ». L'attribution groupée est exigée par
+    la charte (règle 10), donc ces noms sont la norme, pas l'exception.
+
+    On ne devine pas : un nombre n'est retiré que s'il forme, avec le mot qui
+    le précède ou le suit, le nom d'hôte d'une source RÉELLEMENT citée
+    (« France 24 » → `france24.com`, « 20 Minutes » → `20minutes.fr`).
+    Ignorer un nombre ne peut que rendre la règle plus permissive, jamais
+    retirer du texte vrai — même asymétrie que le plancher d'extrait.
+    """
+    if not hotes:
+        return phrase
+    jetons = {_ancrage_norm(h).replace(".", "").replace("-", "") for h in hotes}
+    jetons = {j for j in jetons if j and any(c.isdigit() for c in j)}
+    if not jetons:
+        return phrase
+
+    def _colle(*mots: str) -> str:
+        return _ancrage_norm(" ".join(mots)).replace(" ", "")
+
+    def _vise(m: re.Match) -> str:
+        a, b = m.group(1), m.group(2)
+        colle = _colle(a, b)
+        if any(colle and colle in j for j in jetons):
+            return " "
+        return m.group(0)
+
+    motif = r"\b([A-Za-zÀ-ÿ][\wÀ-ÿ'’-]*)[\s\u00a0]+(\d{1,4})\b"
+    sortie = re.sub(motif, _vise, phrase)
+    motif2 = r"\b(\d{1,4})[\s\u00a0]+([A-Za-zÀ-ÿ][\wÀ-ÿ'’-]*)\b"
+
+    def _vise2(m: re.Match) -> str:
+        colle = _colle(m.group(1), m.group(2))
+        if any(colle and colle in j for j in jetons):
+            return " "
+        return m.group(0)
+
+    return re.sub(motif2, _vise2, sortie)
+
+
+def _chiffres_dune_seule_source(phrase: str, references: list,
+                                hotes: tuple = ()) -> tuple[bool, str]:
     """Une même source porte-t-elle TOUS les chiffres de la phrase ?
 
     Une phrase sans chiffre est toujours acceptée : la règle ne parle que des
@@ -5142,7 +5188,7 @@ def _chiffres_dune_seule_source(phrase: str, references: list) -> tuple[bool, st
     pour mot. Élargir les références ne peut JAMAIS ajouter un retrait : une
     source de plus est une chance de plus de trouver tous les chiffres réunis.
     """
-    nombres = _ancrage_nombres(phrase)
+    nombres = _ancrage_nombres(_sans_chiffres_de_medias(phrase, hotes))
     if not nombres:
         return True, ""
     refs = [r for r in references if _ancrage_norm(r).strip()]
@@ -5254,6 +5300,16 @@ def ancrer_article(art: dict, sources_fournies: list,
     # au lieu de `tout` qui les met en commun.
     _sources_separees = [r for r in par_url.values()
                          if len(_ancrage_norm(r)) >= 200]
+    # ⚠ DEUX listes, et les confondre a coûté 7 phrases exactes (06/12).
+    # `_sources_separees` porte un plancher de 200 caractères, légitime pour la
+    # MESURE par source : juger la couverture des MOTS sur un titre n'a pas de
+    # sens. La règle des CHIFFRES, elle, doit voir TOUS les extraits — un
+    # extrait court qui porte les deux nombres côte à côte est une preuve, et
+    # l'écarter ne peut que faire tomber du texte vrai. Le plancher avait
+    # d'abord été retiré DANS la fonction, ce qui ne changeait rien : il vivait
+    # ici, au site d'appel.
+    _sources_chiffres = list(par_url.values())
+    _hotes_cites = tuple(_ancrage_url(u).split("/", 1)[0] for u in par_url)
     _mesure = {"phrases": 0, "union": 0, "par_source": 0, "bascule": 0,
                "dates": 0, "dates_non_portees": 0}
     _mesure_phrases: list[dict] = []
@@ -5304,7 +5360,7 @@ def ancrer_article(art: dict, sources_fournies: list,
                 # refusait — c'est pourquoi le test est dans `if ok`.
                 if ok and ANCRAGE_CHIFFRES_PAR_SOURCE and not appels:
                     _ok_n, _motif_n = _chiffres_dune_seule_source(
-                        sans_appels, _sources_separees)
+                        sans_appels, _sources_chiffres, _hotes_cites)
                     if not _ok_n:
                         ok, motif = False, _motif_n
                 if ok:
