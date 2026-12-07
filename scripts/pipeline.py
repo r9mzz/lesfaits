@@ -5740,7 +5740,31 @@ def generate(content: str, category_hint: str, extra_sources: list[dict] | None 
     # prompt d'autant : ~2 500 tokens au lieu de ~7 000. Ne pas confondre avec
     # un affaiblissement du sourcing : le NOMBRE de sources trouvées, contrôlées
     # et citées est inchangé, seule la profondeur d'extrait injectée baisse.
-    if article_type == "breve" and not is_retry:
+    # ⚠ CETTE ÉCONOMIE NE VAUT QUE SUR UNE FENÊTRE ÉTROITE — corrigé le 07/12.
+    # Les 380 caractères ont été fixés le 02/08 pour la fenêtre de 8 000 tokens
+    # de Groq, puis les 12 000 de Mistral, où la matière et la place d'écrire se
+    # disputaient le même budget. Le modèle actuel offre 500 000 tokens, et la
+    # mesure du 07/12 dit ce que l'économie coûte vraiment :
+    #
+    #     brève avec 380 car. d'extrait   prompt   5 089 tk   reste 494 411 tk
+    #     brève dérivée de la fenêtre     prompt  17 315 tk   reste 482 185 tk
+    #
+    # Une brève lisait donc 5 540 caractères de matière — 2 500 de l'article
+    # d'origine et huit extraits de 380 — pendant que 494 000 tokens de fenêtre
+    # restaient inutilisés. C'est la cause MÉCANIQUE des précisions inventées :
+    # dans 380 caractères d'un bilan Météo-France on lit « +3,6 °C » mais pas sa
+    # période de référence, et on lit les dates d'une vague de chaleur mais pas
+    # la phrase qui dit qu'elle fut MOINS intense que la précédente. Le modèle
+    # complète alors par le plus probable — « la normale 1991-2020 »,
+    # « remarquable par sa durée » — et ces deux inventions exactes sont celles
+    # relevées sur la brève « été 2026 » du 07/12.
+    #
+    # On ne fixe donc AUCUN nouveau nombre : la brève reçoit la même profondeur
+    # que l'article, c'est la fenêtre qui tranche, et la boucle de réduction
+    # ci-dessous recoupe d'elle-même si elle est étroite. C'est la règle du
+    # 15/08 — « tout est écrit en fonction du TPM du modèle, jamais en dur » —
+    # appliquée à l'endroit qui l'avait ratée.
+    if article_type == "breve" and not is_retry and not _profond:
         snippet_len = 380
     # CORRECTIF 11/08 : l'étoffement d'un ARTICLE (pas une brève) doit recevoir
     # PLUS de matière, jamais moins — c'est tout son but. Mesuré la nuit du
@@ -5806,7 +5830,9 @@ def generate(content: str, category_hint: str, extra_sources: list[dict] | None 
     # le maximum tenable dans 12 000 tokens. Sur une fenêtre large, l'article
     # d'origine peut être lu en entier.
     content_len = (20000 if _profond else 7000) if not is_retry else (2500 if is_expand else 1500)
-    if article_type == "breve" and not is_retry:
+    # Même correctif, même mesure : sur une fenêtre large l'article d'origine
+    # peut être lu en entier, et c'est lui qui porte le fait du jour.
+    if article_type == "breve" and not is_retry and not _profond:
         content_len = 2500
     # Même correctif que snippet_len ci-dessus, même mesure du 11/08.
     if is_expand and article_type != "breve":
