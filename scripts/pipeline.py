@@ -1069,8 +1069,25 @@ def duckduckgo_search(query: str, max_results: int = 8, categorie: str = "") -> 
                         "_axe":    nom_axe,
                         # Parle-t-il de L'ÉVÉNEMENT du sujet, ou du thème en
                         # général ? Mesuré sur les mots porteurs du titre.
+                        #
+                        # SEUIL MESURE, pas devine (07/12). Le seuil etait a 3 et mettait la
+                        # fenetre du juge a k=0 sur TOUS les sujets rejetes du run 47858002471.
+                        # Mesure sur le corpus publie, ou les sources citees traitent par
+                        # construction le meme fait que le titre : n=780 sources, 171 articles,
+                        # recouvrement median = 2 mots porteurs.
+                        #   >= 3 : reconnait 44,2 % des sources reelles, 40/171 articles
+                        #          sans AUCUN candidat au meme evenement
+                        #   >= 2 : reconnait 67,3 %, 11/171 sans candidat
+                        # Le seuil etait donc AU-DESSUS de la mediane des vrais positifs : il
+                        # eliminait la majorite de la couverture d'un evenement. On se place
+                        # a la mediane mesuree.
+                        #
+                        # Ce n'est PAS un desserrage de garde-fou : ce drapeau ne sert qu'a
+                        # ORDONNER la fenetre du juge (lignes ~9871, 10195) -- il n'accepte
+                        # et ne rejette aucune source. Le juge de pertinence reste seul a
+                        # trancher. test_fenetre_juge verrouille cette propriete.
                         "_meme_fait": len(_mots_evenement(r.get("title", ""))
-                                          & _mots_sujet) >= 3,
+                                          & _mots_sujet) >= 2,
                     })
         except Exception:
             pass
