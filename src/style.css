@@ -1135,3 +1135,13 @@ body:not(.a2):not(.a3){background:#F6F5F1}
 [data-theme="dark"] body:not(.a2):not(.a3){background:var(--sand)}
 .art__title,.cat-page__title,.methode h1,.legal h1{font-weight:600!important}
 .header .nav-dropdown__trigger,.header a{font-size:14px;font-weight:500}
+
+/* 08/12 : l'accueil n'a pas de mode sombre → toutes les pages restent claires */
+:root[data-theme="dark"],[data-theme="dark"]{color-scheme:light;
+  --blue:#2F54FF;--blue-ink:#2443D6;--on-blue:#fff;--ink:#0E0E10;--sand:#F7F7F4;--white:#FFFFFF;
+  --rule:#E4E3DE;--muted:#55555C;--light:#EFEFEA;
+  --shadow:0 1px 3px rgba(44,44,42,.07)}
+[data-theme="dark"] body:not(.a2):not(.a3){background:#F6F5F1!important;color:#0E0E10}
+[data-theme="dark"] .header{border-bottom-color:var(--rule)!important;box-shadow:none!important}
+[data-theme="dark"] body:not(.a2):not(.a3) .header::before{background:color-mix(in srgb,#F7F7F4 86%,transparent)!important}
+.dark-toggle{display:none!important}

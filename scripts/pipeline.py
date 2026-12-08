@@ -7285,7 +7285,7 @@ DARK_TOGGLE = '<button class="dark-toggle" id="dark-toggle" aria-label="Mode som
 
 # Script injecté dans <head> pour éviter le flash (FOUC)
 _DARK_INIT_HEAD = """<script>
-(function(){var s=localStorage.getItem('theme'),d=s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');})();
+(function(){var s=localStorage.getItem('theme'),d=false;document.documentElement.setAttribute('data-theme',d?'dark':'light');})();
 </script>"""
 
 # Analytics Umami
@@ -9478,7 +9478,7 @@ def build_archive_page():
   <base href="/"/>
   <link rel="stylesheet" href="/src/style.css?v=2"/>
   {FAVICON_LINKS}
-  <script>(function(){{var s=localStorage.getItem('theme'),d=s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}})();</script>
+  <script>(function(){{var s=localStorage.getItem('theme'),d=false;document.documentElement.setAttribute('data-theme',d?'dark':'light');}})();</script>
 </head>
 <body>
 {BURGER_HTML}
@@ -9610,7 +9610,7 @@ def build_breves_page():
   <base href="/"/>
   <link rel="stylesheet" href="/src/style.css?v=2"/>
   {FAVICON_LINKS}
-  <script>(function(){{var s=localStorage.getItem('theme'),d=s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}})();</script>
+  <script>(function(){{var s=localStorage.getItem('theme'),d=false;document.documentElement.setAttribute('data-theme',d?'dark':'light');}})();</script>
 </head>
 <body>
 {BURGER_HTML}
