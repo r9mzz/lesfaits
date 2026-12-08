@@ -10172,14 +10172,33 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
     # ≈ 2 750 tokens, contre ~1 900 auparavant (8 × 950) : +850 tokens, ce qui
     # laisse la marge TPM intacte. Ne pas monter ce budget sans revérifier le
     # plafond TPM — un prompt trop lourd fait échouer l'appel en 413.
-    SNIPPET_LEN_INJ = 950
-    BUDGET_MATIERE = 11000   # caractères effectivement injectés
+    # FENÊTRE DU MODÈLE EN SERVICE (08/12). Ces valeurs étaient calibrées sur
+    # la contrainte Groq -- 12 000 tokens/minute -- rappelée juste au-dessus.
+    # Le modèle en service offre 500 000. `generate()` injecte déjà 4 000
+    # caractères par source quand la fenêtre est profonde (ligne ~5752) : si le
+    # budget reste calculé sur 950, il compte des caractères qui ne
+    # correspondent plus à ce qui part dans le prompt, et la boucle s'arrête au
+    # mauvais moment. C'est exactement l'erreur que le commentaire ci-dessus
+    # signale déjà, rejouée par un changement de fournisseur.
+    _fenetre_inj = fenetre_essai() or _TPM_PAR_MODELE_GEN.get(GROQ_MODEL, 12_000)
+    _profond_inj = _fenetre_inj >= 100_000
+    SNIPPET_LEN_INJ = 4000 if _profond_inj else 950
+    BUDGET_MATIERE = 34000 if _profond_inj else 11000
     # BRÈVE : le budget d'injection suit le format. Ces valeurs DOIVENT rester
     # alignées sur `snippet_len` dans generate() — c'est l'erreur déjà commise
     # une fois ici (budget calculé sur la taille stockée, pas sur la taille
     # injectée) : si les deux divergent, le budget compte des caractères qui
     # ne partent jamais dans le prompt et la boucle s'arrête au mauvais moment.
-    if article_type == "breve":
+    # MESURE DU RUN 48044259179 (08/12) : 16 brèves générées, matière médiane
+    # 2 522 caractères (min 2 105, max 2 920) -- soit exactement ce plafond de
+    # 2 600. Et sur ces 16 brèves, 13 avaient ZÉRO donnée chiffrée dans leur
+    # matière, 3 en avaient UNE. La vérification a relevé 19 `chiffre_errone`
+    # et 12 `source_inventee` : on demandait une brève factuelle à partir d'une
+    # matière sans chiffres, et le modèle comblait le vide.
+    #
+    # L'économie ne vaut donc que pour une fenêtre étroite, comme l'override
+    # jumeau de `generate()` (`snippet_len`/`content_len`, ligne ~5784).
+    if article_type == "breve" and not _profond_inj:
         SNIPPET_LEN_INJ = 380
         BUDGET_MATIERE = 2600
     # MAX 14 → 10 (30/07, après mesure). Le run du 30/07 après-midi a injecté

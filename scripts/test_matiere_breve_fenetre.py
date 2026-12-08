@@ -98,6 +98,50 @@ verifier("le prompt de brève exige encore le fait littéralement présent",
           or "figurer dans les sources" in _bas or "extraits fournis" in _bas),
          "la règle 5 de la charte n'est plus rappelée au format brève")
 
+print("\n5. Le BUDGET D\'INJECTION amont suit aussi la fenêtre")
+# Mesure du run 48044259179 (08/12) : 16 brèves générées, matière médiane
+# 2 522 caractères, et 13 sur 16 sans AUCUNE donnée chiffrée -- pour
+# 19 `chiffre_errone` relevés par la vérification. Le plafond amont
+# (`BUDGET_MATIERE`) valait 2 600 : la profondeur corrigée dans `generate()`
+# ne servait à rien tant que la matière était coupée EN AMONT.
+import inspect as _inspect
+import re as _re
+
+_src_gen_art = _inspect.getsource(P.generer_article)
+
+verifier("le budget d'injection de brève est conditionné à la fenêtre",
+         'if article_type == \"breve\" and not _profond_inj:' in _src_gen_art,
+         "l'override de brève ne regarde pas la fenêtre du modèle")
+
+verifier("aucun override de brève inconditionnel ne subsiste en amont",
+         'if article_type == \"breve\":' + chr(10) + '        SNIPPET_LEN_INJ'
+         not in _src_gen_art,
+         "un override inconditionnel recoupe encore la matière")
+
+# PROPRIÉTÉ CENTRALE, celle que le commentaire du code réclamait déjà : le
+# budget doit compter ce qui est RÉELLEMENT INJECTÉ par `generate()`. S'ils
+# divergent, le budget compte des caractères qui ne partent jamais dans le
+# prompt et la boucle s'arrête au mauvais moment. Déjà cassé une fois ici,
+# et rejoué le 08/12 par un changement de fournisseur.
+
+
+def _profondeur(source, nom):
+    m = _re.search(nom + r'\s*=\s*\(?\s*(\d+)\s+if\s+_profond', source)
+    return int(m.group(1)) if m else None
+
+
+_inj = _profondeur(_src_gen_art, 'SNIPPET_LEN_INJ')
+_gen = _profondeur(_inspect.getsource(P.generate), 'snippet_len')
+verifier("le budget compte la profondeur réellement injectée",
+         _inj is not None and _gen is not None and _inj == _gen,
+         f'budget amont {_inj} car./source, generate() injecte {_gen}')
+
+# Le nombre de sources ne sert pas de variable d'ajustement : la propriété
+# verrouillée depuis le 15/08 est que seule la PROFONDEUR baisse.
+verifier("le nombre de sources de brève n'est pas réduit par ce correctif",
+         'MIN_SOURCES_INJ, MAX_SOURCES_INJ = 6, 8' in _src_gen_art,
+         "les bornes de sources de brève ont changé")
+
 print("\n" + "=" * 70)
 if echecs:
     print(f"ÉCHEC — {len(echecs)} test(s) : " + ", ".join(echecs))
