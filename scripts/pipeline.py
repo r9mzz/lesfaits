@@ -8610,7 +8610,9 @@ def rebuild_index():
     list_html  = "\n".join(list_card(i, a) for i, a in enumerate(list_arts))
 
     index_path = ROOT / "index.html"
-    if ACCUEIL_VERSION == "v2":
+    if ACCUEIL_VERSION == "v3":
+        html = build_accueil_v3(articles, articles_longs, main_art, side_arts)
+    elif ACCUEIL_VERSION == "v2":
         html = build_accueil_v2(articles, articles_longs, main_art, side_arts)
     else:
         # Ancien accueil (avant le 29/11/2026), gardé en sauvegarde.
@@ -8764,7 +8766,7 @@ def build_index_html(main, side_html, grid_html, list_html):
 # <style> de la page (exigé par scripts/check_seo.py, classes_sans_css).
 # ══════════════════════════════════════════════════════════════════════════════
 
-ACCUEIL_VERSION = "v2"
+ACCUEIL_VERSION = "v3"
 
 _A2_CSS = """
 body.a2{--a2-bg:#F7F7F4;--a2-card:#FFFFFF;--a2-ink:#0E0E10;--a2-ink2:#55555C;--a2-rule:#E4E3DE;--a2-acc:#2F54FF;--a2-soft:rgba(47,84,255,.09);--a2-dark:#0E0E10;--a2-dark-ink:#F4F4F1;--a2-dark2:#A3A3AB;--a2-r:24px;--a2-rs:16px;--a2-g:clamp(16px,4.5vw,96px);--a2-ease:cubic-bezier(.2,.7,.2,1);
@@ -9140,6 +9142,18 @@ CAT_UPPER = {c: l.upper() for c, l in CAT_LABELS.items()}
 
 def _cat_up(c: str) -> str:
     return CAT_UPPER.get(c, c.upper())
+
+
+def build_accueil_v3(articles: list, articles_longs: list, main: dict, side: list) -> str:
+    """Accueil « journal premium » (08/12/2026). Gabarit dans src/accueil-v3.html,
+    articles lus en direct dans /data/articles.json. v2 reste disponible en sauvegarde."""
+    v2 = build_accueil_v2(articles, articles_longs, main, side)
+    tete = v2.split("<style>", 1)[0]
+    gabarit = (ROOT / "src" / "accueil-v3.html").read_text(encoding="utf-8")
+    style, corps = gabarit.split("__BODY_SPLIT__", 1)
+    corps = corps.replace("__NEWSLETTER__", _build_newsletter_section())
+    return (tete + style + "\n</head>\n<body class=\"a3\">\n" + corps
+            + "\n" + _ANALYTICS_JS + "\n</body>\n</html>\n")
 
 def build_search_json(articles: list):
     """Génère data/search.json pour la recherche côté client."""

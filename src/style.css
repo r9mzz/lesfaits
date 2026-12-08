@@ -1129,3 +1129,14 @@ textarea{border-radius:16px}
 .nav-mobile .nav-cta{margin:6px 0 0!important;text-align:center!important;background:var(--blue)!important;color:#fff!important;border:0!important;border-radius:999px!important}
 .nav-overlay{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @keyframes navv2{from{opacity:0;transform:scale(.94) translateY(-6px)}to{opacity:1;transform:none}}
+
+/* Logo v3 (08/12) : carré noir « F » + point bleu, puis « Les Faits » */
+.brand__icon{display:none!important}
+.brand__logotype{display:inline-flex;align-items:center;gap:0;text-transform:capitalize;font-size:21px;letter-spacing:-.045em}
+.brand__logotype .fact{margin-right:.22em}.brand__logotype .fact,.brand__logotype .uel{font-weight:600;color:var(--ink)}
+.brand__logotype::after{content:none!important}
+.brand__logotype::before{content:"F";margin-right:10px;width:32px;height:32px;border-radius:9px;background:#111112;color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:18px;letter-spacing:-.05em;
+  background-image:radial-gradient(circle at 76% 76%,#2F54FF 0 2.5px,transparent 3px)}
+[data-theme="dark"] .brand__logotype::before{background-color:#F4F4F1;color:#111112}
+body:not(.a2):not(.a3){background:#F6F5F1}
+[data-theme="dark"] body:not(.a2):not(.a3){background:var(--sand)}
