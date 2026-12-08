@@ -76,7 +76,7 @@ def _stub(slug: str, target: str, target_title: str, reason: str, date: str) -> 
   <meta http-equiv="refresh" content="2;url={target_url}"/>
   <title>{safe_title}</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=2"/>
+  <link rel="stylesheet" href="/src/style.css?v=3"/>
   <script>window.location.replace({js_target});</script>
 </head>
 <body>
@@ -118,7 +118,7 @@ def _stub_erreur(slug: str, reason: str, date: str, type_: str = "erreur") -> st
   <meta name="description" content="Cet article a été retiré par la rédaction après vérification."/>
   <title>Article retiré — Les Faits</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=2"/>
+  <link rel="stylesheet" href="/src/style.css?v=3"/>
 </head>
 <body>
   <main style="max-width:680px;margin:100px auto;padding:0 24px;line-height:1.7">
