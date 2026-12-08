@@ -1094,16 +1094,13 @@ h1,h2,h3,.title-xl,.title-md,.title-sm,.art__title,.cat-page__title,.methode h1,
 .art__title,.cat-page__title,.methode h1,.legal h1{font-weight:700;line-height:1.08}
 @media (min-width:768px){.art__title,.cat-page__title,.methode h1,.legal h1{font-size:clamp(34px,1.4rem + 2vw,52px)}}
 
-/* Barre flottante en verre (comme l'accueil) */
-body:not(.a2) .header{position:sticky;top:12px;margin:12px auto 0;width:min(1180px,calc(100% - 24px));border:1px solid rgba(14,14,16,.06);border-radius:999px;box-shadow:0 6px 24px rgba(14,14,16,.06)}
-body:not(.a2) .header::before{border-radius:999px;background:rgba(255,255,255,.72)}
-[data-theme="dark"] body:not(.a2) .header{border-color:rgba(255,255,255,.07);box-shadow:0 6px 24px rgba(0,0,0,.35)}
-[data-theme="dark"] body:not(.a2) .header::before{background:rgba(22,22,26,.7)}
-body:not(.a2) .header__inner{padding:6px 8px 6px 20px;max-width:none}
+/* Barre pleine largeur, comme l'accueil (08/12) */
+body:not(.a2):not(.a3) .header{position:sticky;top:0;margin:0;width:auto;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);border-radius:0;box-shadow:none}
+body:not(.a2):not(.a3) .header::before{border-radius:0;background:color-mix(in srgb,var(--sand) 86%,transparent)}
+body:not(.a2):not(.a3) .header__inner{padding:12px clamp(18px,3vw,40px);max-width:1480px}
 .brand__logotype{font-family:var(--font-titre);letter-spacing:-.04em;font-size:20px}
 .brand__logotype .fact{font-weight:800}
-.brand__logotype .uel{font-weight:800;color:var(--ink)}
-.brand__logotype::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-left:5px}
+.brand__logotype .uel{font-weight:300;color:var(--blue)}
 .brand__slogan,.brand__divider{display:none}
 .nav-expand-item:hover{background:color-mix(in srgb,var(--blue) 9%,transparent)}
 
@@ -1130,13 +1127,11 @@ textarea{border-radius:16px}
 .nav-overlay{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @keyframes navv2{from{opacity:0;transform:scale(.94) translateY(-6px)}to{opacity:1;transform:none}}
 
-/* Logo v3 (08/12) : carré noir « F » + point bleu, puis « Les Faits » */
-.brand__icon{display:none!important}
-.brand__logotype{display:inline-flex;align-items:center;gap:0;text-transform:capitalize;font-size:21px;letter-spacing:-.045em}
-.brand__logotype .fact{margin-right:.22em}.brand__logotype .fact,.brand__logotype .uel{font-weight:600;color:var(--ink)}
-.brand__logotype::after{content:none!important}
-.brand__logotype::before{content:"F";margin-right:10px;width:32px;height:32px;border-radius:9px;background:#111112;color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:18px;letter-spacing:-.05em;
-  background-image:radial-gradient(circle at 76% 76%,#2F54FF 0 2.5px,transparent 3px)}
-[data-theme="dark"] .brand__logotype::before{background-color:#F4F4F1;color:#111112}
+
+/* Pages plus larges, fond identique à l'accueil (08/12) */
+.wrap,.manifeste__inner,.footer__inner{max-width:1480px}
+.wrap{padding:0 clamp(18px,3vw,40px)}
 body:not(.a2):not(.a3){background:#F6F5F1}
 [data-theme="dark"] body:not(.a2):not(.a3){background:var(--sand)}
+.art__title,.cat-page__title,.methode h1,.legal h1{font-weight:600!important}
+.header .nav-dropdown__trigger,.header a{font-size:14px;font-weight:500}

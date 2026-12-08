@@ -35,7 +35,7 @@ body.a3{--f:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Hel
 body.a3{margin:0;font-family:var(--f);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .a3 a{color:inherit;text-decoration:none}.a3 main img,.a3-une img{display:block;width:100%;height:100%;object-fit:cover}.a3 *{box-sizing:border-box}
 .a3 h1,.a3 h2,.a3 h3,.a3 h4{margin:0;letter-spacing:-.03em;line-height:1.12;font-weight:600}.a3 p{margin:0}
-.a3-wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,3.5vw,48px)}
+.a3-wrap{max-width:1480px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
 .a3-k{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--acc)}
 .a3-mt{font-size:12.5px;color:var(--ink2)}
 .a3-im{border-radius:14px;overflow:hidden;background:var(--rule)}.a3-im img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.a3 a:hover .a3-im img{transform:scale(1.035)}
@@ -64,7 +64,7 @@ body.a3{margin:0;font-family:var(--f);background:var(--bg);color:var(--ink);-web
 @media(max-width:640px){.a3-mast{flex-direction:column;align-items:flex-start;gap:8px}.a3-mast p{text-align:left;max-width:none}.a3-etapes{grid-template-columns:1fr}.a3-sig{width:40px;height:40px;font-size:22px}}
 /* rubriques collantes */
 .a3-rub{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
-.a3-rub .a3-wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;height:50px}
+.a3-rub .a3-wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px}
 .a3-rub nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .a3-rub nav a{font-size:14px;font-weight:500;padding:7px 12px;border-radius:999px;white-space:nowrap}.a3-rub nav a:hover{background:rgba(0,0,0,.05)}
 .a3-rub .a3-petit{font-weight:700;letter-spacing:-.04em;font-size:16px;opacity:0;transition:opacity .3s;white-space:nowrap}.a3-rub.a3-colle .a3-petit{opacity:1}
@@ -114,17 +114,21 @@ body.a3{margin:0;font-family:var(--f);background:var(--bg);color:var(--ink);-web
 .a3-col{grid-template-columns:1fr}.a3-fil-l{grid-template-columns:1fr}.a3-fb,.a3-fb:nth-child(3){border-left:0;padding:12px 0;border-top:1px solid var(--rule)}.a3-fb:first-child{border-top:0}
 .a3-g4{grid-template-columns:1fr}.a3-pile{gap:0}.a3-g4 .a3-pt{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--rule)}.a3-g4 .a3-pt .a3-im{margin:0;aspect-ratio:1}.a3-g4 .a3-pt h3{font-size:16px;margin:4px 0}
 .a3-une-p p.a3-ch{font-size:15.5px}.a3-mast p{font-size:13px}}
-.a3-nl{padding:40px 0;border-bottom:1px solid var(--rule)}.a3 .a3-wrap{padding-left:clamp(18px,3.5vw,48px);padding-right:clamp(18px,3.5vw,48px)}.a3 a.a3-abo{color:#fff}.a3 .a3-meth a{color:#111}</style>
+.a3-nl{padding:40px 0;border-bottom:1px solid var(--rule)}.a3 .a3-wrap{padding-left:clamp(18px,3vw,40px);padding-right:clamp(18px,3vw,40px)}.a3 a.a3-abo{color:#fff}.a3 .a3-meth a{color:#111}.a3 .brand{display:flex;align-items:center;gap:8px;flex-shrink:0}.a3 .brand__icon{display:block!important;width:30px;height:30px}
+.a3 .brand__logotype{font-family:var(--f);font-size:22px;letter-spacing:-.04em;display:flex}.a3 .brand__logotype .fact{font-weight:700;color:var(--ink)}.a3 .brand__logotype .uel{font-weight:300;color:#4A66A0}
+.a3-date{font-size:13px;color:var(--ink2);white-space:nowrap}
+.a3-rub{border-top:0}
+.a3-nl>*{background:transparent!important;padding:0!important;margin:0!important;max-width:none!important}.a3-nl .nl-compact{max-width:none!important;width:100%;margin:0!important;border-radius:22px;box-shadow:none!important;border:1px solid var(--rule);background:#fff!important}.a3-nl .nl-compact__inner{max-width:none!important;padding:28px!important}
+@media(max-width:1100px){.a3-date{display:none}}
+</style>
 
 </head>
 <body class="a3">
 
 
-<div class="a3-wrap a3-top"><span id="date"></span><span class="a3-r"><b>Sans publicité.</b> Sans parti pris. Chaque fait est sourcé.</span></div>
-<header class="a3-wrap a3-mast"><a href="/" class="a3-marque"><span class="a3-sig">F<i></i></span><span class="a3-mot">Les Faits</span></a><p>Le journal qui vous montre ses sources.</p></header>
-<div class="a3-rub" id="rub"><div class="a3-wrap"><span class="a3-petit"><span class="a3-sig a3-sm">F<i></i></span>Les Faits</span>
+<div class="a3-rub" id="rub"><div class="a3-wrap"><a href="/" class="brand"><svg class="brand__icon" width="26" height="26" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg><div class="brand__logotype"><span class="fact">les</span><span class="uel">faits</span></div></a>
 <nav><a href="/breves.html">Brèves</a><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a><a href="/methode.html">Méthode</a></nav>
-<span style="display:flex;gap:8px"><button class="a3-burger" id="burger">Rubriques</button><a class="a3-abo" href="/#newsletter">S'abonner</a></span></div></div>
+<span style="display:flex;gap:8px;align-items:center"><span class="a3-date" id="date"></span><button class="a3-burger" id="burger">Rubriques</button><a class="a3-abo" href="/#newsletter">S'abonner</a></span></div></div>
 <nav class="a3-menu" id="menu"><a href="/breves.html">Brèves</a><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a><a href="/archive.html">Tous les articles</a><a href="/favoris.html">Favoris</a><a href="/methode.html">Notre méthode</a><a href="/a-propos.html">À propos</a></nav>
 <main class="a3-wrap">
   <section class="a3-une"><a class="a3-une-p" id="une"></a><aside class="a3-col" id="col"><h5>À la une aussi</h5></aside></section>
