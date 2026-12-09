@@ -8272,7 +8272,7 @@ function copyLink(){{
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"NewsArticle","headline":"{_esc_json(art['titre'])}","description":"{_esc_json(desc_seo)}","datePublished":"{_paris_iso_now()}","dateModified":"{_paris_iso_now()}","articleSection":"{cat}","inLanguage":"fr","isAccessibleForFree":true,"image":{{"@type":"ImageObject","url":"{BASE_URL}/{hero_src}","width":1200,"height":630}},"author":{{"@type":"Organization","name":"Les Faits"}},"publisher":{{"@type":"Organization","name":"Les Faits","@id":"{BASE_URL}/#org","logo":{{"@type":"ImageObject","url":"{BASE_URL}/assets/images/og-default.jpg"}}}},"mainEntityOfPage":{{"@type":"WebPage","@id":"{art_url}"}}}}</script>
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Accueil","item":"{BASE_URL}/"}},{{"@type":"ListItem","position":2,"name":"{CAT_LABELS.get(cat, cat)}","item":"{BASE_URL}/categories/{cat}.html"}},{{"@type":"ListItem","position":3,"name":"{_esc_json(art['titre'])}"}}]}}</script>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=3"/>
+  <link rel="stylesheet" href="/src/style.css?v=4"/>
   {_DARK_INIT_HEAD}
 </head>
 <body>
@@ -8463,6 +8463,16 @@ def _fmt_badge(a: dict) -> str:
         return ""
     return ('<span class="meta__sep">·</span>'
             '<span class="meta__format">Brève</span>')
+
+
+def _unifier_pages():
+    """Barre et pied de la une v3 sur toutes les pages (09/12). Jamais bloquant."""
+    try:
+        import importlib.util as _u
+        _sp=_u.spec_from_file_location("unifier_pages", ROOT / "scripts" / "unifier_pages.py")
+        _m=_u.module_from_spec(_sp); _sp.loader.exec_module(_m); _m.main(ROOT)
+    except Exception as e:
+        print(f"[PAGES] barre v3 non posée : {e}")
 
 
 def rebuild_index():
@@ -8689,7 +8699,7 @@ def build_index_html(main, side_html, grid_html, list_html):
   <link rel="alternate" type="application/rss+xml" title="Les Faits — RSS" href="/feed.xml"/>
   <title>Les Faits — Juste les faits. Aucun parti pris.</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=3"/>
+  <link rel="stylesheet" href="/src/style.css?v=4"/>
   {FAVICON_LINKS}
   {_DARK_INIT_HEAD}
 </head>
@@ -9042,7 +9052,7 @@ def build_accueil_v2(articles: list, articles_longs: list, main: dict, side: lis
   <link rel="alternate" type="application/rss+xml" title="Les Faits — RSS" href="/feed.xml"/>
   <title>Les Faits — Juste les faits. Aucun parti pris.</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=3"/>
+  <link rel="stylesheet" href="/src/style.css?v=4"/>
   {FAVICON_LINKS}
   {_DARK_INIT_HEAD}
   <style>{_A2_CSS}</style>
@@ -9335,7 +9345,7 @@ def build_category_pages():
   <meta name="twitter:description" content="Toute l'actualité {label} de Les Faits."/>
   <meta name="twitter:image" content="{BASE_URL}/assets/images/og-home.jpg"/>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=3"/>
+  <link rel="stylesheet" href="/src/style.css?v=4"/>
   {FAVICON_LINKS}
   {_DARK_INIT_HEAD}
 </head>
@@ -9476,7 +9486,7 @@ def build_archive_page():
   <link rel="canonical" href="https://lesfaits.info/archive.html"/>
   <title>Tous les articles — Les Faits</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=3"/>
+  <link rel="stylesheet" href="/src/style.css?v=4"/>
   {FAVICON_LINKS}
   <script>(function(){{var s=localStorage.getItem('theme'),d=false;document.documentElement.setAttribute('data-theme',d?'dark':'light');}})();</script>
 </head>
@@ -9608,7 +9618,7 @@ def build_breves_page():
   <link rel="canonical" href="https://lesfaits.info/breves.html"/>
   <title>Brèves — Les Faits</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=3"/>
+  <link rel="stylesheet" href="/src/style.css?v=4"/>
   {FAVICON_LINKS}
   <script>(function(){{var s=localStorage.getItem('theme'),d=false;document.documentElement.setAttribute('data-theme',d?'dark':'light');}})();</script>
 </head>
@@ -9680,7 +9690,7 @@ def build_favoris_page():
   <link rel="canonical" href="https://lesfaits.info/favoris.html"/>
   <title>Mes favoris — Les Faits</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=3"/>
+  <link rel="stylesheet" href="/src/style.css?v=4"/>
   {FAVICON_LINKS}
   {_DARK_INIT_HEAD}
 </head>
@@ -11363,6 +11373,7 @@ if __name__ == "__main__":
     parser.add_argument("--rebuild", action="store_true", help="Reconstruire index+catégories sans générer d'articles")
     args = parser.parse_args()
 
+    import atexit; atexit.register(_unifier_pages)
     if args.rebuild:
         rebuild_index()
         build_category_pages()
