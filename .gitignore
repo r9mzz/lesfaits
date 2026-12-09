@@ -32,3 +32,6 @@ Thumbs.db
 data/cache_collecte_mesure.json
 brouillons-*/
 pipeline-diagnostic-*/
+
+# Artefacts de run telecharges pour analyse (jamais versionnes)
+.an/
