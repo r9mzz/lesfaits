@@ -11051,14 +11051,33 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
             print(_tb3.format_exc())
             raise
 
-        # Fix 1 — sync nb_sources avec les vrais <li> rendus dans le HTML
-        sources_block = re.search(r'<(?:div|section) class="sources[^"]*".*?</(?:div|section)>', html, re.DOTALL)
-        # `<li` et non `<li>` : les notes numérotées sont rendues
-        # `<li id="source-n">`, que l'ancien motif ne voyait pas — il comptait 0
-        # et réécrivait l'en-tête en « 0 sources vérifiées » (run du 30/10).
-        real_nb = len(re.findall(r'<li', sources_block.group())) if sources_block else 0
+        # Fix 1 - synchroniser nb_sources avec les sources REELLEMENT rendues.
+        #
+        # Le modele remplit lui-meme `nb_sources` (regle 22 du prompt) : on ne
+        # lui fait pas confiance, on compte le rendu. Mais ce controle a deja
+        # ecrase le vrai compte par ZERO deux fois :
+        #   30/10 : le motif cherchait `<li>` et les notes sont `<li id=...>`
+        #   09/12 : le motif exigeait `class` en PREMIER attribut du conteneur,
+        #           alors que le rendu ecrit
+        #           `<section aria-label="Sources" class="sources">`.
+        #           La breve du CHU de Bordeaux citait 6 sources et l'index a
+        #           enregistre `nb_sources: 0` ; les cartes affichaient
+        #           « 0 sources ».
+        #
+        # On ne depend donc plus du CONTENEUR, dont l'ordre des attributs a
+        # casse ce controle deux fois : on compte les ancres `id="source-N"`,
+        # qui sont ce que les notes numerotees visent reellement.
+        real_nb = len(re.findall(r'<li[^>]+id="source-\d+"', html))
+        _declare = len(art.get("sources") or [])
+        # FAIL-CLOSED : un rendu illisible n'est pas un article sans source.
+        # Ecrire 0 ici serait confondre « aucune source » et « aucune mesure »,
+        # le defaut recense dans CLAUDE.md pour tout instrument de ce depot.
+        if real_nb == 0 and _declare > 0:
+            print(f'     [SOURCES] /!\\ compte illisible dans le HTML rendu - '
+                  f'{_declare} source(s) du tableau conservee(s)')
+            real_nb = _declare
         if real_nb != art.get("nb_sources", 0):
-            # Patcher le HTML inline pour que le chiffre affiché soit juste
+            # Patcher le HTML inline pour que le chiffre affiche soit juste
             html = re.sub(
                 rf'\b{art["nb_sources"]}\s+sources?\s+vérifi',
                 f'{real_nb} sources vérifi', html

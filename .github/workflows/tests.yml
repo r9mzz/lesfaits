@@ -85,6 +85,7 @@ jobs:
           scripts/test_ancrage_mesure.py
           scripts/test_ancrage_chiffres.py
           scripts/test_matiere_breve_fenetre.py
+          scripts/test_compte_sources_rendu.py
           scripts/test_run_pipeline_v3.py
           scripts/test_runtime_feed_pubdates_v3.py
           scripts/test_runtime_groq_model_v3.py
