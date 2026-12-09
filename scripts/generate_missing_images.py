@@ -18,7 +18,7 @@ load_dotenv()
 
 from scripts.pipeline import (
     _download_hero, _generate_fallback_image, _sanitize_image_keyword, _slug_ascii,
-    PEXELS_KEY, PIXABAY_KEY, GROQ_KEY, GROQ_KEY2,
+    PEXELS_KEY, PIXABAY_KEY, GROQ_KEY,
 )
 from bs4 import BeautifulSoup
 
@@ -38,7 +38,7 @@ articles = sorted(ARTICLES_DIR.glob("*.html"))
 print(f"{len(articles)} articles trouves")
 print(f"Pexels  : {'active' if PEXELS_KEY else 'inactif (PEXELS_API_KEY manquant)'}")
 print(f"Pixabay : {'active' if PIXABAY_KEY else 'inactif (PIXABAY_API_KEY manquant)'}")
-print(f"Groq    : {'active' if (GROQ_KEY or GROQ_KEY2) else 'inactif (mots-cles fallback)'}")
+print(f"Groq    : {'active' if GROQ_KEY else 'inactif (mots-cles fallback)'}")
 print(f"Mode    : {'--force (regeneration)' if args.force else 'manquants uniquement'}\n")
 
 for path in articles:

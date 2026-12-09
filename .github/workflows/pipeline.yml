@@ -346,8 +346,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: brouillons-${{ github.run_id }}
+          # assets/images/ EST indispensable (09/12) : sans lui, un
+          # brouillon est impubliable par construction. La breve du CHU
+          # de Bordeaux a ete publiee depuis un artefact sans son image
+          # - le fichier avait ete produit sur le runner puis detruit
+          # avec lui, et la page servait un 404 a la place de la photo.
           path: |
             articles/
+            assets/images/
             data/articles.json
           if-no-files-found: ignore
           retention-days: 30

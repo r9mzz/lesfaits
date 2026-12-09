@@ -37,11 +37,36 @@ jobs:
           cp -r /tmp/site/assets/ ./
           cp -r /tmp/site/data/   ./
 
+      # Une image ABSENTE n est pas une image a corriger : fix_images.py
+      # traite les doublons et les trop petites, il ne cree rien. La breve
+      # du CHU de Bordeaux (09/12) a ete publiee sans son fichier image et
+      # la page servait un 404 ; aucun outil branche ici ne le reparait.
+      - name: Générer les images manquantes
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PYTHONIOENCODING: utf-8
+        run: python scripts/generate_missing_images.py
+
       - name: Régénérer les images dupliquées ou trop petites
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PYTHONIOENCODING: utf-8
         run: python scripts/fix_images.py
+
+      # La page rend <picture><source srcset="....webp"> AVANT le <img>.
+      # Un webp absent ne retombe pas sur le jpg : l image casse. Ni
+      # generate_missing_images.py ni fix_images.py ne le produisent.
+      - name: Générer les variantes webp
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python - <<EOF
+          import sys
+          sys.path.insert(0, "scripts")
+          from pipeline import _ensure_webp_variants
+          _ensure_webp_variants()
+          EOF
 
       - name: Pousser les images vers lesfaits-site
         env:
