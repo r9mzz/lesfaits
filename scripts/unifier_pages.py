@@ -19,11 +19,12 @@ var n=function(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]
 $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.length<2){$("pg3qr").innerHTML="";$("pg3qn").textContent="";return}var r=d.filter(function(a){return n(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||"")).indexOf(q)>=0});$("pg3qn").textContent=r.length+" résultat"+(r.length>1?"s":"");$("pg3qr").innerHTML=r.slice(0,24).map(function(a){return pg3Carte(a)}).join("")})};
 })();"""
 BARRE = ('<!--pg3-barre--><div class="pg3-bar"><div class="pg3-in"><a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a>'
+  '<nav class="pg3-nav">'+L("archive","Articles")+L("breves","Brèves")+"".join(L(h,t) for h,t in RUB[1:])+L("methode","Méthode")+'</nav>'
   '<span class="pg3-r"><button class="pg3-t" id="pg3s" aria-label="Rechercher"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Rechercher</button>'
   '<button class="pg3-t" id="pg3b" aria-expanded="false"><i></i><i></i>Menu</button></span></div></div>'
   '<div class="pg3-ov" id="pg3m" aria-hidden="true"><div class="pg3-in pg3-ovh"><a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a><button class="pg3-t pg3-x">Fermer</button></div>'
-  '<div class="pg3-in pg3-ovc"><nav class="pg3-gros"><a href="/">À la une</a>'+L("breves","Brèves")+L("archive","Tous les articles")+'</nav>'
-  '<div class="pg3-cols"><div><p>● Rubriques</p>'+"".join(L(h,t) for h,t in RUB[1:])+'</div><div><p>● Le journal</p>'+L("methode","Notre méthode")+L("corrections","Corrections")+L("a-propos","À propos")+L("favoris","Favoris")+L("contact","Contact")+'<a href="/#newsletter">Newsletter gratuite</a></div><div><p>● Réseaux</p>'+"".join(S(h,t) for h,t in SOC)+'</div></div></div></div>'
+  '<div class="pg3-in pg3-ovc"><nav class="pg3-gros"><a href="/">À la une</a>'+L("archive","Articles")+L("breves","Brèves")+L("methode","Méthode")+L("a-propos","À propos")+L("contact","Contact")+'</nav>'
+  '<div class="pg3-cols"><div><p>● Rubriques</p>'+"".join(L(h,t) for h,t in RUB[1:])+'</div><div><p>● Le journal</p>'+L("corrections","Corrections publiques")+L("favoris","Mes favoris")+'<a href="/#newsletter">Newsletter gratuite</a><a href="/feed.xml">Flux RSS</a>'+L("contact","Signaler une erreur")+L("mentions-legales","Mentions légales")+'</div><div><p>● Réseaux</p>'+"".join(S(h,t) for h,t in SOC)+'</div></div></div></div>'
   '<div class="pg3-ov" id="pg3r" aria-hidden="true"><div class="pg3-in pg3-ovh"><a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a><button class="pg3-t pg3-x">Fermer</button></div>'
   '<div class="pg3-in"><input id="pg3q" class="pg3-q" type="search" placeholder="Rechercher un sujet, un lieu, un nom…" autocomplete="off"><p class="pg3-qn" id="pg3qn"></p><div class="k-grid k-petit" id="pg3qr"></div></div></div>'
   '<script>'+JS+'</script><!--/pg3-barre-->')
@@ -36,15 +37,15 @@ PIED = ('<!--pg3-pied--><footer class="pg3-foot"><div class="pg3-in"><div class=
 
 KIOSQUE = {
  "breves.html": ("Brèves", "Le fait du jour en 150 mots, avec le même protocole de vérification qu'un article.", "breve"),
- "archive.html": ("Tous les articles", "Tout ce que Les Faits a publié, du plus récent au plus ancien.", "tout"),
+ "archive.html": ("Articles", "Les articles complets, sourcés et vérifiés en trois passes, du plus récent au plus ancien.", "article"),
 }
 def kiosque(titre, sous, mode):
     filtres = '<button class="on" data-c="">Tout</button>' + "".join(f'<button data-c="{h.split("/")[-1]}">{t}</button>' for h,t in RUB[1:])
     return ('<main class="k-page"><div class="pg3-in"><header class="k-tete"><h1>'+titre+'</h1><p>'+sous+' <b id="k-n"></b></p></header>'
       '<div class="k-filtres" id="k-f">'+filtres+'</div><div class="k-grid" id="k-g"></div></div>'
       '<script>(function(){var M="'+mode+'",g=document.getElementById("k-g"),cat=new URLSearchParams(location.search).get("cat")||"";'
-      'function rendu(){pg3Data(function(d){var l=d.slice().sort(function(a,b){return (b.date_iso||"").localeCompare(a.date_iso||"")}).filter(function(a){return (M!=="breve"||a.format==="breve")&&(!cat||a.categorie===cat)});'
-      'document.getElementById("k-n").textContent=l.length+(M==="breve"?" brèves":" articles");g.innerHTML=l.map(function(a,i){return pg3Carte(a,i===0)}).join("");'
+      'function rendu(){pg3Data(function(d){var l=d.slice().sort(function(a,b){return (b.date_iso||"").localeCompare(a.date_iso||"")}).filter(function(a){return (M==="breve"?a.format==="breve":a.format!=="breve")&&(!cat||a.categorie===cat)});'
+      'document.getElementById("k-n").innerHTML=l.length+(M==="breve"?" brèves":" articles")+" · "+(M==="breve"?"<a href=/archive.html>voir les articles</a>":"<a href=/breves.html>voir les brèves</a>");g.innerHTML=l.map(function(a,i){return pg3Carte(a,i===0)}).join("");'
       'document.querySelectorAll("#k-f button").forEach(function(b){b.classList.toggle("on",b.dataset.c===cat)})})}'
       'document.querySelectorAll("#k-f button").forEach(function(b){b.onclick=function(){cat=b.dataset.c;history.replaceState(null,"",cat?"?cat="+cat:location.pathname);rendu()}});rendu()})();</script>\n</main>')
 
@@ -69,10 +70,10 @@ def traiter(p):
 def une(p):
     t = p.read_text(encoding="utf-8")
     t = re.sub(r'<!--pg3-ov-->.*?<!--/pg3-ov-->', '', t, flags=re.S)
-    ov = BARRE[BARRE.index('<div class="pg3-ov"'):BARRE.index('<!--/pg3-barre-->')]
-    # boutons factices cachés pour que le script trouve ses cibles ; le bouton Rubriques de la une ouvre le menu
-    ov = '<!--pg3-ov--><button id="pg3b" hidden></button><button id="pg3s" hidden></button>' + ov + '<script>(function(){var b=document.getElementById("burger");if(b){b.textContent="Menu";b.onclick=function(e){e.stopPropagation();document.getElementById("pg3b").click()}}})();</script><!--/pg3-ov-->'
-    t = t.replace('</body>', ov + '</body>', 1)
+    t = re.sub(r'<!--pg3-barre-->.*?<!--/pg3-barre-->', '', t, flags=re.S)
+    # même barre que partout ; on garde cachés les éléments que le script de la une attend
+    t = re.sub(r'<div class="a3-rub" id="rub">.*?</div></div>', '<div id="rub" hidden><span id="date"></span><button id="burger"></button></div>', t, count=1, flags=re.S)
+    t = re.sub(r'(<body[^>]*>)', lambda m: m.group(1)+BARRE, t, count=1)
     p.write_text(t, encoding="utf-8")
 
 RACINE_COURANTE=[RACINE]

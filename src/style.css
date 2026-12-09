@@ -1234,3 +1234,4 @@ a.pg3-abo{font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:999px;
 .pg3 .pg3-gros{align-items:flex-start}.pg3 .pg3-gros a{opacity:1}.pg3 .pg3-gros:hover a{opacity:.25}.pg3 .pg3-gros a:hover{opacity:1}
 .pg3-ov nav.pg3-gros{align-items:flex-start;text-align:left}.pg3-ov nav.pg3-gros a{opacity:1;color:#111112}.pg3-ov nav.pg3-gros:hover a{opacity:.25}.pg3-ov nav.pg3-gros a:hover{opacity:1}
 .pg3-x{margin-right:-6px}
+.pg3-nav{display:flex;gap:2px}.pg3-nav a{font-size:14px;font-weight:500;padding:7px 10px;border-radius:999px;color:#111112;text-decoration:none;white-space:nowrap}.pg3-nav a:hover{background:rgba(0,0,0,.05)}@media(max-width:1180px){.pg3-nav{display:none}}.k-tete b a{color:#6A6A6F;font-weight:400}.a3-menu{display:none!important}
