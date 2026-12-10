@@ -93089,5 +93089,243 @@
     "veille_age_h": 2585.9,
     "veille_n_flux_grappe": 1,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "banquise-arctique-plus-bas-niveau-hivernal-record-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-10T15:34:45",
+    "tentative": 3,
+    "perte_substance": true,
+    "section": "faits",
+    "mots_avant": 158,
+    "mots_apres": 73,
+    "article_type": "breve",
+    "titre": "Banquise arctique : plus bas niveau hivernal record en 2026",
+    "n_sources": 2,
+    "n_mots": 195,
+    "titre_rss": "La banquise arctique était à son plus bas niveau durant l'hiver 2026, s'alarme un rapport",
+    "matiere_faits_distincts": 2190,
+    "matiere_redondance": 0.15,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "quentin-bletery-erc-consolidator-grant-2026-alerte-sismique",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-10T15:41:05",
+    "problemes_initiaux": 4,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "LIVE-TSUNAMI (juin 2026)",
+          "explication": "La source Univ Cotedazur (source 4) est datée du 16 juillet 2026 et annonce l'obtention de la bourse ; elle ne mentionne pas le mois de juin 2026 comme date d'obtention. L'article attribue une date précise (juin 2026) non confirmée par les extraits fournis."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "AI-warning (2025) pour intégrer un algorithme d'IA dans le système d'alerte tsunami péruvien",
+          "explication": "La source OCA (source 2) indique que le projet AI-warning vise à tester un algorithme d'alerte précoce pour les tsunamis sur la côte péruvienne, non à l'intégrer dans le système d'alerte officiel. L'article présente une finalité (intégration) non validée par la source."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "\"nb_sources\": 5",
+          "explication": "Le champ nb_sources indique 5, mais la source 5 (Université Côte d'Azur, page profil) n'est pas citée dans le corps de l'article (aucun renvoi [5]). Elle est listée mais inutilisée, ce qui fausse le compteur de sources effectives."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "\"qualite_sources\": {\"primaire\": 2, \"secondaire\": 0, \"tertiaire\": 3}",
+          "explication": "Les sources 1 (IRD), 2 (OCA), 3 (CNRS) et 4 (Univ Cotedazur) sont quatre communiqués institutionnels distincts relayant la même information (lauréat ERC). Elles ne constituent pas quatre sources primaires indépendantes mais des reprises d'une même annonce. Le décompte 'primaire: 2' est injustifié et le classement en 'tertiaire: 3' pour des communiqués officiels est incohérent."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Quentin Bletery obtient un ERC Consolidator Grant 2026 pour l'alerte sismique",
+    "n_sources": 5,
+    "n_mots": 215,
+    "titre_rss": "Quentin Bletery, lauréat de l’appel ERC Consolidator Grant 2026 : vers des systèmes d’alerte sismique plus performants",
+    "matiere_faits_distincts": 1396,
+    "matiere_redondance": 0.24,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "budget-2027-senat-rejette-baisse-abattement-fiscal-retraites",
+    "statut": "rejete_sensible",
+    "date": "2026-12-10T15:43:57",
+    "problemes_initiaux": 6,
+    "bloc5": [
+      "diffamation_potentielle"
+    ],
+    "article_type": "breve",
+    "titre": "Budget 2027 : le Sénat rejette la baisse de l'abattement fiscal des retraités",
+    "n_sources": 3,
+    "n_mots": 132,
+    "titre_rss": "Budget 2027 : la niche fiscale des retraités au cœur d’un bras de fer entre le gouvernement et le RN",
+    "matiere_faits_distincts": 2565,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "giec-budget-accord-aucun-calendrier-prochains-rapports",
+    "statut": "rejete_qualite",
+    "date": "2026-12-10T15:48:44",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 3,
+    "bloquants_types": [
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source France 24 est datée du 16 octobre 2024 (visible dans l'URL 20241016), pas 2026 ; l'article indique donc une date erronée pour cette source.",
+        "phrase": "Selon France 24, en date du 16 octobre 2026, soit plus d'un an après la réunion de Hangzhou du 2 mars 2025, le Giec traverse une crise en amont de la publication de son prochain rapport, avec des tensions politiques sur "
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Le chapeau et le résumé présentent l'accord budgétaire comme l'information principale de la réunion de Hangzhou (mars 2025), alors que la source France 24 (octobre 2024) décrit une crise antérieure à cette réunion ; les ",
+        "phrase": "Selon France 24, en date du 16 octobre 2026, soit plus d'un an après la réunion de Hangzhou du 2 mars 2025, le Giec traverse une crise en amont de la publication de son prochain rapport, avec des tensions politiques sur "
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le texte attribue à la source France 24 une date de publication (16 octobre 2026) qui ne correspond à aucune source autorisée ; la source réelle est datée du 16 octobre 2024, ce qui constitue une invention de métadonnée.",
+        "phrase": "Selon France 24, en date du 16 octobre 2026, soit plus d'un an après la réunion de Hangzhou du 2 mars 2025, le Giec traverse une crise en amont de la publication de son prochain rapport, avec des tensions politiques sur "
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Le Giec obtient son budget mais pas de calendrier pour ses prochains rapports",
+    "n_sources": 3,
+    "n_mots": 159,
+    "titre_rss": "Climat : un budget pour le Giec mais toujours pas d'accord sur le calendrier des prochains rapports",
+    "matiere_faits_distincts": 2507,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "emballages-plastiques-hausse-4-pourcent-2018-loi-agec",
+    "statut": "rejete_qualite",
+    "date": "2026-12-10T15:53:08",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_restants": 6,
+    "bloquants_restants": 5,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique une hausse de 14 % pour les fruits et légumes frais emballés, et non de 20 %.",
+        "phrase": "la mise sur le marché de fruits et légumes frais emballés dans du plastique a progressé de 20 %"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] précise que l'objectif de 40 % de recyclage était fixé pour 2025, et non pour 2024.",
+        "phrase": "la France n'a pas atteint l'objectif de 40 % de recyclage des emballages plastiques fixé pour 2024"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source [1] ne contient pas l'expression « beaucoup plus nombreux » ; elle rapporte une hausse de 4 % du tonnage.",
+        "phrase": "Selon France Info, les emballages plastiques à usage unique sont « beaucoup plus nombreux » qu'en 2018."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source [2] indique que l'annulation est fondée sur l'absence d'évaluation environnementale préalable, et non sur le non-respect d'un délai de report imposé par la Commission européenne.",
+        "phrase": "Le Conseil d'État a annulé le décret d'application interdisant les emballages plastiques pour les fruits et légumes frais de moins de 1,5 kg, jugeant que le gouvernement n'avait pas respecté le délai de report imposé par"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source [1] ne mentionne pas que les associations soulignent cet échec ni que le taux réel reste bien inférieur ; elle rapporte l'objectif officiel pour 2025.",
+        "phrase": "Selon France Info, les associations soulignent que la France n'a pas atteint l'objectif de 40 % de recyclage des emballages plastiques fixé pour 2024, le taux réel restant bien inférieur [1]."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Emballages plastiques en hausse de 4 % depuis 2018 malgré la loi AGEC",
+    "n_sources": 4,
+    "n_mots": 196,
+    "titre_rss": "Les emballages plastiques en forte augmentation malgré les promesses d'Emmanuel Macron",
+    "matiere_faits_distincts": 2067,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cnil-mise-demeure-fisc-piratage-ete-2026",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-10T15:54:33",
+    "article_type": "breve",
+    "titre": "La CNIL met en demeure le fisc après le piratage de l'été",
+    "n_sources": 4,
+    "n_mots": 141,
+    "titre_rss": "Après le piratage du Fisc cet été, la Cnil met en demeure le ministère de résoudre ses « manquements » de sécurité",
+    "matiere_faits_distincts": 1495,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "decision_officielle"
   }
 ]
