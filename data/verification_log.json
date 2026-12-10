@@ -92761,5 +92761,333 @@
     "n_sources_injectees": 10,
     "n_sources_trouvees": 10,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "banquise-arctique-plus-bas-niveau-hivernal-2026",
+    "statut": "rejete_sensible",
+    "date": "2026-12-10T03:54:29",
+    "problemes_initiaux": 6,
+    "tentative": 3,
+    "bloc5": true,
+    "article_type": "breve",
+    "titre": "Banquise arctique : plus bas niveau hivernal jamais enregistré en 2026",
+    "n_sources": 4,
+    "n_mots": 132,
+    "titre_rss": "La banquise arctique était à son plus bas niveau durant l'hiver 2026, s'alarme un rapport",
+    "matiere_faits_distincts": 961,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "iran-jour-ferie-9-decembre-2026-economiser-energie",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-10T04:00:49",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La Compagnie nationale iranienne du gaz a fait état de déficits quotidiens compris entre 250 et 300 millions de mètres cubes, pouvant atteindre 430 millions lors des journées les plus froides.",
+          "explication": "Aucune des six sources autorisées ne mentionne la \"Compagnie nationale iranienne du gaz\" ni les chiffres précis de 250-300 millions et 430 millions de mètres cubes ; ces données sont absentes des extraits fournis."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "la crise s'est accentuée avec le conflit régional déclenché fin février par Israël et les États-Unis, au cours duquel des infrastructures gazières iraniennes ont été touchées, les États-Unis maintenant un blocus naval et des sanctions renforcées.",
+          "explication": "Les sources ne mentionnent aucun conflit régional fin février, aucune frappe sur des infrastructures gazières iraniennes, ni blocus naval américain ; ces affirmations ne figurent dans aucun extrait fourni."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "la crise s'est accentuée avec le conflit régional déclenché fin février par Israël et les États-Unis",
+          "explication": "L'article est daté du 9 décembre 2026 ; un conflit \"déclenché fin février\" sans année précise crée une ambiguïté (février 2026 ? 2025 ?) et aucune source ne confirme cet événement."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La Compagnie nationale iranienne du gaz a fait état de déficits quotidiens compris entre 250 et 300 millions de mètres cubes, pouvant atteindre 430 millions lors des journées les plus froides.",
+          "explication": "La \"Compagnie nationale iranienne du gaz\" n'est citée dans aucune des six sources autorisées ; l'attribution est inventée."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "la crise s'est accentuée avec le conflit régional déclenché fin février par Israël et les États-Unis, au cours duquel des infrastructures gazières iraniennes ont été touchées, les États-Unis maintenant un blocus naval et des sanctions renforcées.",
+          "explication": "Aucune source autorisée ne rapporte ce conflit, ces frappes, ce blocus ni ces sanctions ; l'information est attribuée à Lalibre et Noovo à tort."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Selon Le Monde, RFI, Ouest-France, Zamin, Lalibre et Noovo, les autorités iraniennes ont décrété le mercredi 9 décembre 2026 jour férié national afin de réduire la consommation d'énergie.",
+          "explication": "Ouest-France est daté du 7 décembre 2026 et titre \"Pourquoi l'Iran a-t-il décrété un jour férié demain ?\" (donc pour le 8 décembre), alors que l'article fixe le jour férié au 9 décembre ; les sources ne sont pas réconciliées sur la date."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Iran : jour férié le 9 décembre 2026 pour économiser l'énergie",
+    "n_sources": 6,
+    "n_mots": 169,
+    "titre_rss": "Iran : un jour férié décrété pour économiser l’énergie ; les administrations, écoles et commerces fermés",
+    "matiere_faits_distincts": 1559,
+    "matiere_redondance": 0.12,
+    "matiere_donnees_chiffrees": 8,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "emballages-plastiques-hausse-4-pourcent-2018-ong",
+    "statut": "rejete_qualite",
+    "date": "2026-12-10T04:07:59",
+    "problemes_initiaux": 4,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 2,
+    "bloquants_types": [
+      "chiffre_errone",
+      "incoherence_inter_sections"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le titre et le chapeau annoncent une hausse de 4 % (\"hausse 4 pourcent\" dans le slug), mais le corps de l'article ne mentionne aucun chiffre chiffré de progression (ni 4 %, ni aucun autre pourcentage ou volume), alors qu",
+        "phrase": "Le Monde et France Info rapportent que le poids total des emballages plastiques à usage unique mis sur le marché en France a progressé depuis 2018, d'après une analyse de données de l'Ademe relayée par Zero Waste France,"
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Le slug (\"hausse-4-pourcent-2018-ong\") et le titre (\"hausse depuis 2018\") indiquent une hausse quantifiée de 4 %, mais le champ \"faits\" ne contient aucune donnée chiffrée de progression. Cette incohérence entre les métad",
+        "phrase": "Le Monde et France Info rapportent que le poids total des emballages plastiques à usage unique mis sur le marché en France a progressé depuis 2018, d'après une analyse de données de l'Ademe relayée par Zero Waste France,"
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_derivee_comptee_comme_primaire",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Emballages plastiques : hausse de 4 % depuis 2018 selon trois ONG",
+    "n_sources": 5,
+    "n_mots": 148,
+    "titre_rss": "Les emballages plastiques en forte augmentation malgré les promesses d'Emmanuel Macron",
+    "matiere_faits_distincts": 917,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "gouvernement-transmet-contrat-objectifs-moyens-afd-2027-2029",
+    "statut": "rejete_qualite",
+    "date": "2026-12-10T04:12:04",
+    "problemes_initiaux": 7,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 3,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le rapport du Sénat (source 1) indique que l'APD s'établissait à 0,56 % du RNB en 2022, et non 0,55 %.",
+        "phrase": "L'aide publique au développement française s'établissait à 0,55 % du RNB en 2022 selon le rapport du Sénat, s'éloignant de l'objectif légal de 0,7 %."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le rapport du Sénat (source 1) indique une baisse de 68 % entre 2022 (2,1 Md€) et 2025 (673 M€), et non entre 2022 et 2024. Le chiffre de 673 M€ correspond à la LFI 2025.",
+        "phrase": "Les crédits budgétaires de l'AFD ont chuté de 68 % entre 2022 et 2024, passant de 2,1 milliards à 673 millions d'euros selon le rapport du Sénat."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le rapport du Sénat (source 1) indique que le projet de contrat prévoit 756 M€ pour 2026 (et non 2025) et une perspective de progression à 926 M€ pour 2028 (et non 2027).",
+        "phrase": "Le projet de contrat prévoit 756 millions d'euros pour 2025 avec une perspective de progression à 926 millions d'euros pour 2027."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Le gouvernement transmet le contrat d'objectifs 2027-2029 de l'AFD après cinq ans d'attente",
+    "n_sources": 3,
+    "n_mots": 218,
+    "titre_rss": "Enfin ! Le COM 2027-2029 de l'AFD - Rapport d'information n° 119",
+    "matiere_faits_distincts": 2410,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 14,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "report-majoration-allocations-familiales-18-ans",
+    "statut": "rejete_qualite",
+    "date": "2026-12-10T04:17:40",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_restants": 3,
+    "bloquants_restants": 2,
+    "bloquants_types": [
+      "source_inventee",
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La phrase attribue le décret à trois sources dont Demarchesadministratives, qui figure dans les sources autorisées mais n'est pas citée dans cette attribution.",
+        "phrase": "selon Vie Publique, l'Assemblée nationale et The Conversation"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Assemblée nationale (question écrite n° 17766) ne contient pas de projection d'excédent de la branche famille pour 2025 et 2029 ; ce chiffre n'y figure pas dans les extraits fournis.",
+        "phrase": "La branche famille est par ailleurs projetée excédentaire de 0,7 milliard d'euros en 2025 et 2,5 milliards en 2029, selon l'Assemblée nationale."
+      }
+    ],
+    "types_restants": [
+      "compteur_incoherent",
+      "source_inventee",
+      "chiffre_errone"
+    ],
+    "article_type": "breve",
+    "titre": "Report de la majoration des allocations familiales à 18 ans",
+    "n_sources": 4,
+    "n_mots": 248,
+    "titre_rss": "Allocations familiales : le report de la majoration pour âge pénalise d’abord les plus modestes",
+    "matiere_faits_distincts": 1848,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 17,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "niklas-gruhn-lance-terme-meat-proxy-3-aout-2026",
+    "statut": "rejete_sensible",
+    "date": "2026-12-10T04:21:24",
+    "problemes_initiaux": 9,
+    "tentative": 2,
+    "bloc5": true,
+    "article_type": "breve",
+    "titre": "Niklas Gruhn lance le terme \"meat proxy\" le 3 août 2026 sur Hacker News",
+    "n_sources": 3,
+    "n_mots": 203,
+    "titre_rss": "« Meat proxy » : quand transmettre une réponse d’IA sans l’avoir lue devient du « bullshit »",
+    "matiere_faits_distincts": 2429,
+    "matiere_redondance": 0.33,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "catastrophes-naturelles-facture-record-7-3-milliards-euros-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-10T04:28:18",
+    "tentative": 1,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (annonce, publication, décision) à une donnée chiffrée ou nommée qui lui est propre. Le texte cite des documents (Argus, Cour des comptes, Météo-France, CCR) sans indiquer quelle annonce précise a été faite récemment, ni quelle donnée chiffrée nouvelle (ex: le montant exact de 7,3 milliards) provient de quelle source et à quelle date. L'article répond à 'qu'est-ce que le régime Cat-Nat ?' plutôt qu'à 'pourquoi en parle-t-on maintenant ?'.",
+    "article_type": "breve",
+    "titre": "Catastrophes naturelles : facture record de 7,3 milliards d'euros en 2026 en France",
+    "n_sources": 4,
+    "n_mots": 203,
+    "titre_rss": "Les catastrophes naturelles n’ont jamais autant coûté à la France qu’en 2026",
+    "matiere_faits_distincts": 2795,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 12,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "canicule-juin-2026-2025-deces-supplementaires-semaine",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-10T04:33:16",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Ces données proviennent des certificats électroniques, qui couvrent environ 60 % de la mortalité nationale avec une couverture hétérogène : 25 % à domicile, 45 % en EHPAD, près de 80 % à l'hôpital.",
+          "explication": "L'information sur la couverture des certificats électroniques (60 % national, 25 % domicile, 45 % EHPAD, 80 % hôpital) n'est pas présente dans la source primaire Santepubliquefrance [1] qui ne mentionne que des données 'provisoires' et 'issues du système de certification électronique des décès' sans préciser ces taux de couverture. Les sources secondaires [2] et [3] ne contiennent pas non plus ces chiffres précis dans les extraits fournis."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La mortalité réelle sera donc plus élevée.",
+          "explication": "Cette conclusion sur une mortalité réelle plus élevée est déduite des taux de couverture inventés ci-dessus. La source primaire [1] indique seulement que les données sont 'provisoires' et 'consolidées au fil de l'eau', sans affirmer que la mortalité réelle sera plus élevée ni fournir de base pour cette extrapolation."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Un bulletin consolidé sur l'excès de mortalité lié à la canicule sera publié trois semaines après la fin de l'épisode.",
+          "explication": "Cette information sur un bulletin consolidé à paraître dans trois semaines n'apparaît dans aucune des trois sources autorisées. La source [1] mentionne seulement une 'prochaine actualisation le 10 juillet 2026' sans référence à un bulletin consolidé sur l'excès de mortalité lié à la canicule."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Canicule juin 2026 : 2 025 décès supplémentaires en une semaine",
+    "n_sources": 3,
+    "n_mots": 205,
+    "titre_rss": "Point de situation sur la mortalité toutes causes confondues  sur la période du 22 au 28 juin 2026",
+    "matiere_faits_distincts": 3060,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 24,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "veille_heures_visible": 221.3,
+    "veille_passages": 74,
+    "veille_age_h": 2585.9,
+    "veille_n_flux_grappe": 1,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
