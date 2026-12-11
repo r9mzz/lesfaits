@@ -93526,5 +93526,364 @@
     "veille_age_h": 2612.8,
     "veille_n_flux_grappe": 1,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "giec-budget-adopte-calendrier-rapports-blocage",
+    "statut": "rejete_qualite",
+    "date": "2026-12-11T16:05:01",
+    "tentative": 3,
+    "perte_substance": true,
+    "section": "faits",
+    "mots_avant": 142,
+    "mots_apres": 58,
+    "article_type": "breve",
+    "titre": "Le Giec obtient son budget mais reste bloqué sur le calendrier des rapports",
+    "n_sources": 3,
+    "n_mots": 168,
+    "titre_rss": "Climat : un budget pour le Giec mais toujours pas d'accord sur le calendrier des prochains rapports",
+    "matiere_faits_distincts": 1528,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "senat-examine-contrat-objectifs-moyens-afd-2027-2029",
+    "statut": "rejete_qualite",
+    "date": "2026-12-11T16:13:50",
+    "problemes_initiaux": 9,
+    "tentatives": 3,
+    "problemes_restants": 5,
+    "bloquants_restants": 4,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "annonce_perimee",
+      "incoherence_inter_sections"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] (Sénat) indique 756 millions d'euros pour 2027 contre 2,1 milliards en 2024 (et non 2022), soit une baisse de 64 % sur 2024-2027. La source [2] (Politiquematin) confirme 2,1 milliards en 2024. L'article sub",
+        "phrase": "Le COM prévoit 756 millions d'euros de crédits budgétaires pour 2027, contre 2,1 milliards en 2022, soit une baisse de 64 % entre ces deux exercices [1][2]."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] (Sénat, datée 28 octobre 2026) mentionne une approbation prévue le 19 novembre 2025 (\"le 19 novembre prochain\" depuis octobre 2026). La source [3] (AFD, datée 1er décembre 2026) confirme que le contrat a ét",
+        "phrase": "Le contrat doit être approuvé en conseil d'administration le 19 novembre 2026 [1][3]."
+      },
+      {
+        "bloc": 1,
+        "type": "annonce_perimee",
+        "description": "L'article présente l'approbation comme future (\"doit être approuvé\") alors que la source [3] (publiée le 1er décembre 2026) établit qu'elle a déjà eu lieu le 19 novembre 2025. Le texte contredit l'état le plus récent fou",
+        "phrase": "Le contrat doit être approuvé en conseil d'administration le 19 novembre 2026 [1][3]."
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Le chapeau (résumé) mentionne \"cinq ans sans cadre pluriannuel\" depuis la fin du précédent contrat en 2022, mais les faits comparent 2027 à 2022 pour les crédits budgétaires. Or les sources donnent 2,1 milliards pour 202",
+        "phrase": "Le COM prévoit 756 millions d'euros de crédits budgétaires pour 2027, contre 2,1 milliards en 2022, soit une baisse de 64 % entre ces deux exercices [1][2]."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "annonce_perimee",
+      "incoherence_inter_sections",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Le Sénat examine le contrat 2027-2029 de l'AFD après cinq ans d'attente",
+    "n_sources": 3,
+    "n_mots": 231,
+    "titre_rss": "Enfin ! Le COM 2027-2029 de l'AFD - Rapport d'information n° 119",
+    "matiere_faits_distincts": 3108,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 9,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "budget-2027-action-exterieure-stabilisation-rearmement-diplomatie-suspendu",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-11T16:26:41",
+    "problemes_initiaux": 7,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "rapport",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les contributions internationales baissent de 1,96 % pour les opérations de maintien de la paix sous l'effet de la réforme ONU 80",
+          "explication": "La source Sénat (p. 15) indique une baisse de 1,96 % des crédits pour les opérations de maintien de la paix (OMD) par rapport à la LFI 2026, mais n'attribue pas cette baisse à la « réforme ONU 80 » (qui n'est pas mentionnée dans les extraits fournis). L'article ajoute une causalité non sourcée."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le programme 185 voit ses crédits du réseau culturel et de coopération contracter de 5,5 %, soit plus de 5 millions d'euros en moins",
+          "explication": "La source Sénat (p. 20) indique une baisse de 5,5 % des crédits du programme 185 (soit -5,5 M€ en AE), mais précise qu'il s'agit des autorisations d'engagement (AE), pas des crédits de paiement (CP). L'article omet cette distinction budgétaire essentielle."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le programme 151 bénéficie d'un renforcement temporaire de 13,95 millions d'euros en autorisations d'engagement et 13,75 millions en crédits de paiement pour l'organisation de l'élection présidentielle de 2027",
+          "explication": "La source Assemblée nationale (p. 2) indique un renforcement de 13,95 M€ en AE et 13,75 M€ en CP pour le programme 151, mais précise qu'il s'agit de l'organisation des élections législatives de 2027, pas de l'élection présidentielle. L'article confond les deux scrutins."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "marquant un retrait pour la troisième année des ambitions initiales du réarmement diplomatique annoncé en 2023",
+          "explication": "La source Sénat (p. 3) constate un « tassement » des crédits pour la troisième année et un « écart » avec la trajectoire de la LPM, mais ne qualifie pas cela de « retrait » ni de suspension du « réarmement diplomatique ». L'article durcit le diagnostic au-delà de ce que dit la source."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "sous l'effet de la réforme ONU 80",
+          "explication": "L'expression « réforme ONU 80 » n'apparaît dans aucune des deux sources fournies. Elle est inventée par l'article pour expliquer la baisse des crédits OMD."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "formule_vague",
+          "phrase_exacte": "Selon Senat et Assemblee Nationale, le budget 2027 de la mission Action extérieure de l'État reste stable en valeur par rapport à la loi de finances 2026",
+          "explication": "L'article attribue conjointement aux deux sources une affirmation globale (« reste stable en valeur ») sans indiquer quelle source confirme quel chiffre précis. Le format [n] impose une attribution factuelle par fait, pas une attribution globale floue."
+        },
+        {
+          "bloc": 3,
+          "section": "resume",
+          "type": "cadrage_emprunte",
+          "phrase_exacte": "constatant une stabilisation des crédits qui marque la suspension du réarmement diplomatique pour la troisième année consécutive",
+          "explication": "Le résumé reprend le cadrage éditorial de l'article (« suspension du réarmement diplomatique ») qui n'est pas une formulation neutre du rapport Sénat. La source parle de « tassement » et d'« écart » par rapport à la LPM, pas de « suspension »."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Budget 2027 : l'action extérieure stabilisée, réarmement diplomatique suspendu",
+    "n_sources": 2,
+    "n_mots": 274,
+    "titre_rss": "Budget 2027 : Action extérieure de l'État - Rapport spécial n° 156 annexe 1 tome III",
+    "matiere_faits_distincts": 1527,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 9,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "inserm-sept-fausses-idees-vaccins-campagne-grippe-covid-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-11T16:31:41",
+    "problemes_initiaux": 8,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 3,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Inserm (Canal Détox 2026) cite le Baromètre 2023 de Santé publique France avec les chiffres 83,7 % (favorables) et 36,7 % (défiance), pas le Baromètre 2021 ni le chiffre 80,5 %.",
+        "phrase": "L'Inserm cite le Baromètre de Santé publique France 2021 indiquant que 80,5 % des adultes de 18 à 79 ans se disent favorables à la vaccination en général, mais 36,7 % expriment des défiances envers certains vaccins."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Inserm indique une réduction de 87 % pour la Suède (pas 88 %) et de 62 % pour l'Allemagne (pas 63 %).",
+        "phrase": "L'Inserm rapporte une réduction de 88 % du risque de cancer du col de l'utérus en Suède (vaccination avant 17 ans) et de 63 % en Allemagne (vaccination complète)."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le Baromètre de Santé publique France 2021 n'est pas listé dans les sources autorisées ; seul l'article Inserm Canal Détox 2026 l'est, qui cite lui-même le Baromètre 2023.",
+        "phrase": "L'Inserm cite le Baromètre de Santé publique France 2021 indiquant que 80,5 % des adultes de 18 à 79 ans se disent favorables à la vaccination en général, mais 36,7 % expriment des défiances envers certains vaccins."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "L'Inserm déconstruit sept idées fausses sur les vaccins avant la campagne 2026-2027",
+    "n_sources": 2,
+    "n_mots": 222,
+    "titre_rss": "Sept fausses idées sur les vaccins",
+    "matiere_faits_distincts": 2824,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "sebastien-delogu-condamne-prison-sursis-ineligibilite",
+    "statut": "rejete_sensible",
+    "date": "2026-12-11T16:43:37",
+    "sujet_sensible": true,
+    "raison": "L'article porte sur une affaire judiciaire en cours visant une personne physique nommée (Sébastien Delogu), député condamné en première instance, avec des voies de recours encore ouvertes (appel possible).",
+    "article_type": "breve",
+    "titre": "Sébastien Delogu condamné à deux ans de prison avec sursis et un an d'inéligibilité",
+    "n_sources": 6,
+    "n_mots": 222,
+    "titre_rss": "Le député LFI Sébastien Delogu condamné pour avoir divulgué des documents privés dérobés à un chef d’entreprise",
+    "matiere_faits_distincts": 1450,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "sante-mentale-adolescents-degradation-persistante-enclass-2024",
+    "statut": "rejete_qualite",
+    "date": "2026-12-11T16:49:50",
+    "problemes_initiaux": 9,
+    "tentatives": 3,
+    "problemes_restants": 6,
+    "bloquants_restants": 5,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique 71 % de collégiens et 69 % de lycéens déclarant un bon niveau de bien-être mental, et non 64 % pour les lycéens ; l'écart est de 5 points.",
+        "phrase": "Selon Santé publique France [1], l'enquête EnCLASS 2024 menée auprès de 9 337 élèves (4 948 collégiens et 4 389 lycéens) montre que 71 % des collégiens et 64 % des lycéens déclarent un bon niveau de bien-être mental, en "
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique 14 % des collégiens et 18 % des lycéens se sentant souvent ou toujours seuls, et non 16 % et 20 %.",
+        "phrase": "Le sentiment de solitude recule également, touchant 16 % des collégiens et 20 % des lycéens en 2024."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique 14,6 % en 2022 et 18,3 % en 2024, soit une hausse de 3,7 points, et non 3,4 points.",
+        "phrase": "Toutefois, 18 % des lycéens présentent un risque important de dépression, soit une augmentation de 3,4 points en deux ans (14,6 % en 2022)."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique 17,9 % pour les pensées suicidaires (baisse de 4,2 points correcte) mais 10,9 % pour les tentatives de suicide dans la vie (hausse de 1,8 point depuis 9,1 % en 2022), et non 12,7 %.",
+        "phrase": "Les pensées suicidaires au cours des 12 derniers mois concernent 17,9 % des lycéens, en baisse de 4,2 points, tandis que 12,7 % déclarent avoir déjà tenté de se suicider dans leur vie, en hausse de 1,8 point."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique 3,5 % des lycéens ayant fait une tentative de suicide ayant entraîné une hospitalisation au cours de la vie, et non 3,2 %.",
+        "phrase": "Environ 3,2 % ont fait une tentative ayant entraîné une hospitalisation au cours de la vie."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee"
+    ],
+    "article_type": "breve",
+    "titre": "Santé mentale des adolescents : dégradation persistante en France selon EnCLASS 2024",
+    "n_sources": 4,
+    "n_mots": 183,
+    "titre_rss": "Santé mentale : pourquoi la Gen Z va plus mal que les millennials",
+    "matiere_faits_distincts": 1698,
+    "matiere_redondance": 0.07,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "chercheurs-piste-degradation-pfas-polluants-eternels",
+    "statut": "rejete_qualite",
+    "date": "2026-12-11T16:58:28",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (publication, annonce, décision) à une donnée chiffrée ou nommée qui lui est propre. Le texte juxtapose trois pistes de recherche (gaz, bactéries, nanodiamants) sans indiquer ce qui vient de se passer, quand, ni quel résultat chiffré est nouveau.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Des chercheurs identifient une piste pour dégrader les PFAS",
+    "n_sources": 4,
+    "n_mots": 142,
+    "titre_rss": "PFAS : des chercheurs ont trouvé le moyen de s’attaquer à ce qui rend ces polluants presque indestructibles",
+    "matiere_faits_distincts": 929,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "microsoft-alerte-neuralese-langage-secret-ia",
+    "statut": "rejete_sensible",
+    "date": "2026-12-11T17:07:58",
+    "problemes_initiaux": 6,
+    "tentative": 1,
+    "bloc5": true,
+    "article_type": "breve",
+    "titre": "Microsoft alerte sur le neuralese, langage secret des IA",
+    "n_sources": 6,
+    "n_mots": 169,
+    "titre_rss": "Neuralese, le langage secret des IA",
+    "matiere_faits_distincts": 2596,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "satellite-gaia-catalogue-2-8-milliards-objets-celestes",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-11T17:24:26",
+    "article_type": "breve",
+    "titre": "Le satellite Gaia publie son catalogue de 2,8 milliards d'objets célestes",
+    "n_sources": 4,
+    "n_mots": 204,
+    "titre_rss": "2,8 milliards d'objets : le quatrième catalogue du satellite Gaia a été révélé",
+    "matiere_faits_distincts": 2152,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 8,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
