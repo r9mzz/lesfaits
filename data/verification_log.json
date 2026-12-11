@@ -93327,5 +93327,204 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 4,
     "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "pourvoi-cassation-marine-le-pen-4-mars-2027",
+    "statut": "rejete_sensible",
+    "date": "2026-12-11T06:49:49",
+    "sujet_sensible": true,
+    "raison": "L'article porte sur une affaire judiciaire en cours visant une personne physique nommée (Marine Le Pen), non définitivement jugée (pourvoi en cassation en cours).",
+    "article_type": "breve",
+    "titre": "Pourvoi en cassation de Marine Le Pen prévu le 4 mars 2027",
+    "n_sources": 6,
+    "n_mots": 209,
+    "titre_rss": "Procès RN : l’examen du pourvoi en cassation de Marine Le Pen « devrait se tenir » le 4 mars 2027",
+    "matiere_faits_distincts": 2140,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "giec-budget-accord-calendrier-rapports-addis-abeba",
+    "statut": "rejete_qualite",
+    "date": "2026-12-11T06:53:09",
+    "problemes_initiaux": 4,
+    "tentatives": 3,
+    "problemes_restants": 5,
+    "bloquants_restants": 5,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source L'Express indique que le rapport sur les villes est prévu pour 2027, mais que le rapport sur le captage et stockage du CO2 est prévu pour 2029 (et non 2028).",
+        "phrase": "Le 7e cycle prévoit aussi un rapport thématique sur les villes en 2027 et un rapport sur le captage et stockage du CO2 prévu pour 2028."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source L'Express indique que les discussions reprendront lors d'une session extraordinaire en février 2027, et non décembre 2026.",
+        "phrase": "Les délégués ont convenu de reprendre les discussions sur le calendrier lors d'une session extraordinaire en décembre 2026."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source L'Express ne mentionne pas que le budget a été approuvé 'après des discussions tendues' ; elle rapporte l'approbation du budget et des discussions tendues sur le calendrier, mais ne lie pas les deux comme cause",
+        "phrase": "Selon L'Express, les pays membres de l'ONU réunis à Addis-Abeba ont approuvé le budget du Giec pour son 7e cycle après des discussions tendues."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Aucune des quatre sources fournies ne cite nommément l'Arabie saoudite, l'Inde, la Chine et le Koweït comme membres du groupe LMDC arguant de ces points précis ; les sources évoquent des 'pays en développement' ou le 'gr",
+        "phrase": "L'Arabie saoudite, l'Inde, la Chine et le Koweït, au sein du groupe des Like-Minded Developing Countries, arguent du manque de temps pour une revue de littérature complète et une participation équitable des auteurs du Su"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Les sources mentionnent que des pays veulent le rapport pour le GST-2 (2028-2029) mais ne précisent pas que ce sont spécifiquement 'les pays vulnérables' qui exigent une livraison pour 2029.",
+        "phrase": "Une partie des États, dont les pays vulnérables, exige une livraison pour le deuxième bilan mondial de l'Accord de Paris en 2029."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "article_type": "breve",
+    "titre": "Le Giec obtient son budget mais pas d'accord sur le calendrier des rapports",
+    "n_sources": 4,
+    "n_mots": 158,
+    "titre_rss": "Climat : un budget pour le Giec mais toujours pas d'accord sur le calendrier des prochains rapports",
+    "matiere_faits_distincts": 872,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "report-majoration-allocations-familiales-14-18-ans-mars-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-11T07:01:32",
+    "problemes_initiaux": 15,
+    "tentatives": 3,
+    "problemes_restants": 9,
+    "bloquants_restants": 8,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Udaf82 (source 5) indique que le décret reporte l'âge d'ouverture de 14 à 18 ans, et non à 16 ans. Le chiffre '16 ans' dans l'article contredit la source citée.",
+        "phrase": "Selon l'Udaf82, un décret publié le 27 février 2026 reporte l'âge d'ouverture de la majoration pour âge des allocations familiales de 14 à 16 ans, réduisant sa durée de versement de six à deux ans."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Si l'âge passe de 14 à 18 ans, la durée de versement passe de 6 ans (14-20 ans) à 2 ans (18-20 ans). L'article écrit '14 à 16 ans' ce qui impliquerait une durée de 4 ans (16-20 ans), contredisant sa propre affirmation de",
+        "phrase": "Selon l'Udaf82, un décret publié le 27 février 2026 reporte l'âge d'ouverture de la majoration pour âge des allocations familiales de 14 à 16 ans, réduisant sa durée de versement de six à deux ans."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le titre mentionne '14 à 18 ans' (conforme à la source Udaf82), mais le corps de l'article (faits) mentionne '14 à 16 ans', créant une incohérence interne entre le titre et les faits.",
+        "phrase": "Report de la majoration des allocations familiales de 14 à 18 ans"
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Incohérence entre le titre ('14 à 18 ans') et les faits ('14 à 16 ans') sur le même chiffre clé de l'âge d'ouverture de la majoration.",
+        "phrase": "Selon l'Udaf82, un décret publié le 27 février 2026 reporte l'âge d'ouverture de la majoration pour âge des allocations familiales de 14 à 16 ans, réduisant sa durée de versement de six à deux ans."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'article attribue cette information à l'Udaf82 (source 5) via la mention 'selon l'Udaf82' en début de paragraphe, mais la source Udaf82 fournie ne contient pas d'extrait confirmant ce recours de l'Unaf devant le Conseil",
+        "phrase": "L'Unaf a déposé un recours en annulation devant le Conseil d'État, jugeant la mesure disproportionnée, selon l'Udaf82."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'article présente cette position comme un fait, mais la source Unsa Spectcom (source 6) fournie ne contient pas d'extrait confirmant ce communiqué ou cette citation précise.",
+        "phrase": "L'UNSA Spectcom refuse le sacrifice des familles imposé par ce report de la majoration de 14 à 18 ans."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'article attribue cette analyse à Demarchesadministratives (source 4), mais la source fournie ne contient pas d'extrait confirmant cette analyse spécifique.",
+        "phrase": "Le site Demarchesadministratives analyse que le passage à 18 ans pénalise fortement les ménages modestes."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'article attribue cette citation à Europe 1 (source 2), mais l'extrait de la source Europe 1 fourni ne contient pas cette citation de Benoît Perrin.",
+        "phrase": "Europe 1 rapporte que Benoît Perrin, de Contribuables Associés, estime qu'on fragilise très concrètement les familles qui ont les revenus les plus bas."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Report de la majoration des allocations familiales de 14 à 18 ans",
+    "n_sources": 6,
+    "n_mots": 201,
+    "titre_rss": "Allocations familiales : le report de la majoration pour âge pénalise d’abord les plus modestes",
+    "matiere_faits_distincts": 2464,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 19,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "mortalite-hausse-29-pourcent-canicule-juin-2026",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-11T07:06:56",
+    "article_type": "breve",
+    "titre": "Mortalité en hausse de 29% durant la canicule de juin 2026",
+    "n_sources": 2,
+    "n_mots": 221,
+    "titre_rss": "Point de situation sur la mortalité toutes causes confondues  sur la période du 22 au 28 juin 2026",
+    "matiere_faits_distincts": 2424,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 22,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "veille_heures_visible": 221.3,
+    "veille_passages": 74,
+    "veille_age_h": 2612.8,
+    "veille_n_flux_grappe": 1,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
