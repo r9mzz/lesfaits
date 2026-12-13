@@ -502,17 +502,81 @@ def _contenu_source_origine(url: str) -> str:
     return _CONTENU_ORIGINE[url]
 
 
+# MESURE DE LECTURE (13/12) — ne décide rien. Constat du run du 13/12 : 10
+# sujets sur 15 avaient leur article d'origine illisible, et le juge ne voyait
+# que des titres pour la presse. Aucun compteur ne disait POURQUOI une source
+# n'est pas lue : presse protégée, blocage du serveur (403 sur l'IP du runner),
+# délai dépassé, page vide (rendu JavaScript, mur de cookies). Chaque appel à
+# `fetch_full_content` range son issue ici ; `[LECTURE]` l'affiche par sujet et
+# pour le run. Les valeurs renvoyées par `fetch_full_content` sont INCHANGÉES,
+# verrouillé par `test_mesures_lecture.py`.
+_STATS_LECTURE: Counter = Counter()
+_STATS_LECTURE_DOMAINES: dict = {}
+
+
+def _noter_lecture(url: str, issue: str) -> None:
+    try:
+        _STATS_LECTURE[issue] += 1
+        hote = (urlparse(url).hostname or "?").lower().removeprefix("www.")
+        _STATS_LECTURE_DOMAINES.setdefault(hote, Counter())[issue] += 1
+    except Exception:  # noqa: BLE001 — une mesure ne coûte jamais un sujet
+        pass
+
+
+def _issue_lecture(texte: str) -> str:
+    return "lue" if len(texte) > 500 else "vide_ou_courte"
+
+
+def _resume_lecture(avant: Counter, apres: Counter) -> str:
+    """Différence entre deux relevés, en clair : « 45 lectures — 28 lues… »."""
+    d = {k: apres.get(k, 0) - avant.get(k, 0) for k in apres}
+    d = {k: v for k, v in d.items() if v > 0}
+    total = sum(d.values())
+    if not total:
+        return ""
+    bloq = sorted((k, v) for k, v in d.items() if k.startswith(("http_", "erreur_", "delai")))
+    morceaux = [f"{d.get('lue', 0)} lue(s) en entier",
+                f"{d.get('presse_protegee', 0)} presse protégée (titre seul)",
+                f"{sum(v for _, v in bloq)} bloquée(s)"
+                + (f" ({', '.join(f'{k}×{v}' for k, v in bloq)})" if bloq else ""),
+                f"{d.get('vide_ou_courte', 0)} page(s) vide(s) ou < 500 car."]
+    return f"{total} lecture(s) — " + " · ".join(morceaux)
+
+
+def _bilan_lecture() -> None:
+    """Bilan du run : issues de lecture, et domaines les plus souvent bloqués."""
+    if not _STATS_LECTURE:
+        return
+    print(f"\n[LECTURE] bilan du run : {_resume_lecture(Counter(), _STATS_LECTURE)}")
+    echecs = []
+    for hote, c in _STATS_LECTURE_DOMAINES.items():
+        n_ko = sum(v for k, v in c.items() if k != "lue")
+        if n_ko:
+            echecs.append((n_ko, hote, ", ".join(f"{k}×{v}" for k, v in c.most_common())))
+    for n_ko, hote, detail in sorted(echecs, reverse=True)[:15]:
+        print(f"  [LECTURE] {hote:<32} {n_ko:>3} non lue(s) — {detail}")
+
+
 def fetch_full_content(url: str) -> str:
     """Scrape le contenu complet d'un article depuis son URL.
     Refuse les éditeurs de presse protégés (droits voisins)."""
     if _est_presse_protegee(url):
+        _noter_lecture(url, "presse_protegee")
         return ""
     try:
-        r = requests.get(url, headers=HEADERS, timeout=15)
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=15)
+        except requests.exceptions.Timeout:
+            _noter_lecture(url, "delai_depasse")
+            return ""
+        if r.status_code >= 400:
+            _noter_lecture(url, f"http_{r.status_code}")
         r.raise_for_status()
         content_type = (r.headers.get("Content-Type") or "").lower()
         if "application/pdf" in content_type or url.lower().split("?")[0].endswith(".pdf"):
-            return _extraire_texte_pdf(r.content)[:8000]
+            _pdf = _extraire_texte_pdf(r.content)[:8000]
+            _noter_lecture(url, "lue" if len(_pdf) > 500 else "pdf_illisible")
+            return _pdf
         soup = BeautifulSoup(r.text, "html.parser")
 
         # Supprimer les éléments parasites
@@ -535,9 +599,13 @@ def fetch_full_content(url: str) -> str:
 
         # Nettoyer les espaces multiples
         content = re.sub(r"\s+", " ", content).strip()
+        _noter_lecture(url, _issue_lecture(content))
         return content[:8000]
 
+    except requests.exceptions.HTTPError:
+        return ""  # déjà noté avec son code
     except Exception as e:
+        _noter_lecture(url, f"erreur_{type(e).__name__}")
         return ""
 
 
@@ -5221,6 +5289,54 @@ def _chiffres_dune_seule_source(phrase: str, references: list,
                    + ", ".join(nombres[:4]))
 
 
+def _nombre_dans(nombre: str, reference: str) -> bool:
+    norm = re.sub(r"(?<=\d)[   .](?=\d{3}\b)", "",
+                  _ancrage_norm(reference)).replace(",", ".")
+    return bool(re.search(r"(?<![\d.])" + re.escape(nombre) + r"(?![\d])", norm))
+
+
+def _attribution_chiffres(phrase: str, extraits_par_nom: dict,
+                          tous_extraits: list, hotes: tuple = ()) -> dict | None:
+    """Les chiffres d'une phrase figurent-ils dans la source qu'elle NOMME ?
+
+    MESURE SEULE (13/12). La règle active (`_chiffres_dune_seule_source`)
+    accepte une phrase dès qu'UNE source quelconque porte tous ses chiffres.
+    « Selon France 24, la banquise a perdu 24 % » passe donc même si le 24 %
+    vient d'une autre source : le chiffre est vrai, son attribution est fausse.
+    Les brèves attribuent en prose, sans appel [n] : c'est précisément le cas
+    que rien ne contrôle.
+
+    Retourne None si la phrase n'a pas de chiffre ou ne nomme aucune source
+    fournie ; sinon les sources nommées, les chiffres absents de TOUTES les
+    sources nommées, et ceux absents de toutes les sources (introuvables)."""
+    # Nom cherché AVEC ses majuscules : « Le Monde » ne doit pas être reconnu
+    # dans « le monde entier ». Seuls les accents et apostrophes sont ignorés.
+    def _plat(t):
+        t = unicodedata.normalize("NFD", str(t or "").replace("’", "'"))
+        return "".join(c for c in t if unicodedata.category(c) != "Mn")
+    ph = _plat(phrase)
+    nommees = []
+    for nom in extraits_par_nom:
+        cle = _plat(nom).strip()
+        if len(cle) >= 3 and re.search(r"(?<!\w)" + re.escape(cle) + r"(?!\w)", ph):
+            nommees.append(nom)
+    if not nommees:
+        return None
+    # Le chiffre d'un NOM de média (« France 24 ») n'est pas une donnée.
+    sans_noms = ph
+    for nom in nommees:
+        sans_noms = re.sub(r"(?<!\w)" + re.escape(_plat(nom).strip()) + r"(?!\w)", " ", sans_noms)
+    nombres = _ancrage_nombres(_sans_chiffres_de_medias(sans_noms, hotes))
+    if not nombres:
+        return None
+    ref_nommees = " ".join(extraits_par_nom[n] for n in nommees)
+    hors = [n for n in nombres if not _nombre_dans(n, ref_nommees)]
+    nulle_part = [n for n in hors
+                  if not any(_nombre_dans(n, r) for r in tous_extraits)]
+    return {"nommees": nommees, "nombres": nombres,
+            "hors_source_nommee": hors, "introuvables": nulle_part}
+
+
 def _ancrage_verdict_par_source(phrase: str, references: list,
                                 noms_sources: frozenset) -> tuple[bool, str]:
     """Vrai si AU MOINS UNE source porte la phrase entière. Mesure seulement."""
@@ -5328,7 +5444,19 @@ def ancrer_article(art: dict, sources_fournies: list,
     _sources_chiffres = list(par_url.values())
     _hotes_cites = tuple(_ancrage_url(u).split("/", 1)[0] for u in par_url)
     _mesure = {"phrases": 0, "union": 0, "par_source": 0, "bascule": 0,
-               "dates": 0, "dates_non_portees": 0}
+               "dates": 0, "dates_non_portees": 0,
+               "attr_phrases": 0, "attr_hors_source_nommee": 0,
+               "attr_introuvables": 0}
+    # Extraits regroupés par NOM de média, pour la mesure d'attribution : un
+    # même média peut fournir plusieurs documents.
+    _extraits_par_nom: dict = {}
+    for _u, _r in par_url.items():
+        if _u.startswith("__"):
+            continue
+        _nom = _media_name_from_url("https://" + _u)
+        if _nom:
+            _extraits_par_nom[_nom] = (_extraits_par_nom.get(_nom, "") + " " + _r).strip()
+    _attr_relevees: list = []
     _mesure_phrases: list[dict] = []
     _dates_relevees: list[str] = []
 
@@ -5360,6 +5488,16 @@ def ancrer_article(art: dict, sources_fournies: list,
                     _mesure["par_source"] += 1 if _ok2 else 0
                     if ok and not _ok2:
                         _mesure["bascule"] += 1
+                    _attr = None if appels else _attribution_chiffres(
+                        sans_appels, _extraits_par_nom, _sources_chiffres, _hotes_cites)
+                    if _attr:
+                        _mesure["attr_phrases"] += 1
+                        if _attr["hors_source_nommee"]:
+                            _mesure["attr_hors_source_nommee"] += 1
+                            _attr_relevees.append(
+                                f"{'/'.join(_attr['nommees'])} ≠ {_attr['hors_source_nommee'][:3]}")
+                        if _attr["introuvables"]:
+                            _mesure["attr_introuvables"] += 1
                     _dnp = _dates_non_portees(sans_appels, _sources_separees)
                     _mesure["dates"] += len(_dates_completes(sans_appels))
                     _mesure["dates_non_portees"] += len(_dnp)
@@ -5370,6 +5508,7 @@ def ancrer_article(art: dict, sources_fournies: list,
                         "union_ancree": bool(ok), "union_motif": motif,
                         "par_source_ancree": bool(_ok2), "par_source_motif": _motif2,
                         "dates_non_portees": _dnp,
+                        "attribution": _attr,
                     })
                 # Règle du 01/12 : quand la phrase n'a pas d'appel « [n] », ses
                 # chiffres doivent tous venir d'UNE MÊME source. Ne peut que
@@ -5408,6 +5547,13 @@ def ancrer_article(art: dict, sources_fournies: list,
               f"{_mesure['par_source']} par au moins une source entière "
               f"— basculeraient : {_mesure['bascule']} "
               "(MESURE SEULE, aucun rejet modifié)")
+        if _mesure["attr_phrases"]:
+            print(f"     [ATTRIBUTION-MESURE] {_mesure['attr_phrases']} phrase(s) "
+                  f"chiffrée(s) nommant leur source — "
+                  f"{_mesure['attr_hors_source_nommee']} avec un chiffre absent de "
+                  f"la source nommée, dont {_mesure['attr_introuvables']} introuvable(s) "
+                  f"dans toutes les sources {_attr_relevees[:4]} "
+                  "(MESURE SEULE, aucun rejet modifié)")
         if _mesure["dates"]:
             print(f"     [DATES-MESURE] {_mesure['dates']} date(s) complète(s) "
                   f"écrite(s), {_mesure['dates_non_portees']} portée(s) en entier "
@@ -9887,6 +10033,22 @@ def _lot_entierement_juge_sans_source_precise(extra: list[dict], juge_max: int) 
     return expected_judged > 0 and n_judged >= expected_judged
 
 
+def _vision_du_juge(fenetre: list[dict]) -> dict:
+    """Ce que le juge a réellement sous les yeux. Mesure seule (13/12).
+
+    Une source de presse protégée n'arrive au juge qu'avec son titre ou le
+    résumé du moteur : il ne peut pas confirmer qu'elle traite le sujet précis.
+    Si les sources « au même événement » sont presque toutes courtes, le rejet
+    « 1 seule source pertinente » vient de là, pas de leur absence."""
+    def _court(s):
+        return len(str(s.get("snippet") or "")) < 500
+    meme = [s for s in fenetre if s.get("_meme_fait") or s.get("_reprise_veille")]
+    return {"jugees": len(fenetre),
+            "courtes": sum(1 for s in fenetre if _court(s)),
+            "meme_fait": len(meme),
+            "courtes_meme_fait": sum(1 for s in meme if _court(s))}
+
+
 def _fenetre_du_juge(extra: list[dict]) -> list[dict]:
     """Ordonne `extra` pour que les documents candidats au MÊME ÉVÉNEMENT
     entrent dans la fenêtre du juge de pertinence.
@@ -10027,7 +10189,9 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
             # grappes de la veille contiennent du hors-sujet, c'est le juge qui
             # tranche ; l'ordre d'injection des brèves n'en dépend pas.
             r["_reprise_veille"] = True
-            full = "" if _est_presse_protegee(r["url"]) else fetch_full_content(r["url"])
+            # fetch_full_content rend "" pour la presse protégée, sans réseau :
+            # l'appeler directement ne change rien, mais la lecture est comptée.
+            full = fetch_full_content(r["url"])
             r["snippet"] = full[:8000] if len(full) > 500 else (r.get("title") or "")
             extra.append(r)
             seen_urls.add(r["url"])
@@ -10036,11 +10200,15 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
 
     # Enrichissement : remplacer les snippets DDG (~200 car.) par le contenu
     # complet scrapé pour les sources non protégées par droits voisins.
+    _lect_avant = Counter(_STATS_LECTURE)
     for src in extra:
-        if not _est_presse_protegee(src["url"]):
-            full = fetch_full_content(src["url"])
-            if len(full) > 500:
-                src["snippet"] = full[:8000]
+        # Même remarque : "" pour la presse protégée, sans réseau, désormais compté.
+        full = fetch_full_content(src["url"])
+        if len(full) > 500:
+            src["snippet"] = full[:8000]
+    _lect_txt = _resume_lecture(_lect_avant, _STATS_LECTURE)
+    if _lect_txt:
+        print(f"     [LECTURE] {_lect_txt} (MESURE SEULE)")
 
     # Plafond d'injection dans le prompt : les 8 meilleures par qualité
     # (primaire d'abord, puis secondaire, puis tertiaire), stable à qualité
@@ -10085,6 +10253,11 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
     print(f"     [PERTINENCE] fenêtre du juge : {_n_cand} candidat(s) au même "
           f"événement parmi les {min(JUGE_SOURCES_MAX, len(extra))} jugés "
           f"({len(extra)} trouvés)")
+    _vision = _vision_du_juge(extra[:JUGE_SOURCES_MAX])
+    print(f"     [JUGE-VISION] {_vision['courtes']}/{_vision['jugees']} source(s) "
+          f"jugée(s) sur moins de 500 caractères (titre ou résumé), dont "
+          f"{_vision['courtes_meme_fait']}/{_vision['meme_fait']} au même événement "
+          "(MESURE SEULE)")
     _pertinence = juger_pertinence_sources(item.get("title", ""), extra)
     _RANG_PERTINENCE = {"pertinente": 0, "generale": 1, "": 1, "hors_sujet": 2}
     if _pertinence:
@@ -11246,6 +11419,12 @@ def run(dry_run=False, text_input=None, nb_max=36):
         # ── Étape 3 : sélection par quota catégorie ──
         selection = selectionner_meilleurs(tous_candidats, nb_max=nb_max)
         print(f"\n[SÉLECTION] {len(selection)} articles retenus sur {len(tous_candidats)} candidats")
+        _sel_prot = sum(1 for c in selection if _est_presse_protegee(c.get("url") or ""))
+        _cand_prot = sum(1 for c in tous_candidats if _est_presse_protegee(c.get("url") or ""))
+        print(f"  [SÉLECTION-LISIBILITÉ] {_sel_prot}/{len(selection)} sujets retenus "
+              f"et {_cand_prot}/{len(tous_candidats)} candidats viennent de la presse "
+              "protégée : article d'origine jamais lu, titre + résumé RSS seulement "
+              "(MESURE SEULE)")
 
         # ── Étape 4 : générer les articles sélectionnés ──
         # Budget : le job GitHub a 5 h (timeout-minutes: 300) et la génération
@@ -11362,6 +11541,7 @@ def run(dry_run=False, text_input=None, nb_max=36):
         rebuild_index()
 
     save_published(published | new_pub)
+    _bilan_lecture()
     print(f"\n{'='*50}")
     print(f"Terminé — {len(new_pub)} article(s) publié(s)")
 

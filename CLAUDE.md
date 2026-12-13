@@ -1,5 +1,54 @@
 # Les Faits — lesfaits.info
 
+## LE PIPELINE NE LIT PAS LA PRESSE — constat du 13/12, mesures posées
+
+Run du 13/12 (05h UTC), lu dans le journal et le code, non supposé :
+
+```
+article d'origine illisible           10 sujets rédigés sur 15
+flux RSS dont le contenu n'est JAMAIS lu   20 sur 38 (presse protégée)
+format                                 brèves seulement (BREVES_UNIQUEMENT=1)
+publications par run                   1 maximum (MAX_SHOWCASE_PUBLICATIONS)
+reproches fact-check 07-13/12          chiffre_errone 25 · source_inventee 17
+```
+
+`_PRESSE_PROTEGEE` (droits voisins) fait renvoyer `""` à `fetch_full_content`
+pour Le Monde, Libération, franceinfo, Le Figaro, Ouest-France… — c'est-à-dire
+les 20 flux qui RACONTENT l'actualité. Pour eux le pipeline n'a qu'un titre et
+le résumé RSS ; pour un rapport du Sénat, 8 000 caractères. Conséquences en
+chaîne, toutes cohérentes avec les journaux : les rapports institutionnels
+gagnent la sélection puis meurent sur `angle insuffisant` ; le juge de
+pertinence juge des TITRES et conclut « 1 source traite le sujet précis » ; le
+rédacteur comble l'écart entre deux lignes d'événement et des pages générales.
+
+⚠ **Ne PAS lever `_PRESSE_PROTEGEE` sans avis juridique.** Les faits ne sont
+pas protégés, mais la lecture automatique de presse par une IA est encadrée
+(exception de fouille de textes, réservée par beaucoup d'éditeurs). La piste
+qui s'en passe : la presse sert à DÉTECTER l'événement (titre + résumé RSS),
+puis on va chercher et lire en entier le document PRIMAIRE de cet événement
+(communiqué, décision, publication statistique, étude, texte voté).
+
+### Quatre mesures, AUCUNE ne décide (verrouillé par `test_mesures_lecture.py`)
+
+- `[LECTURE]` par sujet et bilan du run : lue / presse protégée / bloquée (code
+  HTTP, délai, erreur) / page vide, plus les domaines les plus souvent non lus.
+  Les valeurs renvoyées par `fetch_full_content` sont inchangées.
+- `[JUGE-VISION]` : combien des sources jugées l'ont été sur moins de 500
+  caractères, dont celles au même événement.
+- `[SÉLECTION-LISIBILITÉ]` : part des sujets retenus venant de la presse
+  protégée (article d'origine jamais lu).
+- `[ATTRIBUTION-MESURE]` : chiffres absents de la source NOMMÉE dans la phrase
+  (« Selon France 24, … 24 % » quand le 24 % vient du Monde). La règle active
+  `_chiffres_dune_seule_source` accepte dès qu'UNE source quelconque porte les
+  chiffres : un chiffre vrai mal attribué passe. Les brèves attribuent en prose,
+  sans `[n]` — c'est le cas que rien ne contrôle. Nom reconnu AVEC majuscules
+  (« le monde entier » n'est pas Le Monde).
+
+À lire au prochain run, dans cet ordre : le bilan `[LECTURE]` (combien de
+blocages hors presse protégée, et sur quels domaines), puis la part
+d'`[ATTRIBUTION-MESURE]` hors source nommée. Rien n'est à durcir avant d'avoir
+lu ces cas un par un.
+
 ## LE JUGE DE PERTINENCE NE VOYAIT PAS LA PRESSE — run du 06/12, corrigé
 
 Run du 06/12 07h26 UTC : 36 sujets, **23 rejetés avant génération** sur

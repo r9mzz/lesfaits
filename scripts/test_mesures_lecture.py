@@ -1,0 +1,151 @@
+# -*- coding: utf-8 -*-
+"""Mesures du 13/12 : ce que le pipeline lit vraiment, et à qui il attribue
+ses chiffres. MESURES SEULES — ce test verrouille d'abord qu'elles ne changent
+aucune valeur renvoyée, puis qu'elles comptent juste.
+
+Importe les fonctions RÉELLES de pipeline.py, jamais une copie.
+"""
+from __future__ import annotations
+
+import sys
+from collections import Counter
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import requests  # noqa: E402
+
+import pipeline as P  # noqa: E402
+
+
+class _Rep:
+    def __init__(self, status=200, text="", ctype="text/html", content=b""):
+        self.status_code, self.text, self.content = status, text, content
+        self.headers = {"Content-Type": ctype}
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.exceptions.HTTPError(str(self.status_code))
+
+
+LONG = "<html><body><article>" + ("Un fait vérifiable. " * 60) + "</article></body></html>"
+
+
+def _lire(url, rep=None, exc=None):
+    P._STATS_LECTURE.clear()
+    with mock.patch.object(P.requests, "get", side_effect=exc, return_value=rep):
+        out = P.fetch_full_content(url)
+    return out, Counter(P._STATS_LECTURE)
+
+
+def test_presse_protegee_comptee_sans_reseau():
+    with mock.patch.object(P.requests, "get") as get:
+        P._STATS_LECTURE.clear()
+        assert P.fetch_full_content("https://www.lemonde.fr/x.html") == ""
+        get.assert_not_called()
+    assert P._STATS_LECTURE["presse_protegee"] == 1
+
+
+def test_lecture_reussie_inchangee_et_comptee():
+    out, c = _lire("https://www.insee.fr/a", rep=_Rep(text=LONG))
+    assert out.startswith("Un fait vérifiable.") and len(out) > 500
+    assert c == Counter({"lue": 1})
+
+
+def test_blocage_http_rend_vide_et_garde_le_code():
+    out, c = _lire("https://www.example.gouv.fr/a", rep=_Rep(status=403))
+    assert out == ""
+    assert c == Counter({"http_403": 1})
+
+
+def test_delai_depasse():
+    out, c = _lire("https://lent.fr/a", exc=requests.exceptions.Timeout())
+    assert out == "" and c == Counter({"delai_depasse": 1})
+
+
+def test_autre_erreur():
+    out, c = _lire("https://x.fr/a", exc=requests.exceptions.ConnectionError())
+    assert out == "" and c == Counter({"erreur_ConnectionError": 1})
+
+
+def test_page_vide_rendue_telle_quelle():
+    out, c = _lire("https://spa.fr/a", rep=_Rep(text="<html><body><div id=app></div></body></html>"))
+    assert out == "" and c == Counter({"vide_ou_courte": 1})
+
+
+def test_resume_lecture():
+    av = Counter({"lue": 2})
+    ap = Counter({"lue": 5, "presse_protegee": 4, "http_403": 2, "vide_ou_courte": 1})
+    txt = P._resume_lecture(av, ap)
+    assert txt.startswith("10 lecture(s)")
+    assert "3 lue(s)" in txt and "4 presse protégée" in txt
+    assert "2 bloquée(s) (http_403×2)" in txt
+
+
+def test_vision_du_juge():
+    fen = [{"snippet": "x" * 900}, {"snippet": "Titre seul", "_meme_fait": True},
+           {"snippet": "y" * 900, "_reprise_veille": True}, {"snippet": ""}]
+    v = P._vision_du_juge(fen)
+    assert v == {"jugees": 4, "courtes": 2, "meme_fait": 2, "courtes_meme_fait": 1}
+
+
+EXTRAITS = {
+    "France 24": "La banquise arctique a atteint 13,8 millions de km2 en mars.",
+    "Le Monde": "Le recul atteint 24 % selon les relevés du NSIDC.",
+}
+
+
+def test_chiffre_pris_dans_une_autre_source():
+    r = P._attribution_chiffres("Selon France 24, le recul atteint 24 %.",
+                                EXTRAITS, list(EXTRAITS.values()))
+    assert r["nommees"] == ["France 24"]
+    assert r["hors_source_nommee"] == ["24"] and r["introuvables"] == []
+
+
+def test_chiffre_porte_par_la_source_nommee():
+    r = P._attribution_chiffres("Selon France 24, la banquise a atteint 13,8 millions de km2.",
+                                EXTRAITS, list(EXTRAITS.values()))
+    assert r["hors_source_nommee"] == []
+
+
+def test_chiffre_introuvable_partout():
+    r = P._attribution_chiffres("D'après Le Monde, 31 % des relevés manquent.",
+                                EXTRAITS, list(EXTRAITS.values()))
+    assert r["hors_source_nommee"] == ["31"] and r["introuvables"] == ["31"]
+
+
+def test_pas_de_nom_ou_pas_de_chiffre():
+    vals = list(EXTRAITS.values())
+    assert P._attribution_chiffres("Le recul atteint 24 %.", EXTRAITS, vals) is None
+    assert P._attribution_chiffres("Selon Le Monde, la banquise recule.", EXTRAITS, vals) is None
+
+
+def test_le_monde_entier_n_est_pas_le_monde():
+    r = P._attribution_chiffres("Dans le monde entier, 31 % des relevés manquent.",
+                                EXTRAITS, list(EXTRAITS.values()))
+    assert r is None
+
+
+def test_ancrage_inchange_avec_la_mesure():
+    art = {"slug": "t", "titre": "T", "resume": "Selon France 24, la banquise a atteint 13,8 millions de km2.",
+           "corps": {"faits": "Selon France 24, le recul atteint 24 %.", "contexte": "", "nuances": ""},
+           "sources": []}
+    srcs = [{"url": "https://www.france24.com/a", "snippet": EXTRAITS["France 24"] * 6},
+            {"url": "https://www.lemonde.fr/b", "snippet": EXTRAITS["Le Monde"] * 6}]
+    import copy
+    resultats = []
+    for actif in (False, True):
+        a = copy.deepcopy(art)
+        with mock.patch.object(P, "ANCRAGE_MESURE", actif), \
+             mock.patch.object(P, "_ancrage_mesure_fichier", return_value="/dev/null"):
+            ok, journal = P.ancrer_article(a, copy.deepcopy(srcs))
+        resultats.append((ok, journal, a["resume"], a["corps"]))
+    assert resultats[0] == resultats[1]
+
+
+if __name__ == "__main__":
+    for nom, f in list(globals().items()):
+        if nom.startswith("test_") and callable(f):
+            f()
+    print("OK — test_mesures_lecture.py")
