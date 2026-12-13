@@ -94359,5 +94359,360 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 6,
     "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "senat-contrat-objectifs-moyens-afd-2027-2029",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T14:28:57",
+    "problemes_initiaux": 7,
+    "tentatives": 3,
+    "problemes_restants": 3,
+    "bloquants_restants": 2,
+    "bloquants_types": [
+      "chiffre_errone",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La période 2022-2027 dure cinq ans, mais le précédent COM 2018-2022 couvrait quatre ans ; l'article affirme 'cinq ans sans cadre contractuel' alors que les sources (rapport Sénat) indiquent une expiration en 2022 et une ",
+        "phrase": "Le gouvernement a transmis aux commissions parlementaires le contrat d'objectifs et de moyens 2027-2029 de l'Agence française de développement, mettant fin à une période de cinq ans sans cadre contractuel depuis l'expira"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le nom 'Christophe Lecourtier' et sa qualité de 'nouveau directeur général' n'apparaissent dans aucune des trois sources autorisées ; l'article introduit un acteur et une information non sourcés.",
+        "phrase": "Le nouveau directeur général Christophe Lecourtier a présenté le projet aux sénateurs."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "fait_tranche_arbitrairement",
+      "source_inventee"
+    ],
+    "article_type": "breve",
+    "titre": "Le Sénat examine le contrat 2027-2029 de l'AFD après cinq ans d'attente",
+    "n_sources": 3,
+    "n_mots": 212,
+    "titre_rss": "Enfin ! Le COM 2027-2029 de l'AFD - Rapport d'information n° 119",
+    "matiere_faits_distincts": 1607,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "banquise-arctique-plus-bas-niveau-hivernal-record-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T14:36:50",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_restants": 5,
+    "bloquants_restants": 3,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le résumé indique l'hiver 2024-2025 alors que le titre de l'article et les sources (publiées le 8-9 décembre 2026) concernent l'hiver 2025-2026 (\"cet hiver 2026\" dans Sciences et Avenir, \"hiver 2025-2026\" dans le titre d",
+        "phrase": "La banquise arctique a atteint son plus bas niveau hivernal jamais enregistré pour l'hiver 2024-2025, pour la deuxième année consécutive, selon le rapport Arctic Report Card 2026 du NOAA publié le 8 décembre 2026."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le corps de l'article répète l'erreur du résumé en citant l'hiver 2024-2025 au lieu de l'hiver 2025-2026, contredisant les sources qui rapportent le record pour l'hiver 2025-2026 (publiées début décembre 2026).",
+        "phrase": "la banquise arctique a connu son pire hiver depuis le début des mesures satellitaires en 1979 pour l'hiver 2024-2025, pour la deuxième année consécutive."
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Incohérence entre le titre (\"hiver 2025-2026\") et les faits/résumé (\"hiver 2024-2025\") pour un même événement : le record hivernal ne peut pas concerner deux hivers différents.",
+        "phrase": "la banquise arctique a connu son pire hiver depuis le début des mesures satellitaires en 1979 pour l'hiver 2024-2025, pour la deuxième année consécutive."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_derivee_comptee_comme_primaire",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Banquise arctique : plus bas niveau hivernal record en 2026",
+    "n_sources": 7,
+    "n_mots": 115,
+    "titre_rss": "La banquise arctique était à son plus bas niveau durant l'hiver 2026, s'alarme un rapport",
+    "matiere_faits_distincts": 784,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "budget-2027-aide-developpement-baisse-senat",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T14:40:24",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase dans les faits ne lie un événement daté récent (publication du PLF 2027, dépôt du rapport sénatorial, vote) à une donnée chiffrée propre à cet événement (montant exact des crédits 2027, variation en euros ou en % par rapport à 2026, ratio APD/RNB 2027). Le texte reste descriptif et qualitatif.",
+    "article_type": "breve",
+    "titre": "Le budget 2027 de l'aide au développement baisse encore selon le Sénat",
+    "n_sources": 3,
+    "n_mots": 228,
+    "titre_rss": "Budget 2027 : Aide publique au développement - Rapport spécial n° 156 annexe 4 tome III",
+    "matiere_faits_distincts": 2215,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "modele-oceanique-croco-prix-coup-coeur-science-ouverte-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T14:47:53",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (la remise du prix) à une donnée chiffrée ou nommée qui lui est propre (date exacte de la cérémonie, montant, jury, édition précise au-delà de 'cinquième', nombre de candidats). Le texte explique ce qu'est CROCO et son histoire au lieu de rapporter l'actualité du prix.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "resume_repete_corps"
+    ],
+    "titre": "Le modèle océanique CROCO reçoit le prix Coup de cœur science ouverte 2026",
+    "n_sources": 2,
+    "n_mots": 180,
+    "titre_rss": "La Parole à Patrick Marchesiello, océanographe : CROCO, un modèle au service de la science ouverte",
+    "matiere_faits_distincts": 712,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "erreur-diagnostique-sclerose-plaques-15-20-patients-concernes",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T14:52:46",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (publication d'étude, annonce officielle, décision) à une donnée chiffrée ou nommée qui lui est propre. L'article rapporte des cas individuels anciens (2001, 2019, 2016) et des données épidémiologiques de 2020, sans fait déclencheur actuel justifiant la publication maintenant.",
+    "article_type": "breve",
+    "titre": "Erreur diagnostique sclérose en plaques : 15 à 20 % de patients concernés",
+    "n_sources": 5,
+    "n_mots": 242,
+    "titre_rss": "Pendant près de 20 ans, elle a été soignée pour une sclérose en plaques… une maladie qu'elle n'a jamais eue",
+    "matiere_faits_distincts": 2455,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "sujet_pedagogique"
+  },
+  {
+    "slug": "dons-associations-regles-reduction-impot-31-decembre",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T14:55:35",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase dans 'faits' ne lie un événement daté récent à une donnée chiffrée ou nommée propre ; l'article explique les règles générales sans fait déclencheur actuel.",
+    "article_type": "breve",
+    "titre": "Dons aux associations : les règles de réduction d'impôt avant le 31 décembre",
+    "n_sources": 5,
+    "n_mots": 104,
+    "titre_rss": "Défiscalisation : quels dons pour quelles réductions d’impôts",
+    "matiere_faits_distincts": 1745,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "sujet_pedagogique"
+  },
+  {
+    "slug": "expertise-cnrs-ifremer-eoliennes-mer-biodiversite",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T15:04:08",
+    "tentative": 1,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (publication, remise du rapport, conférence de presse) à une donnée chiffrée ou nommée qui lui est propre. Le texte décrit seulement le contenu général de l'expertise sans indiquer ce qui vient de se passer pour justifier la publication maintenant.",
+    "article_type": "breve",
+    "titre": "Une expertise CNRS-Ifremer analyse les effets des éoliennes en mer sur la biodiversité",
+    "n_sources": 3,
+    "n_mots": 187,
+    "titre_rss": "Éoliennes en mer : une première expertise scientifique sur les effets sur la biodiversité",
+    "matiere_faits_distincts": 2133,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "ansm-laboratoires-medicaments-detectables-soumission-chimique",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T15:08:05",
+    "tentative": 1,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (le communiqué ANSM du 10 janvier 2025) à une donnée chiffrée ou nommée qui lui est propre (ex: liste des médicaments ciblés, calendrier, nombre de laboratoires concernés). Le texte se contente de décrire l'appel général et cite des chiffres anciens (2021-2022) issus d'une question sénatoriale de septembre 2024.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "L'ANSM appelle les laboratoires à rendre les médicaments détectables",
+    "n_sources": 3,
+    "n_mots": 126,
+    "titre_rss": "Soumission chimique : les labos invités à rendre certains médicaments plus détectables",
+    "matiere_faits_distincts": 3070,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 11,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "data-center-colossus-2-elon-musk-emissions-nox-satellite-nasa-tempo",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T15:13:35",
+    "problemes_initiaux": 7,
+    "tentatives": 3,
+    "problemes_restants": 5,
+    "bloquants_restants": 3,
+    "bloquants_types": [
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source PNAS indique une résolution spatiale de 2,1 km × 4,5 km (2,1 × 4,5 km²), l'article écrit 2,1 × 4,7 km².",
+        "phrase": "dont la résolution au sol atteint 2,1 × 4,7 km²"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le contenu de cette phrase ne figure pas dans la source PNAS (source 1) mais dans la source PubMed (source 2) ; l'article l'attribue faussement à la publication PNAS.",
+        "phrase": "La même publication PNAS signale que l'appétit énergétique grandissant des centres de données dédiés à l'intelligence artificielle pousse à installer rapidement des turbines à gaz naturel sur site ou à proximité, ce qui "
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source NIH/PMC (source 3) traite de l'absence de distinction entre charges IA et non-IA dans les rapports environnementaux, mais l'article ne cite pas cette source via un renvoi [n] et présente l'information comme un ",
+        "phrase": "Par ailleurs, un article hébergé sur PMC (identifiant PMC12827721) indique que les rapports environnementaux des exploitants ne distinguent pas les charges de travail IA des autres charges, si bien que l'impact propre à "
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "fait_tranche_arbitrairement",
+      "fait_tranche_arbitrairement",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "article_type": "breve",
+    "titre": "Le data center Colossus 2 d'Elon Musk détecté par satellite pour ses émissions de NOx",
+    "n_sources": 3,
+    "n_mots": 183,
+    "titre_rss": "La pollution du plus grand data center du monde, construit par Elon Musk, est telle qu’un satellite de la Nasa peut la mesurer depuis l’espace",
+    "matiere_faits_distincts": 1309,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "sapins-noel-filiere-secheresse-canicule-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T15:15:30",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (publication, décision, résultat) à une donnée chiffrée ou nommée qui lui est propre. Le texte explique un phénomène général (sécheresse 2026) sans dire ce qui vient de se passer concrètement (ex: publication d'un rapport, chiffre de pertes, alerte officielle datée).",
+    "article_type": "breve",
+    "titre": "Sapins de Noël : la filière touchée par la sécheresse 2026",
+    "n_sources": 2,
+    "n_mots": 89,
+    "titre_rss": "La filière des sapins de Noël, sévèrement touchée par la sécheresse et les canicules, cherche à s’adapter au changement climatique",
+    "matiere_faits_distincts": 1239,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "tribune-monde-appel-strategie-nationale-sante-femmes",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T15:26:53",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement récent daté à une donnée chiffrée ou nommée propre à cet événement ; le texte se contente de lister des dispositifs, une mission close et un avis ancien sans fait déclencheur actuel.",
+    "article_type": "breve",
+    "titre": "Tribune au Monde : appel à une stratégie nationale pour la santé des femmes",
+    "n_sources": 3,
+    "n_mots": 133,
+    "titre_rss": "« La santé des femmes est un sujet transversal, qui mérite une stratégie interministérielle, pilotée au plus haut niveau de l’Etat »",
+    "matiere_faits_distincts": 3329,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 11,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "prise_de_position"
+  },
+  {
+    "slug": "inserm-grenoble-microrobots-biohybrides-reparation-moelle-epiniere",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T15:34:53",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (publication, décision, résultat rendu public) à une donnée chiffrée ou nommée qui lui est propre. L'article décrit une technologie et des résultats expérimentaux sans indiquer ce qui vient de se passer pour justifier la publication maintenant (ex: date de parution du magazine Inserm n°70, date de l'étude originale, communiqué récent).",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Inserm Grenoble decrypte des microrobots biohybrides pour reparer la moelle epiniere",
+    "n_sources": 7,
+    "n_mots": 235,
+    "titre_rss": "Des microrobots pour reconstruire la moelle épinière",
+    "matiere_faits_distincts": 3099,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "quatorze-medias-enquetent-impact-ecologique-data-centers",
+    "statut": "rejete_qualite",
+    "date": "2026-12-13T15:39:31",
+    "tentative": 1,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (publication de l'enquête, diffusion du podcast) à une donnée chiffrée ou nommée qui lui est propre ; les projections énergétiques et hydriques restent qualitatives ('part significative', 'plusieurs millions') sans chiffre précis daté.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "Quatorze médias enquêtent sur l'impact écologique des data centers",
+    "n_sources": 3,
+    "n_mots": 179,
+    "titre_rss": "Centres de données : enquête sur ces bombes à retardement écologiques",
+    "matiere_faits_distincts": 1361,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
