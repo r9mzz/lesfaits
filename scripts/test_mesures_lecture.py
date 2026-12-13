@@ -144,6 +144,87 @@ def test_ancrage_inchange_avec_la_mesure():
     assert resultats[0] == resultats[1]
 
 
+# ── Correctifs de lecture du 13/12 (soir) ──────────────────────────────────
+
+def test_url_sans_schema_reparee_ou_refusee():
+    assert P._url_normalisee("https://a.fr/x") == "https://a.fr/x"
+    assert P._url_normalisee("//a.fr/x") == "https://a.fr/x"
+    assert P._url_normalisee("www.oecd.org/fr/rapport") == "https://www.oecd.org/fr/rapport"
+    assert P._url_normalisee("tag:theconversation.com,2011:article/287822") == ""
+    assert P._url_normalisee("") == ""
+    assert P._url_normalisee("javascript:void(0)") == ""
+
+
+def test_url_invalide_sans_reseau_et_comptee():
+    with mock.patch.object(P.requests, "get") as get:
+        P._STATS_LECTURE.clear()
+        assert P.fetch_full_content("tag:theconversation.com,2011:article/1") == ""
+        get.assert_not_called()
+    assert P._STATS_LECTURE == Counter({"url_invalide": 1})
+
+
+def test_url_sans_schema_lue_apres_reparation():
+    P._STATS_LECTURE.clear()
+    with mock.patch.object(P.requests, "get", return_value=_Rep(text=LONG)) as get:
+        out = P.fetch_full_content("www.insee.fr/fr/statistiques/1")
+    assert get.call_args[0][0] == "https://www.insee.fr/fr/statistiques/1"
+    assert len(out) > 500 and P._STATS_LECTURE == Counter({"lue": 1})
+
+
+def test_en_tetes_de_navigateur_envoyes():
+    with mock.patch.object(P.requests, "get", return_value=_Rep(text=LONG)) as get:
+        P.fetch_full_content("https://www.insee.fr/a")
+    h = get.call_args.kwargs["headers"]
+    assert "Accept" in h and h["Accept-Language"].startswith("fr")
+
+
+def test_eurlex_vide_repli_cellar_une_seule_lecture():
+    vide = _Rep(text="<html><title>Challenge</title><body></body></html>")
+    P._STATS_LECTURE.clear(); P._STATS_REPLIS.clear()
+    with mock.patch.object(P.requests, "get", side_effect=[vide, _Rep(text=LONG)]) as get:
+        out = P.fetch_full_content(
+            "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1689")
+    assert get.call_args_list[1][0][0].endswith("/resource/celex/32024R1689")
+    assert len(out) > 500
+    assert P._STATS_LECTURE == Counter({"lue": 1})          # une URL = une lecture
+    assert P._STATS_REPLIS == Counter({"eurlex_via_cellar": 1})
+
+
+def test_eurlex_deja_lisible_pas_de_repli():
+    with mock.patch.object(P.requests, "get", return_value=_Rep(text=LONG)) as get:
+        P.fetch_full_content("https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1689")
+    assert get.call_count == 1
+
+
+def test_pas_de_repli_hors_eurlex():
+    vide = _Rep(text="<html><body>x</body></html>")
+    with mock.patch.object(P.requests, "get", return_value=vide) as get:
+        P.fetch_full_content("https://www.vie-publique.fr/eclairage/1?CELEX:32024R1689")
+    assert get.call_count == 1
+
+
+def test_echantillon_garde_titre_et_serveur():
+    P._ECHANTILLONS_LECTURE.clear()
+    r = _Rep(status=403, text="<title>Access Denied</title>")
+    r.headers["Server"] = "AkamaiGHost"
+    _lire("https://www.oecd.org/x", rep=r)
+    ech = P._ECHANTILLONS_LECTURE[("oecd.org", "http_403")]
+    assert "AkamaiGHost" in ech and "Access Denied" in ech
+
+
+def test_atom_prend_le_lien_pas_l_identifiant():
+    atom = (b'<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">'
+            b'<entry><id>tag:theconversation.com,2011:article/1</id>'
+            b'<title>Un titre</title>'
+            b'<link rel="alternate" href="https://theconversation.com/un-titre-1"/>'
+            b'<summary>Resume</summary><published>2026-12-13T10:00:00Z</published>'
+            b'</entry></feed>')
+    rep = _Rep(text=atom.decode(), ctype="application/atom+xml", content=atom)
+    with mock.patch.object(P.requests, "get", return_value=rep):
+        items = P.fetch_rss({"name": "The Conversation", "url": "https://theconversation.com/fr/articles.atom"})
+    assert items and items[0]["url"] == "https://theconversation.com/un-titre-1"
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_") and callable(f):

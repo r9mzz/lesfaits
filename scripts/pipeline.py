@@ -555,6 +555,138 @@ def _bilan_lecture() -> None:
             echecs.append((n_ko, hote, ", ".join(f"{k}×{v}" for k, v in c.most_common())))
     for n_ko, hote, detail in sorted(echecs, reverse=True)[:15]:
         print(f"  [LECTURE] {hote:<32} {n_ko:>3} non lue(s) — {detail}")
+        for (h, issue), ech in _ECHANTILLONS_LECTURE.items():
+            if h == hote:
+                print(f"      exemple {issue} : {ech}")
+    if _STATS_REPLIS:
+        print("  [LECTURE] replis : " + ", ".join(f"{k}×{v}" for k, v in _STATS_REPLIS.most_common()))
+
+
+# Un navigateur réel envoie toujours Accept et Accept-Language. Un User-Agent
+# de Chrome SANS ces en-têtes est la signature d'un robot la plus simple à
+# repérer pour un pare-feu applicatif ; le run du 13/12 a pris 252 refus 403
+# (OCDE, FMI, Conseil de l'UE…). Ajouter ces en-têtes ne contourne rien : c'est
+# ce que tout navigateur envoie. Ça ne lèvera pas un blocage fondé sur l'IP ou
+# l'empreinte TLS — le prochain `[LECTURE]` dira combien de 403 restent.
+HEADERS_LECTURE = {
+    **HEADERS,
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,"
+              "application/pdf;q=0.9,*/*;q=0.8",
+    "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
+}
+
+# Premier exemple vu par (domaine, issue) : statut, serveur, <title>. Sans lui,
+# « 34 pages vides sur curia » ne dit pas si c'est un rendu JavaScript, un mur
+# de cookies ou un défi anti-robot — trois remèdes différents. MESURE SEULE.
+_ECHANTILLONS_LECTURE: dict = {}
+# Replis réussis (ex. EUR-Lex lu via CELLAR) : compteur À PART, pour que le
+# total des lectures de `_resume_lecture` reste une lecture par URL.
+_STATS_REPLIS: Counter = Counter()
+
+
+def _url_normalisee(url: str) -> str:
+    """URL lisible par `requests`, ou "" si ce n'est pas une adresse web.
+
+    Le run du 13/12 a compté 32 `MissingSchema` et 3 `InvalidSchema` : des
+    adresses sans « https:// » (« //exemple.fr/… », « www.exemple.fr/… ») et
+    des identifiants Atom (« tag:theconversation.com,2011:article/… ») pris
+    pour des liens. Les premières se réparent, les seconds non."""
+    u = (url or "").strip()
+    if u.lower().startswith(("http://", "https://")):
+        return u
+    if u.startswith("//"):
+        return "https:" + u
+    if re.match(r"^(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:[/?#]|$)", u, re.I):
+        return "https://" + u
+    return ""
+
+
+def _echantillon(url: str, issue: str, detail: str) -> None:
+    try:
+        hote = (urlparse(url).hostname or "?").lower().removeprefix("www.")
+        _ECHANTILLONS_LECTURE.setdefault((hote, issue), detail[:160])
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _titre_page(html: str) -> str:
+    m = re.search(r"<title[^>]*>(.*?)</title>", html or "", re.I | re.S)
+    return re.sub(r"\s+", " ", m.group(1)).strip()[:80] if m else ""
+
+
+def _texte_html(html: str) -> str:
+    soup = BeautifulSoup(html, "html.parser")
+    # Supprimer les éléments parasites
+    for tag in soup(["script", "style", "nav", "footer", "aside",
+                      "header", "form", "ads", "iframe", ".pub", ".ad"]):
+        tag.decompose()
+    # Cibler les balises de contenu éditorial
+    content = ""
+    for selector in ["article", "main", ".article-content", ".post-content",
+                      ".entry-content", '[itemprop="articleBody"]', ".article__content"]:
+        el = soup.select_one(selector)
+        if el:
+            content = el.get_text(separator=" ", strip=True)
+            break
+    # Fallback : tout le body
+    if len(content) < 300:
+        content = soup.get_text(separator=" ", strip=True)
+    return re.sub(r"\s+", " ", content).strip()
+
+
+def _lire_url(url: str, headers: dict | None = None) -> tuple[str, str]:
+    """(texte, issue) — n'enregistre rien. Issue : lue, vide_ou_courte,
+    pdf_illisible, http_<code>, delai_depasse, erreur_<Type>."""
+    try:
+        r = requests.get(url, headers=headers or HEADERS_LECTURE, timeout=15)
+    except requests.exceptions.Timeout:
+        return "", "delai_depasse"
+    except Exception as e:  # noqa: BLE001
+        return "", f"erreur_{type(e).__name__}"
+    try:
+        if r.status_code >= 400:
+            _hdrs = getattr(r, "headers", {}) or {}
+            _echantillon(url, f"http_{r.status_code}",
+                         f"serveur={_hdrs.get('Server', '?')} · "
+                         f"titre={_titre_page(getattr(r, 'text', '') or '')!r}")
+            return "", f"http_{r.status_code}"
+        content_type = (r.headers.get("Content-Type") or "").lower()
+        if "application/pdf" in content_type or url.lower().split("?")[0].endswith(".pdf"):
+            _pdf = _extraire_texte_pdf(r.content)[:8000]
+            return _pdf, ("lue" if len(_pdf) > 500 else "pdf_illisible")
+        content = _texte_html(r.text)
+        issue = _issue_lecture(content)
+        if issue != "lue":
+            _echantillon(url, issue,
+                         f"statut={r.status_code} · {len(r.text or '')} octets · "
+                         f"titre={_titre_page(r.text)!r} · texte={content[:60]!r}")
+        return content[:8000], issue
+    except Exception as e:  # noqa: BLE001
+        return "", f"erreur_{type(e).__name__}"
+
+
+# EUR-Lex sert aux robots une page de défi vide (13/12 : 23 pages vides, 10
+# lues). Le même texte est publié par CELLAR, le dépôt de l'Office des
+# publications de l'UE, interrogeable par numéro CELEX — c'est l'accès prévu
+# pour les machines. Essayé UNIQUEMENT quand la lecture directe a échoué :
+# aucune lecture qui marchait ne peut régresser.
+_CELEX_RE = re.compile(r"CELEX(?::|%3A)([0-9A-Z()_.-]+)", re.I)
+
+
+def _repli_eurlex(url: str) -> str:
+    m = _CELEX_RE.search(url or "")
+    if not m:
+        return ""
+    celex = m.group(1)
+    texte, issue = _lire_url(
+        f"https://publications.europa.eu/resource/celex/{celex}",
+        headers={**HEADERS_LECTURE, "Accept": "application/xhtml+xml,text/html;q=0.9",
+                 "Accept-Language": "fra"})
+    if issue == "lue":
+        _STATS_REPLIS["eurlex_via_cellar"] += 1
+        return texte
+    _STATS_REPLIS[f"eurlex_cellar_echec_{issue}"] += 1
+    return ""
 
 
 def fetch_full_content(url: str) -> str:
@@ -563,50 +695,18 @@ def fetch_full_content(url: str) -> str:
     if _est_presse_protegee(url):
         _noter_lecture(url, "presse_protegee")
         return ""
-    try:
-        try:
-            r = requests.get(url, headers=HEADERS, timeout=15)
-        except requests.exceptions.Timeout:
-            _noter_lecture(url, "delai_depasse")
-            return ""
-        if r.status_code >= 400:
-            _noter_lecture(url, f"http_{r.status_code}")
-        r.raise_for_status()
-        content_type = (r.headers.get("Content-Type") or "").lower()
-        if "application/pdf" in content_type or url.lower().split("?")[0].endswith(".pdf"):
-            _pdf = _extraire_texte_pdf(r.content)[:8000]
-            _noter_lecture(url, "lue" if len(_pdf) > 500 else "pdf_illisible")
-            return _pdf
-        soup = BeautifulSoup(r.text, "html.parser")
-
-        # Supprimer les éléments parasites
-        for tag in soup(["script", "style", "nav", "footer", "aside",
-                          "header", "form", "ads", "iframe", ".pub", ".ad"]):
-            tag.decompose()
-
-        # Cibler les balises de contenu éditorial
-        content = ""
-        for selector in ["article", "main", ".article-content", ".post-content",
-                          ".entry-content", '[itemprop="articleBody"]', ".article__content"]:
-            el = soup.select_one(selector)
-            if el:
-                content = el.get_text(separator=" ", strip=True)
-                break
-
-        # Fallback : tout le body
-        if len(content) < 300:
-            content = soup.get_text(separator=" ", strip=True)
-
-        # Nettoyer les espaces multiples
-        content = re.sub(r"\s+", " ", content).strip()
-        _noter_lecture(url, _issue_lecture(content))
-        return content[:8000]
-
-    except requests.exceptions.HTTPError:
-        return ""  # déjà noté avec son code
-    except Exception as e:
-        _noter_lecture(url, f"erreur_{type(e).__name__}")
+    propre = _url_normalisee(url)
+    if not propre:
+        _noter_lecture(url, "url_invalide")
+        _echantillon(url, "url_invalide", repr((url or "")[:120]))
         return ""
+    texte, issue = _lire_url(propre)
+    if issue != "lue" and "eur-lex.europa.eu" in propre.lower():
+        repli = _repli_eurlex(propre)
+        if repli:
+            texte, issue = repli, "lue"
+    _noter_lecture(propre, issue)
+    return texte if issue in ("lue", "vide_ou_courte", "pdf_illisible") else ""
 
 
 # Domaines JAMAIS citables comme source journalistique : marchands (fiches
@@ -1109,7 +1209,10 @@ def duckduckgo_search(query: str, max_results: int = 8, categorie: str = "") -> 
         try:
             with DDGS() as ddgs:
                 for r in ddgs.text(q, max_results=10, region="fr-fr"):
-                    url = r.get("href", "")
+                    # Certains moteurs servis par `ddgs` rendent des liens sans
+                    # « https:// » : 32 `MissingSchema` le 13/12, autant de
+                    # documents trouvés puis jamais lus.
+                    url = _url_normalisee(r.get("href", ""))
                     if not url or url in seen:
                         continue
                     if len(urlparse(url).path.rstrip("/")) <= 5:
@@ -1338,7 +1441,15 @@ def fetch_rss(source: dict) -> list[dict]:
         items = []
         for item in entrees:
             title = _texte(item, "title")
-            link  = _texte(item, "link", "id")
+            # Atom : `<id>` est souvent un identifiant opaque
+            # (« tag:theconversation.com,2011:article/… »), pas une adresse. Le
+            # lire en premier faisait de The Conversation une source illisible
+            # (13/12 : InvalidSchema). On prend le lien, et `<id>` seulement
+            # s'il est lui-même une adresse web.
+            link = _texte(item, "link")
+            if not link:
+                _id = _texte(item, "id")
+                link = _id if _id.lower().startswith(("http://", "https://")) else ""
             # RSS : description / content:encoded — Atom : summary / content
             desc  = _texte(item, "description", "summary", "content", "encoded")
             # Contenu complet si disponible (content:encoded, namespacé)
@@ -10178,7 +10289,8 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         # premières sources après tri. En ajouter huit d'un coup pousserait des
         # documents non jugés dans le prompt. Quatre, puis on mesure.
         _reprises = [r for r in _veille.sources_evenement(item.get("url", ""), plafond=4)
-                     if r["url"] not in seen_urls and _est_source_citables(r["url"])]
+                     if r["url"] not in seen_urls and _est_source_citables(r["url"])
+                     and _url_normalisee(r["url"])]
     except Exception as _e:  # noqa: BLE001
         print(f"     [ÉVÉNEMENT] reprises indisponibles ({type(_e).__name__})")
         _reprises = []

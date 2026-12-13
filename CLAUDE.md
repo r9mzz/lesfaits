@@ -44,6 +44,31 @@ puis on va chercher et lire en entier le document PRIMAIRE de cet événement
   sans `[n]` — c'est le cas que rien ne contrôle. Nom reconnu AVEC majuscules
   (« le monde entier » n'est pas Le Monde).
 
+### Run du 13/12 après-midi — premier bilan `[LECTURE]`, et correctifs du soir
+
+1 618 lectures : 48 % lues, 16 % presse protégée, **22 % bloquées** (403 ×252),
+13 % pages vides. Hors presse, ce sont les PRIMAIRES qui ne se lisent pas :
+403 sur OCDE, FMI, Conseil de l'UE (et AFP/AP) ; pages vides sur curia, EUR-Lex,
+vie-publique, Parlement européen. 25/36 sujets retenus venaient de la presse
+protégée ; le juge voyait 5 à 8 titres seuls sur 10 ; 6 phrases chiffrées sur
+~20 portaient un chiffre absent de la source nommée. 0 article.
+
+Corrigé le soir même (verrouillé par `test_mesures_lecture.py`) :
+- **identifiant Atom pris pour un lien** (`tag:theconversation.com,…`) : The
+  Conversation n'était jamais lisible. `fetch_rss` prend `<link>`, `<id>`
+  seulement s'il est une adresse web ;
+- **adresses sans « https:// »** (32 `MissingSchema`) : `_url_normalisee`,
+  appliquée à la recherche, aux reprises de la veille et à la lecture ;
+- **en-têtes de navigateur** (`Accept`, `Accept-Language`) : un UA Chrome sans
+  eux est la signature de robot la plus simple. Ne lève PAS un blocage par IP
+  ou empreinte TLS — lire combien de 403 restent ;
+- **EUR-Lex vide → repli CELLAR** par numéro CELEX, essayé seulement après un
+  échec : aucune lecture qui marchait ne peut régresser. Compté à part
+  (`[LECTURE] replis`), jamais testé en réseau réel depuis le sandbox ;
+- **exemple par domaine et par échec** (serveur, `<title>`) dans le bilan :
+  il dira si curia/vie-publique sont du JavaScript, un mur de cookies ou un
+  défi anti-robot. Ne rien construire pour eux avant de l'avoir lu.
+
 À lire au prochain run, dans cet ordre : le bilan `[LECTURE]` (combien de
 blocages hors presse protégée, et sur quels domaines), puis la part
 d'`[ATTRIBUTION-MESURE]` hors source nommée. Rien n'est à durcir avant d'avoir
