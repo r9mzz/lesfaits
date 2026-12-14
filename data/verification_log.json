@@ -95268,5 +95268,493 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 6,
     "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "sandra-lavorel-solutions-fondees-nature-biodiversite-climat",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T15:02:13",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase dans les faits ne lie un événement daté récent à une donnée chiffrée ou nommée qui lui est propre ; le texte se contente d'expliquer les liens généraux entre climat et biodiversité sans fait déclencheur actuel.",
+    "article_type": "breve",
+    "titre": "Sandra Lavorel détaille les solutions fondées sur la nature",
+    "n_sources": 5,
+    "n_mots": 194,
+    "titre_rss": "«Climat, biodiversité et humains sont intimement liés»",
+    "matiere_faits_distincts": 2017,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "sujet_pedagogique"
+  },
+  {
+    "slug": "modelisation-ebola-11-pays-africains-haut-risque-importation",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T15:07:27",
+    "problemes_initiaux": 7,
+    "tentatives": 3,
+    "problemes_restants": 5,
+    "bloquants_restants": 5,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "niveau_preuve_insuffisant",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Inserm indique que la modélisation intègre la mobilité aérienne vers 46 pays africains et la mobilité terrestre vers les pays limitrophes, pas la mobilité aérienne et terrestre vers 46 pays.",
+        "phrase": "L'analyse combine des données épidémiques au 22 août 2026 avec la mobilité aérienne et terrestre vers 46 pays africains, en intégrant la durée des trajets routiers et la présence de conflits."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Inserm mentionne six scénarios d'amplification (Kinshasa, Kampala, Juba, Kigali, Bujumbura, Nairobi), pas sept, et Lusaka n'est pas listée comme ville de départ dans la source.",
+        "phrase": "Sept scénarios d'amplification testés à partir de Kinshasa, Kampala, Juba, Kigali, Bujumbura, Nairobi et Lusaka montrent une stabilité globale de la liste des pays à haut risque."
+      },
+      {
+        "bloc": 1,
+        "type": "niveau_preuve_insuffisant",
+        "description": "L'article présente une prépublication (non révisée par les pairs) comme une publication dans Nature Health sans préciser le statut de prépublication, ce qui surestime le niveau de preuve.",
+        "phrase": "Selon l'Inserm, une équipe de recherche menée par Vittoria Colizza a publié en prépublication dans Nature Health une modélisation de l'épidémie d'Ebola Bundibugyo en République démocratique du Congo, réalisée à l'été 202"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source Inserm ne mentionne pas l'intégration de la durée des trajets routiers ni la présence de conflits dans la modélisation.",
+        "phrase": "L'analyse combine des données épidémiques au 22 août 2026 avec la mobilité aérienne et terrestre vers 46 pays africains, en intégrant la durée des trajets routiers et la présence de conflits."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source Inserm ne mentionne pas de scénario d'amplification à partir de Lusaka, ni sept scénarios au total.",
+        "phrase": "Sept scénarios d'amplification testés à partir de Kinshasa, Kampala, Juba, Kigali, Bujumbura, Nairobi et Lusaka montrent une stabilité globale de la liste des pays à haut risque."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "niveau_preuve_insuffisant",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "article_type": "breve",
+    "titre": "Modélisation Ebola : 11 pays africains à haut risque d'importation de cas",
+    "n_sources": 2,
+    "n_mots": 226,
+    "titre_rss": "Ebola : une nouvelle modélisation de l’épidémie pour mieux maîtriser la propagation du virus",
+    "matiere_faits_distincts": 3139,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "inserm-actualise-sept-fausses-idees-vaccinales-10-octobre-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T15:23:59",
+    "problemes_initiaux": 9,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 2,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Inserm [1] indique 83,7 % de personnes \"favorables\" et 16,3 % \"peu ou pas favorables\" (et non \"défavorables\"), une nuance méthodologique importante du baromètre qui distingue l'opposition franche de l'hésitatio",
+        "phrase": "Le Baromètre Santé publique France 2024, cité par l'Inserm, indique que 83,7 % des adultes de 18 à 79 ans se disent favorables à la vaccination en général, mais 16,3 % expriment une défaveur à la vaccination en général ["
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Inserm [1] précise \"près de 6 400 nouveaux cas de cancers\" par an (estimation 2018-2020), l'article omet le terme \"près de\" et la période de référence, transformant une estimation en chiffre exact.",
+        "phrase": "6 400 cancers liés aux HPV sont diagnostiqués chaque année en France [1]."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "compteur_incoherent",
+      "source_derivee_comptee_comme_primaire"
+    ],
+    "article_type": "breve",
+    "titre": "L'Inserm actualise sept fausses idées vaccinales le 10 octobre 2026",
+    "n_sources": 4,
+    "n_mots": 232,
+    "titre_rss": "Sept fausses idées sur les vaccins",
+    "matiere_faits_distincts": 3619,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "vinci-menace-etat-justice-taxe-autoroutiere-2027",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-14T15:34:00",
+    "problemes_initiaux": 7,
+    "tentatives": 3,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon France Info, La Croix, Nice-Matin, MSN et Lindependant, le president de Vinci Autoroutes Nicolas Notebaert a declare sur RTL que le groupe appliquera les hausses de peages decidees par l'Etat pour fevrier 2027, mais saisira la justice en cas de maintien de la taxe TEITLD a 12,2 %.",
+          "explication": "Les cinq sources listées sont des médias qui reprennent la même déclaration de Nicolas Notebaert sur RTL ; elles ne constituent pas cinq sources indépendantes mais cinq reprises d'une source primaire unique (l'interview RTL), ce qui fausse le compteur de sources indépendantes."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 5",
+          "explication": "Le champ nb_sources indique 5, mais les cinq entrées ne sont que des reprises médiatiques d'une même déclaration primaire (RTL) ; il n'y a qu'une source primaire effective, le compteur est donc incohérent avec la réalité du sourcing indépendant."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Cette taxe, qui passerait de 4,6 % a 12,2 % pour les grands exploitants, genererait environ 800 millions d'euros de recettes supplementaires destinees au fonds Ambition transports.",
+          "explication": "Aucune des cinq sources fournies ne mentionne le chiffre de 800 millions d'euros ni le fonds « Ambition transports » ; ce montant et cette destination ne sont pas vérifiables dans les extraits autorisés."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Vinci a transmis au ministere des Transports des grilles tarifaires 2027 prevoyant des hausses tres superieures aux plafonds de l'Etat : +29,5 % sur Cofiroute, +30,1 % sur ASF et jusqu'a +61,8 % sur Escota.",
+          "explication": "Les pourcentages précis (+29,5 %, +30,1 %, +61,8 %) ne figurent dans aucune des cinq sources autorisées ; ils sont donc non sourcés et constituent des chiffres erronés au sens de la charte."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'Etat table sur une hausse moyenne de 2,5 % au 1er fevrier 2027.",
+          "explication": "Le chiffre de 2,5 % n'apparaît dans aucune des sources fournies ; il est introduit sans attribution vérifiable."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "la rentabilite moyenne sur 30 ans est de l'ordre de 7 %.",
+          "explication": "La rentabilité moyenne de 7 % sur 30 ans n'est mentionnée dans aucun des extraits des cinq sources ; ce chiffre est non sourcé."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "accusation_presentee_comme_fait",
+          "phrase_exacte": "Le ministre David Amiel a juge ces propositions d'une grande indecence, tandis que Philippe Tabarot a denonce un stop a l'intox.",
+          "explication": "Les propos attribués aux ministres David Amiel et Philippe Tabarot (\"grande indécence\", \"stop à l'intox\") ne figurent dans aucune des cinq sources autorisées ; ils sont présentés comme des faits établis sans source vérifiable."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Vinci menace l'Etat de justice sur la taxe autoroutiere 2027",
+    "n_sources": 5,
+    "n_mots": 211,
+    "titre_rss": "\"L'Etat doit respecter sa parole\" : Vinci se dit prêt à batailler en justice contre l'État sur le tarif des autoroutes",
+    "matiere_faits_distincts": 2329,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "anr-finance-86-projets-covid-19-14-5-millions-euros",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-14T15:57:04",
+    "problemes_initiaux": 14,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Université Paris Cité compte 15 équipes lauréates dont 11 à la Faculté de Santé",
+          "explication": "La source U Paris (source 3) indique 11 équipes de la Faculté de Santé lauréates ; la source Université Paris Cité (source 4) indique 15 équipes d'Université Paris Cité lauréates. L'article combine les deux chiffres en affirmant que les 15 équipes sont toutes d'Université Paris Cité dont 11 à la Faculté de Santé, ce qui n'est pas confirmé par les sources (la source 3 ne donne pas le total Université Paris Cité)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "l'appel Flash lancé le 6 mars a permis le financement immédiat de 86 projets de recherche sur le Covid-19 pour un budget porté à 14,5 millions d'euros grâce au fonds d'urgence du Ministère de l'Enseignement supérieur et au soutien de la Fondation pour la Recherche Médicale",
+          "explication": "La source ANR (source 1) mentionne le budget de 14,5 M€ et les 86 projets, mais ne mentionne ni le fonds d'urgence du Ministère de l'Enseignement supérieur, ni le soutien de la Fondation pour la Recherche Médicale comme sources de financement."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Un nouvel appel RA-Covid-19 pour des recherches courtes de 3 à 12 mois s'ouvre le 15 avril en continu jusqu'au 28 octobre.",
+          "explication": "Aucune des quatre sources fournies ne mentionne un appel RA-Covid-19, ni ses dates d'ouverture (15 avril) et de clôture (28 octobre), ni sa durée (3 à 12 mois)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "l'appel Flash lancé le 6 mars a permis le financement immédiat de 86 projets",
+          "explication": "La source ANR (source 1) ne donne pas la date de lancement de l'appel Flash ; la date du 6 mars n'apparaît dans aucune des sources fournies."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "notamment sur l'enquête longitudinale COCONEL sur le confinement, l'étude COMESCOV des mesures sanitaires en France, Italie et USA, l'épidémiologie digitale DigEpi via les réseaux sociaux, l'analyse de la résilience hospitalière HospICOVID et le suivi de la confiance publique TRACTRUST",
+          "explication": "La source IRD (source 2) n'est pas fournie en extrait ; ces noms de projets (COCONEL, COMESCOV, DigEpi, HospICOVID, TRACTRUST) ne figurent dans aucune des sources listées, donc leur attribution à l'IRD dans le cadre de l'appel Flash n'est pas vérifiable."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Des chercheurs IRD contribuent aussi aux projets DisCoVer sur les réservoirs au Laos et ZooCov au Cambodge, ainsi qu'à COVEHPAD sur la modélisation en EHPAD.",
+          "explication": "Les projets DisCoVer, ZooCov et COVEHPAD ne sont mentionnés dans aucune des sources fournies ; leur rattachement à l'IRD dans le cadre de l'appel Flash n'est pas sourcé."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "avec des projets comme AIROCovid19 sur la réponse immune, Cacao sur la propagation virale dans l'air, GENCOVID sur les formes sévères génétiques ou TheraCoV sur l'optimisation des stratégies antivirales",
+          "explication": "Les noms de projets AIROCovid19, Cacao, GENCOVID, TheraCoV ne figurent dans aucune des sources fournies (source 3 et 4 ne donnent que le nombre d'équipes, pas les noms de projets)."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "grâce au fonds d'urgence du Ministère de l'Enseignement supérieur et au soutien de la Fondation pour la Recherche Médicale",
+          "explication": "Ces deux financeurs ne sont cités dans aucune des quatre sources autorisées ; l'article leur attribue le financement du budget de 14,5 M€ sans source."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Un nouvel appel RA-Covid-19 pour des recherches courtes de 3 à 12 mois s'ouvre le 15 avril en continu jusqu'au 28 octobre.",
+          "explication": "L'appel RA-Covid-19, ses dates et sa durée ne figurent dans aucune source autorisée ; l'information est inventée par rapport au sourcing fourni."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "l'appel Flash lancé le 6 mars",
+          "explication": "La date de lancement (6 mars) n'apparaît dans aucune source autorisée ; elle est inventée."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "l'enquête longitudinale COCONEL sur le confinement, l'étude COMESCOV des mesures sanitaires en France, Italie et USA, l'épidémiologie digitale DigEpi via les réseaux sociaux, l'analyse de la résilience hospitalière HospICOVID et le suivi de la confiance publique TRACTRUST",
+          "explication": "Ces noms de projets IRD ne figurent dans aucune source fournie ; ils sont inventés par rapport au sourcing autorisé."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "projets DisCoVer sur les réservoirs au Laos et ZooCov au Cambodge, ainsi qu'à COVEHPAD sur la modélisation en EHPAD",
+          "explication": "Ces projets ne figurent dans aucune source fournie ; ils sont inventés."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "projets comme AIROCovid19 sur la réponse immune, Cacao sur la propagation virale dans l'air, GENCOVID sur les formes sévères génétiques ou TheraCoV sur l'optimisation des stratégies antivirales",
+          "explication": "Ces noms de projets Université Paris Cité ne figurent dans aucune source fournie ; ils sont inventés."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "\"nb_sources\": 4",
+          "explication": "L'article utilise des informations (date de lancement, financeurs, noms de projets IRD et Université Paris Cité, appel RA-Covid-19) qui ne proviennent d'aucune des 4 sources listées ; le compteur de sources ne reflète pas les sources réelles utilisées (qui sont en partie inexistantes)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "L'ANR finance 86 projets Covid-19 pour 14,5 millions d'euros",
+    "n_sources": 4,
+    "n_mots": 216,
+    "titre_rss": "Covid-19 – les projets IRD de l’appel ANR-Flash",
+    "matiere_faits_distincts": 2934,
+    "matiere_redondance": 0.2,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "veille_heures_visible": 517.7,
+    "veille_passages": 326,
+    "veille_age_h": 2989.4,
+    "veille_n_flux_grappe": 1,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cyberattaque-tresor-faille-microsoft-nuit-9-10-decembre",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T16:09:21",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_restants": 5,
+    "bloquants_restants": 5,
+    "bloquants_types": [
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La date de l'événement (décembre 2026) est postérieure à la date de publication des sources (décembre 2024) et ne correspond à aucune information contenue dans les extraits fournis ; l'article invente une date future.",
+        "phrase": "un acteur malveillant a pénétré le réseau de la Direction générale du Trésor dans la nuit du 9 au 10 décembre 2026"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le renvoi [4] est attribué à 'Les Numériques' dans le tableau des sources, mais la phrase cite 'Les Numériques' pour une information (absence de revendication au 14 décembre 2026) que la source [4] ne peut pas contenir c",
+        "phrase": "selon Numerama [1] et Les Numériques [4]"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le renvoi [1] est attribué à Numerama, mais la phrase affirme que Bercy ne précise pas certains détails 'selon Numerama [1]' avec une date de référence au 14 décembre 2026, alors que la source [1] est datée du 14 décembr",
+        "phrase": "selon Numerama [1]"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Même problème pour l'absence de revendication 'au 14 décembre 2026' : les sources [1] et [4] sont datées du 14 décembre 2024 et ne peuvent pas rapporter un état au 14 décembre 2026.",
+        "phrase": "selon Numerama [1] et Les Numériques [4]"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le résumé reprend la date erronée de décembre 2026 (implicite par le contexte de l'article) alors que les sources situent l'événement en décembre 2024.",
+        "phrase": "dans la nuit du 9 au 10 décembre"
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "chiffre_errone"
+    ],
+    "article_type": "breve",
+    "titre": "Cyberattaque au Trésor via une faille Microsoft dans la nuit du 9 au 10 décembre",
+    "n_sources": 5,
+    "n_mots": 151,
+    "titre_rss": "Nouvelle cyberattaque à Bercy : les pirates ont exploité une faille Microsoft, voici ce que l’on sait",
+    "matiere_faits_distincts": 3396,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "commission-europeenne-laisse-france-interdire-reseaux-sociaux-moins-15-ans",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T16:22:02",
+    "problemes_initiaux": 10,
+    "tentatives": 3,
+    "problemes_restants": 2,
+    "bloquants_restants": 2,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La phrase indique que la loi doit s'appliquer à la rentrée 2026, or l'article est daté du 14 décembre 2026 (rentrée déjà passée) et les sources confirment que la loi s'applique à la rentrée 2027.",
+        "phrase": "et doit s'appliquer à la rentrée 2026."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le résumé parle de 'projet de loi', alors que les sources indiquent qu'il s'agit d'une loi déjà adoptée (promulguée le 7 juillet 2025).",
+        "phrase": "La Commission européenne a annoncé lundi 14 décembre 2026 ne pas s'opposer au projet de loi français interdisant les réseaux sociaux aux moins de 15 ans, estimant que le règlement DSA ne s'appliquait pas à ce texte."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone"
+    ],
+    "article_type": "breve",
+    "titre": "La Commission européenne laisse la France interdire les réseaux sociaux aux moins de 15 ans",
+    "n_sources": 2,
+    "n_mots": 158,
+    "titre_rss": "Interdiction des réseaux sociaux aux moins de 15 ans : Bruxelles laisse la voie libre à la France",
+    "matiere_faits_distincts": 1210,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "tribune-le-monde-appel-strategie-interministerielle-sante-femmes",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T16:32:36",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase dans les faits ne lie un événement daté récent (publication de la tribune le 12 décembre 2026) à une donnée chiffrée ou nommée qui lui est propre ; le texte se contente de décrire le contenu de la tribune et d'ajouter des éléments de contexte sans fait déclencheur précis.",
+    "article_type": "breve",
+    "titre": "Tribune dans Le Monde : appel à une stratégie interministérielle sur la santé des femmes",
+    "n_sources": 6,
+    "n_mots": 203,
+    "titre_rss": "« La santé des femmes est un sujet transversal, qui mérite une stratégie interministérielle, pilotée au plus haut niveau de l’Etat »",
+    "matiere_faits_distincts": 2536,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "tribune"
+  },
+  {
+    "slug": "satellite-gaia-catalogue-2-8-milliards-objets-dr4",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-14T16:39:36",
+    "article_type": "breve",
+    "titre": "Le satellite Gaia publie son catalogue de 2,8 milliards d'objets",
+    "n_sources": 3,
+    "n_mots": 199,
+    "titre_rss": "2,8 milliards d'objets : le quatrième catalogue du satellite Gaia a été révélé",
+    "matiere_faits_distincts": 2080,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
