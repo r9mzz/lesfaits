@@ -5,13 +5,22 @@
   <link>https://lesfaits.info/</link>
   <description>Journal numérique français rédigé par IA. Juste les faits. Aucun parti pris.</description>
   <language>fr</language>
-  <lastBuildDate>Mon, 14 Dec 2026 04:24:12 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 20:46:38 GMT</lastBuildDate>
   <atom:link href="https://lesfaits.info/feed.xml" rel="self" type="application/rss+xml"/>
   <image>
     <url>https://lesfaits.info/assets/images/og-default.jpg</url>
     <title>Les Faits</title>
     <link>https://lesfaits.info/</link>
   </image>
+  <item>
+    <title>France Vaccins déploie 100 millions d’euros pour accélérer la recherche vaccinale</title>
+    <link>https://lesfaits.info/articles/france-vaccins-deploiement-100-millions-euros-recherche-vaccinale.html</link>
+    <guid isPermaLink="true">https://lesfaits.info/articles/france-vaccins-deploiement-100-millions-euros-recherche-vaccinale.html</guid>
+    <description>Le programme France Vaccins, doté de 100 millions d'euros sur quatre ans, a été officiellement déployé le 10 novembre 2026 pour accélérer le développement de vaccins contre les maladies infectieuses émergentes.</description>
+    <category>sante</category>
+    <enclosure url="https://lesfaits.info/assets/images/france-vaccins-deploiement-100-millions-euros-recherche-vaccinale.jpg" type="image/jpeg" length="0"/>
+    <pubDate>Mon, 14 Dec 2026 20:14:56 GMT</pubDate>
+  </item>
   <item>
     <title>L’UE adopte de nouvelles taxes sur le tabac et le vapotage pour 2028</title>
     <link>https://lesfaits.info/articles/ue-nouvelles-taxes-tabac-vapotage-juillet-2028.html</link>
@@ -182,15 +191,6 @@
     <category>sante</category>
     <enclosure url="https://lesfaits.info/assets/images/additifs-alimentaires-risque-sante.jpg" type="image/jpeg" length="0"/>
     <pubDate>Sun, 02 Aug 2026 12:17:05 GMT</pubDate>
-  </item>
-  <item>
-    <title>Changements au 1er août pour votre budget</title>
-    <link>https://lesfaits.info/articles/changements-aout-budget.html</link>
-    <guid isPermaLink="true">https://lesfaits.info/articles/changements-aout-budget.html</guid>
-    <description>Le 1er août marque l'entrée en vigueur de plusieurs changements qui affecteront le budget de millions de Français, notamment une hausse du taux du Livret A et des tarifs réglementés de l'électricité. Ces changements interviennent dans un contexte économique où l'inflation a baissé ces derniers mois, mais où les prix de l'énergie restent volatils, ce qui peut avoir des conséquences sur les dépenses des ménages. Il est important de noter que ces changements ne sont pas uniformes et que certaines catégories de la population, comme les épargnants et les consommateurs d'électricité, seront plus touchées que d'autres.</description>
-    <category>economie</category>
-    <enclosure url="https://lesfaits.info/assets/images/changements-aout-budget.jpg" type="image/jpeg" length="0"/>
-    <pubDate>Sun, 02 Aug 2026 04:01:55 GMT</pubDate>
   </item>
 </channel>
 </rss>

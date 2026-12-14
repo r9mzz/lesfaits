@@ -95756,5 +95756,726 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 3,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "disparition-marion-wagon-decret-attendu-prochains-jours",
+    "statut": "rejete_sensible",
+    "date": "2026-12-14T20:07:57",
+    "sujet_sensible": true,
+    "raison": "L'article porte sur une disparition vieille de 30 ans impliquant une personne (Marion Wagon) qui était mineure au moment des faits, et mentionne une enquête judiciaire en cours.",
+    "article_type": "breve",
+    "titre": "Disparition Marion Wagon : un décret attendu dans les prochains jours",
+    "n_sources": 5,
+    "n_mots": 152,
+    "titre_rss": "Trente ans après la disparition de Marion Wagon, le gouvernement va prendre un décret \"dans les prochains jours\" pour faire avancer l'enquête",
+    "matiere_faits_distincts": 1221,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cerballiance-fuite-donnees-700-laboratoires-france",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T20:13:41",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 3,
+    "bloquants_types": [
+      "chiffre_errone",
+      "source_inventee",
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le titre et le chapeau annoncent 'près de 700 laboratoires', mais la source Clubic [6] indique 'plus de 600 laboratoires' (\"regroupe plus de 600 laboratoires\"). 'Près de 700' surestime le chiffre d'environ 100 laboratoir",
+        "phrase": "Le réseau Cerballiance, qui regroupe près de 700 laboratoires en France selon Clubic [6], a confirmé une cyberattaque ayant exposé des données d'état civil, coordonnées, identifiants de connexion à l'espace patient, numé"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le renvoi [6] attribue à Clubic le chiffre 'près de 700 laboratoires', mais la source Clubic indique 'plus de 600 laboratoires'. Le fait attribué à la source ne correspond pas au contenu de la source.",
+        "phrase": "Le réseau Cerballiance, qui regroupe près de 700 laboratoires en France selon Clubic [6], a confirmé une cyberattaque ayant exposé des données d'état civil, coordonnées, identifiants de connexion à l'espace patient, numé"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le résumé reprend le chiffre 'près de 700 laboratoires' qui contredit la source Clubic [6] indiquant 'plus de 600 laboratoires'.",
+        "phrase": "Le réseau Cerballiance, qui regroupe près de 700 laboratoires en France, a confirmé une cyberattaque ayant exposé des données d'état civil, coordonnées, identifiants de connexion à l'espace patient, numéros de Sécurité s"
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chronologie_confuse",
+      "source_inventee",
+      "chiffre_errone"
+    ],
+    "article_type": "breve",
+    "titre": "Cerballiance confirme une fuite de données touchant 700 laboratoires en France",
+    "n_sources": 6,
+    "n_mots": 132,
+    "titre_rss": "Numéro de Sécurité sociale, état civil… Les laboratoires Cerballiance alertent leurs patients après le piratage de leurs données",
+    "matiere_faits_distincts": 729,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "budget-2027-mesures-fiscales-sociales-janvier",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T20:15:36",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (adoption, vote, publication officielle) à une donnée chiffrée ou nommée propre à cet événement ; le texte se contente d'énumérer des mesures contenues dans des projets de loi non encore adoptés, sans fait déclencheur daté.",
+    "article_type": "breve",
+    "titre": "Budget 2027 : les mesures fiscales et sociales attendues pour janvier",
+    "n_sources": 5,
+    "n_mots": 129,
+    "titre_rss": "Impôts, retraites, mutuelle, donations… Ce que le budget 2027 pourrait changer concrètement pour les Français dès le 1er janvier",
+    "matiere_faits_distincts": 329,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "sept-chercheurs-demandent-budget-ue-transition-ecologique",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T20:18:25",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent à une donnée chiffrée ou nommée qui lui est propre : la tribune citée date de septembre 2023, le rapport du CESE de mai 2024, la stratégie de la Commission de mars 2026 et la déclaration de l'ONU de novembre 2026 ; le sommet de janvier 2027 est futur et aucune décision, publication ou résultat récent ne déclenche l'article maintenant.",
+    "article_type": "breve",
+    "titre": "Sept chercheurs demandent un budget UE massif pour la transition écologique",
+    "n_sources": 4,
+    "n_mots": 175,
+    "titre_rss": "« Les dirigeants européens doivent engager un choc d’investissements verts afin de sortir du piège de la dépendance aux énergies fossiles »",
+    "matiere_faits_distincts": 2129,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "tribune"
+  },
+  {
+    "slug": "onu-aucun-consensus-successeur-guterres-trois-semaines",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T20:29:02",
+    "tentative": 1,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (ex: un scrutin précis, une annonce, une décision) à une donnée chiffrée ou nommée qui lui est propre. Le texte énumère des scrutins passés sans date ni résultat chiffré, et annonce un scrutin futur sans qu'il se soit produit. L'article répond à 'comment se passe la sélection ?' plutôt qu'à 'quoi de neuf maintenant ?'.",
+    "article_type": "breve",
+    "titre": "ONU : aucun consensus sur le successeur de Guterres",
+    "n_sources": 4,
+    "n_mots": 174,
+    "titre_rss": "Succession d’Antonio Guterres : le risque grandissant d’une ONU sans secrétaire général",
+    "matiere_faits_distincts": 1081,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "arcom-inflige-650-000-euros-amendes-records-cnews",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T20:36:24",
+    "problemes_initiaux": 7,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 3,
+    "bloquants_types": [
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source La Croix (source 1) indique une amende de 200 000 euros pour ces deux séquences, et non 250 000 euros ; le total de 650 000 euros (400 000 + 250 000) contredit donc le montant total de 650 000 euros annoncé par",
+        "phrase": "Une seconde amende de 250 000 euros sanctionne deux séquences de 2025 sur la population de Gaza et la reconnaissance de la Palestine, où le journaliste Paul Amar avait déclaré qu'il y aurait plus de musulmans que de chré"
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Le chapeau annonce un total de 650 000 euros, mais le détail des faits (400 000 + 250 000 = 650 000) contredit la source principale La Croix qui donne un total de 600 000 euros (400 000 + 200 000).",
+        "phrase": "L'Arcom a infligé à la chaîne CNews deux amendes records pour un total de 650 000 euros"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'attribution « selon La Croix » porte sur l'ensemble du premier paragraphe (deux amendes, total 650 000 €, lecture du communiqué, sanction de 400 000 € pour 7 émissions, sanction de 250 000 € pour 2 séquences 2025) ; or",
+        "phrase": "selon La Croix"
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "L'Arcom inflige 650 000 euros d'amendes records à CNews",
+    "n_sources": 7,
+    "n_mots": 231,
+    "titre_rss": "CNews : l’Arcom inflige à la chaîne deux amendes records pour un total de 650 000 €",
+    "matiere_faits_distincts": 2008,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 10,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "20-etudiants-universite-rennes-jeu-serieux-hesitation-vaccinale",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T20:43:05",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (janvier-juin 2026) à une donnée chiffrée ou nommée qui lui est propre ; le texte explique une démarche pédagogique sans fait déclencheur actuel (publication, décision, résultat rendu public).",
+    "article_type": "breve",
+    "titre": "20 étudiants de l'Université de Rennes conçoivent un jeu sérieux sur l'hésitation vaccinale",
+    "n_sources": 4,
+    "n_mots": 202,
+    "titre_rss": "Et si on apprenait à débattre de science grâce à des jeux sérieux ? L’exemple de l’hésitation vaccinale",
+    "matiere_faits_distincts": 2925,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "sujet_pedagogique"
+  },
+  {
+    "slug": "vinci-peages-2027-taxe-justice-menace",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-14T21:00:45",
+    "problemes_initiaux": 9,
+    "tentatives": 2,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le président de Vinci Autoroutes, Nicolas Notebaert, a déclaré sur RTL que le groupe respecterait intégralement le contrat mais qu'il irait en justice pour dénoncer une rupture de contrat si le projet de taxe TEITLD à 12,2 % sur le chiffre d'affaires des exploitants d'infrastructures de transports est maintenu sans compensation.",
+          "explication": "La source La Croix indique que Nicolas Notebaert s'est exprimé sur franceinfo, pas sur RTL."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le ministre de l'Action et des Comptes publics, David Amiel, a jugé sur franceinfo qu'une explosion des tarifs serait « d'une indécence invraisemblable » face aux difficultés de pouvoir d'achat.",
+          "explication": "La source La Croix attribue cette déclaration à Amélie de Montchalin, ministre des Comptes publics, et non à David Amiel."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Notebaert a répondu que la rentabilité moyenne sur 30 ans serait de l'ordre de 7 %, limitée par le poids de la dette d'État reprise par les concessionnaires, et rappelé que Vinci a investi 18,6 milliards d'euros pour le droit d'exploitation.",
+          "explication": "La source La Croix indique une rentabilité moyenne de 7,5 % sur 30 ans et un investissement de 9,6 milliards d'euros, et non 7 % et 18,6 milliards."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon La Croix, Le Parisien et Nice-Matin, Vinci Autoroutes a confirmé lundi 14 décembre 2026 qu'il appliquera les hausses de péages décidées par l'État pour 2027, avec une augmentation moyenne de 2,5 % prévue au 1er février.",
+          "explication": "Le chiffre de 2,5 % d'augmentation moyenne au 1er février 2027 ne figure dans aucun des extraits des trois sources autorisées."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Cette taxe s'élevait à 4,6 % en 2026 et ne portait que sur la fraction des revenus d'exploitation excédant 120 millions d'euros pour les exploitants dont la rentabilité moyenne dépasse 10 % sur sept exercices.",
+          "explication": "Ces détails précis sur l'assiette et le seuil de la taxe (120 millions d'euros, rentabilité > 10 % sur 7 ans) ne figurent dans aucun des extraits fournis."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Le président de Vinci Autoroutes, Nicolas Notebaert, a déclaré sur RTL que le groupe respecterait intégralement le contrat mais qu'il irait en justice pour dénoncer une rupture de contrat si le projet de taxe TEITLD à 12,2 % sur le chiffre d'affaires des exploitants d'infrastructures de transports est maintenu sans compensation.",
+          "explication": "L'attribution de la déclaration à RTL est inexacte (source : franceinfo selon La Croix) et la qualification de 'rupture de contrat' ainsi que la mention explicite de 'TEITLD' et 'sans compensation' ne sont pas confirmées par les extraits."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Le ministre de l'Action et des Comptes publics, David Amiel, a jugé sur franceinfo qu'une explosion des tarifs serait « d'une indécence invraisemblable » face aux difficultés de pouvoir d'achat.",
+          "explication": "Le nom du ministre (David Amiel) et son titre exact ne correspondent pas à la source (Amélie de Montchalin, ministre des Comptes publics selon La Croix)."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Notebaert a répondu que la rentabilité moyenne sur 30 ans serait de l'ordre de 7 %, limitée par le poids de la dette d'État reprise par les concessionnaires, et rappelé que Vinci a investi 18,6 milliards d'euros pour le droit d'exploitation.",
+          "explication": "Les chiffres 7 % et 18,6 milliards d'euros ne figurent pas dans les extraits (source La Croix : 7,5 % et 9,6 milliards)."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Selon La Croix, Le Parisien et Nice-Matin, Vinci Autoroutes a confirmé lundi 14 décembre 2026 qu'il appliquera les hausses de péages décidées par l'État pour 2027, avec une augmentation moyenne de 2,5 % prévue au 1er février.",
+          "explication": "La phrase agrège trois sources distinctes pour affirmer un chiffre unique (2,5 %) que aucune des trois sources ne donne individuellement dans les extraits, constituant une synthèse non sourcée présentée comme fait établi."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Vinci appliquera les hausses de péages 2027 mais menace l'État de justice pour la taxe",
+    "n_sources": 3,
+    "n_mots": 225,
+    "titre_rss": "Autoroutes : Vinci prêt à batailler en justice contre une taxe prévue au budget 2027",
+    "matiere_faits_distincts": 2639,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "senat-alerte-baisse-moyens-audiovisuel-exterieur-2027",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T21:05:05",
+    "problemes_initiaux": 4,
+    "tentatives": 3,
+    "problemes_restants": 5,
+    "bloquants_restants": 5,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique que la masse salariale représente 55 % des charges de fonctionnement de l'audiovisuel public (France Télévisions, Radio France, France Médias Monde, INA), et non de France Médias Monde seul.",
+        "phrase": "la masse salariale représentant 55 % des charges de fonctionnement de France Médias Monde"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique un coût de 4,9 millions d'euros pour les trois hubs (Beyrouth, Bucarest, Dakar) et non pour les deux seuls hubs de Beyrouth et Bucarest.",
+        "phrase": "deux « hubs » de proximité ont été développés à Beyrouth et Bucarest pour 4,9 millions d'euros, ces deux hubs cumulant 80 millions de vidéos vues sur la période 2023-2024"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique que le hub de Dakar est financé sur le budget 2026, et non 2025.",
+        "phrase": "le hub de Dakar étant financé sur le budget 2025"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] est datée du 27 octobre 2026 et porte sur le PLF 2027 ; la commission des finances ne l'a pas encore adopté à cette date (examen en séance prévu les 18 et 19 novembre 2026 selon la source).",
+        "phrase": "la commission des finances du Sénat a adopté un rapport sur le projet de loi de finances 2027"
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Le résumé mentionne TV5 Monde comme concerné par la 'stabilisation trompeuse' et la 'baisse réelle', alors que le corps du texte (faits) indique que TV5 Monde 'préserve son équilibre grâce à une gestion précautionneuse',",
+        "phrase": "Le Sénat publie un rapport dénonçant une stabilisation trompeuse des moyens de France Médias Monde et TV5 Monde en 2027, masquant une baisse réelle due aux charges croissantes."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections"
+    ],
+    "article_type": "breve",
+    "titre": "Le Sénat alerte sur la baisse réelle des moyens de l'audiovisuel extérieur en 2027",
+    "n_sources": 2,
+    "n_mots": 233,
+    "titre_rss": "Budget 2027 : Avances à l'audiovisuel public : France Médias Monde - TV5 Monde - Avis n° 158 tome IX",
+    "matiere_faits_distincts": 2585,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 8,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "senat-examine-budget-2027-sgdsn-cybersecurite",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T21:07:36",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase dans les faits ne lie un événement daté récent (ex: publication du rapport, examen en séance) à une donnée chiffrée ou nommée qui lui est propre (montant des crédits, variation en %, effectifs précis, calendrier de la campagne). Le texte explique le contenu du rapport sans donner le fait déclencheur chiffré.",
+    "article_type": "breve",
+    "titre": "Le Sénat examine le budget 2027 du SGDSN et la cybersécurité",
+    "n_sources": 2,
+    "n_mots": 140,
+    "titre_rss": "Budget 2027 : Direction de l'action du Gouvernement : Coordination du travail gouvernemental - Avis n° 158 tome VIII",
+    "matiere_faits_distincts": 1618,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 14,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "lancement-prevaction-premier-programme-national-recherche-prevention-sante",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-14T21:12:02",
+    "article_type": "breve",
+    "titre": "Lancement de PrevAction, premier programme national de recherche sur la prévention en santé",
+    "n_sources": 4,
+    "n_mots": 229,
+    "titre_rss": "Lancement de PrevAction, le premier programme national de recherche consacré à la prévention en santé",
+    "matiere_faits_distincts": 2713,
+    "matiere_redondance": 0.14,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "france-vaccins-deploiement-100-millions-euros-recherche-vaccinale",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-14T21:14:49",
+    "article_type": "breve",
+    "titre": "France Vaccins déploie 100 millions d'euros pour accélérer la recherche vaccinale",
+    "n_sources": 5,
+    "n_mots": 190,
+    "titre_rss": "Annonce du déploiement complet du programme France Vaccins. Un programme ambitieux pour une réponse française aux futures crises sanitaires.",
+    "matiere_faits_distincts": 1117,
+    "matiere_redondance": 0.35,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "nigeria-strategie-nutrivax-double-couverture-rougeole-yobe",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T21:20:17",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_restants": 10,
+    "bloquants_restants": 8,
+    "bloquants_types": [
+      "niveau_preuve_insuffisant",
+      "niveau_preuve_insuffisant",
+      "niveau_preuve_insuffisant",
+      "niveau_preuve_insuffisant",
+      "incoherence_inter_sections",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "niveau_preuve_insuffisant",
+        "description": "L'article précise le design (essai randomisé en grappes non en aveugle) mais omet le stade/phase de l'essai (ex: phase 3, essai d'implémentation, essai d'efficacité) alors que la source Inserm le qualifie d'« essai d'imp",
+        "phrase": "L'étude, un essai randomisé en grappes non en aveugle portant sur 20 grappes, a inclus 3 214 enfants âgés de 6 à 59 mois, avec des enquêtes ménage avant l'intervention et douze mois après."
+      },
+      {
+        "bloc": 1,
+        "type": "niveau_preuve_insuffisant",
+        "description": "L'article rapporte un effet majeur (« multiplié par deux ») sans indiquer la mesure d'association (risk ratio, difference de risque), l'intervalle de confiance ni la significativité statistique, alors que la source Inser",
+        "phrase": "Le critère principal, la couverture pour la première dose de vaccin rougeole après dix mois de distribution, a été multiplié par deux dans les zones d'intervention."
+      },
+      {
+        "bloc": 1,
+        "type": "niveau_preuve_insuffisant",
+        "description": "L'article présente des résultats secondaires (zéro-dose, malnutrition aiguë) avec des pourcentages bruts sans mesure d'effet ajustée, intervalle de confiance ni p-value, alors que la source Inserm fournit les risques rel",
+        "phrase": "La proportion d'enfants n'ayant reçu aucun vaccin depuis la naissance a été divisée par deux dans le groupe intervention, passant de 12,4 % à 6,2 %, alors qu'elle évoluait de 10,8 % à 10,5 % dans le groupe contrôle, et l"
+      },
+      {
+        "bloc": 1,
+        "type": "niveau_preuve_insuffisant",
+        "description": "L'article affirme une amélioration de la détention des carnets et du respect du calendrier sans aucune quantification (pourcentages, risque relatif, IC95%), alors que la source Inserm ne donne pas de chiffres pour ces cr",
+        "phrase": "La stratégie a aussi amélioré la détention des carnets de vaccination et le respect du calendrier vaccinal."
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Le résumé indique « après dix mois de distribution » pour le critère principal, alors que le corps des faits précise « douze mois après » pour les enquêtes ménage ; la durée de suivi du critère principal (10 mois) diffèr",
+        "phrase": "Le critère principal, la couverture pour la première dose de vaccin rougeole après dix mois de distribution, a été multiplié par deux dans les zones d'intervention, et la proportion d'enfants n'ayant reçu aucun vaccin de"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La mention « non en aveugle » (open-label) n'apparaît dans aucun des deux extraits fournis (Inserm et ALIMA) ; cet élément méthodologique est attribué aux sources mais ne s'y trouve pas, ce qui constitue une source inven",
+        "phrase": "L'étude, un essai randomisé en grappes non en aveugle portant sur 20 grappes, a inclus 3 214 enfants âgés de 6 à 59 mois, avec des enquêtes ménage avant l'intervention et douze mois après."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Cette précision éthique (non-conditionnalité de la délivrance du SQ-LNS à la vaccination) est absente des extraits Inserm et ALIMA fournis ; elle est présentée comme un fait de l'étude mais n'est sourcée nulle part dans ",
+        "phrase": "La délivrance du SQ-LNS n'était pas conditionnée à l'acceptation de la vaccination, pour des raisons éthiques."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'affirmation selon laquelle l'essai NutriVax-Malaria « a débuté » au Cameroun n'est pas confirmée par les extraits : la source Inserm indique qu'il « sera mené » (futur) et la source ALIMA qu'il est « en préparation » ;",
+        "phrase": "Au Cameroun, la même méthodologie a été adaptée aux nouveaux vaccins antipaludiques dans l'essai NutriVax-Malaria qui a débuté."
+      }
+    ],
+    "types_restants": [
+      "niveau_preuve_insuffisant",
+      "niveau_preuve_insuffisant",
+      "niveau_preuve_insuffisant",
+      "niveau_preuve_insuffisant",
+      "fait_tranche_arbitrairement",
+      "incoherence_inter_sections",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "paraphrase_structurelle"
+    ],
+    "article_type": "breve",
+    "titre": "Nigeria : une stratégie nutrition-vaccination double la couverture rougeole dans l'État de Yobe",
+    "n_sources": 2,
+    "n_mots": 246,
+    "titre_rss": "Au Nigeria, une stratégie innovante associe vaccination et nutrition préventive pour augmenter la couverture vaccinale des enfants",
+    "matiere_faits_distincts": 2414,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "frederic-jiguet-evaluation-mesures-protection-oiseaux",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T21:23:14",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent à une donnée chiffrée ou nommée qui lui est propre : l'entretien Le Monde (14/12/2026) est cité comme support d'opinions générales (évaluation des mesures, réintroduction du grand tétras en 2024) sans qu'aucun fait nouveau, décision, publication ou résultat daté de cette actualité ne soit exposé.",
+    "article_type": "breve",
+    "titre": "Frédéric Jiguet plaide pour l'évaluation des mesures de protection des oiseaux",
+    "n_sources": 3,
+    "n_mots": 173,
+    "titre_rss": "Frédéric Jiguet, ornithologue : « On ne réintroduit pas une espèce pour se faire plaisir, mais pour la sauver »",
+    "matiere_faits_distincts": 2799,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "interview"
+  },
+  {
+    "slug": "commission-europeenne-valide-interdiction-reseaux-sociaux-moins-15-ans-france",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T21:28:18",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_restants": 5,
+    "bloquants_restants": 3,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] (Sénat) est datée du 08-07-2026 et annonce un avis rendu le 8 juillet 2026, pas le 9 juillet 2026.",
+        "phrase": "La Commission européenne a rendu un avis circonstancié le 9 juillet 2026 validant le principe d'une liste noire de réseaux sociaux interdits aux moins de 15 ans, adopté par le Sénat en première lecture."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le résumé répète la date erronée du 9 juillet 2026 au lieu du 8 juillet 2026 indiqué par la source primaire [1].",
+        "phrase": "La Commission européenne a rendu un avis circonstancié le 9 juillet 2026 validant le principe d'une liste noire de réseaux sociaux interdits aux moins de 15 ans, adopté par le Sénat en première lecture, tout en relevant "
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Les sources [2], [3], [4] sont datées du 14 décembre 2026, soit 5 mois après l'avis de la Commission (8 juillet 2026) et après l'expiration du délai de statu quo (9 août 2026) mentionné dans l'article ; elles ne peuvent ",
+        "phrase": "Selon Le Monde [2], France Info [3] et Libération [4], la Commission laisse la voie libre à la France pour appliquer son projet de loi sur le principe de la liste noire, tout en pointant les incompatibilités du rôle dévo"
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_derivee_comptee_comme_primaire",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "La Commission européenne valide l'interdiction des réseaux sociaux aux moins de 15 ans en France",
+    "n_sources": 4,
+    "n_mots": 175,
+    "titre_rss": "Interdiction des réseaux sociaux aux moins de 15 ans : la Commission européenne laisse la voie libre à la France pour appliquer son projet de loi",
+    "matiere_faits_distincts": 1673,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "royaume-uni-accuse-russie-cyberattaque-secteur-energetique-juin-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T21:32:45",
+    "problemes_initiaux": 2,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 1,
+    "bloquants_types": [
+      "accusation_presentee_comme_fait"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "accusation_presentee_comme_fait",
+        "description": "La phrase affirme comme un fait que la Russie se préparerait à intensifier les attaques en 2027, alors qu'il s'agit d'une prévision/évaluation du bureau du Premier ministre britannique qui doit être attribuée expliciteme",
+        "phrase": "Londres a annoncé des sanctions contre une unité du FSB et, selon le bureau du Premier ministre, la Russie se préparerait à intensifier ces attaques en 2027."
+      }
+    ],
+    "types_restants": [
+      "accusation_presentee_comme_fait",
+      "acteur_mis_en_cause_sans_reponse",
+      "source_derivee_comptee_comme_primaire",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Le Royaume-Uni accuse la Russie d'une cyberattaque contre son secteur énergétique en juin 2026",
+    "n_sources": 3,
+    "n_mots": 108,
+    "titre_rss": "Royaume-Uni : Londres accuse Moscou d'une cyberattaque en juin dernier",
+    "matiere_faits_distincts": 1476,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "femelles-bonobos-62-pour-cent-captures-luikotale",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T21:39:09",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_restants": 7,
+    "bloquants_restants": 7,
+    "bloquants_types": [
+      "chiffre_errone",
+      "annonce_perimee",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source PubMed (PMID 42913653) indique une date de publication en ligne du 19 novembre 2026, et non septembre 2025.",
+        "phrase": "L'étude, publiée dans Current Biology en septembre 2025 selon PubMed (PMID 42913653)"
+      },
+      {
+        "bloc": 1,
+        "type": "annonce_perimee",
+        "description": "L'article présente la publication comme un fait passé daté de septembre 2025, alors que la source PubMed (PMID 42913653) indique une publication en ligne le 19 novembre 2026, soit une date future par rapport à septembre ",
+        "phrase": "L'étude, publiée dans Current Biology en septembre 2025 selon PubMed (PMID 42913653)"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Le Temps mentionne une étude de 12 ans (\"sur douze ans\") et non \"près de dix ans\".",
+        "phrase": "des primatologues de l'Institut Max Planck ont suivi deux communautés de bonobos sur le site de LuiKotale en République démocratique du Congo pendant près de dix ans, enregistrant 415 séquences de chasse"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Le Temps indique 159 cas identifiés (\"sur 159 cas où le chasseur a pu être identifié\") et non 158.",
+        "phrase": "Sur les 158 cas où le chasseur a pu être identifié, 99 étaient des femelles, soit 62 % des captures réussies."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Le Temps précise \"six fois plus de chasses fructueuses\" pour les proies terrestres (antilopes, duikers) et non \"trois fois\".",
+        "phrase": "Les femelles plus âgées excellent dans la capture de proies terrestres comme les antilopes, réalisant trois fois plus de chasses fructueuses que les mâles"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Le Temps indique que les femelles plus âgées chassent aussi les primates arboricoles (\"les femelles plus âgées [...] excellent aussi pour capturer des primates arboricoles\"), contredisant l'attribution exclusiv",
+        "phrase": "tandis que les jeunes femelles poursuivent les singes arboricoles dans la canopée"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'attribution \"selon PubMed (PMID 42913653)\" est fausse : la source PubMed ne confirme pas une publication en septembre 2025, elle indique une publication en ligne le 19 novembre 2026.",
+        "phrase": "L'étude, publiée dans Current Biology en septembre 2025 selon PubMed (PMID 42913653)"
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "annonce_perimee",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee"
+    ],
+    "article_type": "breve",
+    "titre": "Les femelles bonobos réalisent 62 % des captures à LuiKotale",
+    "n_sources": 3,
+    "n_mots": 231,
+    "titre_rss": "Des bonobos aux humains préhistoriques : les femelles aussi chassent !",
+    "matiere_faits_distincts": 1666,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "nutri-score-nouvel-algorithme-france-mars-2025",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T21:46:35",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement récent daté (mise en œuvre mars 2025) à une donnée chiffrée ou nommée propre à cet événement (ex: changements de seuils, catégories de produits concernées, exemples de reclassement). Le texte se contente de définir le Nutri-Score et de lister des pays, sans traiter l'actualité de l'algorithme 2025.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "resume_repete_corps"
+    ],
+    "titre": "Nutri-Score : nouvel algorithme appliqué en France depuis mars 2025",
+    "n_sources": 3,
+    "n_mots": 171,
+    "titre_rss": "Tribune : « La transparence alimentaire doit devenir un impératif de santé publique »",
+    "matiere_faits_distincts": 2599,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
