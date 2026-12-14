@@ -95140,5 +95140,133 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 4,
     "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "banquise-arctique-plus-bas-niveau-hivernal-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T11:36:08",
+    "tentative": 2,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (publication du rapport NOAA le 8 décembre 2026) à une donnée chiffrée propre (étendue en millions de km², anomalie de température, % de verdissement). Le texte se contente d'affirmations qualitatives génériques sans chiffre ni date précise de l'événement déclencheur.",
+    "article_type": "breve",
+    "titre": "Banquise arctique : plus bas niveau hivernal record en 2026",
+    "n_sources": 4,
+    "n_mots": 167,
+    "titre_rss": "La banquise arctique était à son plus bas niveau durant l'hiver 2026, s'alarme un rapport",
+    "matiere_faits_distincts": 3181,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 16,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "explosion-usine-explosifs-serbie-bilan-11-morts-1700-blesses",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T12:16:10",
+    "problemes_initiaux": 8,
+    "tentatives": 3,
+    "problemes_restants": 5,
+    "bloquants_restants": 5,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "incoherence_inter_sections"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le titre et le résumé annoncent '11 morts' alors que le corps des faits ne mentionne que 'plusieurs morts' sans chiffre précis, et aucune des six sources fournies ne donne le chiffre de 11 morts dans les extraits.",
+        "phrase": "Les sources du 12 décembre font état d'au moins 300 blessés admis aux urgences selon RTS et Euronews, d'au moins 300 blessés selon Libération, et de plus de 700 blessés selon Humanite et News Pravda, ainsi que de plusieu"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le titre mentionne des bilans de blessés mais omet le bilan de morts annoncé dans le slug ('11 morts') et le résumé, créant une incohérence entre le titre et les autres métadonnées de l'article.",
+        "phrase": "Explosion mortelle dans une usine d'explosifs en Serbie : bilans divergents entre 300 et plus de 700 blessés"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le résumé mentionne 'plusieurs morts' sans chiffre, alors que le slug de l'article indique '11 morts' — ce chiffre n'est sourcé par aucune des six sources dans les extraits fournis.",
+        "phrase": "Une série d'explosions a ravagé l'usine Prva Iskra à Baric près de Belgrade dans la nuit de vendredi à samedi 12 décembre 2026, faisant plusieurs morts et des bilans de blessés divergents selon les sources : au moins 300"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source 'Rtenfrancais' (source #5) a pour titre 'Explosion mortelle à l'usine de Prva Iskra' mais l'extrait fourni ne confirme pas explicitement que cette source identifie l'usine comme le site de l'explosion ; l'attri",
+        "phrase": "L'usine Prva Iskra à Baric est identifiée par Rtenfrancais comme le site de l'explosion mortelle."
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "L'extrait de la source Rtenfrancais (source #5) mentionne le deuil national mais ne confirme pas l'évacuation de Baric ni l'état d'urgence décrété par la municipalité d'Obrenovac — ces faits sont attribués à la source #5",
+        "phrase": "La municipalité d'Obrenovac a ordonné l'évacuation de Baric et décrété l'état d'urgence, tandis que la Serbie a instauré un deuil national de trois jours à partir du 13 décembre selon Rtenfrancais."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "incoherence_inter_sections"
+    ],
+    "article_type": "breve",
+    "titre": "Explosion mortelle dans une usine d'explosifs en Serbie : 11 morts et 1 700 blessés",
+    "n_sources": 6,
+    "n_mots": 182,
+    "titre_rss": "Explosion d'une usine en Serbie : pourquoi la piste d'un sabotage n'est pas écartée",
+    "matiere_faits_distincts": 3090,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 7,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "microrobots-biohybrides-eth-zurich-motricite-souris",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T12:32:28",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 1,
+    "bloquants_types": [
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Inserm [1] indique explicitement que les microparticules magnétiques 'ne se dégradent pas' (sont non biodégradables), contredisant l'affirmation selon laquelle 'la majorité des particules se dégrade dans les ti",
+        "phrase": "La majorité des particules se dégrade dans les tissus après intervention, mais la cinétique de dégradation complète et la toxicité à long terme des produits de dégradation restent à établir [1]."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "compteur_incoherent",
+      "source_derivee_comptee_comme_primaire",
+      "paraphrase_structurelle"
+    ],
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Des microrobots biohybrides de l'ETH Zurich restaurent la motricité chez la souris",
+    "n_sources": 4,
+    "n_mots": 167,
+    "titre_rss": "Des microrobots pour reconstruire la moelle épinière",
+    "matiere_faits_distincts": 2551,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "etude_scientifique"
   }
 ]
