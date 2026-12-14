@@ -2422,11 +2422,20 @@ def score_editorial(item: dict, source_name: str, published_topics: set) -> tupl
             reasons.append(f"-500 sujet très redondant (overlap: {overlap}, mots: {sorted(shared)[:3]} avec '{topic[:40]}')")
             break
         elif overlap == 1:
-            # Simple voisinage lexical : on rétrograde, on ne tue pas. À -60,
-            # tout candidat sous 80 points passait sous le seuil de sélection
-            # (20) — c'était un second rejet déguisé sur un seul mot commun.
-            score -= 25
-            reasons.append(f"-25 sujet proche (1 mot commun avec '{topic[:40]}')")
+            # UN mot commun : information seule, AUCUN point retiré (14/12).
+            # Le -25 précédent était, comme le -60 avant lui, un rejet déguisé.
+            # Mesuré par [SOUS-SEUIL] au run du 14/12 après-midi : 385 des 584
+            # items écartés au score le portaient. Rejoué sur les 1 854 items
+            # notés de data/veille.json : 60 % le prennent, déclenché par
+            # « français » ×84, « États-Unis » ×66, « candidat », « ministre »,
+            # « millions », « pourrait », « depuis »… — et 236 items (13 %)
+            # passaient sous le seuil sur ce seul malus (ONU/réchauffement,
+            # médicament contre le cancer du poumon, Suède/frégates
+            # françaises « proche » de « Cartes.gouv.fr »). Un signal porté
+            # par 60 % des items ne distingue rien.
+            # La règle à DEUX mots (-500 ci-dessus) est conservée : 25 items
+            # sur 2 724, dont environ la moitié de vrais doublons.
+            reasons.append(f"±0 sujet proche, information seule (1 mot commun avec '{topic[:40]}')")
             break
 
     return score, reasons
@@ -10355,6 +10364,63 @@ def _fenetre_du_juge(extra: list[dict]) -> list[dict]:
     return candidats + autres
 
 
+# ── DOUBLON D'UN ARTICLE DÉJÀ PUBLIÉ, VU AVANT GÉNÉRATION (14/12) ────────────
+# Run du 14/12 après-midi : « 2,8 milliards d'objets : le quatrième catalogue du
+# satellite Gaia » a été sourcé, généré, vérifié en trois passes, admis par la
+# vitrine… puis supprimé par le garde éditorial final (`editorial_quality`)
+# comme doublon de l'article Gaia du 11/12. Le garde avait raison ; il passait
+# simplement APRÈS une génération et un fact-check complets.
+#
+# Le critère qu'il a appliqué — une URL source commune ET au moins deux mots
+# significatifs communs dans les titres (première règle de `same_event`) — ne
+# demande que les URLs trouvées par la recherche : il est disponible ICI, avant
+# tout appel au modèle. On applique la MÊME règle, avec les MÊMES fonctions
+# (`_canonical_url`, `significant_tokens`), jamais une copie. Le titre comparé
+# est le titre RSS (le titre généré n'existe pas encore) : c'est plus strict
+# pour nous, donc un sujet laissé passer ici reste contrôlé à la fin.
+DOUBLON_PUBLIE_N_RECENTS = 80   # ~2-3 semaines de publications
+
+_PUBLIES_RECENTS: list | None = None
+
+
+def _publies_recents() -> list:
+    """(titre, tokens, urls canoniques) des articles récents ; lu une fois par run."""
+    global _PUBLIES_RECENTS
+    if _PUBLIES_RECENTS is not None:
+        return _PUBLIES_RECENTS
+    out = []
+    try:
+        import editorial_quality as _eq
+        for meta in load_index()[:DOUBLON_PUBLIE_N_RECENTS]:
+            chemin = ROOT / "articles" / f"{meta.get('slug', '')}.html"
+            if not chemin.is_file():
+                continue
+            try:
+                rec = _eq.parse_article(chemin, meta)
+            except Exception:
+                continue
+            urls = {_eq._canonical_url(s.url) for s in rec.sources if s.url}
+            out.append((rec.title, _eq.significant_tokens(rec.title), urls - {""}))
+    except Exception as exc:  # noqa: BLE001
+        print(f"     [DOUBLON-PUBLIÉ] corpus illisible ({type(exc).__name__}) — aucun blocage")
+    _PUBLIES_RECENTS = out
+    return out
+
+
+def _doublon_dun_publie(titre: str, urls: list[str]) -> str | None:
+    """Titre de l'article publié dont ce sujet est le doublon, sinon None. Ne lève jamais."""
+    try:
+        import editorial_quality as _eq
+        mes_urls = {_eq._canonical_url(u) for u in urls if u} - {""}
+        mes_mots = _eq.significant_tokens(titre)
+        for titre_pub, mots_pub, urls_pub in _publies_recents():
+            if mes_urls & urls_pub and len(mes_mots & mots_pub) >= 2:
+                return titre_pub
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
 def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, date_pub: str,
                     published_topics: set | None = None,
                     budget_formats: dict | None = None) -> bool:
@@ -10440,6 +10506,15 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         if p["url"] not in seen_urls:
             extra.append(p)
             seen_urls.add(p["url"])
+
+    # Doublon d'un article déjà publié : même règle que le garde final, mais
+    # avant de payer lecture, juge, génération et fact-check (voir
+    # `_doublon_dun_publie`).
+    _doublon = _doublon_dun_publie(item["title"], [item.get("url", "")] + [s["url"] for s in extra])
+    if _doublon:
+        print(f"  [REJET] DÉJÀ PUBLIÉ — source commune et titre proche de « {_doublon[:70]} » "
+              "— génération évitée (même règle que le garde éditorial final)")
+        return False
 
     # LES REPRISES DU MÊME ÉVÉNEMENT (17/08) — quand neuf rédactions couvrent
     # le même fait, le pipeline en retenait une et jetait les huit autres comme
