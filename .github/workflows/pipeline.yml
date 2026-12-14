@@ -216,7 +216,10 @@ jobs:
           PEXELS_API_KEY:   ${{ secrets.PEXELS_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GROQ_WAIT_MAX_MINUTES: "150"
-          MAX_SHOWCASE_PUBLICATIONS: "1"
+          # 0 = aucun plafond (décision de Nahil, 14/12) : tous les sujets
+          # retenus sont tentés, pour mesurer et régler les paramètres. Les
+          # garde-fous éditoriaux sont inchangés.
+          MAX_SHOWCASE_PUBLICATIONS: "0"
           # Trappe de sortie, raccordée le 17/08. `pipeline.py` lit déjà
           # GROQ_MODEL_OVERRIDE depuis toujours (ligne 57) mais ce workflow ne la
           # transmettait pas : la trappe existait sans être branchée. Le jour où

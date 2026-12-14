@@ -89,6 +89,19 @@ class RunPipelineSafetyTests(unittest.TestCase):
         self.assertIn("QUOTA_ARTICLES_LONGS = max(30, nb_max)", patched)
         self.assertNotIn("QUOTA_ARTICLES_LONGS = 30\n", patched)
 
+    def test_plafond_zero_tente_tous_les_sujets(self):
+        import run_pipeline as R
+        from unittest import mock
+        with mock.patch.object(R, "MAX_SHOWCASE_PUBLICATIONS", 0):
+            self.assertNotIn("Objectif atteint", R._prepared_pipeline_source())
+        with mock.patch.object(R, "MAX_SHOWCASE_PUBLICATIONS", 2):
+            src = R._prepared_pipeline_source()
+            self.assertIn("Objectif atteint", src)
+            self.assertIn("if len(new_pub) >= 2:", src)
+        with mock.patch.object(R, "MAX_SHOWCASE_PUBLICATIONS", -1):
+            with self.assertRaises(ValueError):
+                R._prepared_pipeline_source()
+
     def test_showcase_format_patch_fails_closed_if_pipeline_changes(self):
         # Le marqueur de budget reste patché : son absence doit toujours faire
         # échouer le prévol plutôt que produire un pipeline à moitié adapté.

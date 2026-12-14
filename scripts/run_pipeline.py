@@ -30,8 +30,14 @@ PIPELINE = ROOT / "scripts" / "pipeline.py"
 GROQ_WAIT_MAX_MINUTES = int(os.getenv("GROQ_WAIT_MAX_MINUTES", "150"))
 
 # Mode démonstrateur : continuer à tester les candidats jusqu'à obtenir au plus
-# deux articles qui passent la grille stricte de showcase_quality.py. Ce plafond
+# N articles qui passent la grille stricte de showcase_quality.py. Ce plafond
 # porte sur les articles réellement acceptés, pas sur le nombre de tentatives.
+#
+# 0 = AUCUN plafond (décision de Nahil, 14/12) : tous les sujets retenus sont
+# tentés. À 1, le run du 14/12 s'est arrêté après la première brève publiée et
+# 17 des 36 sujets retenus n'ont jamais été essayés — autant de mesures perdues
+# pour régler les paramètres. Les garde-fous éditoriaux sont INCHANGÉS : un
+# article qui échoue un contrôle n'est toujours pas publié.
 MAX_SHOWCASE_PUBLICATIONS = int(os.getenv("MAX_SHOWCASE_PUBLICATIONS", "2"))
 
 EDITORIAL_ADDENDUM = r"""
@@ -249,9 +255,9 @@ def _prepared_pipeline_source() -> str:
         raise ValueError(
             "GROQ_WAIT_MAX_MINUTES doit rester compris entre 15 et 180 minutes"
         )
-    if not 1 <= MAX_SHOWCASE_PUBLICATIONS <= 3:
+    if not 0 <= MAX_SHOWCASE_PUBLICATIONS <= 50:
         raise ValueError(
-            "MAX_SHOWCASE_PUBLICATIONS doit rester compris entre 1 et 3"
+            "MAX_SHOWCASE_PUBLICATIONS doit rester compris entre 0 (sans plafond) et 50"
         )
 
     source = PIPELINE.read_text(encoding="utf-8")
@@ -302,12 +308,15 @@ def _prepared_pipeline_source() -> str:
                             f"{{len(new_pub)}} article(s) premium accepté(s)."
                         )
                         break"""
-    source = _replace_once(source, cap_marker, cap_replacement, "plafond vitrine")
+    if MAX_SHOWCASE_PUBLICATIONS:
+        source = _replace_once(source, cap_marker, cap_replacement, "plafond vitrine")
 
     compile(source, str(PIPELINE), "exec")
     print(
         f"[PRÉVOL] Attente Groq : {GROQ_WAIT_MAX_MINUTES} min ; "
-        f"objectif vitrine : {MAX_SHOWCASE_PUBLICATIONS} article(s) maximum"
+        + (f"objectif vitrine : {MAX_SHOWCASE_PUBLICATIONS} article(s) maximum"
+           if MAX_SHOWCASE_PUBLICATIONS else
+           "aucun plafond de publication : tous les sujets retenus sont tentés")
     )
     return source
 
