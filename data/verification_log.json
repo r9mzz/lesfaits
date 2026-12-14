@@ -94714,5 +94714,431 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 3,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "disparition-marion-wagon-pere-appel-macron-adn-fnaeg",
+    "statut": "rejete_sensible",
+    "date": "2026-12-14T04:44:09",
+    "sujet_sensible": true,
+    "raison": "L'article implique un mineur (Marion Wagon, disparue à 10 ans) en tant que victime d'une disparition non élucidée, ce qui déclenche le critère de sujet sensible indépendamment de l'absence d'identification nominative supplémentaire.",
+    "article_type": "breve",
+    "titre": "Disparition Marion Wagon : le père appelle Macron pour débloquer l'ADN",
+    "n_sources": 6,
+    "n_mots": 222,
+    "titre_rss": "Le père de Marion Wagon en appelle à Emmanuel Macron \"pour lui demander de débloquer la situation\"",
+    "matiere_faits_distincts": 1938,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "mont-saint-michel-decret-13-decembre-transfert-abbaye-etablissement-public",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T04:48:08",
+    "tentative": 3,
+    "perte_substance": true,
+    "section": "faits",
+    "mots_avant": 161,
+    "mots_apres": 76,
+    "article_type": "breve",
+    "titre": "Mont-Saint-Michel : décret du 13 décembre transférant l'abbaye au nouvel établissement public",
+    "n_sources": 3,
+    "n_mots": 188,
+    "titre_rss": "Mont-Saint-Michel : la réforme de la gouvernance de l’abbaye et des remparts formalisée par décret",
+    "matiere_faits_distincts": 2529,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "budget-2027-4-milliards-efforts-deficit-5-pib",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T04:55:03",
+    "tentative": 2,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement récent daté (projet de loi 2027 présenté le 1er octobre 2026) à une donnée chiffrée propre à cet événement (les 6 milliards d'efforts supplémentaires annoncés dans le titre et le résumé). Les faits ne mentionnent ni le montant total des efforts, ni la cible de déficit à 5 %, ni la composition de ces 6 milliards.",
+    "article_type": "breve",
+    "titre": "Budget 2027 : 4 milliards d'euros d'efforts pour tenir le déficit à 5 %",
+    "n_sources": 4,
+    "n_mots": 135,
+    "titre_rss": "Postes supprimés, avoirs en déshérence, surtaxe sur les grandes entreprises… Ces 4 milliards d’euros d’efforts ajoutés dans la dernière ligne droite du budget",
+    "matiere_faits_distincts": 1804,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 13,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "inserm-actualise-sept-fausses-idees-vaccins-campagne-13-octobre",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T04:58:12",
+    "tentative": 3,
+    "perte_substance": true,
+    "section": "faits",
+    "mots_avant": 289,
+    "mots_apres": 119,
+    "article_type": "breve",
+    "titre": "L'Inserm actualise sept fausses idées vaccinales avant la campagne du 13 octobre",
+    "n_sources": 3,
+    "n_mots": 315,
+    "titre_rss": "Sept fausses idées sur les vaccins",
+    "matiere_faits_distincts": 3371,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "ebola-rdc-13000-cas-confirmes-6495-morts",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T05:02:51",
+    "problemes_initiaux": 8,
+    "tentatives": 3,
+    "problemes_restants": 6,
+    "bloquants_restants": 6,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "chiffre_errone",
+      "annonce_perimee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source WHO (source 3) indique 12 550 cas et 6 209 morts au 23 novembre 2026, pas au 24 novembre.",
+        "phrase": "L'Organisation mondiale de la santé confirme une transmission soutenue avec 12 550 cas et 6 209 morts au 24 novembre."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source ECDC (source 4) indique 11 197 cas et 5 854 morts au 13 novembre 2026, pas 6 209 morts.",
+        "phrase": "Le Centre européen de prévention et de contrôle des maladies dénombrait 11 197 cas et 6 209 morts au 13 novembre."
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "L'article attribue le même nombre de morts (6 209) à deux sources différentes à des dates différentes (24 novembre pour l'OMS, 13 novembre pour l'ECDC), alors que la source ECDC donne 5 854 morts à sa date, créant une in",
+        "phrase": "L'Organisation mondiale de la santé confirme une transmission soutenue avec 12 550 cas et 6 209 morts au 24 novembre. Le Centre européen de prévention et de contrôle des maladies dénombrait 11 197 cas et 6 209 morts au 1"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le titre et le chapeau annoncent 13 000 cas et 6 495 morts (taux ~50%), mais les sources citées donnent des chiffres divergents : Le Monde/Le Parisien (11 déc) >13 000 cas, WHO (2 déc) 12 550 cas, ECDC (13 nov) 11 197 ca",
+        "phrase": "l'épidémie de maladie à virus Ebola de souche Bundibugyo a franchi le seuil des 13 000 cas confirmés pour 6 495 décès, soit un taux de létalité proche de 50 %"
+      },
+      {
+        "bloc": 1,
+        "type": "annonce_perimee",
+        "description": "La source WHO (2 déc 2026) indique que l'urgence de santé publique de portée internationale (PHEIC) pour cette épidémie a été déclarée terminée le 26 novembre 2026, l'article la présente donc comme maintenue alors qu'ell",
+        "phrase": "L'OMS maintient l'urgence de santé publique de portée internationale déclarée le 20 août 2026."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'article attribue le chiffre précis de 6 495 décès et le taux de létalité de 50% aux sources Le Monde et Le Parisien, mais les extraits fournis de ces sources ne contiennent pas ce chiffre exact de décès ni ce calcul de",
+        "phrase": "Selon Le Monde et Le Parisien, l'épidémie de maladie à virus Ebola de souche Bundibugyo a franchi le seuil des 13 000 cas confirmés pour 6 495 décès, soit un taux de létalité proche de 50 %."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "chiffre_errone",
+      "annonce_perimee",
+      "source_inventee"
+    ],
+    "article_type": "breve",
+    "titre": "Ebola en RDC : plus de 13 000 cas confirmés et 6 495 morts",
+    "n_sources": 5,
+    "n_mots": 136,
+    "titre_rss": "En RDC, l’épidémie de maladie à virus Ebola dépasse les 13 000 cas confirmés",
+    "matiere_faits_distincts": 3076,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "budget-2027-senat-critique-arbitrages-gouvernement",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T05:05:03",
+    "tentative": 1,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (ex: publication du rapport, audition, vote) à une donnée chiffrée ou nommée propre à cet événement. Le texte décrit le contenu du PLF 2027 et la position du Sénat de manière générale, sans fait déclencheur précis (date de la critique de Lavarde, chiffre nouveau, annonce datée).",
+    "article_type": "breve",
+    "titre": "Budget 2027 : le Sénat critique les arbitrages du gouvernement",
+    "n_sources": 4,
+    "n_mots": 180,
+    "titre_rss": "Budget 2027 : le Sénat vent debout contre les derniers arbitrages du gouvernement",
+    "matiere_faits_distincts": 962,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "senegal-32-personnes-jugees-homosexualite-louga-14-decembre",
+    "statut": "rejete_sensible",
+    "date": "2026-12-14T05:08:52",
+    "sujet_sensible": true,
+    "raison": "L'article porte sur une affaire judiciaire en cours visant des personnes physiques (32 prévenus jugés pour homosexualité), non définitivement jugée.",
+    "article_type": "breve",
+    "titre": "Sénégal : 32 personnes jugées pour homosexualité à Louga le 14 décembre",
+    "n_sources": 5,
+    "n_mots": 144,
+    "titre_rss": "Être homosexuel au Sénégal : \"Je n'ai pas choisi de souffrir comme ça\"",
+    "matiere_faits_distincts": 1465,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "erreur-diagnostique-20-ans-traitements-sclerose-plaques-inexistante",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T05:11:07",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent à une donnée chiffrée ou nommée qui lui est propre : l'article rapporte un cas de 2021 et des données épidémiologiques générales sans fait déclencheur actuel.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "resume_repete_corps",
+      "article_sans_date"
+    ],
+    "titre": "Erreur diagnostique : 20 ans de traitements pour une sclérose en plaques inexistante",
+    "n_sources": 4,
+    "n_mots": 166,
+    "titre_rss": "Pendant près de 20 ans, elle a été soignée pour une sclérose en plaques… une maladie qu'elle n'a jamais eue",
+    "matiere_faits_distincts": 3709,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "sujet_pedagogique"
+  },
+  {
+    "slug": "anr-finance-86-projets-covid-19-14-5-millions-euros",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-14T05:13:41",
+    "article_type": "breve",
+    "titre": "L'ANR finance 86 projets Covid-19 pour 14,5 millions d'euros",
+    "n_sources": 4,
+    "n_mots": 200,
+    "titre_rss": "Covid-19 – les projets IRD de l’appel ANR-Flash",
+    "matiere_faits_distincts": 3496,
+    "matiere_redondance": 0.17,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "veille_heures_visible": 517.7,
+    "veille_passages": 326,
+    "veille_age_h": 2979.2,
+    "veille_n_flux_grappe": 1,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "expertise-ifremer-cnrs-eoliennes-mer-biodiversite",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-14T05:16:27",
+    "problemes_initiaux": 13,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "rapport",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le collectif pluridisciplinaire issu de 13 établissements français et belges a identifié plus de 4 500 publications et en a retenu 411 pour une analyse détaillée des effets sur la biodiversité marine et les socio-écosystèmes côtiers.",
+          "explication": "La source Ifremer indique 4 000 publications identifiées et 400 retenues, pas 4 500 et 411."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les livrables comprennent une synthèse de 158 pages, un résumé de 12 pages et un communiqué, tous accessibles publiquement.",
+          "explication": "La source Ifremer mentionne une synthèse de 160 pages et un résumé de 10 pages, pas 158 et 12."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Aucune espèce n'est menacée selon les auteurs.",
+          "explication": "La source Ifremer précise qu'aucune espèce n'est menacée 'à l'échelle de la population', une nuance démographique absente de l'article qui généralise le constat."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "L'expertise ne qualifie pas les impacts de positifs ou négatifs mais souligne des transformations durables de la biodiversité marine en cas de développement massif.",
+          "explication": "La source Ifremer indique que l'expertise 'ne hiérarchise pas les impacts' et 'ne préjuge pas de la décision politique', l'article substitue 'ne qualifie pas de positifs ou négatifs' qui n'est pas l'équivalent exact."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon Ifremer, CNRS, Sciences et Avenir, RTS et Revolution Energetique, l'expertise scientifique collective mandatée par les ministères de l'Énergie, de l'Écologie et de la Mer a été rendue publique le 29 juin 2026 après deux ans et demi de travaux.",
+          "explication": "Les sources Sciences et Avenir, RTS et Revolution Energetique sont citées comme confirmant la date de publication et la durée des travaux, mais leurs extraits ne contiennent pas ces informations précises (date exacte du 29 juin, durée de deux ans et demi). Seules les sources primaires Ifremer et CNRS le confirment."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Le collectif pluridisciplinaire issu de 13 établissements français et belges a identifié plus de 4 500 publications et en a retenu 411 pour une analyse détaillée des effets sur la biodiversité marine et les socio-écosystèmes côtiers.",
+          "explication": "Les sources Sciences et Avenir, RTS et Revolution Energetique sont citées implicitement via l'attribution globale mais leurs extraits ne contiennent pas les chiffres 4 500 et 411, ni le détail des 13 établissements français et belges."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "L'étude examine dix pressions exercées par les parcs éoliens en mer, de la construction au démantèlement.",
+          "explication": "Les sources Sciences et Avenir, RTS et Revolution Energetique sont citées implicitement mais leurs extraits ne mentionnent pas le chiffre de dix pressions ni l'étendue construction-démantèlement."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Trois pressions sont particulièrement documentées : l'effet barrière qui détourne certains oiseaux marins comme le fou de Bassan, l'effet récif avec colonisation des fondations par moules et crustacés transformant les habitats sableux, et le bruit du battage de pieux lors de la construction provoquant l'évitement de mammifères marins.",
+          "explication": "Les sources Sciences et Avenir, RTS et Revolution Energetique sont citées implicitement mais leurs extraits ne détaillent pas ces trois pressions spécifiques ni l'exemple du fou de Bassan."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Les poissons et invertébrés bénéficient globalement de nouveaux habitats et parfois de la limitation de la pêche, tandis que les oiseaux et mammifères marins subissent majoritairement des effets négatifs.",
+          "explication": "Les sources Sciences et Avenir, RTS et Revolution Energetique sont citées implicitement mais leurs extraits ne contiennent pas cette synthèse comparative entre groupes taxonomiques."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Aucune espèce n'est menacée selon les auteurs.",
+          "explication": "Les sources Sciences et Avenir, RTS et Revolution Energetique sont citées implicitement mais leurs extraits ne contiennent pas cette conclusion."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "L'expertise ne qualifie pas les impacts de positifs ou négatifs mais souligne des transformations durables de la biodiversité marine en cas de développement massif.",
+          "explication": "Les sources Sciences et Avenir, RTS et Revolution Energetique sont citées implicitement mais leurs extraits ne contiennent pas cette formulation sur la non-qualification des impacts ni sur les transformations durables."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Les livrables comprennent une synthèse de 158 pages, un résumé de 12 pages et un communiqué, tous accessibles publiquement.",
+          "explication": "Les sources Sciences et Avenir, RTS et Revolution Energetique sont citées implicitement mais leurs extraits ne mentionnent pas le nombre de pages des livrables."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 5",
+          "explication": "Le champ nb_sources indique 5, mais l'article n'utilise concrètement que 2 sources primaires (Ifremer, CNRS) pour l'ensemble des faits précis ; les 3 sources médiatiques (Sciences et Avenir, RTS, Revolution Energetique) sont citées dans l'attribution globale mais n'apportent aucune information distincte vérifiée dans les extraits fournis, ce qui gonfle artificiellement le compteur de sources effectives."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Expertise Ifremer-CNRS : effets des éoliennes en mer sur la biodiversité",
+    "n_sources": 5,
+    "n_mots": 218,
+    "titre_rss": "Éoliennes en mer : une première expertise scientifique sur les effets sur la biodiversité",
+    "matiere_faits_distincts": 2276,
+    "matiere_redondance": 0.09,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "ansm-laboratoires-modifier-galénique-medicaments-psychoactifs",
+    "statut": "rejete_qualite",
+    "date": "2026-12-14T05:19:55",
+    "problemes_initiaux": 3,
+    "tentatives": 3,
+    "problemes_restants": 3,
+    "bloquants_restants": 2,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source ANSM indique 1 229 signalements suspects en 2023, en hausse de 69 % par rapport à 2022, mais précise 107 cas considérés comme vraisemblables (et non 106).",
+        "phrase": "Les résultats de l'enquête nationale 2023 réalisée par le CEIP-A de Paris montrent 1 229 signalements suspects, en hausse de 69 % par rapport à 2022, dont 106 cas considérés comme vraisemblables."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source ANSM indique que les médicaments psychoactifs représentent 56,7 % des substances impliquées dans les cas vraisemblables (et non dans les signalements suspects).",
+        "phrase": "Les médicaments psychoactifs représentent 56,7 % des substances impliquées dans les signalements suspects, notamment antihistaminiques, sédatifs, benzodiazépines, antidépresseurs, opioïdes et kétamine."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "L'ANSM engage les laboratoires à modifier la galénique de médicaments psychoactifs",
+    "n_sources": 2,
+    "n_mots": 160,
+    "titre_rss": "Soumission chimique : les labos invités à rendre certains médicaments plus détectables",
+    "matiere_faits_distincts": 2879,
+    "matiere_redondance": 0.15,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "ue-nouvelles-taxes-tabac-vapotage-juillet-2028",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-14T05:23:37",
+    "article_type": "breve",
+    "titre": "L'UE adopte de nouvelles taxes sur le tabac et le vapotage pour 2028",
+    "n_sources": 3,
+    "n_mots": 183,
+    "titre_rss": "L’UE relève les taxes sur le tabac et en instaure sur le vapotage et d’autres produits nicotiniques, à partir de juillet 2028",
+    "matiere_faits_distincts": 1851,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "decision_officielle"
   }
 ]
