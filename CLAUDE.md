@@ -93,6 +93,27 @@ L'encadré « Pourquoi cet article a été publié » écrivait « Groq Llama 3.
 dur depuis juillet : il affiche désormais le modèle réellement utilisé (les
 anciens articles gardent la mention, exacte à leur date).
 
+### 14/12 après-midi — sans plafond, 36 sujets tentés : deux pertes corrigées
+
+Premier run sans plafond de publication (`MAX_SHOWCASE_PUBLICATIONS=0`,
+décision de Nahil : « tester plein pour régler nos paramètres »). 0 article.
+⚠ Le run de 10h30 UTC le même jour est INEXPLOITABLE : tous les axes
+documentaires y ont rendu 0 sur 36 sujets (moteur bridé par des runs
+rapprochés). Toujours vérifier `officiel/juridique +N` avant de lire un run.
+
+- **Malus « sujet proche » (-25 sur UN mot commun) retiré.** `[SOUS-SEUIL]` :
+  385 des 584 items écartés au score le portaient. Rejoué sur 1 854 items de
+  `data/veille.json` : 60 % le prennent (« français », « États-Unis »,
+  « millions », « depuis »…), 236 (13 %) tombaient sous le seuil sur lui seul.
+  La règle à DEUX mots (-500) reste : 25 items sur 2 724, ~moitié vrais doublons.
+- **Doublon d'un article publié arrêté AVANT génération.** La brève Gaia a été
+  générée, vérifiée, admise par la vitrine, puis supprimée par le garde final
+  comme doublon de l'article du 11/12. `_doublon_dun_publie` applique la même
+  règle (URL source commune ET ≥2 mots communs, fonctions d'`editorial_quality`)
+  dès la recherche faite. Le garde final reste en place.
+- `veille.yml` a été retiré VOLONTAIREMENT le 24/09 (plan validé par GitHub
+  Support) : ne pas le remettre en cron. Les signaux de veille sont inertes.
+
 À lire au prochain run, dans cet ordre : le bilan `[LECTURE]` (combien de
 blocages hors presse protégée, et sur quels domaines), puis la part
 d'`[ATTRIBUTION-MESURE]` hors source nommée. Rien n'est à durcir avant d'avoir

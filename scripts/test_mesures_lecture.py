@@ -282,6 +282,42 @@ def test_sous_seuil_mesure_sans_changer_le_tri(capsys=None):
     P._bilan_sous_seuil(0)                    # liste vide : silencieux, ne lève pas
 
 
+def test_un_mot_commun_ne_retire_plus_de_points_deux_mots_rejettent():
+    """14/12 : un seul mot commun avec un titre publié n'est qu'une information
+    (60 % des items le prenaient) ; deux mots communs restent un doublon."""
+    item = {"title": "Les chercheurs français mesurent la fonte des glaciers alpins",
+            "content": "Les chercheurs français mesurent la fonte des glaciers alpins " + "x " * 50,
+            "date": "", "url": ""}
+    sans, _ = P.score_editorial(dict(item), "", set())
+    un, r1 = P.score_editorial(dict(item), "", {"Un satellite français lancé depuis Kourou"})
+    assert un == sans and any("sujet proche" in r for r in r1)
+    deux, r2 = P.score_editorial(dict(item), "", {"La fonte des glaciers alpins s'accélère"})
+    assert deux <= sans - 500 and any("très redondant" in r for r in r2)
+
+
+def test_doublon_dun_publie_meme_regle_que_le_garde_final():
+    """14/12 : un sujet déjà publié est arrêté AVANT génération, sur la règle
+    du garde final (URL commune ET ≥2 mots communs) — jamais sur une seule."""
+    import editorial_quality as eq
+    sauve = P._PUBLIES_RECENTS
+    try:
+        pub = "Le satellite Gaia publie son catalogue de 2,8 milliards d'objets célestes"
+        P._PUBLIES_RECENTS = [(pub, eq.significant_tokens(pub),
+                               {eq._canonical_url("https://www.unige.ch/medias/2026/gaia")})]
+        rss = "2,8 milliards d'objets : le quatrième catalogue du satellite Gaia"
+        # même source (avec www., traçage et barre finale) + titre proche → doublon
+        assert P._doublon_dun_publie(rss, ["https://unige.ch/medias/2026/gaia/?utm_source=x"]) == pub
+        # titre proche SANS source commune → laissé au garde final
+        assert P._doublon_dun_publie(rss, ["https://esa.int/gaia"]) is None
+        # source commune, sujet différent → pas un doublon
+        assert P._doublon_dun_publie("Budget de la Sécurité sociale adopté",
+                                     ["https://unige.ch/medias/2026/gaia"]) is None
+        P._PUBLIES_RECENTS = [(None, None, None)]          # corpus corrompu
+        assert P._doublon_dun_publie(rss, ["https://unige.ch/x"]) is None
+    finally:
+        P._PUBLIES_RECENTS = sauve
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_") and callable(f):
