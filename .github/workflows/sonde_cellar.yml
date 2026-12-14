@@ -1,0 +1,32 @@
+name: Sonde CELLAR (documents UE)
+
+# Déclenchement manuel. Mesure depuis le runner si le dépôt officiel de l'UE
+# (CELLAR) permet de CHERCHER un texte par mots du titre puis de le LIRE en
+# entier. N'écrit rien, ne consomme aucun jeton.
+on:
+  workflow_dispatch:
+    inputs:
+      sujets:
+        description: "Sujets séparés par « ; »"
+        required: false
+        default: "tabac;intelligence artificielle;vapotage;emballages"
+
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4
+      - name: Sonder
+        env:
+          PYTHONIOENCODING: utf-8
+          SUJETS: ${{ inputs.sujets }}
+        run: |
+          IFS=';' read -ra S <<< "$SUJETS"
+          python scripts/sonde_cellar.py "${S[@]}"

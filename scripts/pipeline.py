@@ -689,6 +689,18 @@ def _repli_eurlex(url: str) -> str:
     return ""
 
 
+def _nom_modele_public(modele: str) -> str:
+    """Nom du modèle tel qu'affiché au lecteur dans « Pourquoi cet article a
+    été publié ». Jusqu'au 14/12 l'encadré écrivait « Groq Llama 3.3 » en dur,
+    vrai jusqu'au 17/08 et faux depuis : le site se trompait sur sa propre
+    méthode. On affiche le modèle RÉELLEMENT utilisé pour la rédaction."""
+    m = (modele or "").strip()
+    if not m:
+        return "non renseigné"
+    fournisseur, _, nom = m.rpartition("/")
+    return f"{nom} ({fournisseur})" if fournisseur else nom
+
+
 def fetch_full_content(url: str) -> str:
     """Scrape le contenu complet d'un article depuis son URL.
     Refuse les éditeurs de presse protégés (droits voisins)."""
@@ -8494,7 +8506,7 @@ function copyLink(){{
     <li><strong>Sources :</strong> {nb_src} source{"s" if nb_src > 1 else ""} distincte{"s" if nb_src > 1 else ""} — {_src_txt}. Notre règle : au moins une source primaire ou deux sources secondaires indépendantes, sinon l'article n'est pas publié.</li>
     <li><strong>Garde-fous éditoriaux :</strong> détection automatique des répétitions, des attributions non sourcées et des tournures génériques avant publication.</li>
     <li><strong>Fact-check :</strong> {_statut_txt}</li>
-    <li><strong>Rédaction :</strong> texte entièrement généré par IA (Groq Llama 3.3), jamais de relecture humaine avant mise en ligne — voir <a href="/methode.html">notre méthode</a> pour le détail complet du protocole.</li>
+    <li><strong>Rédaction :</strong> texte entièrement généré par IA (modèle {_esc(_nom_modele_public(GROQ_MODEL))}), jamais de relecture humaine avant mise en ligne — voir <a href="/methode.html">notre méthode</a> pour le détail complet du protocole.</li>
   </ul>
 </div>"""
 
