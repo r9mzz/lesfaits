@@ -251,7 +251,8 @@ RSS_SOURCES = [
     # ── Institutions qui PUBLIENT elles-mêmes (11/08) ────────────────────────
     # 69 % des articles publiés n'ont aucune source primaire, alors que
     # `SOURCES_MAJEURES` valorise déjà l'OMS, la Commission et France Stratégie
-    # (+35) : elles n'étaient simplement jamais collectées. Elles ne pouvaient
+    # (+35) [⚠ FAUX pour la Commission et France Stratégie jusqu'au 14/12 —
+    # voir `FLUX_INSTITUTIONNELS`] : elles n'étaient simplement jamais collectées. Elles ne pouvaient
     # apparaître qu'en aval, si DuckDuckGo les trouvait.
     #
     # Ces trois-là sont les SEULES retenues sur 30 URL testées avec le parseur
@@ -1898,6 +1899,22 @@ SOURCES_MAJEURES = [
     "le monde science", "cnrs actualités",
 ]
 
+# Flux INSTITUTIONNELS reconnus par leur NOM DE FLUX exact, jamais dans le
+# texte (14/12). Le commentaire du 11/08 au-dessus de ces flux affirmait que
+# `SOURCES_MAJEURES` « valorise déjà la Commission et France Stratégie (+35) » :
+# c'était faux, aucune des deux n'y figurait. Ces flux primaires — exactement
+# les documents qui manquent au corpus — n'avaient AUCUN bonus de source et se
+# classaient sous la presse (run du 14/12 soir : Commission européenne 28 items
+# sous le seuil). Égalité de nom plutôt qu'ajout à `SOURCES_MAJEURES` : celle-ci
+# est aussi cherchée dans les 200 premiers caractères du TEXTE, et « commission
+# européenne » y donnerait +35 à tout article de presse qui la nomme.
+# ⚠ « Libération » ne reçoit pas non plus son +15 (la liste écrit « liberation »
+# sans accent) : laissé tel quel VOLONTAIREMENT, c'est de la presse protégée
+# jamais lue — la promouvoir ferait entrer plus de sujets qui meurent ensuite.
+FLUX_INSTITUTIONNELS = {
+    "commission européenne", "france stratégie", "santé publique france", "ird",
+}
+
 # Sources médias de référence (fiables mais score moindre)
 SOURCES_MEDIAS = [
     "afp", "reuters", "le monde", "le figaro", "liberation",
@@ -2218,7 +2235,8 @@ def score_editorial(item: dict, source_name: str, published_topics: set) -> tupl
     # ── BARÈME POSITIF ───────────────────────────────────────────────────────
 
     # Source majeure (+35)
-    is_majeure = any(s in src or s in text[:200] for s in SOURCES_MAJEURES)
+    is_majeure = (src.strip() in FLUX_INSTITUTIONNELS
+                  or any(s in src or s in text[:200] for s in SOURCES_MAJEURES))
     if is_majeure:
         score += PONDS_SOURCE_MAJEURE
         reasons.append(f"+{PONDS_SOURCE_MAJEURE} source majeure")
