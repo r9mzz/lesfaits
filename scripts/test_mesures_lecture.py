@@ -225,6 +225,47 @@ def test_atom_prend_le_lien_pas_l_identifiant():
     assert items and items[0]["url"] == "https://theconversation.com/un-titre-1"
 
 
+# ── Recherche CELLAR (14/12) ───────────────────────────────────────────────
+
+def test_cellar_ignore_sujet_non_europeen():
+    with mock.patch.object(P.requests, "get") as get:
+        assert P.chercher_documents_ue("Canicule : mortalité en hausse en juin") == []
+        get.assert_not_called()
+
+
+def test_cellar_eteint_par_variable():
+    with mock.patch.dict(P.os.environ, {"CELLAR_RECHERCHE": "0"}), \
+         mock.patch.object(P.requests, "get") as get:
+        assert P.chercher_documents_ue("L'Union européenne taxe le tabac") == []
+        get.assert_not_called()
+
+
+def test_cellar_rend_des_candidats_eurlex():
+    rep = _Rep(text="")
+    rep.json = lambda: {"results": {"bindings": [
+        {"celex": {"value": "32026D1948"}, "titre": {"value": "Décision#sur les emballages"}},
+        {"celex": {"value": "bad value; DROP"}, "titre": {"value": "x"}}]}}
+    with mock.patch.object(P.requests, "get", return_value=rep):
+        out = P.chercher_documents_ue("Le Parlement européen adopte le règlement sur les emballages")
+    assert [d["url"] for d in out] == [
+        "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32026D1948"]
+    assert out[0]["title"] == "Décision — sur les emballages"
+    assert P.qualite_source(out[0]["url"]) == "primaire"
+
+
+def test_cellar_erreur_ne_leve_jamais():
+    for exc in (requests.exceptions.Timeout(), ValueError("json")):
+        with mock.patch.object(P.requests, "get", side_effect=exc):
+            assert P.chercher_documents_ue("Bruxelles adopte la directive tabac") == []
+    with mock.patch.object(P.requests, "get", return_value=_Rep(status=503)):
+        assert P.chercher_documents_ue("Bruxelles adopte la directive tabac") == []
+
+
+def test_cellar_mots_sans_verbes_ni_generiques_accents_gardes():
+    mots = P._mots_requete_ue("L'Union européenne adopte la fiscalité du tabac et du vapotage")
+    assert mots == ["fiscalité", "tabac", "vapotage"]
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_") and callable(f):

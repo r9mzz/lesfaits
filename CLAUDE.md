@@ -69,6 +69,30 @@ Corrigé le soir même (verrouillé par `test_mesures_lecture.py`) :
   il dira si curia/vie-publique sont du JavaScript, un mur de cookies ou un
   défi anti-robot. Ne rien construire pour eux avant de l'avoir lu.
 
+### 14/12 — premier article depuis les mesures, et recherche CELLAR branchée
+
+Run du 14/12 matin : **1 brève publiée** (taxes UE tabac/vapotage), écrite sur
+3 sources de presse protégée, donc sur titres et résumés RSS seulement ; le
+communiqué du Conseil existait mais `consilium` est derrière Cloudflare. Les
+exemples du bilan `[LECTURE]` ont tranché : OCDE/AP/Conseil = Cloudflare
+« Just a moment », FMI = Akamai, EUR-Lex/Parlement/vie-publique = défi
+JavaScript + cookies, curia = application JavaScript (coquille « RPEX »). Les
+en-têtes de navigateur n'ont rien changé (403 : 16 % avant et après) — ce sont
+des protections anti-robots, **ne pas chercher à les contourner**.
+
+`chercher_documents_ue` interroge le point SPARQL de CELLAR (accès prévu pour
+les machines) sur les sujets européens seulement, et ajoute jusqu'à 4 textes
+CANDIDATS (lus via CELLAR, jugés comme les autres). Mesuré avant de brancher
+par `sonde_cellar.py` sur le runner : 28-55 s par requête, 6 textes sur 8 lus
+en entier. ⚠ Il trouve le droit en vigueur et la jurisprudence, PAS l'annonce
+du jour : la directive tabac du 11/12 n'était pas au JO le 14/12. Lire
+`[CELLAR]` au prochain run : combien de sujets interrogés, combien de textes,
+et combien le juge déclare pertinents.
+
+L'encadré « Pourquoi cet article a été publié » écrivait « Groq Llama 3.3 » en
+dur depuis juillet : il affiche désormais le modèle réellement utilisé (les
+anciens articles gardent la mention, exacte à leur date).
+
 À lire au prochain run, dans cet ordre : le bilan `[LECTURE]` (combien de
 blocages hors presse protégée, et sur quels domaines), puis la part
 d'`[ATTRIBUTION-MESURE]` hors source nommée. Rien n'est à durcir avant d'avoir

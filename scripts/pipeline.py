@@ -1346,6 +1346,117 @@ def duckduckgo_search(query: str, max_results: int = 8, categorie: str = "") -> 
     return equitable
 
 
+# ── DOCUMENTS EUROPÉENS PAR CELLAR — 14/12 ───────────────────────────────────
+# Les pages officielles de l'UE ne se lisent pas depuis le runner (14/12 :
+# EUR-Lex et Parlement servent un défi JavaScript, le Conseil est derrière
+# Cloudflare). CELLAR, le dépôt de l'Office des publications, est l'accès prévu
+# pour les machines. Sonde du 14/12 (`sonde_cellar.py`, sur le runner) : la
+# recherche répond en 28 à 55 s, et 6 textes sur 8 trouvés se lisent en entier
+# (arrêts de la Cour, règlements, avis du JO).
+#
+# Bornes, toutes délibérées :
+# - CANDIDATS, pas retenus : mêmes filtres que la recherche DuckDuckGo (juge de
+#   pertinence, qualité, `BUDGET_MATIERE`). Le titre « tabac » ramène aussi une
+#   « Déclaration de l'Andorre sur le tabac » : c'est au juge de l'écarter ;
+# - sujets EUROPÉENS seulement (`_SUJET_UE_RE`) : une requête coûte ~30 s, en
+#   faire 36 allongerait chaque run de vingt minutes pour rien ;
+# - UNE requête par sujet, score = nombre de mots du titre présents dans le
+#   titre du document, au moins 2 : un ET strict sur trois mots ne trouvait rien
+#   (verbes du titre de presse absents du titre juridique) ;
+# - limite connue : un texte adopté vendredi n'est au JO que des semaines plus
+#   tard (directive tabac du 11/12 : absente le 14/12). Ce chemin trouve le
+#   droit EN VIGUEUR et la jurisprudence, pas l'annonce du jour ;
+# - jamais d'exception, `CELLAR_RECHERCHE=0` l'éteint.
+_SUJET_UE_RE = re.compile(
+    r"\b(?:UE|Union européenne|européen(?:ne)?s?|Bruxelles|Commission européenne|"
+    r"Parlement européen|eurodéputés?|Conseil de l'UE|CJUE|Cour de justice de l'Union|"
+    r"Vingt-Sept|des 27|directive|règlement européen)\b", re.I)
+_MOTS_UE_GENERIQUES = {
+    "union", "europeenne", "europeen", "europeens", "europeennes", "bruxelles",
+    "commission", "parlement", "conseil", "directive", "reglement", "eurodepute",
+    "eurodeputes", "vingt", "sept", "nouvelle", "nouvelles", "nouveau", "nouveaux",
+    # Verbes de titre de presse : absents des titres juridiques, ils ne font
+    # que diluer le score.
+    "adopte", "adoptent", "annonce", "releve", "instaure", "lance", "publie",
+    "presente", "propose", "approuve", "valide", "devoile", "veulent", "pourrait",
+}
+CELLAR_SPARQL = "https://publications.europa.eu/webapi/rdf/sparql"
+
+
+def _mots_requete_ue(titre: str, n: int = 6) -> list[str]:
+    """Mots du titre, ACCENTS CONSERVÉS (le titre juridique en porte), sans
+    mots vides ni termes génériques européens, dans l'ordre du titre."""
+    out = []
+    for m in re.findall(r"[^\W\d_]{5,}", (titre or "").lower()):
+        cle = _ancrage_norm(m)
+        if cle in _MOTS_VIDES or cle in _MOTS_UE_GENERIQUES or m in out:
+            continue
+        out.append(m)
+    return out[:n]
+
+
+def _requete_cellar(mots: list[str], depuis: str, limite: int = 6) -> str:
+    score = " + ".join(f'IF(CONTAINS(?t, "{m.replace(chr(34), "")}"), 1, 0)' for m in mots)
+    # Au moins deux mots communs dès que le titre en offre assez ; un seul quand
+    # il n'en reste que deux ou trois (« règlement sur les emballages »).
+    seuil = 2 if len(mots) >= 4 else 1
+    return f"""PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?celex ?titre ?date ?score WHERE {{
+  ?work cdm:resource_legal_id_celex ?celex ;
+        cdm:work_date_document ?date .
+  FILTER(?date >= "{depuis}"^^xsd:date)
+  ?expr cdm:expression_belongs_to_work ?work ;
+        cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/FRA> ;
+        cdm:expression_title ?titre .
+  BIND(LCASE(STR(?titre)) AS ?t)
+  BIND(({score}) AS ?score)
+  FILTER(?score >= {seuil})
+}} ORDER BY DESC(?score) DESC(?date) LIMIT {limite}"""
+
+
+def chercher_documents_ue(titre: str, texte: str = "", limite: int = 4) -> list[dict]:
+    """Textes européens (droit, arrêts, avis du JO) dont le titre recoupe celui
+    du sujet. Liste vide si le sujet n'est pas européen, si la recherche est
+    éteinte ou en cas d'erreur — jamais d'exception."""
+    if os.getenv("CELLAR_RECHERCHE", "1") == "0":
+        return []
+    if not _SUJET_UE_RE.search(f"{titre} {(texte or '')[:600]}"):
+        return []
+    mots = _mots_requete_ue(titre)
+    if not mots:
+        return []
+    depuis = (datetime.now() - timedelta(days=550)).strftime("%Y-%m-%d")
+    t0 = time.time()
+    try:
+        r = requests.get(CELLAR_SPARQL, timeout=60, headers=HEADERS, params={
+            "query": _requete_cellar(mots, depuis, limite),
+            "format": "application/sparql-results+json"})
+        if r.status_code != 200:
+            print(f"     [CELLAR] http_{r.status_code} en {time.time() - t0:.0f} s — {mots}")
+            return []
+        lignes = r.json().get("results", {}).get("bindings", [])
+    except Exception as e:  # noqa: BLE001
+        print(f"     [CELLAR] {type(e).__name__} en {time.time() - t0:.0f} s — {mots}")
+        return []
+    out = []
+    for l in lignes:
+        celex = (l.get("celex") or {}).get("value", "")
+        if not celex or not re.fullmatch(r"[0-9A-Z()_.-]+", celex):
+            continue
+        out.append({
+            "title": (l.get("titre") or {}).get("value", "").replace("#", " — ")[:300],
+            "url": f"https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:{celex}",
+            "snippet": "",
+            "institution": "EUR-Lex",
+            "_axe": "documents UE (CELLAR)",
+            "_meme_fait": False,
+        })
+    print(f"     [CELLAR] {len(out)} texte(s) européen(s) en {time.time() - t0:.0f} s — "
+          f"mots {mots}" + "".join(f"\n        · {d['title'][:110]}" for d in out))
+    return out
+
+
 def pubmed_search(query_en: str, max_results: int = 4, min_year: int = 2022) -> list[dict]:
     """Recherche PubMed — uniquement articles récents (>= min_year), URLs garanties réelles."""
     try:
@@ -10276,6 +10387,10 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
     # élargir ici ne coûte donc aucun token Groq.
     extra = duckduckgo_search(item["title"] + " " + cat, max_results=45, categorie=cat)
     pubmed = pubmed_search(item["title"], max_results=4)
+    # Documents européens (14/12) : candidats comme les autres, voir
+    # `chercher_documents_ue`. Leur texte est lu plus bas par
+    # `fetch_full_content`, qui passe par CELLAR quand EUR-Lex sert son défi.
+    pubmed = pubmed + chercher_documents_ue(item["title"], item.get("content", ""))
     # Fusionner sans doublons
     seen_urls = {s["url"] for s in extra}
     for p in pubmed:
