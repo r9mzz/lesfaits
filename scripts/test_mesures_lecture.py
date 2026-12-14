@@ -318,6 +318,22 @@ def test_doublon_dun_publie_meme_regle_que_le_garde_final():
         P._PUBLIES_RECENTS = sauve
 
 
+def test_flux_institutionnels_recoivent_le_bonus_par_nom_de_flux_seulement():
+    """14/12 : la Commission, France Stratégie, SPF et l'IRD n'avaient aucun
+    bonus de source. Reconnus par NOM DE FLUX exact : un article de presse qui
+    NOMME la Commission ne doit pas gagner +35 pour autant."""
+    item = {"title": "Nouvelles règles sur les emballages adoptées",
+            "content": "La Commission européenne a adopté de nouvelles règles " + "x " * 50,
+            "date": "", "url": ""}
+    for flux in ("Commission européenne", "France Stratégie", "Santé Publique France", "IRD"):
+        _, r = P.score_editorial(dict(item), flux, set())
+        assert any("source majeure" in x for x in r), flux
+    _, r = P.score_editorial(dict(item), "Le Parisien", set())
+    assert not any("source majeure" in x for x in r)
+    _, r = P.score_editorial(dict(item), "Third Ird Review", set())
+    assert not any("source majeure" in x for x in r)
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_") and callable(f):
