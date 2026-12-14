@@ -2436,6 +2436,45 @@ def score_editorial(item: dict, source_name: str, published_topics: set) -> tupl
 # vidés au début de chaque run. Diagnostic seul : ils n'influencent rien.
 _STATS_REJETS: "Counter[str]" = Counter()
 _STATS_REJETS_SOURCE: "Counter[str]" = Counter()
+# Items écartés « sous le seuil » (14/12) : 639 sur 926 au run du matin, le
+# premier poste de perte du tunnel. On garde (score, titre, source, protégée,
+# raisons) pour savoir s'ils perdent faute de SUJET ou faute de TEASER — la
+# presse protégée ne livre qu'un chapeau court, donc ne peut pas gagner les
+# points de longueur et de densité. Mesure seule : rien n'en dépend.
+_SOUS_SEUIL: list = []
+
+
+def _bilan_sous_seuil(n_candidats: int, n_exemples: int = 12) -> None:
+    """[SOUS-SEUIL] — distribution des items écartés au score. Ne décide rien.
+
+    Dit, pour les items tombés sous le seuil : la part venant de la presse
+    protégée, la répartition de leurs scores (frôlé ou loin), quels bonus ils
+    obtiennent, et les mieux notés d'entre eux en clair — pour juger à l'œil
+    si ce sont de vrais sujets perdus ou du bruit.
+    """
+    if not _SOUS_SEUIL:
+        return
+    n = len(_SOUS_SEUIL)
+    prot = sum(1 for e in _SOUS_SEUIL if e[3])
+    print(f"  [SOUS-SEUIL] {n} item(s) écarté(s) au score, contre {n_candidats} "
+          f"retenu(s) — dont {prot} de presse protégée ({100*prot/n:.0f} %)")
+    tranches = Counter()
+    for sc, *_ in _SOUS_SEUIL:
+        tranches["< 0" if sc < 0 else "0-4" if sc < 5 else "5-9" if sc < 10
+                  else "10-14" if sc < 15 else "15-19"] += 1
+    print("  [SOUS-SEUIL] scores : " + " · ".join(
+        f"{t} : {tranches[t]}" for t in ("< 0", "0-4", "5-9", "10-14", "15-19")))
+    bonus = Counter()
+    for *_, raisons in _SOUS_SEUIL:
+        for r in raisons:
+            m = re.match(r"([+-]\d+) ([^(]+)", r)
+            if m:
+                bonus[f"{m.group(1)} {m.group(2).strip()}"] += 1
+    print("  [SOUS-SEUIL] lignes du barème les plus fréquentes : " + ", ".join(
+        f"{k} ×{v}" for k, v in bonus.most_common(8)))
+    for sc, titre, src, p, raisons in sorted(_SOUS_SEUIL, key=lambda e: -e[0])[:n_exemples]:
+        print(f"    {sc:>4}  {'P' if p else ' '}  {src[:18]:<18}  {titre[:70]}")
+        print(f"          {' | '.join(raisons)[:150] or '(aucun point)'}")
 
 
 def _titre_norme(titre: str) -> str:
@@ -2667,6 +2706,10 @@ def filtrer_et_classer(
             if item["_reject"]:
                 _STATS_REJETS[f"Score sous le seuil ({seuil_score})"] += 1
                 _STATS_REJETS_SOURCE[source_name] += 1
+                _SOUS_SEUIL.append((
+                    score, item.get("title", ""), source_name,
+                    _est_presse_protegee(item.get("url", "")), reasons,
+                ))
         resultats.append(item)
 
     return sorted(
@@ -11585,6 +11628,7 @@ def run(dry_run=False, text_input=None, nb_max=36):
 
         _STATS_REJETS.clear()
         _STATS_REJETS_SOURCE.clear()
+        _SOUS_SEUIL.clear()
         rendement: dict[str, tuple[int, int]] = {}  # source → (collectés, retenus)
         brut_total = 0
         for src in RSS_SOURCES:
@@ -11639,6 +11683,7 @@ def run(dry_run=False, text_input=None, nb_max=36):
                 print(f"    {n:>5}  ({100*n/total_rej:4.1f} %)  {motif}")
             print(f"  [REJETS] sources les plus filtrées : " + ", ".join(
                 f"{s} ({n})" for s, n in _STATS_REJETS_SOURCE.most_common(6)))
+        _bilan_sous_seuil(len(tous_candidats))
 
         # ── Étape 2 : afficher le classement ──
         tous_candidats.sort(key=lambda x: x["_score"], reverse=True)

@@ -266,6 +266,22 @@ def test_cellar_mots_sans_verbes_ni_generiques_accents_gardes():
     assert mots == ["fiscalité", "tabac", "vapotage"]
 
 
+def test_sous_seuil_mesure_sans_changer_le_tri(capsys=None):
+    """[SOUS-SEUIL] relève les items écartés au score sans changer ce qui passe."""
+    item = {"id": "x", "title": "Un titre banal sans rien", "url": "https://www.lemonde.fr/a",
+            "content": "Un titre banal sans rien " + "mot " * 30, "date": ""}
+    P._SOUS_SEUIL.clear()
+    sortie = P.filtrer_et_classer([dict(item)], "Le Monde", set(), seuil_score=10_000)
+    assert sortie == []                       # écarté, comme avant
+    assert len(P._SOUS_SEUIL) == 1
+    sc, titre, src, protegee, raisons = P._SOUS_SEUIL[0]
+    assert titre == item["title"] and src == "Le Monde" and protegee is True
+    P._SOUS_SEUIL.clear()
+    sortie = P.filtrer_et_classer([dict(item)], "Le Monde", set(), seuil_score=-10_000)
+    assert len(sortie) == 1 and P._SOUS_SEUIL == []   # retenu : rien relevé
+    P._bilan_sous_seuil(0)                    # liste vide : silencieux, ne lève pas
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_") and callable(f):
