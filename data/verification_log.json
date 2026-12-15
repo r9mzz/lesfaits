@@ -96778,5 +96778,377 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 5,
     "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "budget-2027-croissance-divisee-deux-deficit-maintenu-5-pib",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T11:07:07",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_restants": 5,
+    "bloquants_restants": 4,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] (Vie Publique) indique une prévision de croissance à 0,9 % pour 2027, et non 0,5 % comme écrit dans l'article.",
+        "phrase": "Le projet de loi de finances pour 2027 prévoit une prévision de croissance à 0,5 % et cible un déficit public à 5 % du PIB, selon Vie Publique et le Sénat [1][2]."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] (Vie Publique) indique un déficit public prévu à 5,4 % du PIB pour 2027, et non 5 % comme écrit dans l'article.",
+        "phrase": "Le projet de loi de finances pour 2027 prévoit une prévision de croissance à 0,5 % et cible un déficit public à 5 % du PIB, selon Vie Publique et le Sénat [1][2]."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le résumé reprend les mêmes chiffres erronés (croissance 0,5 % au lieu de 0,9 % ; déficit 5 % au lieu de 5,4 %) que le corps de l'article.",
+        "phrase": "Le projet de loi de finances pour 2027 prévoit une croissance à 0,5 % et cible un déficit public à 5 % du PIB, selon Vie Publique et le Sénat."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le renvoi [2] (Rapport du Sénat) ne confirme pas les chiffres de croissance (0,5 %) et de déficit (5 %) attribués au PLF 2027 ; la source [1] les contredit même (0,9 % et 5,4 %).",
+        "phrase": "Le projet de loi de finances pour 2027 prévoit une prévision de croissance à 0,5 % et cible un déficit public à 5 % du PIB, selon Vie Publique et le Sénat [1][2]."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Budget 2027 : croissance divisée par deux, déficit maintenu à 5 % du PIB",
+    "n_sources": 4,
+    "n_mots": 176,
+    "titre_rss": "Budget 2027 : entreprises et retraités, les grands perdants de la copie finale",
+    "matiere_faits_distincts": 2527,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "banquise-arctique-plus-bas-niveau-hivernal-record-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T11:14:05",
+    "problemes_initiaux": 9,
+    "tentatives": 3,
+    "problemes_restants": 10,
+    "bloquants_restants": 6,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La 21e édition de l'Arctic Report Card a été publiée en décembre 2025 (couvrant l'année 2025), pas en décembre 2026. Les sources datées du 8-9 décembre 2026 rapportent cette édition 2025 ; l'article confond l'année de pu",
+        "phrase": "Le rapport Arctic Report Card, produit par la NOAA depuis 2006 et publié pour sa 21e édition en décembre 2026"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Les sources indiquent que le record de mars 2025 était le plus bas jamais enregistré (depuis 1979) ; le record de mars 2026 est le deuxième plus bas, pas un nouveau record absolu. L'article présente à tort mars 2026 comm",
+        "phrase": "Le pic a été mesuré en mars 2026, pour la deuxième année consécutive, après un précédent record en mars 2025."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le résumé reprend l'erreur du corps : mars 2026 est le deuxième plus bas niveau, pas le plus bas jamais enregistré (ce record date de mars 2025).",
+        "phrase": "La banquise arctique a atteint son plus bas niveau hivernal jamais enregistré en mars 2026, pour la deuxième année consécutive, selon un rapport américain publié début décembre."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le titre affirme un record en 2026, or les sources montrent que le record absolu date de mars 2025 ; 2026 est le deuxième plus bas niveau.",
+        "phrase": "Banquise arctique : plus bas niveau hivernal record en 2026"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le rapport Arctic Report Card (NOAA) n'est pas listé dans les sources autorisées (seuls cinq médias le sont). L'article l'utilise comme source primaire pour des faits (verdissement, acidification, crabe des neiges, crabe",
+        "phrase": "Le rapport Arctic Report Card, produit par la NOAA depuis 2006 et publié pour sa 21e édition en décembre 2026, signale aussi un verdissement des terres arctiques et une acidification des eaux autour de l'Alaska et de la "
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Même cause : ces faits proviennent du rapport NOAA (source non autorisée) et ne figurent pas dans les extraits des cinq médias fournis.",
+        "phrase": "Le crabe des neiges (snow crab) et le crabe royal rouge (red king crab) en mer de Béring, cruciaux pour l'économie locale, sont menacés par ces conditions."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "fait_tranche_arbitrairement",
+      "formule_vague",
+      "formule_vague",
+      "source_inventee",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Banquise arctique : plus bas niveau hivernal record en 2026",
+    "n_sources": 5,
+    "n_mots": 176,
+    "titre_rss": "La banquise arctique était à son plus bas niveau durant l'hiver 2026, s'alarme un rapport",
+    "matiere_faits_distincts": 2136,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "alcoometre-2-3-millions-questionnaires-six-ans-sante-publique-france",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-15T11:23:43",
+    "article_type": "breve",
+    "titre": "L'alcoomètre a enregistré 2,3 millions de questionnaires en six ans",
+    "n_sources": 4,
+    "n_mots": 181,
+    "titre_rss": "Alcoomètre : bilan après 6 années d’utilisation par les Français pour évaluer leur consommation d’alcool",
+    "matiere_faits_distincts": 2843,
+    "matiere_redondance": 0.18,
+    "matiere_donnees_chiffrees": 8,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "veille_heures_visible": 117.0,
+    "veille_passages": 25,
+    "veille_age_h": 2608.7,
+    "veille_n_flux_grappe": 1,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "chercheurs-appellent-repenser-fonds-mondial-odd",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T11:27:47",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent à une donnée chiffrée ou nommée qui lui est propre ; l'article expose une analyse de janvier 2020 sans fait déclencheur actuel.",
+    "article_type": "breve",
+    "titre": "Des chercheurs appellent à repenser le Fonds mondial face aux ODD",
+    "n_sources": 2,
+    "n_mots": 173,
+    "titre_rss": "A l’heure des ODD, le futur du Fonds mondial",
+    "matiere_faits_distincts": 2514,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "veille_heures_visible": 517.7,
+    "veille_passages": 326,
+    "veille_age_h": 3009.4,
+    "veille_n_flux_grappe": 1,
+    "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "cnrs-ifremer-expertise-eolien-mer-biodiversite-juin-2026",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-15T11:29:49",
+    "article_type": "breve",
+    "titre": "Le CNRS et l'Ifremer publient une expertise sur l'éolien en mer et la biodiversité",
+    "n_sources": 5,
+    "n_mots": 257,
+    "titre_rss": "Éoliennes en mer : une première expertise scientifique sur les effets sur la biodiversité",
+    "matiere_faits_distincts": 2820,
+    "matiere_redondance": 0.09,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "ue-sanctions-quatre-iraniens-cyberattaque-octobre-supermarche-francais",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-15T12:12:24",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "decision_officielle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Cette décision vise Reza Salarvand et Mahdi Lashgarian, présentés comme officiers supérieurs de l'unité cybernétique Shahid Kaveh du Corps des gardiens de la révolution islamique, ainsi que Hamid Reza Lashgarian et l'entité Shahid Kaveh.",
+          "explication": "L'article cite quatre personnes (Reza Salarvand, Mahdi Lashgarian, Hamid Reza Lashgarian) plus l'entité Shahid Kaveh, soit cinq cibles, alors que le titre et le résumé annoncent 'quatre Iraniens' (quatre personnes physiques). La source EUR-Lex (décision 2026/2747) liste trois personnes physiques (Reza Salarvand, Mahdi Lashgarian, Hamid Reza Lashgarian) et une entité (Shahid Kaveh). Le chiffre 'quatre Iraniens' est donc erroné : il y a trois individus sanctionnés, pas quatre."
+        },
+        {
+          "bloc": 1,
+          "section": "titre",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'UE sanctionne quatre Iraniens pour la cyberattaque d'octobre contre des supermarchés français",
+          "explication": "Le titre indique 'quatre Iraniens' (quatre personnes physiques), mais la décision du Conseil sanctionne trois personnes physiques (Reza Salarvand, Mahdi Lashgarian, Hamid Reza Lashgarian) et une entité (Shahid Kaveh). Le chiffre ne correspond pas à la source primaire EUR-Lex."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'Union européenne a adopté le 14 décembre 2026 des sanctions contre trois officiers de l'unité Shahid Kaveh et une entité iranienne pour la cyberattaque d'octobre contre des supermarchés français.",
+          "explication": "Le résumé mentionne 'trois officiers' alors que la décision du Conseil ne qualifie que deux d'entre eux (Reza Salarvand et Mahdi Lashgarian) d'officiers de l'unité Shahid Kaveh. Hamid Reza Lashgarian est listé sans cette qualification précise dans la source EUR-Lex. De plus, le total 'trois officiers + une entité' fait quatre cibles, mais le titre dit 'quatre Iraniens', créant une incohérence interne."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Cette décision vise Reza Salarvand et Mahdi Lashgarian, présentés comme officiers supérieurs de l'unité cybernétique Shahid Kaveh du Corps des gardiens de la révolution islamique, ainsi que Hamid Reza Lashgarian et l'entité Shahid Kaveh.",
+          "explication": "Incohérence entre le titre ('quatre Iraniens'), le résumé ('trois officiers et une entité') et les faits (quatre noms de personnes + une entité = cinq entrées). Les trois sections donnent des comptages différents des cibles sanctionnées. La source EUR-Lex établit trois personnes physiques et une entité."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "accusation_presentee_comme_fait",
+          "phrase_exacte": "La France avait officiellement attribué la responsabilité de ce sabotage à une unité relevant des Gardiens de la révolution en novembre, et le ministre Jean-Noël Barrot avait appelé à des sanctions européennes.",
+          "explication": "L'attribution de la responsabilité à l'Iran/aux Gardiens de la révolution est présentée comme un fait établi ('avait officiellement attribué la responsabilité'), alors qu'il s'agit d'une accusation/attribution politique de la France. La source Vie Publique (12 octobre) et Le Monde (9 novembre) rapportent cette attribution française, mais ne la valident pas comme vérité absolue. La formulation devrait être attribuée : 'La France a officiellement attribué...' ou 'Selon les autorités françaises...'."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "L'UE sanctionne quatre Iraniens pour la cyberattaque d'octobre contre des supermarchés français",
+    "n_sources": 3,
+    "n_mots": 129,
+    "titre_rss": "Supermarchés français piratés : l'Union européenne adopte des sanctions contre Téhéran",
+    "matiere_faits_distincts": 1973,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "budget-2027-senat-examine-credits-cyber-sincerite-budgetaire",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T12:16:12",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent à une donnée chiffrée ou nommée qui lui est propre : le texte évoque une hausse globale à périmètre constant sans donner le montant ni le pourcentage, mentionne des cyberattaques de l'été 2026 sans les quantifier, et cite des auditions sans indiquer ce qui en est ressorti de concret pour le PLF 2027.",
+    "article_type": "breve",
+    "titre": "Budget 2027 : le Sénat examine les crédits cyber et la sincérité budgétaire",
+    "n_sources": 4,
+    "n_mots": 173,
+    "titre_rss": "Budget 2027 : Direction de l'action du Gouvernement : Coordination du travail gouvernemental - Avis n° 158 tome VIII",
+    "matiere_faits_distincts": 1498,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "openai-publie-premiere-etude-empreinte-environnementale-chatgpt",
+    "statut": "rejete_sensible",
+    "date": "2026-12-15T12:25:49",
+    "problemes_initiaux": 5,
+    "tentative": 3,
+    "bloc5": true,
+    "article_type": "breve",
+    "titre": "OpenAI publie sa première étude sur l'empreinte environnementale de ChatGPT",
+    "n_sources": 4,
+    "n_mots": 130,
+    "titre_rss": "OpenAI chiffre la consommation de ChatGPT, mais laisse de côté l'essentiel",
+    "matiere_faits_distincts": 3483,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 14,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "inserm-universite-liege-etude-mind-blanking-nature-communications-decembre-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-15T12:35:48",
+    "problemes_initiaux": 5,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "etude_scientifique",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "l'étude a été menée sur 38 volontaires âgés de 18 à 32 ans",
+          "explication": "La source Inserm [1] indique 36 participants (et non 38) âgés de 18 à 35 ans (et non 18 à 32 ans)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "une tâche de reconnaissance de visages",
+          "explication": "La source Inserm [1] précise qu'il s'agit d'une tâche de discrimination de lettres (et non de reconnaissance de visages)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "niveau_preuve_insuffisant",
+          "phrase_exacte": "L'étude ouvre des pistes pour comprendre la conscience et certains troubles psychiatriques ou neurodégénératifs.",
+          "explication": "L'article présente cette portée clinique comme un fait établi alors que la source Inserm [1] la formule au conditionnel (\"pourraient aider à mieux comprendre\") et la source ULiège [2] parle de \"pistes\" — l'affirmation dépasse le niveau de preuve des sources."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon Inserm, Uliege et Santementale, l'étude a été menée sur 38 volontaires âgés de 18 à 32 ans effectuant une tâche de reconnaissance de visages sous IRM fonctionnelle et électroencéphalographie simultanées.",
+          "explication": "Le renvoi implicite à la source [3] Santementale pour les faits méthodologiques (effectifs, âge, tâche, modalités d'imagerie) est inventé : la source Santementale [3] est un article de vulgarisation qui ne contient pas ces détails techniques, seuls les communiqués Inserm [1] et ULiège [2] les documentent."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 3",
+          "explication": "Le champ nb_sources vaut 3 mais seules 2 sources primaires (Inserm [1] et ULiège [2]) apportent les faits méthodologiques et résultats ; la source Santementale [3] est une reprise tertiaire sans information distincte — le compteur de sources effectives est donc incohérent."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Inserm et Université de Liège publient une étude sur le mind-blanking dans Nature Communications",
+    "n_sources": 3,
+    "n_mots": 182,
+    "titre_rss": "Quand le cerveau fait le vide : une étude internationale révèle les mécanismes cérébraux de l’absence de pensées",
+    "matiere_faits_distincts": 2178,
+    "matiere_redondance": 0.32,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "etude_scientifique"
   }
 ]
