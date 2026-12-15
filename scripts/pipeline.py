@@ -361,6 +361,9 @@ _MEDIA_NOMS: dict[str, str] = {
     # TV / Radio
     "franceinfo.fr":         "France Info",
     "radiofrance.fr":        "Radio France",
+    "statistiques.developpement-durable.gouv.fr": "SDES",
+    "developpement-durable.gouv.fr": "ministère de la Transition écologique",
+    "inao.gouv.fr":          "INAO",
     "francetvinfo.fr":       "France TV Info",
     "france24.com":          "France 24",
     "bfmtv.com":             "BFM TV",
@@ -461,6 +464,12 @@ def _media_name_from_url(url: str, title_hint: str = "") -> str:
         root = ".".join(parts[-2:])
         if root in _MEDIA_NOMS:
             return _MEDIA_NOMS[root]
+    # Sous-domaine d'un site public connu (archeologie.culture.gouv.fr →
+    # culture.gouv.fr) : on remonte un niveau à la fois, jamais jusqu'à gouv.fr.
+    for i in range(1, len(parts) - 2):
+        parent = ".".join(parts[i:])
+        if parent in _MEDIA_NOMS:
+            return _MEDIA_NOMS[parent]
     # 2. Extraction depuis le titre DDG ("Titre de l'article — Nom du Média")
     if title_hint:
         for sep in (" — ", " | ", " – ", " - "):

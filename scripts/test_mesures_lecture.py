@@ -398,6 +398,10 @@ def test_sites_gouvernementaux_jamais_nommes_gouv():
     assert f("https://www.senat.fr/x") == "Sénat"
     for u in ("https://www.economie.gouv.fr/", "https://www.info.gouv.fr/", "https://x.y.gouv.fr/"):
         assert f(u) != "Gouv", u
+    # sous-domaine d'un site connu : on remonte au parent, jamais jusqu'à gouv.fr
+    assert f("https://archeologie.culture.gouv.fr/x") == "ministère de la Culture"
+    assert f("https://statistiques.developpement-durable.gouv.fr/x") == "SDES"
+    assert f("https://a.b.inconnu.gouv.fr/x") == "a.b.inconnu.gouv.fr"
 
 
 if __name__ == "__main__":
