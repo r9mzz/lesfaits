@@ -18,7 +18,7 @@
   <link rel="canonical" href="https://lesfaits.info/recherche.html"/>
   <title>Recherche — Les Faits</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=2"/>
+  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=4"/>
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/manifest.json">
@@ -63,9 +63,9 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
 </script>
 
 
-<main style="max-width:820px;margin:60px auto;padding:0 24px;min-height:60vh">
+<main class="v4p">
   <link rel="stylesheet" href="/src/recherche.css"/>
-  <h1 style="font-size:1.6rem;font-weight:700;margin-bottom:20px">Résultats de recherche</h1>
+  <h1>Résultats de recherche</h1>
 
   <div class="search-header-bar">
     <input type="search" id="search-input" aria-label="Rechercher dans Les Faits" placeholder="Rechercher dans Les Faits…" autocomplete="off"/>
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
   </div>
   <p class="search-count" id="search-count" role="status"></p>
   <div id="search-results">
-    <div id="search-loading" style="text-align:center;padding:60px 0;color:var(--muted);font-size:.9rem">Chargement…</div>
+    <div id="search-loading" class="v4p-vide">Chargement…</div>
   </div>
   <script src="/src/recherche.js"></script>
 </main>

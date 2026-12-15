@@ -66,6 +66,7 @@ def traiter(p):
     else:
         t = t.replace('<body', '<body class="pg3"', 1)
     t = v4(t)
+    t = pages_v4(t)
     if t != o: p.write_text(t, encoding="utf-8")
 
 def une(p):
@@ -81,7 +82,7 @@ def une(p):
     t = v4(t)
     p.write_text(t, encoding="utf-8")
 
-V4 = '<link rel="stylesheet" href="/src/v4.css?v=2"/>'
+V4 = '<link rel="stylesheet" href="/src/v4.css?v=4"/>'
 def v4(t):
     """Feuille v4 après style.css, et retrait des emoji d'interface (15/12)."""
     t = re.sub(r'<link rel="stylesheet" href="/src/v4\.css[^"]*"/>', '', t)
@@ -90,6 +91,121 @@ def v4(t):
         t = t.replace('</head>', V4 + '</head>', 1)
     t = t.replace('role="note">🤖 Rédigé par IA', 'role="note">Rédigé par IA')
     return t
+
+
+# ── Pages statiques en v4 (15/12) ─────────────────────────────────────────
+# Chaque style en ligne CONNU du corps des pages (contact, méthode, à propos,
+# corrections, mentions, 404, désabonnement, recherche, favoris) est remplacé
+# par une classe définie dans src/v4.css. Le texte n'est jamais touché.
+# Idempotent : après un passage il ne reste plus ces styles. Un style inconnu
+# est laissé tel quel (jamais supprimé à l'aveugle).
+STYLES_V4 = {
+ # conteneurs
+ "max-width:780px;margin:80px auto;padding:0 24px": "v4p",
+ "max-width:760px;margin:60px auto;padding:0 20px 80px": "v4p",
+ "max-width:680px;margin:80px auto;padding:0 24px": "v4p",
+ "max-width:860px;margin:48px auto;padding:0 20px 80px": "v4p",
+ "max-width:820px;margin:60px auto;padding:0 24px;min-height:60vh": "v4p",
+ "max-width:640px;margin:100px auto;padding:0 24px;text-align:center": "v4p v4p--centre",
+ "max-width:560px;margin:15vh auto 0;padding:0 24px;text-align:center": "v4p v4p--centre",
+ # titres et chapeaux
+ "font-size:.8rem;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase": "v4p-kick",
+ "font-size:2.6rem;font-weight:700;margin:12px 0 8px;line-height:1.2": "",
+ "font-size:2.4rem;font-weight:700;margin:12px 0 8px;line-height:1.2": "",
+ "font-size:2.2rem;font-weight:700;margin:12px 0 8px;line-height:1.2": "",
+ "font-family:var(--font-serif,Georgia,serif);font-size:2rem;margin-bottom:8px": "",
+ "font-family:var(--font-serif,Georgia,serif);font-size:2rem;margin-bottom:4px": "",
+ "font-size:1.6rem;font-weight:700;margin:12px 0 8px": "",
+ "font-size:1.6rem;font-weight:700;margin-bottom:20px": "",
+ "font-family:Georgia,'Times New Roman',serif;font-size:1.6rem;margin-bottom:12px": "",
+ "color:var(--muted);font-size:1.1rem;margin-bottom:56px;line-height:1.7": "v4p-lead",
+ "color:var(--muted);font-size:1.05rem;margin-bottom:48px;line-height:1.7": "v4p-lead",
+ "color:var(--muted);font-size:1rem;margin-bottom:40px;line-height:1.7": "v4p-lead",
+ "color:var(--muted);line-height:1.7;margin-bottom:32px": "v4p-lead",
+ "color:var(--muted);line-height:1.7;margin-bottom:8px": "v4p-lead",
+ "color:var(--muted);font-size:13px;margin-bottom:48px": "v4p-date",
+ "color:var(--muted);font-size:14px;margin-bottom:48px": "v4p-date",
+ "font-size:13px;color:var(--muted);margin-bottom:32px": "v4p-fil",
+ "font-size:1.3rem;font-weight:700;margin-bottom:24px;border-bottom:1px solid var(--rule);padding-bottom:12px": "",
+ "font-size:1.5rem;font-weight:700;margin-bottom:24px;border-bottom:1px solid var(--rule);padding-bottom:16px": "",
+ "font-size:1.5rem;font-weight:700;margin-bottom:24px;border-bottom:1px solid var(--rule);padding-bottom:16px;scroll-margin-top:90px": "",
+ "font-size:1.5rem;font-weight:700;margin-bottom:32px;border-bottom:1px solid var(--rule);padding-bottom:16px": "",
+ "font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--blue);padding-bottom:8px;margin-bottom:20px": "",
+ "font-size:1rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:32px": "",
+ "font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--blue)": "",
+ "font-size:1rem;font-weight:700;margin-bottom:8px": "",
+ "font-size:1.05rem;font-weight:700;margin:0 0 12px;line-height:1.4;color:var(--ink)": "",
+ "font-size:1.1rem;font-weight:700;margin-bottom:8px": "",
+ "font-size:1.2rem;font-weight:700;margin-bottom:8px": "",
+ # texte courant
+ "margin-top:12px": "", "margin-top:16px": "", "margin-top:8px;padding-left:24px;line-height:1.9": "",
+ "line-height:1.8;color:var(--muted);margin:0": "", "line-height:1.8;color:var(--muted);margin:0 0 16px": "",
+ "margin:0 0 12px;font-size:.95rem;line-height:1.7": "", "line-height:1.8;color:var(--muted);margin-bottom:32px": "",
+ "line-height:2.2;padding-left:20px;color:var(--muted);margin-bottom:40px": "",
+ "color:var(--blue)": "", "color:var(--muted)": "", "color:var(--ink)": "", "margin:0 6px": "v4p-sep",
+ "margin-top:8px;color:var(--muted);font-size:14px": "v4p-petit",
+ "font-size:12px;color:var(--muted);margin-top:48px;border-top:1px solid var(--border);padding-top:20px": "v4p-note-bas",
+ "margin-top:40px;font-size:.85rem;color:var(--muted)": "v4p-petit",
+ # blocs
+ "margin-bottom:40px": "v4p-bloc", "margin-bottom:56px": "v4p-bloc", "margin-bottom:64px": "v4p-bloc", "margin-bottom:120px": "v4p-bloc",
+ "border-left:3px solid var(--blue);padding-left:24px;margin-bottom:56px": "v4p-citation",
+ "border-left:3px solid var(--blue);padding-left:28px;margin-bottom:56px": "v4p-citation",
+ "font-size:1rem;color:var(--ink);line-height:1.7;margin:0": "",
+ "font-size:1.2rem;font-style:italic;color:var(--ink);line-height:1.7;margin:0": "v4p-cite",
+ "font-size:.95rem;color:var(--muted);font-style:normal": "v4p-petit",
+ "display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:64px": "v4p-grille",
+ "padding:20px;background:var(--white);border:1px solid var(--rule);border-radius:6px": "v4p-carte",
+ "background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:28px": "v4p-carte",
+ "display:block;background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:24px;text-decoration:none": "v4p-carte v4p-carte--lien",
+ "font-weight:700;margin-bottom:6px;font-size:.9rem": "v4p-carte-t",
+ "font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--blue);text-transform:uppercase;margin-bottom:6px": "v4p-carte-k",
+ "font-weight:600;color:var(--ink)": "v4p-carte-t",
+ "font-size:.85rem;color:var(--muted);line-height:1.7;margin:0": "v4p-petit",
+ "font-size:.9rem;color:var(--muted);line-height:1.7;margin:0": "v4p-petit",
+ "font-size:1.5rem;margin-bottom:12px": "v4p-cache",
+ "background:var(--sand);border-radius:8px;padding:40px;margin-bottom:64px": "v4p-sombre",
+ "text-align:center": "",
+ "font-size:2.2rem;font-weight:700;color:var(--ink)": "v4p-chiffre",
+ "font-size:.85rem;color:var(--muted);margin-top:4px": "v4p-chiffre-l",
+ "background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:40px;text-align:center;margin-bottom:48px": "v4p-appel",
+ "background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:36px;text-align:center;margin-bottom:48px": "v4p-appel",
+ "color:var(--muted);margin-bottom:24px;line-height:1.7": "", "color:var(--muted);margin-bottom:24px;font-size:.95rem": "",
+ "border:1px solid var(--rule);border-left:4px solid var(--orange);border-radius:6px;padding:24px 28px;margin-bottom:24px": "v4p-retrait",
+ "font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:10px": "v4p-retrait-k",
+ "margin:0;font-size:.85rem;color:var(--muted);line-height:1.6": "v4p-petit",
+ "background:var(--light);border-radius:8px;padding:20px 24px;margin-bottom:64px;color:var(--muted)": "v4p-note",
+ "font-size:.85rem;margin:0": "",
+ "display:flex;gap:12px;justify-content:center;flex-wrap:wrap": "v4p-actions",
+ "display:inline-block;padding:12px 28px;background:var(--blue);color:#fff;border-radius:4px;text-decoration:none;font-weight:600;font-size:.95rem": "v4p-btn",
+ "display:inline-block;padding:12px 32px;background:var(--blue);color:#fff;border-radius:4px;text-decoration:none;font-weight:600;font-size:.95rem": "v4p-btn",
+ "display:inline-block;padding:10px 24px;background:var(--blue);color:#fff;border-radius:var(--radius);font-size:14px;font-weight:600;text-decoration:none": "v4p-btn",
+ "display:inline-block;padding:12px 28px;background:transparent;color:var(--blue);border:1px solid var(--blue);border-radius:4px;text-decoration:none;font-weight:600;font-size:.95rem": "v4p-btn v4p-btn--2",
+ "font-size:4rem;font-weight:700;color:var(--blue);font-family:Georgia,serif": "v4p-404",
+ "display:inline-flex;justify-content:center;margin-bottom:32px": "v4p-cache",
+ "font-size:44px;margin-bottom:16px": "v4p-ok",
+ "text-align:center;padding:60px 0;color:var(--muted);font-size:.9rem": "v4p-vide",
+}
+_STYLE_ATTR = re.compile(r'(<[a-zA-Z][^<>]*?)\sstyle="([^"]*)"([^<>]*>)')
+
+def pages_v4(t):
+    """Remplace dans <main> les styles en ligne connus par des classes v4."""
+    m = re.search(r'<main[\s>].*?</main>', t, flags=re.S)
+    if not m:
+        return t
+    def rempl(mm):
+        avant, st, apres = mm.group(1), mm.group(2), mm.group(3)
+        cle = st.strip().rstrip(";")
+        if cle not in STYLES_V4:
+            return mm.group(0)
+        cl = STYLES_V4[cle]
+        if not cl:
+            return avant + apres
+        tag = avant + apres
+        if re.search(r'\sclass="', tag):
+            return re.sub(r'\sclass="', ' class="' + cl + ' ', tag, count=1)
+        return avant + ' class="' + cl + '"' + apres
+    corps = _STYLE_ATTR.sub(rempl, m.group(0))
+    return t[:m.start()] + corps + t[m.end():]
 
 RACINE_COURANTE=[RACINE]
 def main(racine=RACINE):

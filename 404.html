@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex"/>
   <title>Page introuvable — Les Faits</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=2"/>
+  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=4"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
@@ -40,19 +40,19 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();
 document.addEventListener('DOMContentLoaded',function(){var btn=document.getElementById('nav-cats-btn');var dd=document.getElementById('nav-cats-dd');if(!btn||!dd)return;btn.addEventListener('click',function(e){e.stopPropagation();var open=dd.classList.toggle('open');btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');});document.addEventListener('click',function(){dd.classList.remove('open');btn.classList.remove('open');btn.setAttribute('aria-expanded','false');});document.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');btn.classList.remove('open');btn.setAttribute('aria-expanded','false');}});});
 </script>
 
-<main style="max-width:640px;margin:100px auto;padding:0 24px;text-align:center">
-  <div style="font-size:4rem;font-weight:700;color:var(--blue);font-family:Georgia,serif">404</div>
-  <h1 style="font-size:1.6rem;font-weight:700;margin:12px 0 8px">Cette page n'existe pas — ou plus.</h1>
-  <p style="color:var(--muted);line-height:1.7;margin-bottom:32px">
+<main class="v4p v4p--centre">
+  <div class="v4p-404">404</div>
+  <h1>Cette page n'existe pas — ou plus.</h1>
+  <p class="v4p-lead">
     L'article a peut-être été fusionné lors d'une correction, ou l'adresse contient une erreur.
     Les corrections et fusions d'articles sont documentées publiquement.
   </p>
-  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-    <a href="index.html" style="display:inline-block;padding:12px 28px;background:var(--blue);color:#fff;border-radius:4px;text-decoration:none;font-weight:600;font-size:.95rem">Retour à l'accueil</a>
-    <a href="archive.html" style="display:inline-block;padding:12px 28px;background:transparent;color:var(--blue);border:1px solid var(--blue);border-radius:4px;text-decoration:none;font-weight:600;font-size:.95rem">Tous les articles</a>
+  <div class="v4p-actions">
+    <a href="index.html" class="v4p-btn">Retour à l'accueil</a>
+    <a href="archive.html" class="v4p-btn v4p-btn--2">Tous les articles</a>
   </div>
-  <p style="margin-top:40px;font-size:.85rem;color:var(--muted)">
-    Vous cherchiez un article précis ? <a href="recherche.html" style="color:var(--blue)">Essayez la recherche</a>.
+  <p class="v4p-petit">
+    Vous cherchiez un article précis ? <a href="recherche.html">Essayez la recherche</a>.
   </p>
 </main>
 <!--pg3-pied--><footer class="pg3-foot"><div class="pg3-in"><div class="pg3-fb"><a href="/" class="pg3-brand"><svg class="brand__icon" width="28" height="28" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg><span><b>les</b>faits</span></a><p>Journal français rédigé par IA, vérifié en trois passes. Sans publicité, sans actionnaires, sans cookie de pistage.</p></div><div><h4>Rubriques</h4><a href="/breves.html">Brèves</a><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a></div><div><h4>Le journal</h4><a href="/archive.html">Tous les articles</a><a href="/methode.html">Notre méthode</a><a href="/corrections.html">Corrections publiques</a><a href="/a-propos.html">À propos</a><a href="/feed.xml">Flux RSS</a><a href="/#newsletter">Newsletter</a></div><div><h4>Réseaux</h4><a href="https://www.instagram.com/lesfaits.info/" target="_blank" rel="noopener">Instagram</a><a href="https://vm.tiktok.com/ZNREEtbKk/" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/Lesfaitsinfo" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/in/lesfaits-info-37b377420/" target="_blank" rel="noopener">LinkedIn</a></div><div><h4>Contact</h4><a href="/contact.html">Nous écrire</a><a href="/contact.html#erreur">Signaler une erreur</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="/cgu.html">CGU</a></div></div><div class="pg3-in pg3-bas"><span>© Les Faits · CC BY-NC-ND 4.0</span><span>Protocole éditorial v1.2</span></div></footer><!--/pg3-pied--></body>
