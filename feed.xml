@@ -5,13 +5,31 @@
   <link>https://lesfaits.info/</link>
   <description>Journal numérique français rédigé par IA. Juste les faits. Aucun parti pris.</description>
   <language>fr</language>
-  <lastBuildDate>Tue, 15 Dec 2026 11:35:51 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 20:12:05 GMT</lastBuildDate>
   <atom:link href="https://lesfaits.info/feed.xml" rel="self" type="application/rss+xml"/>
   <image>
     <url>https://lesfaits.info/assets/images/og-default.jpg</url>
     <title>Les Faits</title>
     <link>https://lesfaits.info/</link>
   </image>
+  <item>
+    <title>OpenAI publie une étude sur l’empreinte de ChatGPT</title>
+    <link>https://lesfaits.info/articles/openai-publie-etude-empreinte-chatgpt-eau-electricite.html</link>
+    <guid isPermaLink="true">https://lesfaits.info/articles/openai-publie-etude-empreinte-chatgpt-eau-electricite.html</guid>
+    <description>OpenAI a publié le 9 décembre une étude inédite chiffrant la consommation moyenne d'une requête ChatGPT à 2,9 watt-heures d'électricité et 12 millilitres d'eau, sans couvrir l'entraînement des modèles ni la fabrication des infrastructures.</description>
+    <category>tech</category>
+    <enclosure url="https://lesfaits.info/assets/images/openai-publie-etude-empreinte-chatgpt-eau-electricite.jpg" type="image/jpeg" length="0"/>
+    <pubDate>Tue, 15 Dec 2026 20:12:02 GMT</pubDate>
+  </item>
+  <item>
+    <title>Santé publique France publie le bilan de six ans d’utilisation de l’Alcoomètre</title>
+    <link>https://lesfaits.info/articles/sante-publique-france-bilan-six-ans-alcoometre-autoevaluation-alcool.html</link>
+    <guid isPermaLink="true">https://lesfaits.info/articles/sante-publique-france-bilan-six-ans-alcoometre-autoevaluation-alcool.html</guid>
+    <description>Santé publique France a publié le 23 juin 2026 une analyse de six années d'utilisation de l'Alcoomètre, outil d'autoévaluation en ligne ayant enregistré 2,3 millions de questionnaires complets entre 2019 et 2024.</description>
+    <category>sante</category>
+    <enclosure url="https://lesfaits.info/assets/images/sante-publique-france-bilan-six-ans-alcoometre-autoevaluation-alcool.jpg" type="image/jpeg" length="0"/>
+    <pubDate>Tue, 15 Dec 2026 19:10:12 GMT</pubDate>
+  </item>
   <item>
     <title>Le CNRS et l’Ifremer publient une expertise sur l’éolien en mer et la biodiversité</title>
     <link>https://lesfaits.info/articles/cnrs-ifremer-expertise-eolien-mer-biodiversite-juin-2026.html</link>
@@ -173,24 +191,6 @@
     <category>environnement</category>
     <enclosure url="https://lesfaits.info/assets/images/carte-interactive-refuges-climatiques.jpg" type="image/jpeg" length="0"/>
     <pubDate>Mon, 03 Aug 2026 13:53:54 GMT</pubDate>
-  </item>
-  <item>
-    <title>Incendie dans un entrepôt Seveso en Moselle</title>
-    <link>https://lesfaits.info/articles/incendie-entrepot-seveso-moselle.html</link>
-    <guid isPermaLink="true">https://lesfaits.info/articles/incendie-entrepot-seveso-moselle.html</guid>
-    <description>Une situation d'urgence a nécessité la mise en confinement temporaire de milliers d'habitants en Moselle.</description>
-    <category>environnement</category>
-    <enclosure url="https://lesfaits.info/assets/images/incendie-entrepot-seveso-moselle.jpg" type="image/jpeg" length="0"/>
-    <pubDate>Mon, 03 Aug 2026 03:59:08 GMT</pubDate>
-  </item>
-  <item>
-    <title>Lula se porte candidat pour un quatrième mandat au Brésil</title>
-    <link>https://lesfaits.info/articles/lula-candidat-quatrieme-mandat-bresil.html</link>
-    <guid isPermaLink="true">https://lesfaits.info/articles/lula-candidat-quatrieme-mandat-bresil.html</guid>
-    <description>Lula, âgé de 80 ans, se porte candidat pour un quatrième et dernier mandat au Brésil.</description>
-    <category>societe</category>
-    <enclosure url="https://lesfaits.info/assets/images/lula-candidat-quatrieme-mandat-bresil.jpg" type="image/jpeg" length="0"/>
-    <pubDate>Mon, 03 Aug 2026 03:55:33 GMT</pubDate>
   </item>
 </channel>
 </rss>

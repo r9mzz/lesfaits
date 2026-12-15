@@ -97150,5 +97150,628 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 4,
     "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "multinationales-80-milliards-dollars-impots-russie-2022-2025",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T19:38:35",
+    "problemes_initiaux": 7,
+    "tentatives": 3,
+    "problemes_restants": 2,
+    "bloquants_restants": 1,
+    "bloquants_types": [
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La date de publication de la source Oxygenradio (15 décembre 2026) est postérieure à la date de rédaction de l'article (impliquée par les autres sources datées 2025), ce qui est chronologiquement impossible pour une sour",
+        "phrase": "Oxygenradio | Russie : les multinationales étrangères ont versé 80 milliards de dollars d'impôts depuis 2022 | 15 décembre 2026"
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Multinationales : 80 milliards de dollars d'impôts versés à la Russie depuis 2022",
+    "n_sources": 5,
+    "n_mots": 220,
+    "titre_rss": "Russie : les multinationales étrangères ont versé 80 milliards de dollars d'impôts depuis 2022",
+    "matiere_faits_distincts": 2135,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 10,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "onu-accuse-russie-russification-ecole-ukraine-occupee",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T19:43:53",
+    "problemes_initiaux": 4,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 1,
+    "bloquants_types": [
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source UN [7] indique que le rapport est fondé sur 183 entretiens, et non 161.",
+        "phrase": "Le rapport, fondé sur 161 entretiens, qualifie ces politiques de crime contre l'humanité de persécution et de crime de guerre de traitement inhumain."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "source_inventee",
+      "compteur_incoherent",
+      "source_derivee_comptee_comme_primaire"
+    ],
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "L'ONU accuse la Russie de russifier l'école en Ukraine occupée",
+    "n_sources": 7,
+    "n_mots": 214,
+    "titre_rss": "La Russie utilise l'école pour «effacer l'identité ukrainienne», dénonce l'ONU",
+    "matiere_faits_distincts": 2563,
+    "matiere_redondance": 0.22,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "oms-evaluation-mi-parcours-feuille-route-maladies-tropicales-negligees",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T19:49:13",
+    "tentative": 3,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (publication de l'évaluation 2024) à une donnée chiffrée ou nommée qui lui est propre ; le texte expose des tendances 2010-2022 sans ancrer la publication elle-même.",
+    "article_type": "breve",
+    "titre": "L'OMS publie son évaluation à mi-parcours 2021-2030 sur les maladies tropicales négligées",
+    "n_sources": 2,
+    "n_mots": 189,
+    "titre_rss": "Les maladies négligées : un danger dans un monde interconnecté",
+    "matiere_faits_distincts": 1912,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "senat-retablit-taxe-lapin-rendez-vous-medicaux-2027",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T19:55:47",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_restants": 10,
+    "bloquants_restants": 8,
+    "bloquants_types": [
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "L'écart entre le 27 février 2025 et novembre 2026 est de 20 mois (ou 20 mois et quelques jours), pas 21 mois.",
+        "phrase": "Le Conseil constitutionnel avait censuré une version précédente le 27 février 2025 pour imprécision sur la nature et le montant de la pénalité, selon L'Humanité du 2 mars 2025, soit 21 mois avant l'amendement sénatorial "
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le chiffre '27 millions' est attribué à Libération (source 1), mais l'extrait de la source 1 fourni ne contient pas ce chiffre précis ; il mentionne seulement le rétablissement de la taxe par le Sénat. L'attribution est ",
+        "phrase": "Selon Libération, 27 millions de consultations ne sont pas honorées chaque année."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La date précise du 27 février 2025 et le motif 'imprécision sur la nature et le montant de la pénalité' sont attribués à L'Humanité (source 5), mais l'extrait de la source 5 fourni ne contient pas ces détails ; il mentio",
+        "phrase": "Le Conseil constitutionnel avait censuré une version précédente le 27 février 2025 pour imprécision sur la nature et le montant de la pénalité, selon L'Humanité du 2 mars 2025"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Les détails sur la proposition de loi (dépôt avril 2025, adoption définitive 18 février 2026, auteur Corentin Le Fur, contenu 'cadre légal précis') sont attribués implicitement à la source 6 (proposition de loi), mais l'",
+        "phrase": "Une proposition de loi du député Corentin Le Fur, déposée en avril 2025 et adoptée définitivement le 18 février 2026, a comblé ces insuffisances en fixant un cadre légal précis."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le contenu précis de la question écrite n°1612 est attribué à la source 2, mais l'extrait de la source 2 fourni ne contient que le titre et l'URL, pas le contenu de la question. L'attribution est non vérifiée.",
+        "phrase": "La question écrite n° 1612 de l'Assemblée nationale du 5 novembre 2024 interrogeait le gouvernement sur la mise en œuvre d'une taxe sur les rendez-vous non honorés."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le contenu précis de la question écrite n°15731 est attribué à la source 3, mais l'extrait de la source 3 fourni ne contient que le titre et l'URL, pas le contenu de la question. L'attribution est non vérifiée.",
+        "phrase": "La question écrite n° 15731 du 9 juin 2026 porte sur les rendez-vous de santé non honorés et non annulés par les usagers."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le contenu précis de la question du sénateur Maurey (montant de 5 euros, date du 16 mai 2024) est attribué à la source 4, mais l'extrait de la source 4 fourni ne contient que le titre et l'URL, pas le contenu de la quest",
+        "phrase": "Le sénateur Hervé Maurey a interrogé le gouvernement le 16 mai 2024 sur les limites du mécanisme d'une taxe de 5 euros."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La date d'enregistrement du 17 avril 2025 est attribuée à la source 6, mais l'extrait de la source 6 fourni ne contient que le titre et l'URL, pas cette date. L'attribution est non vérifiée.",
+        "phrase": "La proposition de loi visant à sanctionner les absences injustifiées à un rendez-vous médical a été enregistrée à l'Assemblée nationale le 17 avril 2025."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "fait_tranche_arbitrairement",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Le Sénat rétablit la taxe lapin pour les rendez-vous médicaux non honorés",
+    "n_sources": 6,
+    "n_mots": 157,
+    "titre_rss": "Les Français bientôt frappés d’une «taxe lapin» s’ils n’honorent pas un rendez-vous médical",
+    "matiere_faits_distincts": 2917,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "baisse-demographique-1-7-million-eleves-moins-2035-france",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T20:07:45",
+    "tentative": 3,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (annonce, publication, décision) à une donnée chiffrée ou nommée qui lui est propre. Le texte expose des tendances et des chiffres globaux sans fait déclencheur précis justifiant la publication maintenant.",
+    "article_type": "breve",
+    "titre": "Baisse démographique : 1,7 million d'élèves en moins d'ici 2035 en France",
+    "n_sources": 5,
+    "n_mots": 182,
+    "titre_rss": "Baisse démographique : les écoles de proximité, un enjeu de service public",
+    "matiere_faits_distincts": 1642,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "sante-publique-france-bilan-six-ans-alcoometre-autoevaluation-alcool",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-15T20:10:09",
+    "article_type": "breve",
+    "titre": "Santé publique France publie le bilan de six ans d'utilisation de l'Alcoomètre",
+    "n_sources": 2,
+    "n_mots": 205,
+    "titre_rss": "Alcoomètre : bilan après 6 années d’utilisation par les Français pour évaluer leur consommation d’alcool",
+    "matiere_faits_distincts": 1998,
+    "matiere_redondance": 0.3,
+    "matiere_donnees_chiffrees": 12,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "veille_heures_visible": 117.0,
+    "veille_passages": 25,
+    "veille_age_h": 2617.3,
+    "veille_n_flux_grappe": 1,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "parlement-adopte-definitivement-loi-cybersecurite-nis2",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T20:20:34",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_restants": 7,
+    "bloquants_restants": 4,
+    "bloquants_types": [
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "L'écart entre le 24 novembre 2026 et le 11 décembre 2026 est de 17 jours calendaires, mais l'article présente cette source comme antérieure de 17 jours à l'adoption définitive, ce qui est exact ; toutefois, la phrase sug",
+        "phrase": "Le dossier législatif de l'Assemblée nationale, mis à jour le 24 novembre 2026, soit 17 jours plus tôt, retrace l'examen du texte avant son adoption finale."
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Le résumé (chapeau) indique une adoption \"définitivement\" le 11 décembre 2026. Les faits confirment cette date via Vie Publique. Cependant, la source Vie Publique (dossier législatif) datée du 11 décembre 2026 peut docum",
+        "phrase": "Le dossier de Vie Publique, daté du 11 décembre 2026, confirme l'adoption définitive par le Parlement du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité, qui tra"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'article attribue cette information au \"dossier de l'Assemblée nationale\" (source [1]), mais l'extrait fourni pour cette source ne contient aucune mention de l'ANSSI, de son rôle de supervision, ni des entités essentiel",
+        "phrase": "L'Anssi est chargée de superviser la conformité des entités essentielles et importantes désignées par la directive NIS2, conformément aux dispositions du texte adopté, selon le dossier de l'Assemblée nationale."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'article attribue cette information à Challenges (source [3], datée du 21 mars 2025). Bien que le titre de la source corresponde, l'extrait fourni ne permet pas de vérifier le contenu exact de l'article (délais, sanctio",
+        "phrase": "Challenges rapporte, dans un article du 21 mars 2025, que les entreprises et collectivités font face à un casse-tête pour se mettre en conformité avec les nouvelles obligations de la directive NIS2, notamment sur les dél"
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_inventee",
+      "source_inventee",
+      "fait_tranche_arbitrairement",
+      "cadrage_emprunte",
+      "jugement_de_valeur"
+    ],
+    "article_type": "breve",
+    "titre": "Le Parlement adopte définitivement la loi cybersécurité transposant NIS2",
+    "n_sources": 3,
+    "n_mots": 116,
+    "titre_rss": "Face à la hausse des cyberattaques, la loi sur la cybersécurité définitivement adoptée",
+    "matiere_faits_distincts": 2293,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "sapins-noel-filiere-secheresse-canicule-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T20:32:22",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent à une donnée chiffrée ou nommée propre à cet événement (pas de volume de pertes, pas de pourcentage, pas de surface touchée, pas de chiffre d'affaires impacté). L'article répond à 'qu'est-ce qui arrive à la filière ?' sans dire ce qui vient de se passer concrètement.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "resume_repete_corps"
+    ],
+    "titre": "Sapins de Noël : la filière touchée par la sécheresse 2026",
+    "n_sources": 2,
+    "n_mots": 87,
+    "titre_rss": "La filière des sapins de Noël, sévèrement touchée par la sécheresse et les canicules, cherche à s’adapter au changement climatique",
+    "matiere_faits_distincts": 864,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "catastrophes-naturelles-facture-record-7-3-milliards-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T20:43:47",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 3,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La somme des deux postes (4,5 + 2,8 = 7,3) ne correspond pas à la source [1] qui indique que le coût de la sécheresse est de 4,5 milliards et celui des inondations de 2,5 milliards, pour un total de 7 milliards d'euros ;",
+        "phrase": "Cette facture inédite est liée principalement à la sécheresse, dont le coût s'élève à 4,5 milliards d'euros selon l'organisme public CCR [1], et aux inondations, estimées à 2,8 milliards d'euros selon Le Monde [2], porta"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique que 2026 est la troisième année la plus chaude jamais enregistrée en France (derrière 2022 et 2023), et non la deuxième.",
+        "phrase": "L'année 2026 est la deuxième année la plus chaude jamais enregistrée en France [1]"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le renvoi [2] attribue le chiffre de 2,8 milliards d'euros pour les inondations à la source Le Monde (deuxième article), mais cet extrait ne contient pas ce chiffre ; il mentionne un total de 7 milliards d'euros et un co",
+        "phrase": "et aux inondations, estimées à 2,8 milliards d'euros selon Le Monde [2]"
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Catastrophes naturelles : facture record de 7,3 milliards d'euros en 2026",
+    "n_sources": 4,
+    "n_mots": 216,
+    "titre_rss": "“Phénoménal” : le coût des catastrophes naturelles atteint un record en France",
+    "matiere_faits_distincts": 1893,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 13,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cnrs-carnets-science-21-astronomie-multi-messager",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T20:53:50",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (la sortie du numéro 21 le 15 décembre 2026) à une donnée chiffrée ou nommée qui lui est propre (tirage, prix, nombre d'abonnés, chiffre de vente, etc.). Le texte se contente de lister le sommaire, ce qui répond à « qu'est-ce que ce numéro ? » et non à « pourquoi en parle-t-on maintenant ? ».",
+    "article_type": "breve",
+    "titre": "Le CNRS publie le numéro 21 de Carnets de science sur l'astronomie multi-messager",
+    "n_sources": 2,
+    "n_mots": 265,
+    "titre_rss": "Carnets de science #21 : Nouveaux regards sur l’Univers",
+    "matiere_faits_distincts": 2786,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cerballiance-fuite-donnees-securite-sociale-14-decembre",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-15T20:56:41",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Les données exposées comprennent l'état civil, les coordonnées et les numéros de Sécurité sociale.",
+          "explication": "L'article affirme que les numéros de Sécurité sociale ont été exposés comme un fait établi, alors que la source Le Monde précise qu'ils « auraient pu être consultés » (conditionnel), indiquant une incertitude sur l'exposition effective de cette donnée sensible."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le réseau avait déjà géré une exposition de données par le passé.",
+          "explication": "L'article présente comme un fait établi qu'il y a eu une exposition de données antérieure, alors que la source Le Monde mentionne seulement un « incident de sécurité » en 2022 sans confirmer qu'il s'agissait d'une exposition de données (le terme « exposition » n'est pas utilisé par la source pour cet événement passé)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Le réseau Cerballiance a alerté ses patients lundi 14 décembre d'un accès non autorisé à des données personnelles.",
+          "explication": "Le chapeau (résumé) mentionne une « faille sur un serveur d'un prestataire informatique » comme cause, alors que le corps des faits ne précise pas l'origine technique de l'incident (serveur, prestataire, faille), créant une incohérence entre les deux sections sur la description de la cause."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Le Monde, Le Figaro, 20 Minutes, Sud Ouest, Linformatique et La Voix du Nord, le réseau Cerballiance a alerté ses patients lundi 14 décembre d'un accès non autorisé à des données personnelles.",
+          "explication": "Les 6 sources listées sont toutes des médias reprenant la même information (communiqué de Cerballiance/notification CNIL) sans apport distinct ; elles constituent des sources dérivées d'une même source primaire, mais sont comptées comme 6 sources indépendantes (nb_sources=6, secondaire=4, tertiaire=2), gonflant artificiellement le nombre de confirmations indépendantes."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "Selon Le Monde, Le Figaro, 20 Minutes, Sud Ouest, Linformatique et La Voix du Nord, le réseau Cerballiance a alerté ses patients lundi 14 décembre d'un accès non autorisé à des données personnelles.",
+          "explication": "Le champ nb_sources indique 6, mais toutes les sources sont des reprises médiatiques d'un même événement sans information originale distincte ; le compteur ne reflète pas le nombre réel de sources indépendantes (une seule source primaire : la communication officielle de Cerballiance/CNIL)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Cerballiance alerte ses patients après une fuite de données incluant les numéros de Sécurité sociale",
+    "n_sources": 6,
+    "n_mots": 142,
+    "titre_rss": "Laboratoires d’analyses : Cerballiance signale une fuite de données personnelles après une « faille de sécurité »",
+    "matiere_faits_distincts": 1125,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "ue-sanctions-iraniens-cyberattaque-supermarches-francais",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-15T21:00:13",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "decision_officielle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les pirates avaient fait monter la température de réfrigérateurs et congélateurs commerciaux jusqu'à 50 degrés Celsius, provoquant des incendies et la détérioration de denrées alimentaires.",
+          "explication": "La source Vie Publique indique une température de 20 degrés Celsius, pas 50 degrés Celsius."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le Conseil de l'UE sanctionne Reza Salarvand et Mahdi Lashgarian, présentés comme officiers supérieurs de l'unité cybernétique Shahid Kaveh, ainsi que Hamid Reza Lashgarian et l'entité Shahid Kaveh elle-même.",
+          "explication": "La source AP News liste quatre individus (Reza Salarvand, Mahdi Lashgarian, Hamid Reza Lashgarian, Ali Akbar Tahaei) et une entité, l'article omet Ali Akbar Tahaei."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "la cyberattaque des 11 et 12 octobre 2026",
+          "explication": "La source Vie Publique date l'attaque du 12 octobre 2026 uniquement, pas des 11 et 12 octobre."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le CERT-FR impute ces opérations aux unités Shahid Shoostari et Shahid Kaveh opérant au sein du Centre électronique et cyber du CGRI, avec des précédents observés depuis 2020 contre Charlie Hebdo en 2023 et une entreprise d'affichage vidéo lors des JO 2024.",
+          "explication": "La source Gouv (CERT-FR) attribue l'attaque aux unités Shahid Shoostari et Shahid Kaveh, mais ne mentionne pas d'attaques précédentes contre Charlie Hebdo en 2023 ni une entreprise d'affichage vidéo lors des JO 2024 dans les extraits fournis."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'Union européenne a adopté lundi des sanctions contre trois Iraniens et une entité liés aux Gardiens de la révolution pour la cyberattaque d'octobre contre des systèmes de réfrigération de supermarchés français.",
+          "explication": "Le résumé mentionne trois Iraniens, la source AP News en liste quatre (Reza Salarvand, Mahdi Lashgarian, Hamid Reza Lashgarian, Ali Akbar Tahaei)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "L'UE sanctionne des Iraniens pour la cyberattaque contre des supermarchés français",
+    "n_sources": 3,
+    "n_mots": 193,
+    "titre_rss": "Supermarchés français piratés : l'Union européenne adopte des sanctions contre Téhéran",
+    "matiere_faits_distincts": 2041,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "esa-approuve-travaux-vol-habite-autonome-decision-2028",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T21:05:37",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_restants": 8,
+    "bloquants_restants": 5,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Le Monde est datée du 15 décembre 2026, ce qui rend impossible un événement daté du 15 mai 2026 dans le résumé ; la date de l'événement est probablement le 15 novembre 2026 (conseil ministériel ESA) ou la date ",
+        "phrase": "Les ministres de l'ESA réunis à Rome ont approuvé mardi 15 mai 2026 le lancement immédiat de travaux préparatoires pour un vol spatial habité autonome européen, avec une décision finale attendue fin 2028."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Même erreur de date que dans le résumé : le 15 mai 2026 est antérieur à la publication de la source (15 décembre 2026) et ne correspond à aucune date mentionnée dans les extraits fournis.",
+        "phrase": "Selon Le Monde, les États membres de l'Agence spatiale européenne ont donné leur feu vert mardi 15 mai 2026 à Rome pour engager les travaux préparatoires d'un programme de vol spatial habité autonome."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Le Monde mentionne une décision attendue pour la conférence ministérielle de 2025, pas 2028 ; l'année 2028 n'apparaît pas dans les extraits fournis.",
+        "phrase": "La décision finale sur le lancement effectif du programme interviendra lors de la conférence ministérielle de fin 2028."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le fait précis (date du 15 mai 2026, feu vert à Rome pour travaux préparatoires) n'est pas confirmé par l'extrait de la source Le Monde fourni, qui ne mentionne pas cette date ni ce lieu pour cet événement.",
+        "phrase": "Selon Le Monde, les États membres de l'Agence spatiale européenne ont donné leur feu vert mardi 15 mai 2026 à Rome pour engager les travaux préparatoires d'un programme de vol spatial habité autonome."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'année 2028 pour la décision finale n'apparaît pas dans l'extrait de la source Le Monde, qui évoque une conférence ministérielle en 2025.",
+        "phrase": "La décision finale sur le lancement effectif du programme interviendra lors de la conférence ministérielle de fin 2028."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "fait_tranche_arbitrairement",
+      "source_inventee",
+      "source_inventee",
+      "formule_vague",
+      "formule_vague"
+    ],
+    "article_type": "breve",
+    "titre": "L'ESA approuve les travaux pour un vol habité autonome, décision finale fin 2028",
+    "n_sources": 2,
+    "n_mots": 158,
+    "titre_rss": "L’Agence spatiale européenne met le cap sur le vol spatial habité autonome",
+    "matiere_faits_distincts": 2330,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 10,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "openai-publie-etude-empreinte-chatgpt-eau-electricite",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-15T21:11:59",
+    "problemes_initiaux": 1,
+    "tentatives": 3,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'Agence internationale de l'énergie signale par ailleurs que la consommation électrique des centres de données dédiés à l'IA a bondi de 50 % en 2025.",
+          "explication": "Aucune des six sources autorisées ne mentionne l'Agence internationale de l'énergie (AIE) ni un bond de 50 % de la consommation électrique des centres de données dédiés à l'IA en 2025 ; ce chiffre et cette attribution sont absents des extraits fournis."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "OpenAI publie une étude sur l'empreinte de ChatGPT",
+    "n_sources": 6,
+    "n_mots": 226,
+    "titre_rss": "OpenAI chiffre la consommation de ChatGPT, mais laisse de côté l'essentiel",
+    "matiere_faits_distincts": 2072,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
