@@ -1887,6 +1887,14 @@ _INSTITUTIONS_RE = re.compile(
     re.IGNORECASE,
 )
 
+_OFFRE_EMPLOI_RE = re.compile(
+    r"^\s*(?:stagiaire|stage\b|offre (?:de stage|d['’]emploi)"
+    r"|on recrute|nous recrutons|appel à candidatures)"
+    r"|\brecrute(?:nt)? (?:un|une|des)\s+(?:stagiaire|alternante?|chargée?|responsable)"
+    r"|\((?:h/f|f/h)\)",
+    re.IGNORECASE,
+)
+
 # Sources majeures : institutions officielles et revues peer-reviewed
 SOURCES_MAJEURES = [
     "insee", "eurostat", "cnrs", "inserm", "dares", "anses", "citepa",
@@ -2181,6 +2189,14 @@ def score_editorial(item: dict, source_name: str, published_topics: set) -> tupl
     # Contenu commercial déguisé : prix + enseigne = article promotionnel
     if _COMMERCE_RE.search(text[:800]):
         return -1, ["Contenu commercial (prix/enseigne détectés)"]
+
+    # Offre d'emploi / de stage / appel à candidatures (15/12) : publiée dans
+    # les flux institutionnels. Le run du 15/12 a PUBLIÉ « Le Haut conseil pour
+    # le climat recrute un stagiaire », 87 points, en tête de sélection — retiré
+    # avant déploiement. Testé sur le TITRE seul : 3 titres sur 2 724 de
+    # data/veille.json (trois appels à candidatures), 0 sur les publiés.
+    if _OFFRE_EMPLOI_RE.search(item["title"]):
+        return -1, ["Offre d'emploi, de stage ou appel à candidatures"]
 
     # Communication de marque : un communiqué n'est pas une actualité
     if _PR_MARQUE_RE.search(text[:800]):

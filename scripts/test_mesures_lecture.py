@@ -334,6 +334,22 @@ def test_flux_institutionnels_recoivent_le_bonus_par_nom_de_flux_seulement():
     assert not any("source majeure" in x for x in r)
 
 
+def test_offres_emploi_et_stage_rejetees_au_titre():
+    """15/12 : une offre de stage du Haut conseil pour le climat a été publiée."""
+    def sc(titre, flux="France Stratégie"):
+        return P.score_editorial({"title": titre, "content": titre + " " + "x " * 60,
+                                  "date": "", "url": ""}, flux, set())[0]
+    for t in ("Stagiaire « Analyse des effets des politiques publiques »",
+              "Offre de stage : chargé d'études", "Appel à candidatures pour les experts du CER",
+              "Le ministère recrute un stagiaire en économie", "Chargé de mission climat (H/F)"):
+        assert sc(t) == -1, t
+    for t in ("Le recrutement des enseignants en baisse de 12 %",
+              "Recrutement des enseignants : le concours réformé",
+              "Les stages de troisième réformés",
+              "Le Sénat adopte la réforme des retraites"):
+        assert sc(t) != -1, t
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_") and callable(f):
