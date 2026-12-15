@@ -10493,13 +10493,33 @@ def _publies_recents() -> list:
     return out
 
 
-def _doublon_dun_publie(titre: str, urls: list[str]) -> str | None:
-    """Titre de l'article publié dont ce sujet est le doublon, sinon None. Ne lève jamais."""
+def _url_precise(u: str) -> bool:
+    """Adresse d'un document précis, pas d'une page d'accueil ou de rubrique."""
+    from urllib.parse import urlparse
+    return len(urlparse(u).path.strip("/")) > 15
+
+
+def _doublon_dun_publie(titre: str, urls: list[str], url_evenement: str = "") -> str | None:
+    """Titre de l'article publié dont ce sujet est le doublon, sinon None. Ne lève jamais.
+
+    Deux règles :
+    - l'adresse de l'ÉVÉNEMENT (lien RSS de l'item) est déjà citée par un article
+      récent, et c'est un document précis → doublon, quel que soit le titre.
+      Ajoutée le 15/12 : la brève Alcoomètre du soir citait la même page Santé
+      publique France que celle du matin, titres sans deux mots communs
+      (« 6 années » / « six ans »). Mesuré sur 192 articles : 3 paires partagent
+      une adresse source précise, les 3 sont de vrais doublons (Alcoomètre,
+      Néandertal 26/07, eutrophisation Rio) ;
+    - une source quelconque commune ET ≥2 mots de titre communs (14/12).
+    """
     try:
         import editorial_quality as _eq
         mes_urls = {_eq._canonical_url(u) for u in urls if u} - {""}
         mes_mots = _eq.significant_tokens(titre)
+        evt = _eq._canonical_url(url_evenement) if url_evenement and _url_precise(url_evenement) else ""
         for titre_pub, mots_pub, urls_pub in _publies_recents():
+            if evt and evt in urls_pub:
+                return titre_pub
             if mes_urls & urls_pub and len(mes_mots & mots_pub) >= 2:
                 return titre_pub
     except Exception:  # noqa: BLE001
@@ -10596,7 +10616,8 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
     # Doublon d'un article déjà publié : même règle que le garde final, mais
     # avant de payer lecture, juge, génération et fact-check (voir
     # `_doublon_dun_publie`).
-    _doublon = _doublon_dun_publie(item["title"], [item.get("url", "")] + [s["url"] for s in extra])
+    _doublon = _doublon_dun_publie(item["title"], [item.get("url", "")] + [s["url"] for s in extra],
+                                   url_evenement=item.get("url", ""))
     if _doublon:
         print(f"  [REJET] DÉJÀ PUBLIÉ — source commune et titre proche de « {_doublon[:70]} » "
               "— génération évitée (même règle que le garde éditorial final)")

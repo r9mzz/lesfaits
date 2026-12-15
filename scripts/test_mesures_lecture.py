@@ -295,6 +295,29 @@ def test_un_mot_commun_ne_retire_plus_de_points_deux_mots_rejettent():
     assert deux <= sans - 500 and any("très redondant" in r for r in r2)
 
 
+def test_doublon_adresse_evenement_deja_citee():
+    """15/12 : l'adresse de l'événement déjà citée par un article récent suffit
+    (Alcoomètre « 6 années » / « six ans ») ; une page d'accueil ne suffit pas,
+    et une adresse seulement présente dans les sources CANDIDATES non plus."""
+    import editorial_quality as eq
+    sauve = P._PUBLIES_RECENTS
+    try:
+        pub = "Alcoomètre : 2,3 millions de questionnaires en six ans"
+        doc = "https://www.santepubliquefrance.fr/les-actualites/alcoometre-bilan-apres-6-annees"
+        P._PUBLIES_RECENTS = [(pub, eq.significant_tokens(pub),
+                               {eq._canonical_url(doc), eq._canonical_url("https://www.santepubliquefrance.fr/")})]
+        rss = "Alcoomètre : bilan après 6 années d'utilisation par les Français"
+        assert P._doublon_dun_publie(rss, [doc], url_evenement=doc) == pub
+        # page d'accueil commune : pas un document précis
+        assert P._doublon_dun_publie("Rougeole : hausse des cas", ["https://www.santepubliquefrance.fr/"],
+                                     url_evenement="https://www.santepubliquefrance.fr/") is None
+        # le document n'est qu'une source candidate, l'événement est ailleurs : règle des 2 mots
+        assert P._doublon_dun_publie("Tabac : nouvelles hausses de prix", [doc],
+                                     url_evenement="https://www.lemonde.fr/sante/article/2026/12/15/tabac-prix") is None
+    finally:
+        P._PUBLIES_RECENTS = sauve
+
+
 def test_doublon_dun_publie_meme_regle_que_le_garde_final():
     """14/12 : un sujet déjà publié est arrêté AVANT génération, sur la règle
     du garde final (URL commune ET ≥2 mots communs) — jamais sur une seule."""
