@@ -96477,5 +96477,306 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 2,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "haut-conseil-climat-recrute-stagiaire-analyse-politiques-climatiques",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-15T03:56:32",
+    "article_type": "breve",
+    "titre": "Le Haut conseil pour le climat recrute un stagiaire pour analyser les politiques climatiques",
+    "n_sources": 4,
+    "n_mots": 210,
+    "titre_rss": "Stagiaire « Analyse des effets des politiques publiques sur les évolutions d’émissions de gaz à effet de serre » pour le Haut conseil pour le climat",
+    "matiere_faits_distincts": 1904,
+    "matiere_redondance": 0.36,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "sept-chercheurs-appellent-choc-investissements-verts-europeens-sommet-2027",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T04:02:39",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent à une donnée chiffrée ou nommée qui lui est propre : la tribune est datée du 14 décembre 2026 (futur par rapport à la rédaction), le sommet visé est en janvier 2027, et les chiffres cités (1 000 Md€ sur la décennie, 30 % du budget 2021-2027, 10 000 Md€ d'ici 2050) sont des engagements ou estimations antérieurs, non des données nouvelles attachées à l'événement du jour.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "Sept chercheurs appellent à un choc d'investissements verts européens avant le sommet de janvier 2027",
+    "n_sources": 5,
+    "n_mots": 209,
+    "titre_rss": "« Les dirigeants européens doivent engager un choc d’investissements verts afin de sortir du piège de la dépendance aux énergies fossiles »",
+    "matiere_faits_distincts": 1517,
+    "matiere_redondance": 0.2,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "tribune"
+  },
+  {
+    "slug": "alcoometre-2-3-millions-questionnaires-six-ans",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-15T04:05:27",
+    "problemes_initiaux": 8,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "rapport",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La part des 18-24 ans a progressé de 11 points entre 2019 et 2024.",
+          "explication": "La source primaire (Santé publique France) indique une progression de 10 points (de 10 % à 20 %), et non de 11 points."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon Santepubliquefrance, Veille Acteurs Sante, Doctissimo et Pourquoidocteur, l'analyse de l'Alcoomètre sur la période 2019-2024 révèle 8 millions de visites de la page et 2,3 millions de questionnaires d'autoévaluation complets enregistrés.",
+          "explication": "Les sources secondaires (Veille Acteurs Santé, Doctissimo, Pourquoidocteur) ne contiennent pas le chiffre des 8 millions de visites ; seul le communiqué de Santé publique France (source primaire) le donne. L'attribution collective [1,2,3,4] est donc fausse pour ce fait précis."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon Santepubliquefrance, Veille Acteurs Sante, Doctissimo et Pourquoidocteur, l'analyse de l'Alcoomètre sur la période 2019-2024 révèle 8 millions de visites de la page et 2,3 millions de questionnaires d'autoévaluation complets enregistrés.",
+          "explication": "Les sources secondaires ne contiennent pas le détail des 1 300 questionnaires par jour ni le pic à 7 000 en période de campagne ; ces chiffres proviennent uniquement de la source primaire. L'attribution collective est inexacte."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Les utilisateurs ayant déclaré une consommation la semaine précédente sont majoritairement des hommes (63 %), âgés de 38 ans en moyenne, et 81 % d'entre eux dépassent les repères de consommation à moindre risque.",
+          "explication": "Les sources secondaires (Veille Acteurs Santé, Doctissimo, Pourquoidocteur) ne rapportent pas ces statistiques détaillées (63 % hommes, 38 ans, 81 % au-dessus des repères) ; seule la source primaire les fournit. L'attribution à l'ensemble des quatre sources est fausse."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Ces utilisateurs déclarent en moyenne 16,4 verres standards par semaine répartis sur quatre jours, avec 75 % ayant dépassé le seuil de deux verres lors d'au moins une journée et 29 % consommant de l'alcool plus de cinq jours par semaine.",
+          "explication": "Ces chiffres précis (16,4 verres, 75 %, 29 %) ne figurent que dans le communiqué de Santé publique France ; les trois sources secondaires ne les reprennent pas. L'attribution collective est inventée."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La part des 18-24 ans a progressé de 11 points entre 2019 et 2024.",
+          "explication": "Cette évolution (même avec le chiffre erroné de 11 points) n'est détaillée que par la source primaire ; les sources secondaires ne mentionnent pas cette progression par classe d'âge. L'attribution implicite à l'ensemble des sources est fausse."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "L'outil, accessible sur alcool-info-service.fr, compare la consommation déclarée aux repères de deux verres maximum par jour, dix verres maximum par semaine et au minimum deux jours sans alcool.",
+          "explication": "La description technique de l'outil (repères exacts) ne figure pas dans les extraits des sources secondaires ; elle ne provient que de la source primaire. L'attribution collective est inexacte."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 4",
+          "explication": "Tous les faits chiffrés et techniques de l'article proviennent exclusivement du communiqué de Santé publique France (source primaire unique). Les trois autres sources ne font que relayer ce communiqué sans apporter d'information distincte. Le compte de 4 sources utilisées comme sources indépendantes est trompeur."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Alcoomètre : 2,3 millions de questionnaires en six ans",
+    "n_sources": 4,
+    "n_mots": 215,
+    "titre_rss": "Alcoomètre : bilan après 6 années d’utilisation par les Français pour évaluer leur consommation d’alcool",
+    "matiere_faits_distincts": 2338,
+    "matiere_redondance": 0.22,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "veille_heures_visible": 117.0,
+    "veille_passages": 25,
+    "veille_age_h": 2601.5,
+    "veille_n_flux_grappe": 1,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "arcom-amendes-cnews-650-000-euros-communique-antenne",
+    "statut": "rejete_sensible",
+    "date": "2026-12-15T04:10:48",
+    "problemes_initiaux": 5,
+    "bloc5": [
+      "affaire_en_cours_presentee_comme_fait"
+    ],
+    "article_type": "breve",
+    "titre": "L'Arcom inflige 650 000 euros d'amendes à CNews et impose un communiqué",
+    "n_sources": 6,
+    "n_mots": 228,
+    "titre_rss": "CNews : l’Arcom inflige à la chaîne deux amendes records pour un total de 650 000 €",
+    "matiere_faits_distincts": 2090,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 9,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "expertise-cnrs-ifremer-eoliennes-mer-biodiversite",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-15T04:13:38",
+    "problemes_initiaux": 4,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "rapport",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Un collectif pluridisciplinaire de vingt chercheurs issus de treize établissements français et belges a identifié 4 500 publications et retenu 411 articles pour une analyse détaillée couvrant une centaine de parcs éoliens en mer dans 29 pays et 26 mers ou océans.",
+          "explication": "La source CNRS indique 4 500 publications identifiées, 411 articles retenus, mais précise 28 pays (et non 29) et 25 mers ou océans (et non 26)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La France se situant au 7e rang avec 25 articles correspondant à 34 études.",
+          "explication": "La source CNRS indique 25 articles correspondant à 35 études (et non 34)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le Royaume-Uni (76 articles) et l'Allemagne (67) dominent le corpus",
+          "explication": "La source CNRS indique 76 articles pour le Royaume-Uni et 66 pour l'Allemagne (et non 67)."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 4",
+          "explication": "Le champ nb_sources indique 4, mais la répartition qualite_sources (primaire: 1, secondaire: 1, tertiaire: 2) ne totalise que 3 sources distinctes utilisées, ce qui est incohérent."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Expertise CNRS-Ifremer : effets des éoliennes en mer sur la biodiversité",
+    "n_sources": 4,
+    "n_mots": 207,
+    "titre_rss": "Éoliennes en mer : une première expertise scientifique sur les effets sur la biodiversité",
+    "matiere_faits_distincts": 1849,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "france-vaccins-deploiement-programme-100-millions-euros",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T04:39:25",
+    "problemes_initiaux": 8,
+    "tentatives": 3,
+    "problemes_restants": 8,
+    "bloquants_restants": 5,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "L'article liste 10 projets alors que la source Inserm n'en cite que 9 (NIPH-GUARD, ECD-MOP, ArboVac, NAVIX, FAR-M100, ImMuCHIPP, ImaBioVac, NOSE, VaxiPatch) ; VaxiNose n'apparaît pas dans les extraits fournis.",
+        "phrase": "Dix projets de candidats vaccins innovants sont inscrits dans la feuille de route : NIPH-GUARD contre le virus Nipah, ECD-MOP pentavalent contre les arénavirus américains, ArboVac trivalent contre les arboviroses, NAVIX "
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Inserm indique un montant de 10 millions d'euros pour l'AMI Chaires d'excellence, et non 20 millions d'euros.",
+        "phrase": "Le programme lance aussi un appel à manifestation d'intérêt (AMI) pour des Chaires d'excellence en Innovation Vaccinale dotées de 20 millions d'euros sur quatre ans."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le projet VaxiNose est attribué implicitement à la source Inserm [1] mais n'y figure pas dans les extraits fournis.",
+        "phrase": "Dix projets de candidats vaccins innovants sont inscrits dans la feuille de route : NIPH-GUARD contre le virus Nipah, ECD-MOP pentavalent contre les arénavirus américains, ArboVac trivalent contre les arboviroses, NAVIX "
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le montant de 20 millions d'euros n'est confirmé par aucune des deux sources (Inserm : 10 millions ; CEA : montant non précisé dans l'extrait).",
+        "phrase": "Le programme lance aussi un appel à manifestation d'intérêt (AMI) pour des Chaires d'excellence en Innovation Vaccinale dotées de 20 millions d'euros sur quatre ans."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La mention de l'approche One Health et de la collaboration avec l'ANRS MIE sur ce volet n'apparaît dans aucune des deux sources fournies.",
+        "phrase": "France Vaccins s'inscrit dans la stratégie internationale de réponse en 100 jours portée par le G7, l'OMS et le CEPI, et intègre l'approche One Health en collaboration avec l'ANRS MIE."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "fait_tranche_arbitrairement",
+      "fait_tranche_arbitrairement",
+      "fait_tranche_arbitrairement",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "article_type": "breve",
+    "titre": "France Vaccins déploie son programme avec 100 millions d'euros sur quatre ans",
+    "n_sources": 2,
+    "n_mots": 206,
+    "titre_rss": "Annonce du déploiement complet du programme France Vaccins. Un programme ambitieux pour une réponse française aux futures crises sanitaires.",
+    "matiere_faits_distincts": 3298,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "inserm-universite-liege-etude-mind-blanking-nature-communications",
+    "statut": "rejete_sensible",
+    "date": "2026-12-15T04:54:48",
+    "problemes_initiaux": 9,
+    "tentative": 1,
+    "bloc5": true,
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Inserm et Université de Liège publient une étude sur le mind-blanking dans Nature Communications",
+    "n_sources": 3,
+    "n_mots": 164,
+    "titre_rss": "Quand le cerveau fait le vide : une étude internationale révèle les mécanismes cérébraux de l’absence de pensées",
+    "matiere_faits_distincts": 1294,
+    "matiere_redondance": 0.61,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "etude_scientifique"
   }
 ]
