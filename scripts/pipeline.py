@@ -408,6 +408,35 @@ _MEDIA_NOMS: dict[str, str] = {
     "jeanmarcmorandini.com": "JM Morandini",
     "zdnet.fr":              "ZDNet",
     "reporterre.net":        "Reporterre",
+    # Institutions (15/12) : sans ces entrées, le repli prenait le domaine
+    # racine — « gouv.fr » → « Gouv » pour TOUT site gouvernemental (« Gouv
+    # indique que… », 10 articles publiés), « Senat » et « Assemblee Nationale »
+    # sans accents.
+    "senat.fr":                     "Sénat",
+    "assemblee-nationale.fr":       "Assemblée nationale",
+    "info.gouv.fr":                 "Gouvernement",
+    "gouvernement.fr":              "Gouvernement",
+    "elysee.fr":                    "Élysée",
+    "data.gouv.fr":                 "data.gouv.fr",
+    "service-public.gouv.fr":       "Service-public.fr",
+    "service-public.fr":            "Service-public.fr",
+    "legifrance.gouv.fr":           "Légifrance",
+    "vie-publique.fr":              "Vie publique",
+    "ecologie.gouv.fr":             "ministère de la Transition écologique",
+    "economie.gouv.fr":             "ministère de l'Économie",
+    "sante.gouv.fr":                "ministère de la Santé",
+    "solidarites-sante.gouv.fr":    "ministère de la Santé",
+    "education.gouv.fr":            "ministère de l'Éducation nationale",
+    "enseignementsup-recherche.gouv.fr": "ministère de l'Enseignement supérieur et de la Recherche",
+    "interieur.gouv.fr":            "ministère de l'Intérieur",
+    "justice.gouv.fr":              "ministère de la Justice",
+    "agriculture.gouv.fr":          "ministère de l'Agriculture",
+    "travail-emploi.gouv.fr":       "ministère du Travail",
+    "culture.gouv.fr":              "ministère de la Culture",
+    "defense.gouv.fr":              "ministère des Armées",
+    "diplomatie.gouv.fr":           "ministère des Affaires étrangères",
+    "strategie.gouv.fr":            "France Stratégie",
+    "drees.solidarites-sante.gouv.fr": "Drees",
 }
 
 
@@ -440,6 +469,10 @@ def _media_name_from_url(url: str, title_hint: str = "") -> str:
                 if 2 < len(suffix) < 45 and "." not in suffix and "..." not in suffix:
                     return suffix
     # 3. Fallback : stem du domaine racine, tirets→espaces, capitalize
+    # Un site gouvernemental inconnu garde son adresse : « gouv.fr » n'est
+    # pas un nom (le repli donnait « Gouv » à tous les ministères).
+    if host.endswith(".gouv.fr"):
+        return host
     stem = parts[-2] if len(parts) >= 2 else host
     # Rejeter les TLDs purs (com, fr, net, org…) qui donnent des noms absurdes
     _TLDS = {"com", "fr", "net", "org", "info", "be", "ch", "eu", "gov", "edu", "io"}

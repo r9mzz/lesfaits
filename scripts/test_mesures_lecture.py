@@ -365,6 +365,18 @@ def test_item_trop_ancien_rejete_date_illisible_garde():
     assert sc(0, date="")[0] != -1
 
 
+def test_sites_gouvernementaux_jamais_nommes_gouv():
+    """15/12 : « Gouv indique que… » dans 10 articles publiés."""
+    f = P._media_name_from_url
+    assert f("https://www.data.gouv.fr/datasets/x") == "data.gouv.fr"
+    assert f("https://www.ecologie.gouv.fr/x") == "ministère de la Transition écologique"
+    assert f("https://www.inconnu-exemple.gouv.fr/x") == "inconnu-exemple.gouv.fr"
+    assert f("https://questions.assemblee-nationale.fr/q17/x") == "Assemblée nationale"
+    assert f("https://www.senat.fr/x") == "Sénat"
+    for u in ("https://www.economie.gouv.fr/", "https://www.info.gouv.fr/", "https://x.y.gouv.fr/"):
+        assert f(u) != "Gouv", u
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_") and callable(f):
