@@ -97773,5 +97773,393 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 5,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "multinationales-80-milliards-dollars-impots-russie-2022",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T22:57:01",
+    "problemes_initiaux": 7,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 2,
+    "bloquants_types": [
+      "chiffre_errone",
+      "incoherence_inter_sections"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [4] est datée du 26 août 2025 et son titre mentionne 60 milliards ; l'article écrit « en août 2025 » comme date de publication du chiffre, ce qui est correct, mais la phrase suggère que ce montant était rapport",
+        "phrase": "Stand with Ukraine [4] rapportait quant à elle un montant de 60 milliards d'impôts payés au Kremlin en août 2025"
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Le résumé attribue le chiffre de 80 milliards à France 24 et au rapport B4Ukraine/KSE Institute, mais le corps du texte cite France 24 [1] pour ce chiffre sans que la source fournie ne permette de vérifier que France 24 ",
+        "phrase": "Selon France 24, les groupes étrangers encore actifs en Russie ont acquitté 80 milliards de dollars de prélèvements obligatoires au Kremlin depuis février 2022, d'après un rapport de B4Ukraine et du KSE Institute."
+      }
+    ],
+    "types_restants": [
+      "compteur_incoherent",
+      "source_derivee_comptee_comme_primaire",
+      "chiffre_errone",
+      "incoherence_inter_sections"
+    ],
+    "article_type": "breve",
+    "titre": "Multinationales : 80 milliards de dollars d'impôts versés à la Russie depuis 2022",
+    "n_sources": 4,
+    "n_mots": 154,
+    "titre_rss": "Russie : les multinationales étrangères ont versé 80 milliards de dollars d'impôts depuis 2022",
+    "matiere_faits_distincts": 2514,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 18,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "france-submergee-tsunami-cocaine-medias-2025",
+    "statut": "rejete_sensible",
+    "date": "2026-12-15T23:07:08",
+    "problemes_initiaux": 11,
+    "bloc5": [
+      "diffamation_potentielle"
+    ],
+    "article_type": "breve",
+    "titre": "La France submergee par un tsunami de cocaine selon des medias",
+    "n_sources": 3,
+    "n_mots": 249,
+    "titre_rss": "L’Europe est submergée par les effets d’un « tsunami » de cocaïne, selon le rapport d’une agence internationale",
+    "matiere_faits_distincts": 3719,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 27,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cyberattaque-direction-generale-tresor-faille-microsoft",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T23:12:43",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_restants": 6,
+    "bloquants_restants": 5,
+    "bloquants_types": [
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Vie publique (rapport ANSSI) indique 353 000 usagers particuliers et 252 000 entreprises IMPACTÉS (données potentiellement exfiltrées), pas que les données ont été VOLÉES (confirmation d'exfiltration). Le minis",
+        "phrase": "où les données de 353 000 particuliers et 252 000 entreprises avaient été volées, selon Vie publique."
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Le résumé (chapeau) affirme 'forçant la mise hors ligne préventive de plusieurs services' sans mentionner l'assurance du ministère sur l'absence d'exfiltration, créant une incohérence de tonalité entre le résumé (inquiét",
+        "phrase": "Le ministère assure qu'aucune donnée sensible n'a été exfiltrée, selon Le Monde."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Aucune des 4 sources citées (Frenchbreaches, Fuitesinfos, Ouest-France, Le Figaro) ne contient dans ses extraits fournis la confirmation officielle par le ministère en date du 12 décembre 2026. Le Monde (source 1) rappor",
+        "phrase": "Le ministère de l'Économie et des Finances a confirmé le 12 décembre 2026 une intrusion informatique subie par la direction générale du Trésor dans la nuit du 9 au 10 décembre, selon Frenchbreaches, Fuitesinfos, Ouest-Fr"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'extrait fourni pour Le Monde ne contient que le titre de l'article. Le détail technique (compromission d'un fournisseur IT, exploitation de failles Microsoft) n'apparaît pas dans l'extrait source fourni. L'article attr",
+        "phrase": "Le Monde, dans son édition du 15 décembre 2026, rapporte que des failles critiques dans des logiciels Microsoft ont été exploitées pour compromettre un fournisseur de services IT et accéder au système d'information."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'extrait fourni pour Le Figaro ne contient que le titre. La citation précise « des services » n'y figure pas. L'article invente une citation attribuée à la source 5.",
+        "phrase": "Le Figaro précise que la mise hors ligne concerne « des services » du système informatique."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Cyberattaque contre la direction générale du Trésor via faille Microsoft",
+    "n_sources": 6,
+    "n_mots": 194,
+    "titre_rss": "La direction générale du Trésor et des dizaines d’organismes publics américains piratés à cause de failles dans des logiciels de Microsoft",
+    "matiere_faits_distincts": 1173,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "parlement-adopte-definitivement-loi-cybersecurite",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T23:16:03",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_restants": 11,
+    "bloquants_restants": 10,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source France Info indique que le projet a été présenté en Conseil des ministres le 10 juillet 2024, et non 2026.",
+        "phrase": "Le projet a été présenté en Conseil des ministres le 10 juillet 2026, selon France Info"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source France Info indique que la procédure d'infraction a été engagée le 25 juillet 2024, et non 2026.",
+        "phrase": "La Commission européenne a engagé une procédure d'infraction le 25 juillet 2026 pour non-transposition de la directive NIS 2, dont l'échéance était fixée à octobre 2024"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source France Info précise que les directives DORA et REC n'étaient pas concernées car leurs délais n'étaient pas encore échus *à l'époque* (en juillet 2024), ce que l'article omet, laissant croire que ce serait encor",
+        "phrase": "les directives DORA et REC n'étant pas concernées par cette procédure car leurs délais n'étaient pas encore échus"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le fait que le Parlement a adopté le texte le 15 décembre 2026 n'est confirmé par aucune des sources fournies (France Info et 20 Minutes sont datées du 15 décembre 2026 mais leurs extraits ne contiennent pas cette inform",
+        "phrase": "Selon France Info et 20 Minutes, le Parlement a définitivement adopté mardi 15 décembre 2026 un projet de loi transposant les directives européennes NIS 2, REC et DORA."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Les chiffres 1 500, 15 000 et 18 secteurs, ainsi que la liste des secteurs, ne figurent dans aucune des sources fournies.",
+        "phrase": "Le texte étend considérablement le périmètre des entités régulées, qui passent de 1 500 sous le régime NIS 1 à 15 000 sous NIS 2, réparties dans 18 secteurs critiques dont l'énergie, les transports, la santé, la banque e"
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le détail de ces mesures (formation, double authentification, chiffrement, notification à l'Anssi) ne figure dans aucune des sources fournies.",
+        "phrase": "Ces entités devront mettre en place des mesures de gestion des risques, notamment la formation des personnels, la double authentification et le chiffrement des données sensibles, et notifier à l'Anssi tous les incidents "
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Ce montant d'amende ne figure dans aucune des sources fournies.",
+        "phrase": "En cas de manquement, les amendes pourront atteindre dix millions d'euros ou 2 % du chiffre d'affaires annuel mondial."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Cette affirmation sur les pouvoirs de l'Anssi et son historique ne figure dans aucune des sources fournies.",
+        "phrase": "L'Anssi voit ses pouvoirs de contrôle renforcés, une première pour l'agence qui n'avait pas cette mission de régulation jusqu'à présent."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La procédure d'infraction, sa date, l'échéance d'octobre 2024 et le sort des directives DORA/REC ne figurent dans aucune des sources fournies (la source France Info mentionne une procédure en juillet 2024, mais l'article",
+        "phrase": "La Commission européenne a engagé une procédure d'infraction le 25 juillet 2026 pour non-transposition de la directive NIS 2, dont l'échéance était fixée à octobre 2024, les directives DORA et REC n'étant pas concernées "
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Cette information sur les étapes restantes (promulgation, Journal officiel) ne figure dans aucune des sources fournies.",
+        "phrase": "Le texte adopté par le Parlement devra encore être promulgué et publié au Journal officiel pour entrer en vigueur."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Le Parlement adopte définitivement la loi cybersécurité",
+    "n_sources": 4,
+    "n_mots": 195,
+    "titre_rss": "Face aux cyberattaques à répétition, le Parlement adopte définitivement le projet de loi sur la cybersécurité",
+    "matiere_faits_distincts": 2463,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "geoffrey-hinton-alerte-risques-cyber-banques-ia",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T23:19:24",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement récent daté à une donnée chiffrée ou nommée propre à cet événement. Le texte cite des questions sénatoriales de mai et octobre 2026, un test Anthropic d'avril 2026, le règlement AI Act et un code de bonnes pratiques sans date, ainsi que des attaques cyber récentes non datées ni chiffrées. Le titre promet une alerte de Geoffrey Hinton sur les risques cyber pour les banques, mais Hinton n'est mentionné dans aucune source et n'apparaît pas dans les faits. L'article répond à 'qu'est-ce que le risque IA pour les banques ?' plutôt qu'à 'pourquoi en parle-t-on maintenant ?'.",
+    "article_type": "breve",
+    "titre": "Geoffrey Hinton alerte sur les risques cyber pour les banques",
+    "n_sources": 2,
+    "n_mots": 170,
+    "titre_rss": "« il est possible que des cyberattaques mettent à genoux de grandes banques » : le parrain de l’IA Geoffrey Hinton lance un avertissement pour la sécurité de notre argent",
+    "matiere_faits_distincts": 3031,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "lune-disparue-1110-eruption-volcanique-etude-geneve",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T23:33:15",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement récent daté (publication de l'étude en mai 2020) à une donnée chiffrée ou nommée qui lui est propre ; le texte raconte un phénomène historique de 1110 sans actualité déclenchante identifiable.",
+    "article_type": "breve",
+    "titre": "La Lune a disparu plusieurs mois en 1110, une étude l'explique par une éruption volcanique",
+    "n_sources": 4,
+    "n_mots": 182,
+    "titre_rss": "Cette année-là, la Lune a disparu pendant plusieurs mois : mille ans plus tard, la science a levé le voile sur cette énigme",
+    "matiere_faits_distincts": 2654,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "commission-europeenne-110-milliards-obligations-premier-semestre-2027",
+    "statut": "rejete_qualite",
+    "date": "2026-12-15T23:37:21",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_restants": 3,
+    "bloquants_restants": 2,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [4] (Europa) indique une émission de 60 milliards d'euros pour le second semestre 2025, et non 70 milliards comme écrit dans l'article.",
+        "phrase": "L'institution Europa annonçait en juin 2024 une émission de 70 milliards d'euros pour le second semestre 2025."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [3] (Electionseneurope) indique une émission de 80 milliards d'euros pour le premier semestre 2026, et non 90 milliards comme écrit dans l'article.",
+        "phrase": "Electionseneurope indiquait en décembre 2024 que l'UE prévoyait d'émettre 90 milliards d'euros d'obligations au premier semestre 2026."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "resume_repete_corps"
+    ],
+    "titre": "La Commission européenne prévoit 110 milliards d'euros d'obligations UE au premier semestre 2027",
+    "n_sources": 4,
+    "n_mots": 110,
+    "titre_rss": "L'UE émettra 110 milliards d'euros d'obligations de l'UE au cours du premier semestre de 2027",
+    "matiere_faits_distincts": 1694,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 19,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "sante-publique-france-evaluation-good-behavior-game-ecole",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-15T23:47:52",
+    "article_type": "breve",
+    "titre": "Santé publique France publie l'évaluation du Good Behavior Game en milieu scolaire",
+    "n_sources": 3,
+    "n_mots": 248,
+    "titre_rss": "Good Behavior Game : un programme efficace pour améliorer le climat scolaire et les compétences psychosociales",
+    "matiere_faits_distincts": 3867,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "ansm-laboratoires-medicaments-detectables-soumission-chimique",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T00:04:42",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_restants": 3,
+    "bloquants_restants": 2,
+    "bloquants_types": [
+      "chiffre_errone",
+      "annonce_perimee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La date du 10 décembre 2026 est postérieure à la date de publication de la source correspondante (10/12/2024) et constitue une erreur chronologique manifeste ; la source indique une publication en 2024, pas en 2026.",
+        "phrase": "L'ANSM a publié le 10 décembre 2026 des recommandations pour que les nouveaux médicaments intègrent d'emblée ces caractéristiques détectables, sans altérer leur efficacité ni leur facilité de prise."
+      },
+      {
+        "bloc": 1,
+        "type": "annonce_perimee",
+        "description": "L'article présente comme futur (décembre 2026) un événement que la source datée du 10/12/2024 décrit comme déjà survenu (publication des recommandations en décembre 2024) ; le titre et le chapeau doivent refléter l'état ",
+        "phrase": "L'ANSM a publié le 10 décembre 2026 des recommandations pour que les nouveaux médicaments intègrent d'emblée ces caractéristiques détectables, sans altérer leur efficacité ni leur facilité de prise."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "annonce_perimee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "L'ANSM sollicite les laboratoires pour rendre 1 229 médicaments détectables",
+    "n_sources": 4,
+    "n_mots": 180,
+    "titre_rss": "Soumission chimique : les labos invités à rendre certains médicaments plus détectables",
+    "matiere_faits_distincts": 2394,
+    "matiere_redondance": 0.18,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
