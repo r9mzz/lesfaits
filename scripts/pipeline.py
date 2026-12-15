@@ -360,6 +360,7 @@ _MEDIA_NOMS: dict[str, str] = {
     "actu.fr":               "Actu.fr",
     # TV / Radio
     "franceinfo.fr":         "France Info",
+    "radiofrance.fr":        "Radio France",
     "francetvinfo.fr":       "France TV Info",
     "france24.com":          "France 24",
     "bfmtv.com":             "BFM TV",
@@ -9672,6 +9673,27 @@ def _cat_up(c: str) -> str:
     return CAT_UPPER.get(c, c.upper())
 
 
+def _preuve_accueil(articles: list) -> str:
+    """Sources RÉELLES de la dernière publication, lues dans sa page, pour la carte
+    « preuve » de l'accueil (15/12). Rien d'inventé : page absente ou illisible →
+    carte sans liste de sources. Ne lève jamais."""
+    try:
+        import html as _h
+        a = articles[0]
+        t = (ROOT / "articles" / f"{a['slug']}.html").read_text(encoding="utf-8")
+        srcs = []
+        for li in re.findall(r'<li id="source-\d+">(.*?)</li>', t, flags=re.S):
+            nom = re.search(r"<cite>(.*?)</cite>", li, flags=re.S)
+            tit = re.search(r"<em>(.*?)</em>", li, flags=re.S)
+            if nom:
+                srcs.append({"nom": _h.unescape(re.sub(r"<[^>]+>", "", nom.group(1))).strip(),
+                             "titre": _h.unescape(re.sub(r"<[^>]+>", "", tit.group(1))).strip() if tit else ""})
+        data = json.dumps({"slug": a["slug"], "sources": srcs}, ensure_ascii=False).replace("</", "<\\/")
+        return f"<script>window.A4_PREUVE={data};</script>"
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def build_accueil_v3(articles: list, articles_longs: list, main: dict, side: list) -> str:
     """Accueil « journal premium » (08/12/2026). Gabarit dans src/accueil-v3.html,
     articles lus en direct dans /data/articles.json. v2 reste disponible en sauvegarde."""
@@ -9680,6 +9702,7 @@ def build_accueil_v3(articles: list, articles_longs: list, main: dict, side: lis
     gabarit = (ROOT / "src" / "accueil-v3.html").read_text(encoding="utf-8")
     style, corps = gabarit.split("__BODY_SPLIT__", 1)
     corps = corps.replace("__NEWSLETTER__", _build_newsletter_section())
+    corps = corps.replace("__PREUVE__", _preuve_accueil(articles))
     return (tete + style + "\n</head>\n<body class=\"a3\">\n" + corps
             + "\n" + _ANALYTICS_JS + "\n</body>\n</html>\n")
 

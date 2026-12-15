@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="">
 <head>
   <meta charset="UTF-8"/>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://cloud.umami.is https://api.web3forms.com https://e6ad0381.sibforms.com; base-uri 'self'; form-action 'self' https://e6ad0381.sibforms.com; frame-ancestors 'none'; frame-src 'self' https://e6ad0381.sibforms.com;"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://cloud.umami.is https://api.web3forms.com https://e6ad0381.sibforms.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="description" content="Les Faits — Journal numérique français rédigé par IA. Juste les faits. Aucun parti pris."/>
   <meta property="og:title" content="Les Faits — Juste les faits. Aucun parti pris."/>
@@ -20,7 +20,7 @@
   <link rel="alternate" type="application/rss+xml" title="Les Faits — RSS" href="/feed.xml"/>
   <title>Les Faits — Juste les faits. Aucun parti pris.</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=1"/>
+  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=2"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
@@ -37,19 +37,36 @@
 .a4{max-width:1240px;margin:0 auto;padding:0 28px}
 .a4 a{color:inherit;text-decoration:none}
 .a4 img{display:block;width:100%;height:100%;object-fit:cover}
-.a4-lead{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;padding:56px 0 48px;border-bottom:1px solid var(--v4-rule)}
-.a4-when{font-size:15px;font-weight:600;color:var(--v4-muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:18px}
+.a4-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;padding:72px 0 64px;border-bottom:1px solid var(--v4-rule)}
+.a4-pitch{min-width:0}
+.a4-kick{font-size:16px;font-weight:600;color:var(--v4-accent-ink);margin:0 0 18px}
+.a4-hero h1{font-size:clamp(48px,6.4vw,92px);line-height:.95;font-weight:800;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.a4-sub{font-size:20px;line-height:1.5;color:var(--v4-ink2);margin:26px 0 0;max-width:31em}
+.a4-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:32px}
+.a4-cta .a4-btn{margin:0}
+.a4-btn--accent{background:var(--v4-accent)!important;font-size:17px!important;padding:16px 24px!important}
+.a4-btn--accent:hover{background:var(--v4-accent-ink)!important}
+.a4-lien{font-size:16px;font-weight:700;color:var(--v4-ink)!important;border-bottom:2px solid var(--v4-rule)}
+.a4-lien:hover{border-color:var(--v4-ink)}
+.a4-cond{font-size:14px;color:var(--v4-muted);margin:14px 0 0;font-weight:500}
+.a4-preuve{border:1px solid var(--v4-rule);border-radius:22px;padding:30px;background:#fff;box-shadow:0 24px 60px -30px rgba(13,13,15,.18)}
+.a4-when{font-size:14px;font-weight:600;color:var(--v4-muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:14px}
 .a4-when b{color:var(--v4-accent-ink);font-weight:700}
 .a4-dot{width:3px;height:3px;border-radius:50%;background:var(--v4-muted)}
-.a4-lead h1{font-size:clamp(44px,5.6vw,80px);line-height:.98;font-weight:800;letter-spacing:-.035em;text-wrap:balance;margin:0}
-.a4-chapo{font-family:var(--v4-serif);font-size:21px;line-height:1.5;color:var(--v4-ink2);margin:24px 0 0;max-width:36em}
-.a4-proof{display:flex;gap:18px;margin-top:24px;font-size:14px;font-weight:600;color:var(--v4-ink2);flex-wrap:wrap}
+.a4-preuve h2{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:0}
+.a4-chapo{font-family:var(--v4-serif);font-size:17px;line-height:1.5;color:var(--v4-ink2);margin:12px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.a4-srcs{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--v4-rule);display:grid;gap:9px}
+.a4-srcs-t{font-size:13px;font-weight:700;color:var(--v4-muted);margin:0 0 2px}
+.a4-srcs li{display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:15px;line-height:1.35}
+.a4-srcs li b{color:var(--v4-accent-ink);font-variant-numeric:tabular-nums}
+.a4-srcs li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a4-srcs li em{font-style:normal;font-weight:700}
+.a4-proof{display:flex;gap:16px;margin-top:18px;font-size:14px;font-weight:600;color:var(--v4-ink2);flex-wrap:wrap}
 .a4-proof span{display:flex;align-items:center;gap:7px}
 .a4-ok{width:18px;height:18px;border-radius:50%;background:var(--v4-accent);color:#fff;display:inline-grid;place-items:center;font-size:11px;font-weight:800;font-style:normal}
-.a4-btn{display:inline-flex;align-items:center;gap:8px;background:var(--v4-ink);color:#fff!important;font-weight:700;font-size:15px;padding:12px 18px;border-radius:12px;margin-top:28px}
+.a4-btn{display:inline-flex;align-items:center;gap:8px;background:var(--v4-ink);color:#fff!important;font-weight:700;font-size:15px;padding:12px 18px;border-radius:12px;margin-top:22px}
 .a4-btn:hover{background:#2A2A30}
 .a4-btn--light{background:#fff;color:var(--v4-ink)!important}.a4-btn--light:hover{background:#E9E9EE}
-.a4-lead figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--v4-soft)}
 .a4-sec{padding:52px 0;border-bottom:1px solid var(--v4-rule)}
 .a4-sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px}
 .a4-sh h2{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:0}
@@ -91,16 +108,17 @@
 #newsletter .nl-compact__freq-opt,#newsletter .nl-compact__cat{border-radius:10px!important;font-weight:600!important}
 @media(max-width:860px){
  .a4{padding:0 20px}
- .a4-lead{grid-template-columns:1fr;gap:26px;padding:28px 0 36px}.a4-lead figure{order:-1;aspect-ratio:16/10}
- .a4-lead h1{font-size:44px}.a4-chapo{font-size:19px}
+ .a4-hero{grid-template-columns:1fr;gap:32px;padding:36px 0 44px}
+ .a4-hero h1{font-size:48px}.a4-sub{font-size:18px}.a4-preuve{padding:22px;border-radius:18px}.a4-preuve h2{font-size:23px}
+ .a4-cta{flex-direction:column;align-items:stretch}.a4-cta .a4-btn{justify-content:center}.a4-lien{align-self:center}
  .a4-fil{grid-template-columns:1fr}.a4-row{grid-template-columns:72px 1fr;gap:14px}.a4-row h3{font-size:19px}
  .a4-dark{grid-template-columns:1fr;padding:32px 24px;gap:28px;border-radius:22px}
  .a4-stats{gap:8px}.a4-stat{padding:14px}.a4-stat b{font-size:30px}.a4-steps{grid-template-columns:1fr}
- .a4-doss{grid-template-columns:1fr}.a4-sh h2{font-size:28px}
+ .a4-doss{grid-template-columns:1fr}.a4-sh h2{font-size:26px}.a4-sh{flex-wrap:wrap}.a4-sh a{white-space:nowrap}
  #newsletter .nl-compact__inner{padding:24px!important}
 }
 </style>
-  <script src="/src/newsletter.js?v=6" defer></script>
+
 </head>
 <body class="a3"><!--pg3-barre--><div class="pg3-bar"><div class="pg3-in"><a href="/" class="pg3-brand"><svg class="brand__icon" width="28" height="28" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg><span><b>les</b>faits</span></a><nav class="pg3-nav"><a href="/archive.html">Articles</a><a href="/breves.html">Brèves</a><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a><a href="/methode.html">Méthode</a></nav><span class="pg3-r"><button class="pg3-t" id="pg3s" aria-label="Rechercher"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Rechercher</button><button class="pg3-t" id="pg3b" aria-expanded="false"><i></i><i></i>Menu</button><a class="pg3-nl" href="/#newsletter">Newsletter</a></span></div></div><div class="pg3-ov" id="pg3m" aria-hidden="true"><div class="pg3-in pg3-ovh"><a href="/" class="pg3-brand"><svg class="brand__icon" width="28" height="28" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg><span><b>les</b>faits</span></a><button class="pg3-t pg3-x">Fermer</button></div><div class="pg3-in pg3-ovc"><nav class="pg3-gros"><a href="/">À la une</a><a href="/archive.html">Articles</a><a href="/breves.html">Brèves</a><a href="/methode.html">Méthode</a><a href="/a-propos.html">À propos</a><a href="/contact.html">Contact</a></nav><div class="pg3-cols"><div><p>Rubriques</p><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a></div><div><p>Le journal</p><a href="/corrections.html">Corrections publiques</a><a href="/favoris.html">Mes favoris</a><a href="/#newsletter">Newsletter gratuite</a><a href="/feed.xml">Flux RSS</a><a href="/contact.html">Signaler une erreur</a><a href="/mentions-legales.html">Mentions légales</a></div><div><p>Réseaux</p><a href="https://www.instagram.com/lesfaits.info/" target="_blank" rel="noopener">Instagram</a><a href="https://vm.tiktok.com/ZNREEtbKk/" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/Lesfaitsinfo" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/in/lesfaits-info-37b377420/" target="_blank" rel="noopener">LinkedIn</a></div></div></div></div><div class="pg3-ov" id="pg3r" aria-hidden="true"><div class="pg3-in pg3-ovh"><a href="/" class="pg3-brand"><svg class="brand__icon" width="28" height="28" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg><span><b>les</b>faits</span></a><button class="pg3-t pg3-x">Fermer</button></div><div class="pg3-in"><input id="pg3q" class="pg3-q" type="search" placeholder="Rechercher un sujet, un lieu, un nom…" autocomplete="off"><p class="pg3-qn" id="pg3qn"></p><div class="k-grid k-petit" id="pg3qr"></div></div></div><script>(function(){var $=function(i){return document.getElementById(i)},C={societe:"Société",science:"Science",economie:"Économie",tech:"Tech",sante:"Santé",environnement:"Environnement"},D=null;
 function ouvre(o){o.classList.add("o");o.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden"}
@@ -115,8 +133,17 @@ $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.le
 })();</script><!--/pg3-barre-->
 
 <main class="a4">
-  <section class="a4-lead" id="une" aria-label="Dernière publication"></section>
-  <section class="a4-sec"><div class="a4-sh"><h2>Les dernières publications</h2><a href="/breves.html">Toutes les brèves →</a></div><div class="a4-fil" id="fil"></div></section>
+  <section class="a4-hero">
+    <div class="a4-pitch">
+      <p class="a4-kick">Journal en ligne gratuit, sans publicité</p>
+      <h1>L’actualité, avec ses preuves.</h1>
+      <p class="a4-sub">Des brèves rédigées par IA à partir de documents officiels, d’études et de médias de référence. Chaque fait renvoie à sa source, chaque texte passe trois vérifications. Ce qui ne les passe pas n’est pas publié.</p>
+      <div class="a4-cta"><a class="a4-btn a4-btn--accent" href="#newsletter">Recevoir le résumé du jour</a><a class="a4-lien" href="#fil-sec">Lire les dernières brèves ↓</a></div>
+      <p class="a4-cond">Gratuit · le matin, le soir ou les deux · désabonnement à tout moment</p>
+    </div>
+    <article class="a4-preuve" id="une" aria-label="Dernière publication"></article>
+  </section>
+  <section class="a4-sec" id="fil-sec"><div class="a4-sh"><h2>Les dernières publications</h2><a href="/breves.html">Toutes les brèves →</a></div><div class="a4-fil" id="fil"></div></section>
   <section class="a4-dark" aria-label="Notre méthode"><div><h2>On ne vous demande pas de nous croire.</h2>
     <p>Sous chaque texte, on montre ses sources, leur fiabilité et le résultat de trois vérifications. Si un texte ne passe pas, il n’est pas publié.</p>
     <a class="a4-btn a4-btn--light" href="/methode.html">Voir notre méthode →</a></div>
@@ -133,47 +160,69 @@ $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.le
       <span class="nl-compact__label">NEWSLETTER</span>
       <span class="nl-compact__title">Le résumé du jour dans votre boîte mail</span>
     </div>
-    <form id="nl-form" novalidate data-newsletter-version="6" aria-label="Inscription à la newsletter Les Faits" action="https://e6ad0381.sibforms.com/serve/MUIFAErfidn3h7DoaZcjIRh-48s1GoiE0vZOe_KG-skCwDznnQ2831i0IkHsSaXfUJ15hBl1CH3ElJVKdGDdXdxHpt6v7iX-hAlyWb0i0M7mtq6UhgJ9JJyCUhNwckwfxW8EUJkF_hkjb4qX8YSntlFraZFiCcgQhZ3PXsPvAcSa9oEyPOgeL1EtAB4akgMS-hz76NcGAUSqOt3L1w==" method="post" enctype="application/x-www-form-urlencoded" target="lf-newsletter-sink">
-      <input type="hidden" name="LESFAITS_VERIFICATION" value="1"/>
-      <input type="hidden" name="email_address_check" value=""/>
-      <input type="hidden" name="locale" value="fr"/>
-      <input type="hidden" name="FREQ" value="both"/>
-      <input type="hidden" name="CAT_SOCIETE" value="0"/>
-      <input type="hidden" name="CAT_SCIENCE" value="0"/>
-      <input type="hidden" name="CAT_ECONOMIE" value="0"/>
-      <input type="hidden" name="CAT_TECH" value="0"/>
-      <input type="hidden" name="CAT_SANTE" value="0"/>
-      <input type="hidden" name="CAT_ENVIRONNEMENT" value="0"/>
+    <form id="nl-form" novalidate>
       <div class="nl-compact__freq" role="group" aria-label="Fréquence de réception">
-        <label class="nl-compact__freq-opt"><input type="radio" name="LF_FREQ" value="morning"/> Matin (~7h)</label>
-        <label class="nl-compact__freq-opt"><input type="radio" name="LF_FREQ" value="evening"/> Soir (~18h)</label>
-        <label class="nl-compact__freq-opt"><input type="radio" name="LF_FREQ" value="both" checked/> Les deux</label>
+        <label class="nl-compact__freq-opt"><input type="radio" name="FREQ" value="morning"/> Matin (~7h)</label>
+        <label class="nl-compact__freq-opt"><input type="radio" name="FREQ" value="evening"/> Soir (~18h)</label>
+        <label class="nl-compact__freq-opt"><input type="radio" name="FREQ" value="both" checked/> Les deux</label>
       </div>
       <div class="nl-compact__row">
-        <input type="email" id="nl-email" name="EMAIL" class="nl-compact__input" placeholder="vous@exemple.fr" required autocomplete="email" aria-required="true" inputmode="email" autocapitalize="none" spellcheck="false" aria-label="Adresse email" aria-describedby="nl-msg nl-hint"/>
+        <input type="email" id="nl-email" name="EMAIL" class="nl-compact__input" placeholder="vous@exemple.fr" required autocomplete="email" aria-required="true"/>
         <button type="submit" class="nl-compact__btn" id="nl-btn">S'abonner →</button>
       </div>
-            <div class="nl-compact__cats" role="group" aria-label="Rubriques à recevoir">
-        <label class="nl-compact__cat nl-cat--societe"><input type="checkbox" data-brevo-name="CAT_SOCIETE" value="1"/><span class="nl-cat__dot" aria-hidden="true"></span>Société</label>
-        <label class="nl-compact__cat nl-cat--science"><input type="checkbox" data-brevo-name="CAT_SCIENCE" value="1"/><span class="nl-cat__dot" aria-hidden="true"></span>Science</label>
-        <label class="nl-compact__cat nl-cat--economie"><input type="checkbox" data-brevo-name="CAT_ECONOMIE" value="1"/><span class="nl-cat__dot" aria-hidden="true"></span>Économie</label>
-        <label class="nl-compact__cat nl-cat--tech"><input type="checkbox" data-brevo-name="CAT_TECH" value="1"/><span class="nl-cat__dot" aria-hidden="true"></span>Tech</label>
-        <label class="nl-compact__cat nl-cat--sante"><input type="checkbox" data-brevo-name="CAT_SANTE" value="1"/><span class="nl-cat__dot" aria-hidden="true"></span>Santé</label>
-        <label class="nl-compact__cat nl-cat--environnement"><input type="checkbox" data-brevo-name="CAT_ENVIRONNEMENT" value="1"/><span class="nl-cat__dot" aria-hidden="true"></span>Environnement</label>
+      <div class="nl-compact__cats" role="group" aria-label="Rubriques">
+        <label class="nl-compact__cat nl-cat--societe"><input type="checkbox" name="CAT_SOCIETE" value="1"/><span class="nl-cat__dot" aria-hidden="true"></span>Société</label>
+        <label class="nl-compact__cat nl-cat--science"><input type="checkbox" name="CAT_SCIENCE" value="1"/><span class="nl-cat__dot" aria-hidden="true"></span>Science</label>
+        <label class="nl-compact__cat nl-cat--economie"><input type="checkbox" name="CAT_ECONOMIE" value="1"/><span class="nl-cat__dot" aria-hidden="true"></span>Économie</label>
+        <label class="nl-compact__cat nl-cat--tech"><input type="checkbox" name="CAT_TECH" value="1"/><span class="nl-cat__dot" aria-hidden="true"></span>Tech</label>
+        <label class="nl-compact__cat nl-cat--sante"><input type="checkbox" name="CAT_SANTE" value="1"/><span class="nl-cat__dot" aria-hidden="true"></span>Santé</label>
+        <label class="nl-compact__cat nl-cat--environnement"><input type="checkbox" name="CAT_ENVIRONNEMENT" value="1"/><span class="nl-cat__dot" aria-hidden="true"></span>Environnement</label>
       </div>
-      <p class="nl-compact__hint" id="nl-hint">Choisissez vos rubriques. Aucune sélection = toutes les rubriques.</p>
+      <p class="nl-compact__hint">Aucune sélection = toutes les rubriques.</p>
       <label class="nl-compact__consent">
         <input type="checkbox" id="nl-consent" required aria-required="true"/>
-        <span>J’accepte de recevoir la newsletter Les Faits. <a href="/confidentialite.html">Politique de confidentialité</a>. Désabonnement possible à tout moment.</span>
+        <span>J'accepte de recevoir la newsletter et la <a href="confidentialite.html">politique de confidentialité</a>.</span>
       </label>
-      <p class="nl-compact__msg" id="nl-msg" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p class="nl-compact__msg" id="nl-msg" role="alert" aria-live="polite"></p>
     </form>
-      <iframe name="lf-newsletter-sink" title="Réponse d'inscription newsletter" hidden aria-hidden="true"></iframe>
-      <noscript><p class="nl-compact__hint" data-newsletter-noscript="1">JavaScript est désactivé. <a href="https://e6ad0381.sibforms.com/serve/MUIFAErfidn3h7DoaZcjIRh-48s1GoiE0vZOe_KG-skCwDznnQ2831i0IkHsSaXfUJ15hBl1CH3ElJVKdGDdXdxHpt6v7iX-hAlyWb0i0M7mtq6UhgJ9JJyCUhNwckwfxW8EUJkF_hkjb4qX8YSntlFraZFiCcgQhZ3PXsPvAcSa9oEyPOgeL1EtAB4akgMS-hz76NcGAUSqOt3L1w==" rel="noopener noreferrer">Ouvrir le formulaire sécurisé Brevo</a>.</p></noscript>
   </div>
 </section>
-</section>
+<script>
+(function(){
+  var SIB_URL="https://e6ad0381.sibforms.com/serve/MUIFAErfidn3h7DoaZcjIRh-48s1GoiE0vZOe_KG-skCwDznnQ2831i0IkHsSaXfUJ15hBl1CH3ElJVKdGDdXdxHpt6v7iX-hAlyWb0i0M7mtq6UhgJ9JJyCUhNwckwfxW8EUJkF_hkjb4qX8YSntlFraZFiCcgQhZ3PXsPvAcSa9oEyPOgeL1EtAB4akgMS-hz76NcGAUSqOt3L1w==";
+  var form=document.getElementById("nl-form"),msgEl=document.getElementById("nl-msg"),btn=document.getElementById("nl-btn");
+  if(!form)return;
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    msgEl.className="nl-compact__msg";msgEl.textContent="";
+    var email=(document.getElementById("nl-email").value||"").trim();
+    var consent=document.getElementById("nl-consent").checked;
+    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msgEl.textContent="Veuillez saisir une adresse email valide.";msgEl.className="nl-compact__msg nl-compact__msg--err";return;}
+    if(!consent){msgEl.textContent="Veuillez accepter les conditions.";msgEl.className="nl-compact__msg nl-compact__msg--err";return;}
+    var data=new FormData();
+    data.append("EMAIL",email);
+    data.append("LESFAITS_VERIFICATION","1");
+    ["CAT_SOCIETE","CAT_SCIENCE","CAT_ECONOMIE","CAT_TECH","CAT_SANTE","CAT_ENVIRONNEMENT"].forEach(function(k){
+      var cb=form.querySelector('input[name="'+k+'"]');
+      if(cb&&cb.checked)data.append(k,"1");
+    });
+    var freqEl=form.querySelector('input[name="FREQ"]:checked');
+    data.append("FREQ",freqEl?freqEl.value:"both");
+    data.append("email_address_check","");
+    data.append("locale","fr");
+    btn.disabled=true;btn.textContent="Envoi…";
+    fetch(SIB_URL,{method:"POST",mode:"no-cors",body:data})
+    .then(function(){
+      msgEl.textContent="Un email de confirmation vient de vous être envoyé — cliquez sur le lien pour valider votre inscription (vérifiez vos spams).";
+      msgEl.className="nl-compact__msg nl-compact__msg--ok";form.reset();
+    })
+    .catch(function(){msgEl.textContent="Erreur réseau. Réessayez dans un instant.";msgEl.className="nl-compact__msg nl-compact__msg--err";})
+    .finally(function(){btn.disabled=false;btn.textContent="S'abonner →";});
+  });
+})();
+</script></section>
 </main>
+<script>window.A4_PREUVE={"slug": "openai-publie-etude-empreinte-chatgpt-eau-electricite", "sources": [{"nom": "Les Échos", "titre": "Eau, électricité : OpenAI révèle ce que consomme ChatGPT pour chaque requête"}, {"nom": "AFP", "titre": "OpenAI reveals extent of ChatGPT's water and electricity consumption"}, {"nom": "Radio France", "titre": "OpenAI chiffre la consommation d'eau et d'énergie de ChatGPT"}, {"nom": "Sciences et Avenir", "titre": "OpenAI lève le voile sur l'impact de ChatGPT sans révéler sa consommation totale"}, {"nom": "Le Monde", "titre": "Un demi-litre d'eau utilisé pour 40 à 75 requêtes : OpenAI dévoile l'empreinte environnementale de ChatGPT"}, {"nom": "Les Numériques", "titre": "Pourquoi les chiffres de consommation d'eau de ChatGPT sont trompeurs"}]};</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -186,11 +235,14 @@ var fmt=function(a){return a.format==="breve"?"Brève":"Article"};
 fetch("/data/articles.json").then(function(r){return r.json()}).then(function(d){
   var all=Array.isArray(d)?d:(d.articles||[]);if(!all.length)return;
   var u=all[0],p=parts(u),longs=all.filter(function(a){return a.format!=="breve"});
-  $("une").innerHTML='<div><div class="a4-when"><b>Dernière publication</b><span class="a4-dot"></span>'+p.j+" "+p.m+(p.h?", "+p.h:"")+'<span class="a4-dot"></span>'+(C[u.categorie]||"")+'<span class="a4-dot"></span>'+fmt(u)+'</div>'
-    +'<h1><a href="'+url(u)+'">'+esc(u.titre)+'</a></h1><p class="a4-chapo">'+esc([].concat(u.resume||[]).join(" "))+'</p>'
+  var P=window.A4_PREUVE&&window.A4_PREUVE.slug===u.slug?window.A4_PREUVE.sources:[];
+  var lis=P.slice(0,4).map(function(x,i){return '<li><b>'+(i+1)+'</b><span><em>'+esc(x.nom)+'</em>'+(x.titre?' · '+esc(x.titre):'')+'</span></li>'}).join("");
+  if(P.length>4)lis+='<li><b></b><span>et '+(P.length-4)+' autre'+(P.length>5?"s":"")+'</span></li>';
+  $("une").innerHTML='<div class="a4-when"><b>Dernière '+(u.format==="breve"?"brève":"publication")+'</b><span class="a4-dot"></span>'+p.j+" "+(ABR[p.m]||p.m)+(p.h?", "+p.h:"")+'<span class="a4-dot"></span>'+(C[u.categorie]||"")+'</div>'
+    +'<h2><a href="'+url(u)+'">'+esc(u.titre)+'</a></h2><p class="a4-chapo">'+esc([].concat(u.resume||[]).join(" "))+'</p>'
+    +(lis?'<ol class="a4-srcs"><li class="a4-srcs-t" style="display:block">Sources citées</li>'+lis+'</ol>':'')
     +'<div class="a4-proof"><span><i class="a4-ok">✓</i>'+(u.nb_sources||0)+' sources liées</span><span><i class="a4-ok">✓</i>3 vérifications passées</span></div>'
-    +'<a class="a4-btn" href="'+url(u)+'">Lire '+(u.format==="breve"?"la brève":"l’article")+' →</a></div>'
-    +'<figure><a href="'+url(u)+'"><img src="'+img(u)+'" alt="" fetchpriority="high" onerror="this.parentNode.parentNode.remove()"></a></figure>';
+    +'<a class="a4-btn" href="'+url(u)+'">Lire '+(u.format==="breve"?"la brève":"l’article")+' →</a>';
   $("fil").innerHTML=all.slice(1,9).map(function(a){var q=parts(a);return '<a class="a4-row" href="'+url(a)+'"><div class="t"><strong>'+q.j+" "+(ABR[q.m]||q.m)+'</strong>'+(q.h||q.a)+'</div><div><h3>'+esc(a.titre)+'</h3><p>'+(C[a.categorie]||"")+" · "+fmt(a)+" · "+(a.nb_sources||0)+' sources</p></div></a>'}).join("");
   var vus={};all.slice(0,9).forEach(function(a){vus[a.slug]=1});
   var ds=longs.filter(function(a){return !vus[a.slug]}).slice(0,3);

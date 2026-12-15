@@ -9,14 +9,14 @@
    plus importante, chiffres tabulaires, une seule animation, version sans
    mouvement).
    ═══════════════════════════════════════════════════════════════════════ */
-@font-face{font-family:"Bricolage";src:url(/src/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(/src/fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Source Serif";src:url(/src/fonts/sourceserif.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Source Serif";src:url(/src/fonts/sourceserif-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
 
 :root,[data-theme]{
   --v4-bg:#FFFFFF;--v4-ink:#0D0D0F;--v4-ink2:#3B3B42;--v4-muted:#66666E;--v4-rule:#E6E6E9;--v4-soft:#F4F4F6;
   --v4-accent:#2F54FF;--v4-accent-ink:#1F3FDB;--v4-dark:#0D0D0F;
-  --v4-sans:"Bricolage",ui-sans-serif,"Segoe UI",sans-serif;--v4-serif:"Source Serif",Georgia,serif;
+  --v4-sans:"Schibsted",ui-sans-serif,"Segoe UI",sans-serif;--v4-serif:"Source Serif",Georgia,serif;
   /* variables héritées de style.css, réalignées pour que les anciennes pages suivent */
   --font-titre:var(--v4-sans);--blue:#2F54FF;--blue-ink:#1F3FDB;--ink:#0D0D0F;--sand:#FFFFFF;--white:#FFFFFF;
   --rule:#E6E6E9;--muted:#66666E;--light:#F4F4F6;--shadow-card:none;--shadow-card-hover:none;
