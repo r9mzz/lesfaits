@@ -403,6 +403,7 @@ _MEDIA_NOMS: dict[str, str] = {
     "cnrs.fr":               "CNRS",
     "vie-publique.fr":       "Vie Publique",
     "sante.gouv.fr":         "Ministère de la Santé",
+    "santepubliquefrance.fr": "Santé publique France",
     "pubmed.ncbi.nlm.nih.gov": "PubMed",
     # Santé / Conso
     "doctissimo.fr":         "Doctissimo",
@@ -4304,7 +4305,7 @@ _MOIS_FR = {m: i + 1 for i, m in enumerate(
 EVENEMENT_AGE_MAX_J = 30
 _EVT_DATE_RE = re.compile(
     r"(?:\b(?:a|ont)\s+(?:publié|présenté|dévoilé|rendu public|rendu publique|diffusé|mis en ligne)"
-    r"|\bpubliée?s?)[^.]{0,60}?\ble\s+(\d{1,2})(?:er)?\s+(" + "|".join(_MOIS_FR) + r")\s+(\d{4})",
+    r"|\bpubliée?s?|\b(?:publie|publient|dévoile|dévoilent)\b)[^.]{0,60}?\ble\s+(\d{1,2})(?:er)?\s+(" + "|".join(_MOIS_FR) + r")\s+(\d{4})",
     re.IGNORECASE)
 
 
