@@ -4299,6 +4299,40 @@ _FAIT_ACCOMPLI_RE = re.compile(
 )
 
 
+_MOIS_FR = {m: i + 1 for i, m in enumerate(
+    "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split())}
+EVENEMENT_AGE_MAX_J = 30
+_EVT_DATE_RE = re.compile(
+    r"(?:\b(?:a|ont)\s+(?:publié|présenté|dévoilé|rendu public|rendu publique|diffusé|mis en ligne)"
+    r"|\bpubliée?s?)[^.]{0,60}?\ble\s+(\d{1,2})(?:er)?\s+(" + "|".join(_MOIS_FR) + r")\s+(\d{4})",
+    re.IGNORECASE)
+
+
+def evenement_ancien(art: dict, aujourd_hui=None) -> str:
+    """Le CHAPEAU date lui-même la publication de son document (« ont publié le
+    29 juin 2026 ») et cette date a plus de EVENEMENT_AGE_MAX_J jours : ce n'est
+    pas une actualité. Rend la date trouvée, sinon "". Ne lève jamais.
+
+    Ajouté le 15/12 : la règle des 7 jours juge l'item RSS, pas le document. Un
+    item récent peut porter une étude de juin (Alcoomètre, éolien CNRS-Ifremer,
+    publiées en décembre comme des nouvelles, relevé par une relecture externe).
+    On ne lit que la date que le texte AFFIRME : aucune déduction, aucun risque
+    de confondre un antécédent cité plus loin avec l'événement."""
+    try:
+        from datetime import date as _date
+        chapeau = " ".join(art.get("resume") or []) if isinstance(art.get("resume"), list) else str(art.get("resume") or "")
+        m = _EVT_DATE_RE.search(chapeau)
+        if not m:
+            return ""
+        d = _date(int(m.group(3)), _MOIS_FR[m.group(2).lower()], int(m.group(1)))
+        ref = aujourd_hui or datetime.now().date()
+        if (ref - d).days > EVENEMENT_AGE_MAX_J:
+            return f"{m.group(1)} {m.group(2)} {m.group(3)}"
+    except Exception:  # noqa: BLE001
+        return ""
+    return ""
+
+
 def incoherence_temporelle(art: dict) -> list[str]:
     """Titre annonçant un événement à venir alors que « Les faits » le
     décrivent comme déjà survenu. On n'examine que le DÉBUT des faits (le fait
@@ -11015,6 +11049,15 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
             print(f"     [CONVERSION] Premier jet à {_mots_avant_conv} mots (plancher article "
                   f"{SEUILS_FORMAT['article']['plancher']}) — bascule en BRÈVE de "
                   f"{_mots_totaux(art)} mots, sans relance d'étoffement")
+
+        # ── Événement ancien présenté comme une actualité (15/12) ─────────────
+        # Avant le fact-check : la date est celle que le chapeau affirme, aucune
+        # relance ne la rendra récente. Rejet sec, ~45 k tokens économisés.
+        _evt_vieux = evenement_ancien(art) if isinstance(art, dict) else ""
+        if _evt_vieux:
+            print(f"     [REJET] ÉVÉNEMENT ANCIEN — le chapeau date le document du {_evt_vieux} "
+                  f"(plus de {EVENEMENT_AGE_MAX_J} jours) : pas une actualité")
+            return False
 
         # ── Garde-fous 1/3/4 : une SEULE relance corrective combinée ──────────
         # Les trois contrôles (attributions fantômes, résumé qui paraphrase le

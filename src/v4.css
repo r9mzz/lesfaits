@@ -247,3 +247,4 @@ body.pg3 h1,body.pg3 h2,body.pg3 h3,body.pg3 h4{font-family:var(--v4-sans)}
 .pg3 .legal .legal__date{font-size:15px!important}
 @media(max-width:760px){.pg3 .legal p,.pg3 .legal li{font-size:17px!important}}
 .v4p-citation .v4p-petit{display:block;font-family:var(--v4-sans);line-height:1.55!important;margin-top:6px}
+.art__correction{border-left:3px solid #6C85BD;padding:2px 0 2px 14px;font-size:.92em;margin:1.6em 0}

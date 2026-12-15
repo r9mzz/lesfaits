@@ -404,6 +404,23 @@ def test_sites_gouvernementaux_jamais_nommes_gouv():
     assert f("https://a.b.inconnu.gouv.fr/x") == "a.b.inconnu.gouv.fr"
 
 
+def test_evenement_ancien_lu_dans_le_chapeau():
+    """15/12 : une étude de juin publiée en décembre comme une actualité est
+    rejetée sur la date que le chapeau affirme ; un antécédent, une date récente
+    ou l'absence de date ne déclenchent rien."""
+    from datetime import date
+    j = date(2026, 12, 15)
+    f = P.evenement_ancien
+    assert f({"resume": ["Le CNRS et l'Ifremer ont publié le 29 juin 2026 la synthèse d'une expertise."]}, j) == "29 juin 2026"
+    assert f({"resume": ["Santé publique France a publié le 23 juin 2026 une analyse."]}, j) == "23 juin 2026"
+    assert f({"resume": ["Une étude publiée le 2 décembre 2026 montre que…"]}, j) == ""
+    assert f({"resume": ["L'Inserm a publié le 3 décembre 2026 une analyse."]}, j) == ""
+    # antécédent historique, pas la publication du document
+    assert f({"resume": ["La loi votée le 12 mars 2019 est appliquée depuis lundi."]}, j) == ""
+    assert f({"resume": ["OpenAI a publié une étude inédite."]}, j) == ""
+    assert f({"resume": None}, j) == "" and f({}, j) == ""
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_") and callable(f):
