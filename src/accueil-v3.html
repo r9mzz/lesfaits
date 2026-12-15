@@ -1,139 +1,111 @@
 <style>
-body.a3{--f:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",system-ui,sans-serif;--bg:#F6F5F1;--ink:#111112;--ink2:#6A6A6F;--rule:#DEDDD7;--acc:#2F54FF}
-body.a3{margin:0;font-family:var(--f);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.a3 a{color:inherit;text-decoration:none}.a3 main img,.a3-une img{display:block;width:100%;height:100%;object-fit:cover}.a3 *{box-sizing:border-box}
-.a3 h1,.a3 h2,.a3 h3,.a3 h4{margin:0;letter-spacing:-.03em;line-height:1.12;font-weight:600}.a3 p{margin:0}
-.a3-wrap{max-width:1480px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
-.a3-k{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--acc)}
-.a3-mt{font-size:12.5px;color:var(--ink2)}
-.a3-im{border-radius:14px;overflow:hidden;background:var(--rule)}.a3-im img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.a3 a:hover .a3-im img{transform:scale(1.035)}
-.a3 main a:hover h2,.a3 main a:hover h3,.a3 main a:hover h4{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-/* barre fine */
-.a3-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink2);padding:12px 0;border-bottom:1px solid var(--rule)}
-.a3-top span b{color:var(--ink);font-weight:600}
-/* titre du journal */
-.a3-mast{text-align:center;padding:clamp(22px,4vh,40px) 0 18px}
-.a3-mast h1{font-size:clamp(54px,9vw,128px);font-weight:700;letter-spacing:-.06em;line-height:.9}
-.a3-mast h1 i{display:inline-block;width:.12em;height:.12em;border-radius:50%;background:var(--acc);margin-left:.04em}
-.a3-mast p{margin-top:12px;font-size:14px;color:var(--ink2)}
-.a3-mast{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:26px;padding-bottom:22px;text-align:left}
-.a3-marque{display:flex;align-items:center;gap:14px}
-.a3-sig{width:46px;height:46px;border-radius:13px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:26px;letter-spacing:-.05em;position:relative}
-.a3-sig i{position:absolute;right:9px;bottom:10px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
-.a3-sig.a3-sm{width:26px;height:26px;border-radius:8px;font-size:15px;display:inline-grid;margin-right:8px;vertical-align:middle}.a3-sig.a3-sm i{width:4px;height:4px;right:5px;bottom:6px}
-.a3-mot{font-size:clamp(30px,3.4vw,44px);font-weight:600;letter-spacing:-.045em}
-.a3-mast p{margin:0;font-size:14px;color:var(--ink2);max-width:24ch;text-align:right}
-.a3-projet{padding:56px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
-.a3-projet h2{font-size:clamp(28px,3vw,44px)}.a3-projet .a3-intro{margin-top:16px;font-size:16.5px;line-height:1.6;color:#3c3c40;max-width:46ch}
-.a3-chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);margin-bottom:28px}
-.a3-chiffres div{padding:16px 16px 0 0}.a3-chiffres b{display:block;font-size:clamp(30px,3vw,44px);font-weight:600;letter-spacing:-.04em}.a3-chiffres span{font-size:13px;color:var(--ink2)}
-.a3-etapes{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.a3-etapes div{padding:14px 0;border-top:1px solid var(--rule)}.a3-etapes h4{font-size:15.5px;font-weight:600;letter-spacing:-.02em}.a3-etapes p{font-size:14px;color:var(--ink2);margin-top:4px;line-height:1.5}
-@media(max-width:980px){.a3-projet{grid-template-columns:1fr;gap:28px}}
-@media(max-width:640px){.a3-mast{flex-direction:column;align-items:flex-start;gap:8px}.a3-mast p{text-align:left;max-width:none}.a3-etapes{grid-template-columns:1fr}.a3-sig{width:40px;height:40px;font-size:22px}}
-/* rubriques collantes */
-.a3-rub{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
-.a3-rub .a3-wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px}
-.a3-rub nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.a3-rub nav a{font-size:14px;font-weight:500;padding:7px 12px;border-radius:999px;white-space:nowrap}.a3-rub nav a:hover{background:rgba(0,0,0,.05)}
-.a3-rub .a3-petit{font-weight:700;letter-spacing:-.04em;font-size:16px;opacity:0;transition:opacity .3s;white-space:nowrap}.a3-rub.a3-colle .a3-petit{opacity:1}
-.a3-abo{font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap}
-.a3-burger{display:none;font:inherit;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--rule);background:transparent;cursor:pointer}
-/* une */
-.a3-une{display:grid;grid-template-columns:2.1fr 1fr;gap:clamp(24px,3vw,44px);padding:clamp(28px,4vh,44px) 0 48px;border-bottom:1px solid var(--rule)}
-.a3-une-p .a3-im{aspect-ratio:16/9;border-radius:18px}
-.a3-une-p .a3-k{display:block;margin:20px 0 10px}
-.a3-une-p h2{font-size:clamp(30px,3.4vw,52px);font-weight:600;max-width:22ch}
-.a3-une-p p.a3-ch{margin:14px 0 14px;font-size:17px;line-height:1.55;color:#3c3c40;max-width:62ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.a3-col{border-left:1px solid var(--rule);padding-left:clamp(20px,2.5vw,36px);display:flex;flex-direction:column}
-.a3-col h5{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:600}
-.a3-s{padding:16px 0;border-bottom:1px solid var(--rule)}.a3-s:last-child{border-bottom:0}
-.a3-s .a3-im{aspect-ratio:16/10;margin-bottom:12px}
-.a3-s h3{font-size:19px;margin:6px 0 8px;line-height:1.22}
-/* fil */
-.a3-fil{display:grid;grid-template-columns:160px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--rule)}
-.a3-fil h5{margin:0;font-size:22px;letter-spacing:-.03em;font-weight:600;display:flex;gap:10px;align-items:center}
-.a3-fil h5 i{width:8px;height:8px;border-radius:50%;background:#16B364;animation:p 2.2s infinite}
-@keyframes p{0%{box-shadow:0 0 0 0 rgba(22,179,100,.5)}70%{box-shadow:0 0 0 8px rgba(22,179,100,0)}}
-.a3-fil-l{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.a3-fb{padding:0 20px;border-left:1px solid var(--rule)}.a3-fb:first-child{border-left:0;padding-left:0}
-.a3-fb h4{font-size:15.5px;font-weight:500;line-height:1.32;margin-top:6px}
-/* sections rubrique */
-.a3-sec{padding:44px 0;border-bottom:1px solid var(--rule)}
-.a3-sec-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
-.a3-sec-t h2{font-size:clamp(26px,2.4vw,36px)}.a3-sec-t a{font-size:14px;color:var(--ink2)}
-.a3-g4{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px}
-.a3-g4 .a3-gros .a3-im{aspect-ratio:4/3}.a3-g4 .a3-gros h3{font-size:26px;margin:12px 0 8px}
-.a3-g4 .a3-pt .a3-im{aspect-ratio:4/3;margin-bottom:12px}.a3-g4 .a3-pt h3{font-size:17.5px;margin:6px 0 8px;line-height:1.25}
-.a3-pile{display:flex;flex-direction:column;gap:22px}
-/* méthode */
-.a3-meth{margin:56px 0;border-radius:22px;background:var(--ink);color:#F4F4F1;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end}
-.a3-meth h2{font-size:clamp(28px,3vw,46px);font-weight:600}
-.a3-meth p{margin-top:14px;color:#B0B0B6;max-width:46ch;line-height:1.55}
-.a3-meth ol{list-style:none;margin:0;padding:0}.a3-meth li{padding:14px 0;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:16px;font-size:15px}.a3-meth li span{color:#7d7d85}
-.a3-meth a{display:inline-flex;margin-top:24px;font-size:14px;font-weight:500;padding:11px 18px;border-radius:999px;background:#fff;color:#111}
-.a3-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 0 44px;font-size:13px;color:var(--ink2);border-top:1px solid var(--ink)}
-.a3-foot nav{display:flex;gap:20px;flex-wrap:wrap}
-.a3-menu{position:fixed;top:58px;right:12px;z-index:40;display:none;flex-direction:column;width:min(260px,calc(100vw - 24px));padding:8px;border-radius:22px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:0 18px 50px rgba(0,0,0,.16)}
-.a3-menu.a3-o{display:flex}.a3-menu a{padding:10px 14px;border-radius:12px;font-size:15px}.a3-menu a:hover{background:rgba(0,0,0,.05)}
-@media(max-width:980px){.a3-une{grid-template-columns:1fr}.a3-col{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:10px}.a3-col{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.a3-col h5{grid-column:1/-1}.a3-s .a3-im{display:none}
-.a3-fil{grid-template-columns:1fr;gap:14px}.a3-fil-l{grid-template-columns:1fr 1fr;gap:18px 0}.a3-fb:nth-child(3){border-left:0;padding-left:0}
-.a3-g4{grid-template-columns:1fr 1fr}.a3-g4 .a3-gros{grid-column:1/-1}.a3-meth{grid-template-columns:1fr}}
-@media(max-width:640px){.a3-top .a3-r{display:none}.a3-rub nav{display:none}.a3-burger{display:inline-block}.a3-rub .a3-petit{opacity:1}
-.a3-col{grid-template-columns:1fr}.a3-fil-l{grid-template-columns:1fr}.a3-fb,.a3-fb:nth-child(3){border-left:0;padding:12px 0;border-top:1px solid var(--rule)}.a3-fb:first-child{border-top:0}
-.a3-g4{grid-template-columns:1fr}.a3-pile{gap:0}.a3-g4 .a3-pt{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--rule)}.a3-g4 .a3-pt .a3-im{margin:0;aspect-ratio:1}.a3-g4 .a3-pt h3{font-size:16px;margin:4px 0}
-.a3-une-p p.a3-ch{font-size:15.5px}.a3-mast p{font-size:13px}}
-.a3-nl{padding:40px 0;border-bottom:1px solid var(--rule)}.a3 .a3-wrap{padding-left:clamp(18px,3vw,40px);padding-right:clamp(18px,3vw,40px)}.a3 a.a3-abo{color:#fff}.a3 .a3-meth a{color:#111}.a3 .brand{display:flex;align-items:center;gap:8px;flex-shrink:0}.a3 .brand__icon{display:block!important;width:30px;height:30px}
-.a3 .brand__logotype{font-family:var(--f);font-size:22px;letter-spacing:-.04em;display:flex}.a3 .brand__logotype .fact{font-weight:700;color:var(--ink)}.a3 .brand__logotype .uel{font-weight:300;color:#4A66A0}
-.a3-date{font-size:13px;color:var(--ink2);white-space:nowrap}
-.a3-rub{border-top:0}
-.a3-nl>*{background:transparent!important;padding:0!important;margin:0!important;max-width:none!important}.a3-nl .nl-compact{max-width:none!important;width:100%;margin:0!important;border-radius:22px;box-shadow:none!important;border:1px solid var(--rule);background:#fff!important}.a3-nl .nl-compact__inner{max-width:none!important;padding:28px!important}
-@media(max-width:1100px){.a3-date{display:none}}
-.a3 a.a3-nlb{background:transparent;color:#111112!important;border:1px solid var(--rule)}.a3 a.a3-nlb:hover{background:rgba(0,0,0,.05)}
-.a3-menu{display:none!important}.a3 .a3-burger{display:inline-block;border:0;padding:8px 6px}
+/* Accueil v4 (15/12/2026). Les polices, couleurs, barre et pied viennent de /src/v4.css.
+   Ordre : la DERNIÈRE publication en tête (brève ou article), jamais le dernier
+   article long — la v3 affichait en une un texte du 2 août en décembre. */
+.a4{max-width:1240px;margin:0 auto;padding:0 28px}
+.a4 a{color:inherit;text-decoration:none}
+.a4 img{display:block;width:100%;height:100%;object-fit:cover}
+.a4-lead{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;padding:56px 0 48px;border-bottom:1px solid var(--v4-rule)}
+.a4-when{font-size:15px;font-weight:600;color:var(--v4-muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:18px}
+.a4-when b{color:var(--v4-accent-ink);font-weight:700}
+.a4-dot{width:3px;height:3px;border-radius:50%;background:var(--v4-muted)}
+.a4-lead h1{font-size:clamp(44px,5.6vw,80px);line-height:.98;font-weight:800;letter-spacing:-.035em;text-wrap:balance;margin:0}
+.a4-chapo{font-family:var(--v4-serif);font-size:21px;line-height:1.5;color:var(--v4-ink2);margin:24px 0 0;max-width:36em}
+.a4-proof{display:flex;gap:18px;margin-top:24px;font-size:14px;font-weight:600;color:var(--v4-ink2);flex-wrap:wrap}
+.a4-proof span{display:flex;align-items:center;gap:7px}
+.a4-ok{width:18px;height:18px;border-radius:50%;background:var(--v4-accent);color:#fff;display:inline-grid;place-items:center;font-size:11px;font-weight:800;font-style:normal}
+.a4-btn{display:inline-flex;align-items:center;gap:8px;background:var(--v4-ink);color:#fff!important;font-weight:700;font-size:15px;padding:12px 18px;border-radius:12px;margin-top:28px}
+.a4-btn:hover{background:#2A2A30}
+.a4-btn--light{background:#fff;color:var(--v4-ink)!important}.a4-btn--light:hover{background:#E9E9EE}
+.a4-lead figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--v4-soft)}
+.a4-sec{padding:52px 0;border-bottom:1px solid var(--v4-rule)}
+.a4-sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px}
+.a4-sh h2{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:0}
+.a4-sh a{font-size:15px;font-weight:600;color:var(--v4-accent-ink)}
+.a4-fil{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.a4-row{display:grid;grid-template-columns:84px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--v4-rule)}
+.a4-row .t{font-size:14px;font-weight:600;color:var(--v4-muted);line-height:1.35}
+.a4-row .t strong{display:block;color:var(--v4-ink);font-size:15px}
+.a4-row h3{font-size:21px;line-height:1.18;font-weight:700;letter-spacing:-.025em;margin:0;transition:color .15s ease-out}
+.a4-row:hover h3{color:var(--v4-accent-ink)}
+.a4-row p{font-size:14px;color:var(--v4-muted);margin:8px 0 0;font-weight:500}
+.a4-dark{background:var(--v4-dark);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px 56px;margin:56px 0}
+.a4-dark h2{font-size:clamp(34px,4vw,52px);line-height:1;font-weight:800;letter-spacing:-.045em;margin:0;color:#fff}
+.a4-dark p{font-family:var(--v4-serif);font-size:19px;line-height:1.5;color:#C9C9D1;margin:20px 0 0;max-width:30em}
+.a4-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start}
+.a4-stat{background:#1C1C21;border-radius:16px;padding:22px}
+.a4-stat b{display:block;font-size:44px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.a4-stat span{font-size:14px;color:#A7A7B0;font-weight:500;line-height:1.35;display:block;margin-top:6px}
+.a4-steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.a4-step{border-top:1px solid #33333A;padding-top:16px;font-size:15px;color:#D6D6DC;line-height:1.45}
+.a4-step b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+.a4-doss{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.a4-card figure{margin:0 0 16px;border-radius:18px;overflow:hidden;aspect-ratio:3/2;background:var(--v4-soft)}
+.a4-card img{transition:transform .3s ease-out}.a4-card:hover img{transform:scale(1.03)}
+.a4-card .m{font-size:14px;font-weight:600;color:var(--v4-muted);margin-bottom:8px}
+.a4-card h3{font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.03em;margin:0}
+.a4-rubs{display:flex;flex-wrap:wrap;gap:10px}
+.a4-rubs a{font-size:17px;font-weight:600;padding:12px 18px;border:1px solid var(--v4-rule);border-radius:12px}
+.a4-rubs a:hover{border-color:var(--v4-ink)}
+#newsletter{padding:52px 0;border-bottom:1px solid var(--v4-rule)}
+#newsletter>*{max-width:none!important;margin:0!important}
+#newsletter .nl-compact{background:var(--v4-soft)!important;border:0!important;box-shadow:none!important;border-radius:24px!important}
+#newsletter .nl-compact__inner{padding:36px!important;max-width:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#newsletter .nl-compact *{box-shadow:none}
+#newsletter .nl-compact__label{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:700!important;color:var(--v4-accent-ink)!important}
+#newsletter .nl-compact__title{font-family:var(--v4-sans)!important;font-size:30px!important;font-weight:800!important;letter-spacing:-.04em!important;color:var(--v4-ink)!important}
+#newsletter .nl-compact__input{font:inherit!important;font-size:16px!important;border:1px solid #CFCFD5!important;border-radius:12px!important;padding:13px 16px!important;background:#fff!important}
+#newsletter .nl-compact__btn{background:var(--v4-accent)!important;border-radius:12px!important;font-weight:700!important;font-size:15px!important;padding:13px 18px!important}
+#newsletter .nl-compact__freq-opt,#newsletter .nl-compact__cat{border-radius:10px!important;font-weight:600!important}
+@media(max-width:860px){
+ .a4{padding:0 20px}
+ .a4-lead{grid-template-columns:1fr;gap:26px;padding:28px 0 36px}.a4-lead figure{order:-1;aspect-ratio:16/10}
+ .a4-lead h1{font-size:44px}.a4-chapo{font-size:19px}
+ .a4-fil{grid-template-columns:1fr}.a4-row{grid-template-columns:72px 1fr;gap:14px}.a4-row h3{font-size:19px}
+ .a4-dark{grid-template-columns:1fr;padding:32px 24px;gap:28px;border-radius:22px}
+ .a4-stats{gap:8px}.a4-stat{padding:14px}.a4-stat b{font-size:30px}.a4-steps{grid-template-columns:1fr}
+ .a4-doss{grid-template-columns:1fr}.a4-sh h2{font-size:28px}
+ #newsletter .nl-compact__inner{padding:24px!important}
+}
 </style>
 __BODY_SPLIT__
-
-<div class="a3-rub" id="rub"><div class="a3-wrap"><a href="/" class="brand"><svg class="brand__icon" width="26" height="26" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg><div class="brand__logotype"><span class="fact">les</span><span class="uel">faits</span></div></a>
-<nav><a href="/breves.html">Brèves</a><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a><a href="/methode.html">Méthode</a></nav>
-<span style="display:flex;gap:8px;align-items:center"><span class="a3-date" id="date"></span><button class="a3-burger" id="burger">Rubriques</button><a class="a3-abo a3-nlb" href="/#newsletter">Newsletter gratuite</a></span></div></div>
-<nav class="a3-menu" id="menu"><a href="/breves.html">Brèves</a><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a><a href="/archive.html">Tous les articles</a><a href="/favoris.html">Favoris</a><a href="/methode.html">Notre méthode</a><a href="/a-propos.html">À propos</a></nav>
-<main class="a3-wrap">
-  <section class="a3-une"><a class="a3-une-p" id="une"></a><aside class="a3-col" id="col"><h5>À la une aussi</h5></aside></section>
-  <section class="a3-fil"><h5><i></i>En bref</h5><div class="a3-fil-l" id="fil"></div></section>
-  <div id="rubs"></div>
-  <section class="a3-nl" id="newsletter">__NEWSLETTER__</section>
-  <section class="a3-projet" id="projet"><div><span class="a3-k">Le projet</span><h2 style="margin-top:10px">Un journal entièrement automatisé, conçu de A à Z.</h2>
-<p class="a3-intro">Les Faits est un projet personnel : un média d'information où des programmes collectent l'actualité, cherchent les documents sources, rédigent puis vérifient chaque article avant de le publier seuls, deux fois par jour. L'objectif : une information neutre, sourcée et transparente sur sa propre fabrication.</p>
-<a class="a3-abo" style="display:inline-flex;margin-top:24px" href="/methode.html">Voir comment ça marche →</a></div>
-<div><div class="a3-chiffres"><div><b id="n-art">150</b><span>articles publiés</span></div><div><b id="n-src">4</b><span>sources par article en moyenne</span></div><div><b>3</b><span>passes de vérification</span></div></div>
-<div class="a3-etapes"><div><h4>Collecte</h4><p>Une trentaine de flux d'actualité lus en continu, les sujets triés par intérêt public.</p></div>
-<div><h4>Recherche de sources</h4><p>Textes officiels, rapports et études, classés par niveau de fiabilité.</p></div>
-<div><h4>Rédaction</h4><p>Une IA écrit l'article en citant chaque fait par une note numérotée.</p></div>
-<div><h4>Vérification</h4><p>Contrôles automatiques et relecture en trois passes : au moindre doute, rien n'est publié.</p></div></div></div></section>
-  <section class="a3-meth"><div><h2>On ne vous demande pas de nous croire.</h2><p>Sous chaque article, on montre pourquoi il a été publié : ses sources, leur fiabilité et le résultat de trois vérifications. Sinon, on ne publie pas.</p><a href="/methode.html">Notre méthode →</a></div>
-  <ol><li><span>1</span>On cherche les documents qui établissent le fait.</li><li><span>2</span>On écrit en citant chaque source.</li><li><span>3</span>On vérifie trois fois avant de publier.</li></ol></section>
+<main class="a4">
+  <section class="a4-lead" id="une" aria-label="Dernière publication"></section>
+  <section class="a4-sec"><div class="a4-sh"><h2>Les dernières publications</h2><a href="/breves.html">Toutes les brèves →</a></div><div class="a4-fil" id="fil"></div></section>
+  <section class="a4-dark" aria-label="Notre méthode"><div><h2>On ne vous demande pas de nous croire.</h2>
+    <p>Sous chaque texte, on montre ses sources, leur fiabilité et le résultat de trois vérifications. Si un texte ne passe pas, il n’est pas publié.</p>
+    <a class="a4-btn a4-btn--light" href="/methode.html">Voir notre méthode →</a></div>
+    <div class="a4-stats"><div class="a4-stat"><b id="n-art">—</b><span>textes publiés</span></div><div class="a4-stat"><b id="n-src">—</b><span>sources par texte, en moyenne</span></div><div class="a4-stat"><b>3</b><span>vérifications avant publication</span></div></div>
+    <div class="a4-steps"><div class="a4-step"><b>On cherche les documents</b>Textes officiels, rapports, études : ce qui établit le fait.</div>
+    <div class="a4-step"><b>On écrit en citant</b>Chaque fait renvoie à sa source.</div>
+    <div class="a4-step"><b>On vérifie trois fois</b>Au moindre doute, le texte n’est pas publié.</div></div></section>
+  <section class="a4-sec" id="doss-sec"><div class="a4-sh"><h2>Dossiers</h2><a href="/archive.html">Tous les articles →</a></div><div class="a4-doss" id="doss"></div></section>
+  <section class="a4-sec"><div class="a4-sh"><h2>Rubriques</h2></div><nav class="a4-rubs"><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a></nav></section>
+  <section id="newsletter">__NEWSLETTER__</section>
 </main>
-<footer class="a3-wrap a3-foot"><span>© Les Faits · journal rédigé par IA, sans publicité</span><nav><a href="/archive.html">Archive</a><a href="/corrections.html">Corrections</a><a href="/contact.html">Contact</a><a href="/mentions-legales.html">Mentions légales</a></nav></footer>
-
 <script>
-const $=i=>document.getElementById(i);
-const CATS={societe:"Société",science:"Science",economie:"Économie",tech:"Tech",sante:"Santé",environnement:"Environnement"};
-const img=a=>`/assets/images/${a.slug}.webp`,url=a=>`/articles/${a.slug}.html`,jour=d=>(d||"").split(",")[0];
-const meta=a=>`<span class="a3-mt">${jour(a.date)} · ${a.nb_sources||0} sources</span>`;
-$("date").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).replace(/^./,c=>c.toUpperCase());
-$("burger").onclick=e=>{e.stopPropagation();$("menu").classList.toggle("a3-o")};document.addEventListener("click",()=>$("menu").classList.remove("a3-o"));
-const rub=$("rub");addEventListener("scroll",()=>rub.classList.toggle("a3-colle",rub.getBoundingClientRect().top<=0),{passive:true});
-fetch("/data/articles.json").then(r=>r.json()).then(d=>{
-  const all=(Array.isArray(d)?d:d.articles||[]).slice().sort((a,b)=>(b.date_iso||"").localeCompare(a.date_iso||""));
-  const L=all.filter(a=>a.format!=="breve"),B=all.filter(a=>a.format==="breve");const u=L[0];
-  $("une").href=url(u);$("une").innerHTML=`<div class="a3-im"><img src="${img(u)}" alt="" fetchpriority="high"></div><span class="a3-k">${CATS[u.categorie]||""}</span><h2>${u.titre}</h2><p class="a3-ch">${[].concat(u.resume||[]).join(" ")}</p>${meta(u)}`;
-  $("col").innerHTML+=L.slice(1,4).map((a,i)=>`<a class="a3-s" href="${url(a)}">${i==0?`<div class="a3-im"><img src="${img(a)}" alt=""></div>`:""}<span class="a3-k">${CATS[a.categorie]||""}</span><h3>${a.titre}</h3>${meta(a)}</a>`).join("");
-  $("fil").innerHTML=B.slice(0,4).map(a=>`<a class="a3-fb" href="${url(a)}"><span class="a3-mt">${CATS[a.categorie]||""} · ${jour(a.date)}</span><h4>${a.titre}</h4></a>`).join("");
-  $("n-art").textContent=all.length;const ns=all.map(a=>a.nb_sources||0).filter(x=>x);$("n-src").textContent=(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1).replace(".",",");
-  const vus=new Set(L.slice(0,4).map(a=>a.slug));
-  $("rubs").innerHTML=["science","societe","sante","economie"].map(c=>{const l=L.filter(a=>a.categorie===c&&!vus.has(a.slug)).slice(0,3);if(l.length<3)return"";
-    return `<section class="a3-sec"><div class="a3-sec-t"><h2>${CATS[c]}</h2><a href="/categories/${c}.html">Toute la rubrique →</a></div><div class="a3-g4">
-    <a class="a3-gros" href="${url(l[0])}"><div class="a3-im"><img loading="lazy" src="${img(l[0])}" alt=""></div><h3>${l[0].titre}</h3>${meta(l[0])}</a>
-    ${l.slice(1).map(a=>`<a class="a3-pt" href="${url(a)}"><div class="a3-im"><img loading="lazy" src="${img(a)}" alt=""></div><div><h3>${a.titre}</h3>${meta(a)}</div></a>`).join("")}</div></section>`}).join("");
+(function(){
+var $=function(i){return document.getElementById(i)};
+var C={societe:"Société",science:"Science",economie:"Économie",tech:"Tech",sante:"Santé",environnement:"Environnement"};
+var ABR={janvier:"janv.",février:"févr.",mars:"mars",avril:"avr.",mai:"mai",juin:"juin",juillet:"juil.",août:"août",septembre:"sept.",octobre:"oct.",novembre:"nov.",décembre:"déc."};
+var esc=function(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var url=function(a){return "/articles/"+a.slug+".html"},img=function(a,p){return "/assets/images/"+a.slug+(p?"-480":"")+".webp"};
+var parts=function(a){var m=/^(\d+) (\S+) (\d{4})(?:, (\d+h\d+))?/.exec(a.date||"");return m?{j:m[1],m:m[2],a:m[3],h:m[4]||""}:{j:"",m:"",a:"",h:""}};
+var fmt=function(a){return a.format==="breve"?"Brève":"Article"};
+fetch("/data/articles.json").then(function(r){return r.json()}).then(function(d){
+  var all=Array.isArray(d)?d:(d.articles||[]);if(!all.length)return;
+  var u=all[0],p=parts(u),longs=all.filter(function(a){return a.format!=="breve"});
+  $("une").innerHTML='<div><div class="a4-when"><b>Dernière publication</b><span class="a4-dot"></span>'+p.j+" "+p.m+(p.h?", "+p.h:"")+'<span class="a4-dot"></span>'+(C[u.categorie]||"")+'<span class="a4-dot"></span>'+fmt(u)+'</div>'
+    +'<h1><a href="'+url(u)+'">'+esc(u.titre)+'</a></h1><p class="a4-chapo">'+esc([].concat(u.resume||[]).join(" "))+'</p>'
+    +'<div class="a4-proof"><span><i class="a4-ok">✓</i>'+(u.nb_sources||0)+' sources liées</span><span><i class="a4-ok">✓</i>3 vérifications passées</span></div>'
+    +'<a class="a4-btn" href="'+url(u)+'">Lire '+(u.format==="breve"?"la brève":"l’article")+' →</a></div>'
+    +'<figure><a href="'+url(u)+'"><img src="'+img(u)+'" alt="" fetchpriority="high" onerror="this.parentNode.parentNode.remove()"></a></figure>';
+  $("fil").innerHTML=all.slice(1,9).map(function(a){var q=parts(a);return '<a class="a4-row" href="'+url(a)+'"><div class="t"><strong>'+q.j+" "+(ABR[q.m]||q.m)+'</strong>'+(q.h||q.a)+'</div><div><h3>'+esc(a.titre)+'</h3><p>'+(C[a.categorie]||"")+" · "+fmt(a)+" · "+(a.nb_sources||0)+' sources</p></div></a>'}).join("");
+  var vus={};all.slice(0,9).forEach(function(a){vus[a.slug]=1});
+  var ds=longs.filter(function(a){return !vus[a.slug]}).slice(0,3);
+  if(ds.length)$("doss").innerHTML=ds.map(function(a){var q=parts(a);return '<a class="a4-card" href="'+url(a)+'"><figure><img loading="lazy" src="'+img(a,1)+'" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\''+img(a)+'\'}else{this.parentNode.remove()}"></figure><div class="m">'+(C[a.categorie]||"")+" · "+q.m+" "+q.a+'</div><h3>'+esc(a.titre)+'</h3></a>'}).join("");else $("doss-sec").remove();
+  $("n-art").textContent=all.length;var ns=all.map(function(a){return a.nb_sources||0}).filter(function(x){return x});
+  $("n-src").textContent=(ns.reduce(function(a,b){return a+b},0)/ns.length).toFixed(1).replace(".",",");
 });
+})();
 </script>

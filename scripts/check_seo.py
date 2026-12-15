@@ -157,6 +157,10 @@ def main() -> int:
     style_css_path = ROOT / "src" / "style.css"
     if style_css_path.exists():
         style_css = style_css_path.read_text(encoding="utf-8", errors="replace")
+        # couche v4 (15/12), chargée après style.css sur toutes les pages
+        v4 = ROOT / "src" / "v4.css"
+        if v4.exists():
+            style_css += "\n" + v4.read_text(encoding="utf-8", errors="replace")
         pages_a_scanner = [p for p in targets] + articles
 
         pages_cache = [ROOT / p for p in PAGES_CACHE_UNIQUEMENT if (ROOT / p).exists()]
