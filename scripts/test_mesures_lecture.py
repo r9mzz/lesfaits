@@ -350,6 +350,21 @@ def test_offres_emploi_et_stage_rejetees_au_titre():
         assert sc(t) != -1, t
 
 
+def test_item_trop_ancien_rejete_date_illisible_garde():
+    """15/12 : une expertise du 29 juin a été publiée en décembre."""
+    from email.utils import format_datetime
+    from datetime import datetime, timedelta, timezone
+    def sc(jours, date=None):
+        d = date if date is not None else format_datetime(datetime.now(timezone.utc) - timedelta(days=jours))
+        return P.score_editorial({"title": "Le Sénat publie un rapport sur l'eau potable",
+                                  "content": "Le Sénat publie un rapport " + "x " * 60,
+                                  "date": d, "url": ""}, "Sénat", set())
+    assert sc(30)[0] == -1 and "trop ancien" in sc(30)[1][0]
+    assert sc(3)[0] != -1
+    assert sc(0, date="pas une date")[0] != -1
+    assert sc(0, date="")[0] != -1
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_") and callable(f):

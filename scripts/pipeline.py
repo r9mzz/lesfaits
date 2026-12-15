@@ -1887,6 +1887,8 @@ _INSTITUTIONS_RE = re.compile(
     re.IGNORECASE,
 )
 
+AGE_MAX_ITEM_JOURS = 7
+
 _OFFRE_EMPLOI_RE = re.compile(
     r"^\s*(?:stagiaire|stage\b|offre (?:de stage|d['’]emploi)"
     r"|on recrute|nous recrutons|appel à candidatures)"
@@ -2197,6 +2199,23 @@ def score_editorial(item: dict, source_name: str, published_topics: set) -> tupl
     # data/veille.json (trois appels à candidatures), 0 sur les publiés.
     if _OFFRE_EMPLOI_RE.search(item["title"]):
         return -1, ["Offre d'emploi, de stage ou appel à candidatures"]
+
+    # Item trop ancien (15/12) : aucune borne d'âge n'existait. Les flux
+    # institutionnels gardent des items de plusieurs mois ; avec le bonus
+    # institutionnel ils remontent. Le run du 15/12 a publié une expertise
+    # CNRS-Ifremer du 29 juin comme une actualité. Mesuré sur data/veille.json :
+    # 104 items sur 2 236 datés (4,7 %) ont plus de 7 jours à leur première
+    # apparition — Sénat 38, INSERM presse 28, CNRS 8, France Stratégie 8.
+    # Une date ILLISIBLE ne rejette pas (488 items) : on ne devine pas.
+    if item.get("date"):
+        try:
+            from email.utils import parsedate_to_datetime as _p2d
+            _dt = _p2d(item["date"]).replace(tzinfo=None)
+            _age_j = (datetime.now() - _dt).total_seconds() / 86400
+        except Exception:
+            _age_j = None
+        if _age_j is not None and _age_j > AGE_MAX_ITEM_JOURS:
+            return -1, [f"Item trop ancien : {_age_j:.0f} jours (max {AGE_MAX_ITEM_JOURS})"]
 
     # Communication de marque : un communiqué n'est pas une actualité
     if _PR_MARQUE_RE.search(text[:800]):
