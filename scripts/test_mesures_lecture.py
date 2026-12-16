@@ -419,6 +419,7 @@ def test_evenement_ancien_lu_dans_le_chapeau():
     assert f({"resume": ["Santé publique France publie le 26 novembre 2026 une évaluation."]}, j) == ""
     assert P._media_name_from_url("https://www.santepubliquefrance.fr/a") == "Santé publique France"
     assert P._media_name_from_url("https://www.eca.europa.eu/x.pdf") == "Cour des comptes européenne"
+    assert P._media_name_from_url("https://www.letemps.ch/sciences/a") == "Le Temps"
     assert P._media_name_from_url("https://inconnu.europa.eu/a") == "inconnu.europa.eu"   # jamais « Europa »
     assert f({"resume": ["L'Inserm a publié le 3 décembre 2026 une analyse."]}, j) == ""
     # antécédent historique, pas la publication du document

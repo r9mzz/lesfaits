@@ -404,6 +404,7 @@ _MEDIA_NOMS: dict[str, str] = {
     "vie-publique.fr":       "Vie Publique",
     "sante.gouv.fr":         "Ministère de la Santé",
     "santepubliquefrance.fr": "Santé publique France",
+    "letemps.ch":            "Le Temps",
     # Institutions européennes : sans elles, le repli donnait « Europa » à
     # toutes (brève Cour des comptes européenne, 16/12).
     "eca.europa.eu":         "Cour des comptes européenne",
