@@ -98704,5 +98704,416 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 2,
     "nature_contenu": "rapport"
+  },
+  {
+    "slug": "europe-premier-marche-mondial-cocaine-rapport-international",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T07:04:33",
+    "problemes_initiaux": 9,
+    "tentatives": 3,
+    "problemes_restants": 10,
+    "bloquants_restants": 9,
+    "bloquants_types": [
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source Google News (6e source) est citée dans le tableau sources mais n'est pas mentionnée dans cette phrase qui liste cinq médias ; le texte attribue le qualificatif « tsunami » à ces cinq médias sans que les extrait",
+        "phrase": "Selon 20 Minutes, La Croix, RTS, RTL et Planet, l'Europe fait face à un afflux massif de cocaïne, qualifié de « tsunami » par ces médias."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'extrait de 20 Minutes n'est pas fourni ; on ne peut vérifier que ce média rapporte cette qualification précise ni quel rapport international est cité.",
+        "phrase": "20 Minutes rapporte qu'un rapport international qualifie l'Europe de premier marché mondial de cocaïne."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Les extraits de RTS et Planet ne sont pas fournis ; impossible de confirmer que ces deux sources donnent ce chiffre exact.",
+        "phrase": "La France a saisi 47 tonnes en 2023, selon RTS et Planet."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'extrait de La Croix n'est pas fourni ; impossible de vérifier les deux chiffres et la comparaison.",
+        "phrase": "Les saisies ont bondi pour atteindre 47 tonnes en 2023, contre 23,5 tonnes en 2022 selon La Croix."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'extrait de RTL n'est pas fourni ; impossible de confirmer le chiffre et la comparaison avec le cannabis.",
+        "phrase": "Le marché de la cocaïne pèse 1,6 milliard d'euros pour l'année 2023, dépassant le cannabis en valeur, selon RTL."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'extrait de La Croix n'est pas fourni ; impossible de vérifier le chiffre et l'attribution à l'OFDT.",
+        "phrase": "Plus de 1,1 million de Français en ont consommé au cours de l'année 2023, selon La Croix citant l'OFDT."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'extrait de La Croix n'est pas fourni ; impossible de vérifier les deux valeurs et le facteur 6.",
+        "phrase": "Les passages aux urgences liés à la cocaïne ont été multipliés par 6 entre 2012 et 2023, passant de 300 à 1 800 selon La Croix."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'extrait de 20 Minutes n'est pas fourni ; impossible de confirmer cette description des modes opératoires.",
+        "phrase": "Les réseaux utilisent des embarcations légères et évitent les grands ports, selon les analyses des services de renseignement citées par 20 Minutes."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le titre présente comme un fait établi (« L'Europe premier marché mondial ») ce que le corps attribue à un rapport international cité par 20 Minutes ; sans l'extrait de 20 Minutes, on ne peut vérifier que ce média rappor",
+        "phrase": "L'Europe premier marché mondial de cocaïne selon 20 Minutes citant un rapport international"
+      }
+    ],
+    "types_restants": [
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "chiffre_errone",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "L'Europe premier marché mondial de cocaïne selon un rapport international",
+    "n_sources": 6,
+    "n_mots": 138,
+    "titre_rss": "L’Europe est submergée par les effets d’un « tsunami » de cocaïne, selon le rapport d’une agence internationale",
+    "matiere_faits_distincts": 3866,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 26,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "geoffrey-hinton-avertit-risques-ia-securite-bancaire",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T07:08:57",
+    "tentative": 1,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (annonce, publication, décision) à une donnée chiffrée ou nommée qui lui est propre. Le texte cite des rapports de 2026 sans préciser quelle publication ou déclaration précise déclenche l'article maintenant, et ne donne aucun chiffre propre à un événement récent (ex: montant de pertes, nombre d'attaques, date d'une alerte spécifique de Hinton).",
+    "article_type": "breve",
+    "titre": "Geoffrey Hinton avertit sur les risques d'IA pour la sécurité bancaire",
+    "n_sources": 3,
+    "n_mots": 139,
+    "titre_rss": "« il est possible que des cyberattaques mettent à genoux de grandes banques » : le parrain de l’IA Geoffrey Hinton lance un avertissement pour la sécurité de notre argent",
+    "matiere_faits_distincts": 1973,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "baisse-demographique-eleves-2035-france-ecoles-rurales",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T07:11:53",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (annonce, publication, décision) à une donnée chiffrée ou nommée qui lui est propre. Le texte expose des projections démographiques à long terme (2035) et des constats structurels sans fait déclencheur actuel.",
+    "article_type": "breve",
+    "titre": "Baisse démographique : 1,68 million d'élèves en moins d'ici 2035 en France",
+    "n_sources": 3,
+    "n_mots": 189,
+    "titre_rss": "Baisse démographique : les écoles de proximité, un enjeu de service public",
+    "matiere_faits_distincts": 2771,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "direction-generale-tresor-piratee-faille-microsoft-decembre-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-16T07:23:22",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Les autorités estiment que les pirates ont très vraisemblablement utilisé des méthodes d’attaques dopées à l’intelligence artificielle compte tenu de la rapidité de l’opération.",
+          "explication": "Cette affirmation spéculative sur l'usage de l'IA par les attaquants n'est présente dans aucune des trois sources autorisées (Le Monde, Frenchbreaches, ministère de l'Économie) ; elle généralise une hypothèse non sourcée en la présentant comme une estimation des autorités."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La direction générale du Trésor piratée via une faille Microsoft",
+    "n_sources": 3,
+    "n_mots": 165,
+    "titre_rss": "La direction générale du Trésor et des dizaines d’organismes publics américains piratés à cause de failles dans des logiciels de Microsoft",
+    "matiere_faits_distincts": 2512,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "sante-publique-france-lance-reseau-urbacs-canicules",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T07:38:42",
+    "problemes_initiaux": 8,
+    "tentatives": 3,
+    "problemes_restants": 7,
+    "bloquants_restants": 6,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "annonce_perimee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique 24 000 passages aux urgences pour l'été 2023, pas 2024.",
+        "phrase": "L'été 2024 a enregistré 24 000 passages aux urgences [1]."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique 5 700 décès attribuables à la chaleur pour l'été 2024, pas 2023.",
+        "phrase": "L'été 2023 a compté 5 700 décès attribuables à la chaleur [1]."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique ces chiffres pour la période 2014-2024, pas 2014-2023.",
+        "phrase": "Entre 2014 et 2023, près de 40 000 décès ont été imputés à la chaleur, avec plus de 175 000 passages aux urgences sur la même période [1]."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] ne mentionne pas la date du 27 mars 2025 pour l'élaboration d'indicateurs communs ; elle indique que le réseau a été lancé officiellement le 28 avril 2026.",
+        "phrase": "Des indicateurs communs ont été élaborés le 27 mars 2025 pour évaluer l'évolution des pratiques professionnelles [1]."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique un lancement officiel le 28 avril 2026, pas le 27 mars 2025.",
+        "phrase": "Santé publique France a lancé officiellement le 27 mars 2025 le réseau Chaleur-Santé-Bâti-Urbanisme pour adapter les villes et bâtiments aux vagues de chaleur."
+      },
+      {
+        "bloc": 1,
+        "type": "annonce_perimee",
+        "description": "L'article présente comme un événement passé daté du 27 mars 2025 un lancement que la source [1] situe officiellement le 28 avril 2026 (date de publication de l'actualité).",
+        "phrase": "Selon Santé publique France, une journée de travail le 27 mars 2025 a marqué le lancement officiel du réseau Chaleur-Santé-Bâti-Urbanisme (UrBaCS) réunissant organismes de formation, CSTB, Ademe et EHESP [1]."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "annonce_perimee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Santé publique France lance le réseau UrBaCS face aux canicules",
+    "n_sources": 2,
+    "n_mots": 214,
+    "titre_rss": "Lancement du réseau « chaleur-santé-bâti-urbanisme » : vers des villes et des bâtiments résilients face aux canicules",
+    "matiere_faits_distincts": 3029,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "budget-2027-compensations-ter-supprimees-trois-regions",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T07:51:27",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase dans 'faits' ne lie un événement daté récent (décision, publication, annonce) à une donnée chiffrée ou nommée qui lui est propre. Le texte explique le contenu du PLF 2027 et cite des sources, mais ne dit pas ce qui vient de se passer (ex: dépôt du PLF, vote, adoption d'amendement, publication d'un rapport récent) pour justifier une publication maintenant. C'est une fiche pédagogique sur le PLF, pas une actualité déclenchée.",
+    "article_type": "breve",
+    "titre": "Budget 2027 : 52,5 millions d'euros de compensations TER supprimés pour trois régions",
+    "n_sources": 3,
+    "n_mots": 122,
+    "titre_rss": "Budget 2027 : des lignes de TER menacées dans trois régions en raison d’une baisse des compensations annuelles versées par l’Etat",
+    "matiere_faits_distincts": 1824,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "ue-sanctions-iraniens-cyberattaque-supermarches-francais",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-16T07:54:55",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'Union européenne a adopté lundi des sanctions contre trois officiers du CGRI et une entité iranienne pour la cyberattaque d'octobre qui a visé les systèmes de réfrigération de centaines de supermarchés français.",
+          "explication": "Le titre et le chapeau mentionnent \"des centaines de supermarchés\" alors que la source CERT-FR (source [3]) indique que l'attaque a visé \"plusieurs dizaines de supermarchés\" (plusieurs dizaines ≠ centaines)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Selon Le Monde et cert.cyber.gouv.fr, le Conseil de l'Union européenne a sanctionné Reza Salarvand, Mahdi Lashgarian et Hamid Reza Lashgari, présentés comme des officiers supérieurs de l'unité cyber Shahid Kaveh du Corps des gardiens de la révolution islamique, ainsi que cette entité elle-même.",
+          "explication": "La source CERT-FR (source [3]) nomme quatre individus sanctionnés : Reza Salarvand, Mahdi Lashgarian, Hamid Reza Lashgari ET Ali Reza Nasab (officier de l'unité Shahid Shoostari). L'article omet le quatrième individu sanctionné."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le CERT-FR impute cette opération aux unités Shahid Shoostari et Shahid Kaveh opérant au sein du Centre électronique et cyber du CGRI.",
+          "explication": "La source CERT-FR (source [3]) précise que l'attribution est faite \"avec un niveau de confiance élevé\" (high confidence). L'article présente cette imputation comme un fait établi sans mentionner le niveau de confiance exprimé par la source."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon Le Monde et cert.cyber.gouv.fr, le Conseil de l'Union européenne a sanctionné Reza Salarvand, Mahdi Lashgarian et Hamid Reza Lashgari, présentés comme des officiers supérieurs de l'unité cyber Shahid Kaveh du Corps des gardiens de la révolution islamique, ainsi que cette entité elle-même.",
+          "explication": "Le renvoi implicite aux sources [1] et [2] (Le Monde) pour la liste des personnes sanctionnées et leur qualité d'officiers de l'unité Shahid Kaveh n'est pas vérifié : les extraits fournis des articles Le Monde ne contiennent pas ces noms ni ces détails. Seule la source [3] (CERT-FR) les mentionne."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "L'UE sanctionne quatre Iraniens après la cyberattaque contre des supermarchés français",
+    "n_sources": 3,
+    "n_mots": 167,
+    "titre_rss": "Supermarchés français piratés : l'Union européenne adopte des sanctions contre Téhéran",
+    "matiere_faits_distincts": 3396,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 8,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "obligations-vertes-nextgenerationeu-21-8-millions-tonnes-co2-evites-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-16T07:57:30",
+    "problemes_initiaux": 7,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "rapport",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Fin 2025, la Commission avait émis 78,5 milliards d'euros d'obligations vertes, soit 37 % de l'objectif cible de 213,6 milliards d'euros",
+          "explication": "Le chiffre 78,5 milliards d'euros et le pourcentage 37 % ne figurent pas dans les extraits fournis des sources [1] et [2] ; la source [1] indique 71,5 milliards d'euros émis fin 2025, ce qui correspond à environ 33,5 % de l'objectif de 213,6 milliards."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "les États membres déclaraient 88,2 milliards d'euros de dépenses vertes éligibles au titre de la facilité pour la reprise et la résilience",
+          "explication": "Le montant 88,2 milliards d'euros n'apparaît pas dans les extraits fournis ; la source [1] mentionne 81,2 milliards d'euros de dépenses vertes éligibles déclarées."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "l'édition 2026 du rapport annuel d'impact et d'affectation des obligations vertes NextGenerationEU, publiée le 11 décembre 2026",
+          "explication": "La date de publication 11 décembre 2026 est postérieure à la date de la source [1] (11 Dec 2026) et ne peut être confirmée par les extraits fournis ; l'article présente comme déjà publié un rapport dont la source est datée du même jour."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "l'édition 2026 du rapport annuel d'impact et d'affectation des obligations vertes NextGenerationEU, publiée le 11 décembre 2026, montre que les fonds levés contribuent à éviter l'émission de 21,8 millions de tonnes d'équivalent CO2 par an, contre 14 millions de tonnes l'année précédente",
+          "explication": "Le résumé (chapeau) mentionne l'édition 2026 du rapport, mais les faits citent des données de la source [1] datée du 11 Dec 2026 sans confirmer qu'il s'agit bien de l'édition 2026 ; l'incohérence porte sur l'identification de l'édition du rapport entre le résumé et les faits."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon European Commission et Europa, l'édition 2026 du rapport annuel d'impact et d'affectation des obligations vertes NextGenerationEU, publiée le 11 décembre 2026, montre que les fonds levés contribuent à éviter l'émission de 21,8 millions de tonnes d'équivalent CO2 par an, contre 14 millions de tonnes l'année précédente, soit l'empreinte carbone annuelle d'environ 2,4 millions d'Européens.",
+          "explication": "La phrase attribue conjointement à European Commission et Europa (sources [1] et [2]) le chiffre de 21,8 Mt CO2 évitées et la comparaison à 14 Mt, mais la source [2] (Cour des comptes) ne contient pas ces chiffres d'évitement d'émissions ; l'attribution conjointe est fausse."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Fin 2025, la Commission avait émis 78,5 milliards d'euros d'obligations vertes, soit 37 % de l'objectif cible de 213,6 milliards d'euros, tandis que les États membres déclaraient 88,2 milliards d'euros de dépenses vertes éligibles au titre de la facilité pour la reprise et la résilience.",
+          "explication": "Les chiffres 78,5 Md€, 37 % et 88,2 Md€ sont attribués implicitement à la source [1] (European Commission) mais ne correspondent pas aux valeurs 71,5 Md€, ~33,5 % et 81,2 Md€ présentes dans les extraits de cette source."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La Cour des comptes européenne note que le cadre est conforme aux principes de l'ICMA mais moins ambitieux que la norme européenne des obligations vertes, et que la Commission ne contrôle pas systématiquement les projets verts déclarés par les États membres.",
+          "explication": "Le contenu de cette phrase correspond à la source [2] (Europa/Cour des comptes), mais l'article ne porte pas de renvoi de source [2] à cette phrase ; dans le format de citation par numéros, chaque fait doit porter son numéro de source."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Obligations vertes NextGenerationEU : 21,8 millions de tonnes de CO2 évitées en 2026",
+    "n_sources": 2,
+    "n_mots": 199,
+    "titre_rss": "Les obligations vertes NextGenerationEU continuent de soutenir les investissements durables dans toute l'Europe",
+    "matiere_faits_distincts": 2990,
+    "matiere_redondance": 0.18,
+    "matiere_donnees_chiffrees": 20,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "rapport"
   }
 ]

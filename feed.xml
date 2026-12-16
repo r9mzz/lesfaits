@@ -5,13 +5,22 @@
   <link>https://lesfaits.info/</link>
   <description>Journal numérique français rédigé par IA. Juste les faits. Aucun parti pris.</description>
   <language>fr</language>
-  <lastBuildDate>Tue, 15 Dec 2026 23:04:46 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 07:11:06 GMT</lastBuildDate>
   <atom:link href="https://lesfaits.info/feed.xml" rel="self" type="application/rss+xml"/>
   <image>
     <url>https://lesfaits.info/assets/images/og-default.jpg</url>
     <title>Les Faits</title>
     <link>https://lesfaits.info/</link>
   </image>
+  <item>
+    <title>La direction générale du Trésor piratée via une faille Microsoft</title>
+    <link>https://lesfaits.info/articles/direction-generale-tresor-piratee-faille-microsoft-decembre-2026.html</link>
+    <guid isPermaLink="true">https://lesfaits.info/articles/direction-generale-tresor-piratee-faille-microsoft-decembre-2026.html</guid>
+    <description>La direction générale du Trésor a été victime d’une intrusion informatique dans la nuit du 9 au 10 décembre 2026, exploitée via une faille critique d’un logiciel Microsoft.</description>
+    <category>tech</category>
+    <enclosure url="https://lesfaits.info/assets/images/direction-generale-tresor-piratee-faille-microsoft-decembre-2026.jpg" type="image/jpeg" length="0"/>
+    <pubDate>Wed, 16 Dec 2026 06:23:24 GMT</pubDate>
+  </item>
   <item>
     <title>Santé publique France publie l’évaluation du Good Behavior Game en milieu scolaire</title>
     <link>https://lesfaits.info/articles/sante-publique-france-evaluation-good-behavior-game-ecole.html</link>
@@ -182,15 +191,6 @@
     <category>environnement</category>
     <enclosure url="https://lesfaits.info/assets/images/eric-coquerel-budget-rectificatif-incendies.jpg" type="image/jpeg" length="0"/>
     <pubDate>Tue, 04 Aug 2026 03:46:21 GMT</pubDate>
-  </item>
-  <item>
-    <title>Gouvernement français lance carte interactive pour refuges climatiques</title>
-    <link>https://lesfaits.info/articles/carte-interactive-refuges-climatiques.html</link>
-    <guid isPermaLink="true">https://lesfaits.info/articles/carte-interactive-refuges-climatiques.html</guid>
-    <description>Une nouvelle ressource en ligne aide les Français à trouver des endroits frais près de chez eux.</description>
-    <category>environnement</category>
-    <enclosure url="https://lesfaits.info/assets/images/carte-interactive-refuges-climatiques.jpg" type="image/jpeg" length="0"/>
-    <pubDate>Mon, 03 Aug 2026 13:53:54 GMT</pubDate>
   </item>
 </channel>
 </rss>
