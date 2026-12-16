@@ -99435,5 +99435,260 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 2,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "generations-futures-denonce-pollution-eau-sous-estimee-autorites",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T11:08:27",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (publication du rapport de Générations Futures mardi) à une donnée chiffrée ou nommée qui lui est propre. Le texte explique un concept (sous-estimation de la pollution) sans dire ce qui vient de se passer concrètement.",
+    "article_type": "breve",
+    "titre": "Générations Futures dénonce une pollution de l'eau sous-estimée par les autorités",
+    "n_sources": 5,
+    "n_mots": 164,
+    "titre_rss": "Pesticides : une part de la pollution de l'eau camouflée, selon un rapport",
+    "matiere_faits_distincts": 2817,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "mayotte-population-323-200-habitants-croissance-naissances-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T11:29:12",
+    "tentative": 3,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase dans 'faits' ne lie un événement daté récent (publication, décision, résultat rendu public) à une donnée chiffrée ou nommée qui lui est propre. L'article se contente de rappeler des chiffres historiques (2017, 2021) sans fait déclencheur actuel.",
+    "article_type": "breve",
+    "titre": "Mayotte : la population atteint 323 200 habitants, croissance portée par les naissances",
+    "n_sources": 3,
+    "n_mots": 167,
+    "titre_rss": "Mayotte : les naissances portent la croissance démographique, selon l’Insee",
+    "matiere_faits_distincts": 2649,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 21,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "sante-publique-france-lance-reseau-urbacs-villes-resilientes-canicules",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-16T11:39:36",
+    "problemes_initiaux": 7,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Selon Santé publique France et LE SHU, le réseau UrBaCS a été lancé officiellement lors d'une journée de travail le 30 mars 2026 au siège de l'agence.",
+          "explication": "La date du lancement (30 mars 2026) ne figure pas dans les sources fournies ; la source Santé publique France est datée du 28 avril 2026 et ne mentionne pas cette date précise dans l'extrait, le chiffre est donc non sourcé."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Des partenariats ont été formalisés en 2025 avec le CSTB, l'Ademe et l'EHESP, apportant expertise technique, environnementale et méthodologique.",
+          "explication": "L'année 2025 pour la formalisation des partenariats n'apparaît pas dans les extraits des sources autorisées ; l'information est non sourcée."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le 30 mars, les acteurs ont élaboré des indicateurs communs et identifié des leviers pour surmonter les obstacles de terrain (coûts, normes, compétences, délais).",
+          "explication": "La tenue d'une journée de travail le 30 mars 2026 et ses résultats (indicateurs, leviers, obstacles listés) ne sont pas confirmés par les extraits fournis ; le fait est présenté comme établi sans source."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon Santé publique France et LE SHU, le réseau UrBaCS a été lancé officiellement lors d'une journée de travail le 30 mars 2026 au siège de l'agence.",
+          "explication": "Le renvoi implicite aux deux sources attribue la date précise du 30 mars 2026 et le lieu « siège de l'agence », que les extraits ne contiennent pas ; la source ne confirme pas le fait attribué."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Des partenariats ont été formalisés en 2025 avec le CSTB, l'Ademe et l'EHESP, apportant expertise technique, environnementale et méthodologique.",
+          "explication": "Les sources ne mentionnent pas l'année 2025 ni la liste CSTB/Ademe/EHESP comme partenaires formalisés ; l'attribution est inventée par rapport aux extraits."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Le 30 mars, les acteurs ont élaboré des indicateurs communs et identifié des leviers pour surmonter les obstacles de terrain (coûts, normes, compétences, délais).",
+          "explication": "Aucun des deux extraits ne rapporte une journée de travail le 30 mars ni l'élaboration d'indicateurs communs ce jour-là ; le fait est attribué aux sources sans y être présent."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 2",
+          "explication": "Le champ nb_sources indique 2, mais les trois affirmations factuelles principales (date/lieu du lancement, partenariats 2025, travaux du 30 mars) ne sont confirmées par aucune des deux sources ; le compteur suggère un sourcing effectif qui n'existe pas."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Santé publique France lance le réseau UrBaCS pour adapter les villes aux canicules",
+    "n_sources": 2,
+    "n_mots": 194,
+    "titre_rss": "Lancement du réseau « chaleur-santé-bâti-urbanisme » : vers des villes et des bâtiments résilients face aux canicules",
+    "matiere_faits_distincts": 3740,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 8,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "canada-recommande-argent-liquide-trousse-urgence-cyberattaques",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T11:55:43",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 3,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [4] (Journaldemontreal) cite le ministre de la Sécurité publique David McGuinty pour l'appel au chiffrement post-quantique, pas François-Philippe Champagne ; l'attribution du propos au mauvais ministre est une ",
+        "phrase": "Le ministre de l'Innovation, des Sciences et de l'Industrie, François-Philippe Champagne, a évoqué la nécessité d'adopter un chiffrement post-quantique [4]."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "David McGuinty est un homme ; l'article utilise l'accord féminin \"La ministre\" alors que les sources le désignent systématiquement comme \"le ministre\".",
+        "phrase": "La ministre de la Sécurité publique et de la Protection civile, David McGuinty, a présenté ces mesures devant la presse [1][4]."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "Le renvoi [4] pointe vers la source Journaldemontreal qui n'attribue pas cette déclaration à François-Philippe Champagne ; la source cite David McGuinty à ce sujet, donc l'attribution au ministre Champagne est inventée p",
+        "phrase": "Le ministre de l'Innovation, des Sciences et de l'Industrie, François-Philippe Champagne, a évoqué la nécessité d'adopter un chiffrement post-quantique [4]."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Le Canada recommande argent liquide et trousse d'urgence face aux cyberattaques",
+    "n_sources": 5,
+    "n_mots": 219,
+    "titre_rss": "Argent liquide et « trousse d’urgence » : le Canada recommande à ses citoyens de se préparer en cas de cyberattaques et coupures de communications",
+    "matiere_faits_distincts": 1081,
+    "matiere_redondance": 0.07,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "emissions-carbone-incendies-plus-bas-2003-copernicus",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-16T11:59:25",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "les emissions mondiales de carbone liees aux incendies s'elevent a 1320 megatonnes en 2026",
+          "explication": "La source primaire Copernicus (source 5) indique 1,32 Gt de carbone, soit 1320 mégatonnes de carbone, alors que l'article omet l'unité 'de carbone' ce qui change la nature du chiffre (CO2 vs C)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "l'Afrique contribuant a 154 megatonnes et l'Asie a 113 megatonnes",
+          "explication": "La source primaire Copernicus (source 5) donne 154 Mt et 113 Mt de carbone pour l'Afrique et l'Asie, l'article omet à nouveau l'unité 'de carbone'."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "le premier semestre 2026 etait deja le plus bas sur la periode avec pres de 400 megatonnes",
+          "explication": "La source primaire Copernicus (source 5) indique 'just under 400 megatonnes of carbon' pour le premier semestre, l'article omet l'unité 'de carbone'."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon France Info, Letemps, Le Parisien, Mediapart et Copernicus",
+          "explication": "Les 4 médias (sources 1-4) ne font que relayer le communiqué Copernicus (source 5) sans apporter d'information indépendante ; ils sont comptés comme 4 sources secondaires distinctes mais ne constituent qu'une seule source primaire reprise 4 fois, faussant le compte de sources indépendantes."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 5",
+          "explication": "Le champ nb_sources vaut 5 mais il n'y a qu'une seule source primaire (Copernicus) et 4 reprises médiatiques de cette même source ; le nombre de sources indépendantes effectives est 1, pas 5."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Emissions carbone incendies au plus bas depuis 2003 selon Copernicus",
+    "n_sources": 5,
+    "n_mots": 204,
+    "titre_rss": "Les émissions de carbone liées aux incendies au plus bas dans le monde depuis le début des relevés, selon Copernicus",
+    "matiere_faits_distincts": 2193,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "budget-2027-quatre-motions-censure-examinees-assemblee",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-16T12:02:05",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "faits_repetitifs"
+    ],
+    "titre": "Budget 2027 : quatre motions de censure examinées à l'Assemblée",
+    "n_sources": 2,
+    "n_mots": 152,
+    "titre_rss": "Budget 2027 : le Premier ministre Sébastien Lecornu fait face à quatre nouvelles motions de censure",
+    "matiere_faits_distincts": 1889,
+    "matiere_redondance": 0.11,
+    "matiere_donnees_chiffrees": 19,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
