@@ -4334,6 +4334,90 @@ def evenement_ancien(art: dict, aujourd_hui=None) -> str:
     return ""
 
 
+# ── LES DEUX CONTRÔLES DURS DU GARDE FINAL, VUS AVANT LA VÉRIFICATION (16/12) ─
+# Sur les 30 runs du 13 au 16/12, 19 brèves admises par la vitrine, 8 supprimées
+# ensuite par `editorial_quality` : 3 doublons, et 5 pour « information répétée »
+# ou « chronologie contradictoire » — après génération ET fact-check complets,
+# sans aucune chance de correction. Ces deux contrôles sont déterministes : on
+# les évalue ici sur l'article en mémoire, avec les MÊMES fonctions
+# (`timeline_conflict`, `repeated_statement`), jamais une copie de leur règle.
+# Le garde final reste en place et décide toujours en dernier.
+# Mesuré sur les 24 brèves en ligne : répétition 3/24 (trois vraies redites),
+# chronologie 2/24 (SpaceX, vrai défaut ; Lula, élection à venir, fausse alerte).
+def _phrases_garde_final(art: dict) -> list:
+    """[(section, n° de paragraphe, phrase)] dans l'ordre de lecture ; section
+    'resume' pour le chapeau. Découpage de `editorial_quality._sentences`."""
+    import editorial_quality as _eq
+    out = []
+    res = art.get("resume") or []
+    if isinstance(res, str):
+        res = [res]
+    for i, r in enumerate(res):
+        for s in _eq._sentences(str(r or "")):
+            out.append(("resume", i, s))
+    corps = art.get("corps") or {}
+    for sec in ("faits", "contexte", "nuances"):
+        for i, para in enumerate(str(corps.get(sec, "") or "").split("\n")):
+            for s in _eq._sentences(para):
+                out.append((sec, i, s))
+    return out
+
+
+def _phrase_qui_repete(art: dict):
+    """Première phrase dont l'ajout fait déclencher `repeated_statement`, ou None.
+    Le garde final sert d'oracle : on n'en réécrit pas la règle."""
+    import editorial_quality as _eq
+    phrases = _phrases_garde_final(art)
+    for k in range(1, len(phrases)):
+        if _eq.repeated_statement(" ".join(p[2] for p in phrases[:k + 1])):
+            return phrases[k]
+    return None
+
+
+def defauts_garde_final(art: dict) -> dict:
+    """{'repetition': [phrase], 'chronologie': [phrases au futur]} ; {} si rien
+    ou si le module est illisible. Ne lève jamais."""
+    try:
+        import editorial_quality as _eq
+        out = {}
+        rep = _phrase_qui_repete(art)
+        if rep:
+            out["repetition"] = [rep[2]]
+        phr = _phrases_garde_final(art)
+        lead_faits = " ".join(p[2] for p in phr if p[0] in ("resume", "faits"))
+        if _eq.timeline_conflict(lead_faits):
+            out["chronologie"] = [p[2] for p in phr if p[0] in ("resume", "faits")
+                                  and _eq._FUTURE_RE.search(p[2])][:3]
+        return out
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def retirer_repetitions_garde_final(art: dict, max_retraits: int = 3) -> int:
+    """Retire du CORPS la phrase qui répète une information déjà donnée, tant que
+    le garde final la verrait ; jamais le chapeau. Retourne le nombre retiré."""
+    try:
+        import editorial_quality as _eq
+    except Exception:  # noqa: BLE001
+        return 0
+    n = 0
+    while n < max_retraits:
+        rep = _phrase_qui_repete(art)
+        if not rep or rep[0] == "resume":
+            break
+        sec, i, phrase = rep
+        corps = art.get("corps") or {}
+        paras = str(corps.get(sec, "") or "").split("\n")
+        restantes = [s for s in _eq._sentences(paras[i]) if s != phrase]
+        if len(restantes) == len(_eq._sentences(paras[i])):
+            break
+        paras[i] = " ".join(restantes)
+        corps[sec] = "\n".join(paras).strip()
+        art["corps"] = corps
+        n += 1
+    return n
+
+
 def incoherence_temporelle(art: dict) -> list[str]:
     """Titre annonçant un événement à venir alors que « Les faits » le
     décrivent comme déjà survenu. On n'examine que le DÉBUT des faits (le fait
@@ -11079,6 +11163,19 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         fusion_pb   = sources_non_fusionnees(art)
         temporel_pb = incoherence_temporelle(art)
         position_pb = prise_de_position(art)
+        _final_pb   = defauts_garde_final(art) if isinstance(art, dict) else {}
+        if _final_pb.get("repetition"):
+            intra = list(intra or []) + [
+                f"{p} (cette phrase répète une information déjà donnée plus haut)"
+                for p in _final_pb["repetition"]]
+        if _final_pb.get("chronologie"):
+            temporel_pb = list(temporel_pb or []) + [
+                "le chapeau et « Les faits » mélangent un futur et un événement "
+                "accompli sans transition : « " + " » / « ".join(_final_pb["chronologie"])
+                + " ». Si l'événement a déjà eu lieu, écris-le au passé ; s'il est "
+                "réellement à venir selon les sources, garde le futur et donne la date prévue"]
+        if _final_pb:
+            print(f"     [GARDE-FINAL] vu avant vérification : {', '.join(sorted(_final_pb))}")
         if fantomes or citations_pb or repetitions or intra or selon or titre_pb or cliches or intro_pb or nuances_pb or prospectif or fusion_pb or temporel_pb or position_pb:
             details = []
             if fantomes:
@@ -11718,6 +11815,23 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                       f"doublons (plancher {_plancher}) — la duplication masquait "
                       f"un article creux, non publié")
                 return False
+
+        # Même contrôle que le garde final, appliqué AVANT d'écrire la page :
+        # la phrase répétée est retirée plutôt que la brève entière (16/12).
+        _n_rep = retirer_repetitions_garde_final(art)
+        if _n_rep:
+            print(f"     [RÉPARATION] {_n_rep} phrase(s) qui répétaient une information "
+                  f"retirée(s) (critère du garde éditorial final)")
+            _plancher = SEUILS_FORMAT.get(
+                "breve" if article_type == "breve" else "article", {}).get("plancher", 0)
+            if _plancher and _mots_totaux(art) < _plancher:
+                print(f"     [REJET] {_mots_totaux(art)} mots après retrait des redites "
+                      f"(plancher {_plancher}) — non publié")
+                return False
+        _reste_final = defauts_garde_final(art)
+        if _reste_final:
+            print(f"     [GARDE-FINAL] subsiste après correction : {', '.join(sorted(_reste_final))} "
+                  f"— le garde éditorial final tranchera")
 
         _corps_cat = art.get("corps", {}) or {}
         _resume_cat = art.get("resume", "")

@@ -425,6 +425,40 @@ def test_evenement_ancien_lu_dans_le_chapeau():
     assert f({"resume": None}, j) == "" and f({}, j) == ""
 
 
+def test_defauts_du_garde_final_vus_avant_et_redite_retiree():
+    """16/12 : 5 brèves sur 19 supprimées APRÈS fact-check par le garde final
+    (répétition, chronologie). On les voit avant la vérification, et une redite
+    du corps est retirée au lieu de supprimer la brève. Le chapeau n'est jamais
+    touché ; un texte propre ne bouge pas."""
+    import copy, editorial_quality as EQ
+    a = {"resume": ["La baignade en zone non autorisée est désormais passible d’une amende de 68 euros."],
+         "corps": {"faits": "D’après La Voix du Nord, les sanctions contre les baignades hors zones autorisées sont renforcées dimanche [1].\n"
+                            "La baignade en zone non autorisée est désormais passible d’une amende de 68 euros, contre 38 euros auparavant [2]. "
+                            "Le préfet rappelle les consignes de sécurité aux vacanciers.",
+                   "contexte": "", "nuances": ""}}
+    assert "repetition" in P.defauts_garde_final(a)
+    assert P.retirer_repetitions_garde_final(a) == 1
+    assert "38 euros" not in a["corps"]["faits"] and "préfet" in a["corps"]["faits"]
+    assert P.defauts_garde_final(a) == {}
+    texte = " ".join([a["resume"][0], a["corps"]["faits"]])
+    assert not EQ.repeated_statement(texte)          # le garde final ne la verrait plus
+    # redite DANS le chapeau : jamais réparée ici, le garde final tranche
+    b = {"resume": ["L’amende pour baignade en zone non autorisée passe à 68 euros dès dimanche.",
+                    "L’amende pour baignade en zone non autorisée passe à 68 euros dès dimanche."],
+         "corps": {"faits": "", "contexte": "", "nuances": ""}}
+    avant = copy.deepcopy(b)
+    assert P.retirer_repetitions_garde_final(b) == 0 and b == avant
+    # chronologie : vue, jamais réparée par le code
+    c = {"resume": ["L’étage de la fusée SpaceX devait s’écraser sur la Lune."],
+         "corps": {"faits": "L’impact s’est produit vendredi selon la Nasa [1].", "contexte": "", "nuances": ""}}
+    assert P.defauts_garde_final(c).get("chronologie")
+    # texte propre : rien
+    d = {"resume": ["Santé publique France a publié une évaluation du programme."],
+         "corps": {"faits": "Le programme concerne 453 classes [1].", "contexte": "", "nuances": ""}}
+    assert P.defauts_garde_final(d) == {} and P.retirer_repetitions_garde_final(d) == 0
+    assert P.defauts_garde_final({}) == {}
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_") and callable(f):
