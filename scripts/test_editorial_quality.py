@@ -114,6 +114,25 @@ class EditorialQualityTests(unittest.TestCase):
         self.assertIn('href="#source-2"', result)
         self.assertTrue(result.startswith("La mesure"))
 
+    def test_attribution_list_never_left_half_converted(self):
+        """16/12, brève Trésor : « Selon Le Monde, Frenchbreaches et le ministère
+        de l'Économie, un acteur… » était publiée « Frenchbreaches et le ministère
+        de l'Économie, un acteur… » — la liste coupée après le premier nom."""
+        sources = [
+            Source("Le Monde", "A", "https://a.test"),
+            Source("Frenchbreaches", "B", "https://b.test"),
+            Source("ministère de l'Économie", "C", "https://c.test"),
+        ]
+        result = annotate_attributions(
+            "Selon Le Monde, Frenchbreaches et le ministère de l'Économie, "
+            "un acteur malveillant a pénétré le système.", sources)
+        self.assertTrue(result.startswith("Un acteur malveillant"))
+        for n in (1, 2, 3):
+            self.assertIn(f'href="#source-{n}"', result)
+        # nom de source encore en tête du reste : on garde la prose
+        prose = "Selon Le Monde, Frenchbreaches affirme que la faille est connue."
+        self.assertEqual(annotate_attributions(prose, sources), prose)
+
     def test_brief_with_generic_filler_is_rejected(self):
         a = article(
             "Une découverte scientifique annoncée",

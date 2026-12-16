@@ -364,7 +364,10 @@ def _source_name_pattern(names: Iterable[str]) -> re.Pattern[str] | None:
     names = sorted({n.strip() for n in names if n.strip()}, key=len, reverse=True)
     if not names:
         return None
-    alt = "(?:" + "|".join(re.escape(n) for n in names) + ")"
+    # 16/12 : « Selon Le Monde, Frenchbreaches et LE ministère de l'Économie, … »
+    # — sans l'article facultatif, le motif ne prenait que « Le Monde » et
+    # laissait « Frenchbreaches et le ministère… » en tête de phrase publiée.
+    alt = "(?:(?:le|la|les|l['’])\\s*)?(?:" + "|".join(re.escape(n) for n in names) + ")"
     return re.compile(
         rf"^\s*(?:Selon|D['’]après)\s+(?P<names>{alt}(?:\s*,\s*{alt})*(?:\s+et\s+{alt})?)\s*,\s*(?P<body>.+)$",
         re.I | re.S,
@@ -402,6 +405,14 @@ def annotate_attributions(text: str, sources: list[Source]) -> str:
                 if number and number not in nums:
                     nums.append(number)
         if not nums:
+            out.append(sentence)
+            continue
+        # Garde : si la première proposition du reste nomme encore une source,
+        # la liste d'attribution n'a pas été lue en entier — on laisse la
+        # phrase en prose plutôt que de publier une phrase amputée.
+        premiere = match.group("body").split(",", 1)[0]
+        if any(re.search(rf"(?<!\w){re.escape(s.name)}(?!\w)", premiere, re.I)
+               for s in sources if s.name):
             out.append(sentence)
             continue
         body = _capitalize_first(match.group("body").strip())
