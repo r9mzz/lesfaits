@@ -461,6 +461,31 @@ def test_defauts_du_garde_final_vus_avant_et_redite_retiree():
     assert P.defauts_garde_final({}) == {}
 
 
+def test_source_origine_ancienne_et_texte_sans_accents():
+    """16/12 : UrBaCS (page du 28 avril) publiée comme une actualité ; brève
+    Copernicus revenue de la correction sans aucun accent."""
+    from datetime import date
+    j = date(2026, 12, 16)
+    u = "https://www.santepubliquefrance.fr/les-actualites/lancement-du-reseau-chaleur"
+    f = P.source_origine_ancienne
+    assert f({"sources": [{"url": u, "date": "28 avril 2026"}]}, u, j) == "28 avril 2026"
+    assert f({"sources": [{"url": u, "date": "03 Déc 2026"}]}, u, j) == ""        # récente
+    assert f({"sources": [{"url": u, "date": "2026"}]}, u, j) == ""               # année seule
+    assert f({"sources": [{"url": "https://ec.europa.eu/autre-document-ancien", "date": "14 avril 2021"}]}, u, j) == ""  # contexte
+    assert f({"sources": [{"url": u, "date": "28 avril 2026"}]}, "", j) == ""
+    assert P._date_source("1er décembre 2023") == date(2023, 12, 1)
+    assert P._date_source("juillet 2026") is None
+    sans = {"titre": "Emissions carbone incendies au plus bas depuis 2003",
+            "resume": ["Copernicus annonce un record bas historique des emissions mondiales de carbone liees aux incendies pour l'annee 2026."],
+            "corps": {"faits": "Une baisse des feux saisonniers en Afrique et des emissions inferieures a la moyenne en Amerique du Sud ont plus que compense des valeurs elevees ailleurs, notamment en Indonesie. " * 2}}
+    assert P.texte_sans_accents(sans)
+    avec = {"titre": "Émissions des incendies au plus bas depuis 2003",
+            "resume": ["Copernicus annonce un record bas des émissions mondiales liées aux incendies pour l’année 2026."],
+            "corps": {"faits": "Une baisse des feux saisonniers en Afrique et des émissions inférieures à la moyenne en Amérique du Sud ont plus que compensé des valeurs élevées ailleurs. " * 2}}
+    assert not P.texte_sans_accents(avec)
+    assert not P.texte_sans_accents({"titre": "Court"})
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_") and callable(f):

@@ -4347,6 +4347,62 @@ def evenement_ancien(art: dict, aujourd_hui=None) -> str:
     return ""
 
 
+_MOIS_ABR = {"janv": 1, "févr": 2, "fevr": 2, "mars": 3, "avr": 4, "mai": 5, "juin": 6,
+             "juil": 7, "août": 8, "aout": 8, "sept": 9, "oct": 10, "nov": 11, "déc": 12, "dec": 12}
+
+
+def _date_source(s: str):
+    """Date COMPLÈTE d'une source (« 28 avril 2026 », « 1er décembre 2023 »,
+    « 03 Déc 2026 », « 2026-07-04 », « 16/04/2020 ») ; None pour une année ou un
+    mois seuls, ou un format inconnu. Ne lève jamais."""
+    from datetime import date as _date
+    try:
+        s = str(s or "").strip()
+        m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})(?:[T ].*)?", s)
+        if m:
+            return _date(int(m[1]), int(m[2]), int(m[3]))
+        m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", s)
+        if m:
+            return _date(int(m[3]), int(m[2]), int(m[1]))
+        m = re.fullmatch(r"(\d{1,2})(?:er)?\s+([A-Za-zÀ-ÿ]+)\.?\s+(\d{4})", s)
+        if m:
+            mois = m[2].lower()
+            n = _MOIS_FR.get(mois) or _MOIS_ABR.get(mois[:4]) or _MOIS_ABR.get(mois[:3])
+            if n:
+                return _date(int(m[3]), n, int(m[1]))
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
+def source_origine_ancienne(art: dict, url_origine: str, aujourd_hui=None) -> str:
+    """Le document qui a déclenché le sujet (le lien de l'item RSS) est cité, et
+    sa date complète a plus de EVENEMENT_AGE_MAX_J jours. Rend la date, sinon "".
+
+    16/12 : « Santé publique France lance le réseau UrBaCS » publiée le 16/12 sur
+    une page du 28 avril ; la mortalité de la canicule de juin publiée le 11/12
+    sur des sources du 3 juillet. Le chapeau n'y date rien : `evenement_ancien`
+    ne pouvait pas les voir. On ne lit QUE la source d'origine — une règle sur
+    toutes les sources aurait rejeté la Cour des comptes européenne (rapport daté
+    « 2026 » seulement, contexte de 2021 et 2023) et l'Inserm du 3 décembre
+    (pages de fond plus anciennes). Une date réduite à l'année ne décide rien."""
+    try:
+        import editorial_quality as _eq
+        cible = _eq._canonical_url(url_origine or "")
+        if not cible:
+            return ""
+        ref = aujourd_hui or datetime.now().date()
+        for s in art.get("sources") or []:
+            if not isinstance(s, dict) or _eq._canonical_url(str(s.get("url") or "")) != cible:
+                continue
+            d = _date_source(s.get("date"))
+            if d and (ref - d).days > EVENEMENT_AGE_MAX_J:
+                return str(s.get("date")).strip()
+    except Exception:  # noqa: BLE001
+        return ""
+    return ""
+
+
 # ── LES DEUX CONTRÔLES DURS DU GARDE FINAL, VUS AVANT LA VÉRIFICATION (16/12) ─
 # Sur les 30 runs du 13 au 16/12, 19 brèves admises par la vitrine, 8 supprimées
 # ensuite par `editorial_quality` : 3 doublons, et 5 pour « information répétée »
@@ -4357,6 +4413,32 @@ def evenement_ancien(art: dict, aujourd_hui=None) -> str:
 # Le garde final reste en place et décide toujours en dernier.
 # Mesuré sur les 24 brèves en ligne : répétition 3/24 (trois vraies redites),
 # chronologie 2/24 (SpaceX, vrai défaut ; Lula, élection à venir, fausse alerte).
+_ACCENTUEES = set("éèêëàâäçùûüîïôöœÉÈÊËÀÂÇÙÛÎÏÔŒ")
+
+
+def texte_sans_accents(art: dict) -> bool:
+    """Vrai si un texte d'au moins 300 lettres en compte moins de 1 % d'accentuées.
+
+    16/12 : la brève Copernicus est revenue de la correction ENTIÈREMENT sans
+    accents (titre, texte, titres et dates des sources). Mesuré sur 186 pages en
+    ligne : médiane 3,67 % de lettres accentuées, minimum d'un texte normal
+    2,35 %, cette brève 0,42 % (gabarit compris). Aucun réglage fin : on ne
+    sépare que l'évident. Pas de réparation possible, le texte est rejeté."""
+    try:
+        res = art.get("resume") or []
+        if isinstance(res, str):
+            res = [res]
+        corps = art.get("corps") or {}
+        texte = " ".join([str(art.get("titre") or "")] + [str(r or "") for r in res]
+                         + [str(corps.get(k) or "") for k in ("faits", "contexte", "nuances")])
+        lettres = [c for c in texte if c.isalpha()]
+        if len(lettres) < 300:
+            return False
+        return sum(c in _ACCENTUEES for c in lettres) / len(lettres) < 0.01
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _phrases_garde_final(art: dict) -> list:
     """[(section, n° de paragraphe, phrase)] dans l'ordre de lecture ; section
     'resume' pour le chapeau. Découpage de `editorial_quality._sentences`."""
@@ -11152,6 +11234,12 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         # Avant le fact-check : la date est celle que le chapeau affirme, aucune
         # relance ne la rendra récente. Rejet sec, ~45 k tokens économisés.
         _evt_vieux = evenement_ancien(art) if isinstance(art, dict) else ""
+        _orig_vieux = (source_origine_ancienne(art, item.get("url") or "")
+                       if isinstance(art, dict) else "")
+        if _orig_vieux and not _evt_vieux:
+            print(f"     [REJET] ÉVÉNEMENT ANCIEN — le document d'origine est daté du {_orig_vieux} "
+                  f"(plus de {EVENEMENT_AGE_MAX_J} jours) : pas une actualité")
+            return False
         if _evt_vieux:
             print(f"     [REJET] ÉVÉNEMENT ANCIEN — le chapeau date le document du {_evt_vieux} "
                   f"(plus de {EVENEMENT_AGE_MAX_J} jours) : pas une actualité")
@@ -11841,6 +11929,10 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                 print(f"     [REJET] {_mots_totaux(art)} mots après retrait des redites "
                       f"(plancher {_plancher}) — non publié")
                 return False
+        if texte_sans_accents(art):
+            print("     [REJET] TEXTE SANS ACCENTS — le modèle a rendu le texte sans "
+                  "accents (moins de 1 % de lettres accentuées) : non publié")
+            return False
         _reste_final = defauts_garde_final(art)
         if _reste_final:
             print(f"     [GARDE-FINAL] subsiste après correction : {', '.join(sorted(_reste_final))} "
