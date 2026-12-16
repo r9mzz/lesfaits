@@ -404,6 +404,19 @@ _MEDIA_NOMS: dict[str, str] = {
     "vie-publique.fr":       "Vie Publique",
     "sante.gouv.fr":         "Ministère de la Santé",
     "santepubliquefrance.fr": "Santé publique France",
+    # Institutions européennes : sans elles, le repli donnait « Europa » à
+    # toutes (brève Cour des comptes européenne, 16/12).
+    "eca.europa.eu":         "Cour des comptes européenne",
+    "ec.europa.eu":          "Commission européenne",
+    "commission.europa.eu":  "Commission européenne",
+    "europarl.europa.eu":    "Parlement européen",
+    "consilium.europa.eu":   "Conseil de l'UE",
+    "eur-lex.europa.eu":     "EUR-Lex",
+    "curia.europa.eu":       "Cour de justice de l'UE",
+    "eea.europa.eu":         "Agence européenne pour l'environnement",
+    "efsa.europa.eu":        "EFSA",
+    "ecb.europa.eu":         "Banque centrale européenne",
+    "publications.europa.eu": "Office des publications de l'UE",
     "pubmed.ncbi.nlm.nih.gov": "PubMed",
     # Santé / Conso
     "doctissimo.fr":         "Doctissimo",
@@ -482,7 +495,7 @@ def _media_name_from_url(url: str, title_hint: str = "") -> str:
     # 3. Fallback : stem du domaine racine, tirets→espaces, capitalize
     # Un site gouvernemental inconnu garde son adresse : « gouv.fr » n'est
     # pas un nom (le repli donnait « Gouv » à tous les ministères).
-    if host.endswith(".gouv.fr"):
+    if host.endswith(".gouv.fr") or host.endswith(".europa.eu"):
         return host
     stem = parts[-2] if len(parts) >= 2 else host
     # Rejeter les TLDs purs (com, fr, net, org…) qui donnent des noms absurdes
