@@ -98161,5 +98161,548 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 5,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "pesticides-eau-potable-pollution-masquee-ong-generations-futures",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T00:53:17",
+    "problemes_initiaux": 4,
+    "tentatives": 3,
+    "problemes_restants": 3,
+    "bloquants_restants": 1,
+    "bloquants_types": [
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source 20 Minutes indique 19,4 % pour 2022, pas pour 2023.",
+        "phrase": "Le chiffre officiel de 19,4 % de la population alimentée par une eau non conforme pour 2023 est cité par 20 Minutes."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "source_derivee_comptee_comme_primaire",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Pesticides : l'eau potable polluée masquée selon une ONG",
+    "n_sources": 4,
+    "n_mots": 170,
+    "titre_rss": "Pesticides : une part de la pollution de l'eau camouflée, selon un rapport",
+    "matiere_faits_distincts": 2558,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "oms-20-ans-lutte-maladies-tropicales-negligees",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T00:57:00",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (la publication du rapport WHO 2025) à une donnée chiffrée ou nommée qui lui est propre (bilan 20 ans, nouveaux objectifs, avancées récentes). Le texte explique l'historique et le concept sans dire ce qui justifie la publication aujourd'hui.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "resume_repete_corps"
+    ],
+    "titre": "L'OMS fête 20 ans de lutte contre les maladies tropicales négligées",
+    "n_sources": 3,
+    "n_mots": 134,
+    "titre_rss": "Les maladies négligées : un danger dans un monde interconnecté",
+    "matiere_faits_distincts": 2073,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "europe-submergee-tsunami-cocaine-maoc-n-rapport",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T01:05:46",
+    "problemes_initiaux": 10,
+    "tentatives": 3,
+    "problemes_restants": 5,
+    "bloquants_restants": 1,
+    "bloquants_types": [
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source RTL (datée 2026-12-08) indique que le chiffre d'affaires de la cocaïne a dépassé celui du cannabis en 2024, pas en 2023, et qu'il a triplé entre 2011 et 2024, pas entre 2010 et 2023.",
+        "phrase": "Selon RTL, le chiffre d'affaires du trafic de cocaïne a dépassé pour la première fois celui du cannabis en France en 2023, triplant entre 2010 et 2023."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chronologie_confuse",
+      "source_derivee_comptee_comme_primaire",
+      "compteur_incoherent",
+      "cadrage_emprunte"
+    ],
+    "article_type": "breve",
+    "titre": "L'Europe submergée par un tsunami de cocaïne selon le MAOC-N",
+    "n_sources": 5,
+    "n_mots": 267,
+    "titre_rss": "L’Europe est submergée par les effets d’un « tsunami » de cocaïne, selon le rapport d’une agence internationale",
+    "matiere_faits_distincts": 3174,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 27,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "parlement-adopte-definitivement-loi-cybersecurite-retard",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-16T01:07:33",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "decision_officielle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le texte étend les obligations de cybersécurité à plus de 15 000 organismes dans 18 secteurs, contre 500 auparavant",
+          "explication": "La source 20 Minutes indique 'plus de 10 000 entités' et non 'plus de 15 000 organismes' ; le chiffre de 15 000 ne figure dans aucune des trois sources fournies."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le Parlement a définitivement adopté mardi 15 décembre le projet de loi renforçant les obligations de cybersécurité pour plus de 15 000 entités publiques et privées.",
+          "explication": "Le résumé reprend le chiffre erroné de 15 000 entités, absent des sources qui mentionnent 'plus de 10 000 entités' (20 Minutes) ou 'plus de 10 000' (France Info)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "avec plus de deux ans de retard sur le calendrier européen",
+          "explication": "Aucune des trois sources ne mentionne un retard de 'plus de deux ans' ; 20 Minutes et France Info parlent d'un retard de 'plus de deux ans et demi' ou 'deux ans et demi', le chiffre 'plus de deux ans' est donc inexact par rapport aux sources."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 3",
+          "explication": "Le champ nb_sources indique 3, mais la source 'Affaires' (Dalloz) du 14 décembre traite du vote à l'Assemblée seulement, pas de l'adoption définitive du 15 décembre ; elle ne confirme pas le fait principal et ne devrait pas être comptée comme source de l'adoption définitive."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Parlement adopte définitivement la loi sur la cybersécurité après deux ans de retard",
+    "n_sources": 3,
+    "n_mots": 144,
+    "titre_rss": "Avec plus de deux ans de retard, le Parlement adopte enfin le projet de loi sur la cybersécurité",
+    "matiere_faits_distincts": 1792,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "mayotte-population-323-200-habitants-croissance-naissances-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-16T01:18:04",
+    "problemes_initiaux": 8,
+    "tentatives": 3,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "le recensement de 2026 présenté le 15 décembre à Mamoudzou établit la population de Mayotte à 323 200 habitants",
+          "explication": "L'Insee indique une population de 323 153 habitants au 1er janvier 2026, pas 323 200 ; l'article arrondit sans le signaler et attribue ce chiffre arrondi au recensement présenté le 15 décembre."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "la part d'étrangers atteint 46 % des habitants, soit 148 600 personnes",
+          "explication": "46 % de 323 200 habitants font 148 672 personnes, pas 148 600 ; l'écart n'est pas un simple arrondi cohérent."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "le nombre de majeurs étrangers nés sur place est passé de 1 200 en 2017 à 5 800 en 2026",
+          "explication": "Ce chiffre précis (5 800) n'apparaît dans aucune des trois sources fournies ; il est introduit sans sourçage vérifiable."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "le recensement de 2026 présenté le 15 décembre à Mamoudzou établit la population de Mayotte à 323 200 habitants",
+          "explication": "L'Insee publie les chiffres au 1er janvier 2026 (source datée du 7 juillet 2026) ; aucun extrait ne mentionne une présentation publique le 15 décembre à Mamoudzou, l'article invente un événement de restitution."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Deux ans après le cyclone Chido, les habitations en tôle représentent encore un tiers des logements.",
+          "explication": "Aucune des trois sources ne mentionne le cyclone Chido ni l'état du parc de logements en tôle ; le fait est introduit sans aucune source."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "le recensement de 2026 présenté le 15 décembre à Mamoudzou établit la population de Mayotte à 323 200 habitants",
+          "explication": "L'événement « présenté le 15 décembre à Mamoudzou » n'est attesté par aucune source autorisée ; le renvoi implicite à La Croix/Memento ne couvre pas cette mise en scène."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Deux ans après le cyclone Chido, les habitations en tôle représentent encore un tiers des logements.",
+          "explication": "L'information sur les habitations en tôle et le cyclone Chido ne figure dans aucune des trois sources ; c'est une source inventée de fait."
+        },
+        {
+          "bloc": 1,
+          "section": "titre",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Mayotte compte 323 200 habitants, croissance portée par les naissances",
+          "explication": "Le titre affiche 323 200 habitants alors que la source primaire (Insee) donne 323 153 ; le corps reprend le chiffre arrondi sans le signaler, créant une incohérence entre titre et source de référence."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Mayotte compte 323 200 habitants, croissance portée par les naissances",
+    "n_sources": 3,
+    "n_mots": 219,
+    "titre_rss": "Mayotte : les naissances portent la croissance démographique, selon l’Insee",
+    "matiere_faits_distincts": 3508,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 11,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "emissions-50-sites-industriels-polluants-baisse-reseau-action-climat",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T01:21:04",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (publication de l'étude du Réseau Action Climat) à une donnée chiffrée ou nommée qui lui est propre (baisse en %, volume d'émissions 2025, évolution annuelle). Les sources RTL (26/06/2024) et Radio France (07/11/2022) ne couvrent pas la période 2019-2025 annoncée ; l'article présente une évolution sur 2025 sans source pour 2025.",
+    "article_type": "breve",
+    "titre": "Baisse des émissions des 50 sites industriels les plus polluants en France",
+    "n_sources": 4,
+    "n_mots": 199,
+    "titre_rss": "Les émissions carbonées des 50 sites industriels les plus polluants de France diminuent, surtout en raison du déclin de l’activité",
+    "matiere_faits_distincts": 3011,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 8,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "cyberattaque-iranienne-700-supermarches-fournisseur-danois",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T01:34:50",
+    "problemes_initiaux": 8,
+    "tentatives": 3,
+    "problemes_restants": 5,
+    "bloquants_restants": 4,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "L'écart entre le 14 octobre 2026 et le 9 novembre 2026 est de 26 jours, mais la source [5] (datée du 9 novembre 2026) mentionne explicitement '25 jours après les questions au gouvernement des 14 et 15 octobre', contredis",
+        "phrase": "L'Assemblée nationale a publié une réponse française et européenne aux cyberattaques iraniennes visant la France le 9 novembre 2026, soit 26 jours après les questions au gouvernement des 14 octobre 2026 [2][3][5]."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [5] indique que les questions au gouvernement datent des '14 et 15 octobre', alors que l'article ne mentionne que le '14 octobre 2026', omettant la date du 15 octobre.",
+        "phrase": "L'Assemblée nationale a publié une réponse française et européenne aux cyberattaques iraniennes visant la France le 9 novembre 2026, soit 26 jours après les questions au gouvernement des 14 octobre 2026 [2][3][5]."
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Le résumé (chapeau) cite la source [5] pour l'attribution officielle à l'Iran, mais les faits citent les sources [2][3][5] pour la publication de la réponse de l'Assemblée nationale le 9 novembre 2026. La source [5] est ",
+        "phrase": "L'Assemblée nationale a publié une réponse française et européenne aux cyberattaques iraniennes visant la France le 9 novembre 2026, soit 26 jours après les questions au gouvernement des 14 octobre 2026 [2][3][5]."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source [5] (Vie publique, 12 octobre 2026) est citée pour l'attribution officielle, mais le titre de la source [5] dans le tableau des sources est 'Cyberattaques contre des supermarchés : l'Iran désigné responsable pa",
+        "phrase": "Le ministère de l'Europe et des affaires étrangères a officiellement attribué à l'unité cyber offensive Shahid Kaveh, affiliée aux Gardiens de la révolution islamique, la responsabilité de cette campagne de sabotage [5]."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Cyberattaque iranienne sur 700 supermarchés français via un fournisseur danois",
+    "n_sources": 6,
+    "n_mots": 160,
+    "titre_rss": "Cyberattaque des réfrigérateurs de supermarchés : « Une fois détournés, ces équipements peuvent devenir des armes numériques »",
+    "matiere_faits_distincts": 1959,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "sante-publique-france-alerte-pic-particules-fines-six-regions",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T01:40:13",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (le pic de pollution actuel) à une donnée chiffrée ou nommée qui lui est propre (niveau de concentration, seuil dépassé, date de début de l'épisode, durée prévue). Le texte se contente d'énoncer des généralités sanitaires issues d'études de 2016 sans décrire l'épisode en cours.",
+    "article_type": "breve",
+    "titre": "Santé publique France alerte sur un pic de particules fines touchant six régions",
+    "n_sources": 2,
+    "n_mots": 168,
+    "titre_rss": "Pic de pollution de l’air aux particules fines : Santé publique France rappelle l’importance des effets sur la santé",
+    "matiere_faits_distincts": 2290,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 10,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "commission-europeenne-consultation-loi-emplois-qualite",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-16T01:45:47",
+    "article_type": "breve",
+    "titre": "La Commission européenne lance une consultation sur la loi pour des emplois de qualité",
+    "n_sources": 2,
+    "n_mots": 177,
+    "titre_rss": "Questions et réponses sur la loi sur les emplois de qualité",
+    "matiere_faits_distincts": 3092,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "cerballiance-fuite-donnees-700-laboratoires-14-decembre",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-16T01:55:42",
+    "problemes_initiaux": 12,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Cerballiance alerte 700 laboratoires sur une fuite de données le 14 décembre",
+          "explication": "Le titre mentionne \"700 laboratoires\" alors qu'aucune des six sources autorisées ne cite ce chiffre ; les articles parlent du réseau Cerballiance sans préciser le nombre de sites concernés par cette fuite."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Cerballiance alerte 700 laboratoires sur une fuite de données le 14 décembre",
+          "explication": "Le titre indique que Cerballiance \"alerte 700 laboratoires\" comme s'il s'agissait d'entités tierces prévenues, alors que les sources décrivent Cerballiance comme un réseau unique qui signale lui-même l'incident à la CNIL et aux patients."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le réseau Cerballiance a signalé lundi 14 décembre un accès non autorisé à des données personnelles de patients, dont les numéros de Sécurité sociale, suite à une faille sur un serveur d'un prestataire informatique.",
+          "explication": "Le résumé reprend implicitement le chiffre erroné du titre (\"700 laboratoires\") en présentant Cerballiance comme une entité unique alertant des laboratoires, ce que ne confirment pas les sources."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "La Voix du Nord précise que la fuite concerne des patients en Île-de-France.",
+          "explication": "Cette phrase généralise la localisation à toute l'Île-de-France alors que la source La Voix du Nord (médias régional) ne permet pas d'affirmer que seuls les patients franciliens sont concernés ; les autres sources nationales ne mentionnent pas cette restriction géographique."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Cerballiance avait déjà géré une exposition de données par le passé.",
+          "explication": "L'affirmation est présentée comme un fait établi sans qu'aucune des six sources ne fournisse de détail (date, ampleur, nature) sur cet incident antérieur, ce qui en fait une allégation non sourcée."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La Voix du Nord précise que la fuite concerne des patients en Île-de-France.",
+          "explication": "L'attribution à La Voix du Nord d'une précision géographique (\"patients en Île-de-France\") n'est pas vérifiable dans les extraits fournis ; cette source régionale traite de l'événement national sans forcément limiter la portée à l'Île-de-France."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Cerballiance avait déjà géré une exposition de données par le passé.",
+          "explication": "Aucune des six sources listées ne mentionne un incident antérieur chez Cerballiance ; cette affirmation n'a pas de source dans le corpus autorisé."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "formule_vague",
+          "phrase_exacte": "Cerballiance a déposé plainte et reconnaît que cet incident augmente le risque d'usurpation d'identité et d'hameçonnage ciblé.",
+          "explication": "La phrase rapporte des faits (dépôt de plainte, reconnaissance des risques) sans aucun renvoi de source [n] alors que le format exige une attribution numérotée pour chaque fait."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "formule_vague",
+          "phrase_exacte": "Le réseau invite les patients à redoubler de vigilance face aux sollicitations inhabituelles se réclamant d'un laboratoire, d'une mutuelle ou de l'Assurance maladie.",
+          "explication": "Recommandation et citation de propos du réseau sans attribution sourcée [n] dans le texte."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "formule_vague",
+          "phrase_exacte": "La faille de sécurité a touché le serveur d'un prestataire informatique externe utilisé pour la gestion des prélèvements.",
+          "explication": "Description technique de l'origine de la fuite sans renvoi de source [n]."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "formule_vague",
+          "phrase_exacte": "Les informations exposées comprennent l'état civil, les coordonnées et les numéros de Sécurité sociale des patients concernés.",
+          "explication": "Liste des données compromises sans attribution sourcée [n]."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 6",
+          "explication": "Le champ nb_sources indique 6, mais aucune des six sources n'est citée via des renvois [n] dans le corps \"faits\" ; le compteur ne reflète pas l'usage réel des sources dans l'article."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Cerballiance alerte 700 laboratoires sur une fuite de données le 14 décembre",
+    "n_sources": 6,
+    "n_mots": 133,
+    "titre_rss": "Laboratoires d’analyses : Cerballiance signale une fuite de données personnelles après une « faille de sécurité »",
+    "matiere_faits_distincts": 1906,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "obligations-vertes-nextgenerationeu-21-8-millions-tonnes-co2-evites-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-16T02:02:45",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "rapport",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "l'édition 2026 du rapport annuel d'impact et d'affectation des obligations vertes NextGenerationEU, publiée le 11 décembre 2026",
+          "explication": "La source [1] est datée du 11 décembre 2024, l'article indique 2026 pour la publication du rapport."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "montre que les fonds levés contribuent à éviter l'émission de 21,8 millions de tonnes d'équivalent CO2 par an, contre 14 millions de tonnes l'année précédente.",
+          "explication": "La source [1] indique 21,8 millions de tonnes d'équivalent CO2 évitées cumulativement depuis le début du programme, et non par an, et ne mentionne pas de chiffre de 14 millions de tonnes pour l'année précédente."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Ce montant équivaut environ à l'empreinte carbone annuelle de 2,4 millions d'Européens.",
+          "explication": "La source [1] compare ce montant à l'empreinte carbone annuelle de 4,7 millions de citoyens de l'UE, et non 2,4 millions."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le programme NextGenerationEU, doté de 750 milliards d'euros aux prix de 2018, vise à lever 30 % de ses fonds via des obligations vertes pour financer les politiques environnementales.",
+          "explication": "La source [1] indique que 30 % du montant total levé au titre de NextGenerationEU (jusqu'à 250 milliards d'euros) sera levé via des obligations vertes, et non 30 % de la dotation de 750 milliards d'euros."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les emprunts sont concentrés entre mi-2021 et 2026, avec un remboursement intégral prévu au plus tard en 2058.",
+          "explication": "La source [1] indique que les émissions d'obligations vertes ont débuté en octobre 2021 et se poursuivront jusqu'en 2026, et que le remboursement intégral de l'ensemble des emprunts NextGenerationEU est prévu pour 2058, non spécifiquement celui des obligations vertes."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon European Commission, l'édition 2026 du rapport annuel d'impact et d'affectation des obligations vertes NextGenerationEU, publiée le 11 décembre 2026, montre que les fonds levés contribuent à éviter l'émission de 21,8 millions de tonnes d'équivalent CO2 par an, contre 14 millions de tonnes l'année précédente.",
+          "explication": "Le renvoi implicite à la source [1] (European Commission) ne confirme pas les faits énoncés : date de publication, nature du chiffre (annuel vs cumulé), chiffre de l'année précédente, équivalence en nombre d'Européens, assiette des 30 %, et périmètre du remboursement."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Obligations vertes NextGenerationEU : 21,8 millions de tonnes de CO2 évitées en 2026",
+    "n_sources": 2,
+    "n_mots": 105,
+    "titre_rss": "Les obligations vertes NextGenerationEU continuent de soutenir les investissements durables dans toute l'Europe",
+    "matiere_faits_distincts": 2401,
+    "matiere_redondance": 0.24,
+    "matiere_donnees_chiffrees": 9,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "rapport"
   }
 ]
