@@ -4318,8 +4318,13 @@ _MOIS_FR = {m: i + 1 for i, m in enumerate(
     "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split())}
 EVENEMENT_AGE_MAX_J = 30
 _EVT_DATE_RE = re.compile(
-    r"(?:\b(?:a|ont)\s+(?:publié|présenté|dévoilé|rendu public|rendu publique|diffusé|mis en ligne)"
-    r"|\bpubliée?s?|\b(?:publie|publient|dévoile|dévoilent)\b)[^.]{0,60}?\ble\s+(\d{1,2})(?:er)?\s+(" + "|".join(_MOIS_FR) + r")\s+(\d{4})",
+    # 16/12 : « a lancé le 20 juillet 2026 » (consultation de la Commission,
+    # close en septembre, publiée en décembre) passait. Verbes ajoutés après
+    # mesure sur 173 chapeaux : un seul déclenchement de plus, UrBaCS (avril).
+    r"(?:\b(?:a|ont)\s+(?:publié|présenté|dévoilé|rendu public|rendu publique|diffusé|mis en ligne"
+    r"|lancé|ouvert|annoncé|adopté|signé|inauguré)"
+    r"|\bpubliée?s?|\b(?:publie|publient|dévoile|dévoilent|lance|lancent)\b"
+    r"|\blancée?s?\b|\bannoncée?s?\b|\badoptée?s?\b)[^.]{0,60}?\ble\s+(\d{1,2})(?:er)?\s+(" + "|".join(_MOIS_FR) + r")\s+(\d{4})",
     re.IGNORECASE)
 
 

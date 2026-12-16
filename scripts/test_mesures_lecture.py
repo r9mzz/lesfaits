@@ -417,6 +417,8 @@ def test_evenement_ancien_lu_dans_le_chapeau():
     # présent de narration (brève Good Behavior Game, 15/12)
     assert f({"resume": ["Santé publique France publie le 26 juin 2026 une évaluation."]}, j) == "26 juin 2026"
     assert f({"resume": ["Santé publique France publie le 26 novembre 2026 une évaluation."]}, j) == ""
+    assert f({"resume": ["La Commission européenne a lancé le 20 juillet 2026 la seconde phase de consultation."]}, j) == "20 juillet 2026"
+    assert f({"resume": ["Le Parlement a adopté le 10 décembre 2026 la directive."]}, j) == ""
     assert P._media_name_from_url("https://www.santepubliquefrance.fr/a") == "Santé publique France"
     assert P._media_name_from_url("https://www.eca.europa.eu/x.pdf") == "Cour des comptes européenne"
     assert P._media_name_from_url("https://www.letemps.ch/sciences/a") == "Le Temps"
