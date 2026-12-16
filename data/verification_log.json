@@ -99115,5 +99115,325 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 5,
     "nature_contenu": "rapport"
+  },
+  {
+    "slug": "birgitte-bonnesen-swedbank-relaxee-cour-supreme-suede-avril-2026",
+    "statut": "rejete_sensible",
+    "date": "2026-12-16T08:57:33",
+    "sujet_sensible": true,
+    "raison": "L'article porte sur une affaire judiciaire visant une personne physique nommée (Birgitte Bonnesen), ancienne dirigeante de Swedbank, pour des faits d'escroquerie aggravée, non définitivement jugée au moment des faits rapportés (relaxe en avril 2026 après condamnation en appel).",
+    "article_type": "breve",
+    "titre": "L'ex-dirigeante de Swedbank relaxée par la Cour suprême suédoise en avril 2026",
+    "n_sources": 3,
+    "n_mots": 289,
+    "titre_rss": "Ces banques aux amendes record dont les dirigeants restent « intouchables »",
+    "matiere_faits_distincts": 3125,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 10,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "190-000-entreprises-allemandes-fermees-2025-electricite-2022",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T09:03:18",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase dans 'faits' ne lie un événement daté récent (publication, décision, résultat) à une donnée chiffrée ou nommée qui lui est propre. Le texte décrit une situation générale sans fait déclencheur identifiable (ex: date de publication du rapport Watt-Logic, communiqué récent, statistique mensuelle fraîche).",
+    "article_type": "breve",
+    "titre": "190 000 entreprises allemandes fermées en 2025, prix de l'électricité au niveau de 2022",
+    "n_sources": 2,
+    "n_mots": 128,
+    "titre_rss": "\"L’industrie allemande est en train d’être anéantie\" : le sombre diagnostic de l'experte Kathryn Porter",
+    "matiere_faits_distincts": 2833,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "emissions-50-sites-industriels-polluants-baisse-activite",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T09:05:28",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement récent daté à une donnée chiffrée propre : le titre et le chapeau annoncent une baisse sur 2019-2025, mais la source la plus récente (Citepa, mars 2024) ne couvre que 2023 (384,5 Mt CO2e) et les articles Le Monde (nov. 2024) décrivent une lenteur des projets, pas une baisse confirmée sur 2025. L'article répond à « qu'est-ce que c'est ? » plutôt qu'à « pourquoi maintenant ? ».",
+    "article_type": "breve",
+    "titre": "Les 50 sites industriels les plus polluants voient leurs émissions baisser",
+    "n_sources": 4,
+    "n_mots": 138,
+    "titre_rss": "Les émissions carbonées des 50 sites industriels les plus polluants de France diminuent, surtout en raison du déclin de l’activité",
+    "matiere_faits_distincts": 3155,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "maroc-economiste-abdelmalek-alaoui-partenariat-chine-injuste",
+    "statut": "rejete_sensible",
+    "date": "2026-12-16T09:10:53",
+    "problemes_initiaux": 7,
+    "tentative": 2,
+    "bloc5": true,
+    "article_type": "breve",
+    "titre": "Maroc : l'économiste Abdelmalek Alaoui juge injuste le procès sur le partenariat avec la Chine",
+    "n_sources": 3,
+    "n_mots": 199,
+    "titre_rss": "Abdelmalek Alaoui, économiste marocain : \"Le procès fait au Maroc sur son partenariat avec la Chine est injuste, mal documenté\"",
+    "matiere_faits_distincts": 1974,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "declaration"
+  },
+  {
+    "slug": "cour-comptes-europeenne-controles-obligations-vertes-nextgenerationeu",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-16T09:13:10",
+    "article_type": "breve",
+    "titre": "La Cour des comptes européenne épingle les contrôles des obligations vertes NextGenerationEU",
+    "n_sources": 3,
+    "n_mots": 194,
+    "titre_rss": "Questions et réponses sur l'allocation d'obligations vertes au titre de NextGenerationEU et le rapport d'impact",
+    "matiere_faits_distincts": 3109,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 14,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "rapport"
+  },
+  {
+    "slug": "personnes-handicapees-deux-fois-plus-victimes-violences-2022",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T09:25:05",
+    "tentative": 2,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (publication des articles Le Monde/Faire Face du 15/12/2026) à une donnée chiffrée ou nommée qui lui est propre ; le texte se contente d'énoncer une conclusion générale sans citer le chiffre précis (\"deux fois plus\") ni la date de la publication qui la porte.",
+    "article_type": "breve",
+    "titre": "Les personnes handicapées deux fois plus victimes de violences en 2022",
+    "n_sources": 3,
+    "n_mots": 228,
+    "titre_rss": "Les personnes handicapées sont deux fois plus victimes de violences psychologiques, sexuelles et au domicile",
+    "matiere_faits_distincts": 3025,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "sante-publique-france-lance-reseau-urbacs-villes-resilientes-canicules",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-16T09:34:58",
+    "problemes_initiaux": 8,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'été 2025 a été marqué par plus de 24 000 recours aux soins d'urgence et 5 700 décès attribuables à la chaleur, selon le dernier bilan publié par Santé publique France.",
+          "explication": "La source Santé publique France (source 1) indique 24 000 passages aux urgences (et non 'recours aux soins d'urgence') et 5 700 décès, mais précise que ces chiffres concernent la période de surveillance du 1er juin au 15 septembre 2025, et non 'l'été 2025' dans son ensemble."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Entre 2017 et 2025, près de 40 000 décès ont été imputables à la chaleur, dont un tiers concernait des personnes de 45 à 75 ans.",
+          "explication": "La source Santé publique France (source 1) indique 'plus de 40 000 décès' sur la période 2014-2022, et non 'près de 40 000 décès' sur 2017-2025 ; la période et le chiffre sont donc inexacts."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Entre 2017 et 2025, près de 40 000 décès ont été imputables à la chaleur, dont un tiers concernait des personnes de 45 à 75 ans.",
+          "explication": "La source Santé publique France (source 1) précise que le tiers des décès concerne les personnes de 45-74 ans (et non 45-75 ans), et que ce chiffre porte sur la période 2014-2022."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Selon Santé publique France, Actu Environnement et Geroscopie, le réseau Chaleur-Santé-Bâti-Urbanisme (UrBaCS) a été lancé officiellement le 28 avril 2026 pour faire évoluer les pratiques des maîtres d'œuvre et maîtres d'ouvrage vers des projets résilients aux fortes chaleurs.",
+          "explication": "La source 1 (Santé publique France) indique que le réseau a été lancé le 28 avril 2026, mais les sources 2 et 3 (Actu Environnement du 5 mai 2026 et Geroscopie) ne confirment pas cette date de lancement officiel ; l'attribution groupée à trois sources pour un fait unique daté est trompeuse."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "L'initiative s'appuie sur des partenariats formalisés en 2025 avec le CSTB, l'Ademe et l'EHESP, chacun apportant son expertise technique, environnementale ou méthodologique.",
+          "explication": "Aucune des trois sources autorisées ne mentionne de partenariats formalisés en 2025 avec le CSTB, l'Ademe et l'EHESP ; cette information n'est sourcée par aucune des sources listées."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Une charte de fonctionnement engage chaque membre à diffuser les données et à partager ses expériences.",
+          "explication": "Aucune des trois sources autorisées ne mentionne l'existence d'une 'charte de fonctionnement' ni ses modalités ; cette information n'est sourcée par aucune des sources listées."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Les acteurs ont élaboré des indicateurs communs pour évaluer l'efficacité des actions et identifié des leviers pour surmonter les obstacles de terrain : coûts, normes, compétences et délais.",
+          "explication": "Aucune des trois sources autorisées ne mentionne l'élaboration d'indicateurs communs ni l'identification de leviers spécifiques (coûts, normes, compétences, délais) ; cette information n'est sourcée par aucune des sources listées."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 3",
+          "explication": "Le champ nb_sources indique 3, mais seules 2 sources (Santé publique France et Actu Environnement) sont réellement utilisées pour les faits vérifiables ; Geroscopie ne fait que reprendre l'information sans apporter de fait distinct, et plusieurs affirmations du texte ne sont sourcées par aucune des trois sources."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Santé publique France lance le réseau UrBaCS pour adapter les villes aux canicules",
+    "n_sources": 3,
+    "n_mots": 188,
+    "titre_rss": "Lancement du réseau « chaleur-santé-bâti-urbanisme » : vers des villes et des bâtiments résilients face aux canicules",
+    "matiere_faits_distincts": 1390,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "assemblee-examine-deux-motions-censure-gouvernement-lecornu",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T09:44:30",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 3,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source Europe 1 est datée du 14 décembre 2026 (un lundi) et décrit l'adoption de la partie recettes et l'engagement du 49.3 comme des événements du jour même ; l'article reporte ces événements au \"lundi 14 décembre\" a",
+        "phrase": "Lundi 14 décembre, l'Assemblée avait adopté la partie recettes du budget, et le Premier ministre Sébastien Lecornu avait enclenché un nouveau 49.3, selon Europe 1."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Le titre indique \"quatre motions\" ce qui est cohérent avec le corps, mais le slug \"assemblee-examine-deux-motions-censure-gouvernement-lecornu\" mentionne \"deux motions\", ce qui contredit le titre et le corps (quatre moti",
+        "phrase": "L'Assemblée examine quatre motions de censure contre le gouvernement Lecornu"
+      },
+      {
+        "bloc": 1,
+        "type": "incoherence_inter_sections",
+        "description": "Le résumé (chapeau) mentionne \"quatre motions\" ce qui est cohérent avec le corps, mais le slug de l'article indique \"deux motions\", créant une incohérence entre les sections (titre/slug vs corps).",
+        "phrase": "Mercredi 16 décembre 2026, l'Assemblée nationale examine quatre motions de censure déposées après l'engagement de responsabilité du gouvernement sur le projet de loi de finances pour 2027."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "incoherence_inter_sections",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "L'Assemblée examine deux motions de censure contre le gouvernement Lecornu",
+    "n_sources": 4,
+    "n_mots": 179,
+    "titre_rss": "DIRECT. Budget : Sébastien Lecornu affronte de nouvelles motions de censure ce matin à l'Assemblée nationale",
+    "matiere_faits_distincts": 1761,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "tokamak-west-cea-record-mondial-duree-plasma",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T10:16:55",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_restants": 6,
+    "bloquants_restants": 5,
+    "bloquants_types": [
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source [3] (Revolution Energetique, 13 novembre 2025) ne figure pas dans les extraits fournis ; il est impossible de vérifier qu'elle confirme le record de 390 secondes de Tore Supra en 2003. L'attribution [3] pour ce",
+        "phrase": "Le réacteur WEST, issu de la transformation de Tore Supra, a vu son prédécesseur détenir un record de durée de 6 minutes 30 secondes (390 secondes) en 2003 [3]."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source [3] (Revolution Energetique, 13 novembre 2025) ne figure pas dans les extraits fournis ; il est impossible de vérifier qu'elle confirme le record chinois de 1 056 secondes de décembre 2021. L'attribution [3] po",
+        "phrase": "qui avait lui-même battu le record chinois de 1 056 secondes (17 minutes 36 secondes) de décembre 2021 [3]."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source [2] (Hellobiz, 22 avril 2025) ne figure pas dans les extraits fournis ; il est impossible de vérifier qu'elle confirme le précédent record de 1 056 secondes de WEST en février 2025. L'attribution [2] pour ce fa",
+        "phrase": "Ce résultat dépasse largement le précédent record de 1 056 secondes (17 minutes 36 secondes) réalisé par le même réacteur en février 2025 [2]."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source [1] (CEA, 10 décembre 2026) ne figure pas dans les extraits fournis ; il est impossible de vérifier qu'elle confirme le lien avec la validation des composants pour ITER. L'attribution [1] pour ce fait est donc ",
+        "phrase": "Ces expériences visent à valider les composants face aux flux de chaleur intenses pour le projet ITER en construction à Cadarache [1]."
+      },
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "La source [1] (CEA, 10 décembre 2026) ne figure pas dans les extraits fournis ; il est impossible de vérifier qu'elle confirme le record de 1 337 secondes du 10 décembre 2026. L'attribution [1] pour ce fait principal est",
+        "phrase": "Selon le CEA, le tokamak WEST a maintenu un plasma pendant 1 337 secondes, soit 22 minutes 17 secondes, le 10 décembre 2026, établissant un nouveau record mondial de durée de plasma pour un tokamak [1]."
+      }
+    ],
+    "types_restants": [
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "source_inventee",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Le tokamak WEST du CEA établit un record mondial de durée de plasma",
+    "n_sources": 3,
+    "n_mots": 147,
+    "titre_rss": "Le 10 décembre 2026, la France a réalisé un exploit scientifique avec un plasma plus chaud que le soleil à 40 millions de degrés maintenu pendant près de 39 minutes",
+    "matiere_faits_distincts": 2305,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
