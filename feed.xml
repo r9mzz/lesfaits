@@ -5,13 +5,31 @@
   <link>https://lesfaits.info/</link>
   <description>Journal numérique français rédigé par IA. Juste les faits. Aucun parti pris.</description>
   <language>fr</language>
-  <lastBuildDate>Wed, 16 Dec 2026 11:21:22 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 13:40:47 GMT</lastBuildDate>
   <atom:link href="https://lesfaits.info/feed.xml" rel="self" type="application/rss+xml"/>
   <image>
     <url>https://lesfaits.info/assets/images/og-default.jpg</url>
     <title>Les Faits</title>
     <link>https://lesfaits.info/</link>
   </image>
+  <item>
+    <title>Cerballiance alerte ses patients après une fuite de données le 14 décembre</title>
+    <link>https://lesfaits.info/articles/cerballiance-fuite-donnees-700-laboratoires-14-decembre.html</link>
+    <guid isPermaLink="true">https://lesfaits.info/articles/cerballiance-fuite-donnees-700-laboratoires-14-decembre.html</guid>
+    <description>Le réseau Cerballiance a signalé lundi 14 décembre un accès non autorisé à des données personnelles de patients, dont les numéros de Sécurité sociale, suite à une faille sur un serveur d'un prestataire informatique.</description>
+    <category>sante</category>
+    <enclosure url="https://lesfaits.info/assets/images/cerballiance-fuite-donnees-700-laboratoires-14-decembre.jpg" type="image/jpeg" length="0"/>
+    <pubDate>Wed, 16 Dec 2026 13:03:19 GMT</pubDate>
+  </item>
+  <item>
+    <title>La Commission européenne lance la seconde consultation sur la loi pour des emplois de qualité</title>
+    <link>https://lesfaits.info/articles/commission-europeenne-seconde-consultation-loi-emplois-qualite.html</link>
+    <guid isPermaLink="true">https://lesfaits.info/articles/commission-europeenne-seconde-consultation-loi-emplois-qualite.html</guid>
+    <description>La Commission européenne a lancé le 20 juillet 2026 la seconde phase de consultation des partenaires sociaux sur le futur acte législatif relatif aux emplois de qualité, ouverte jusqu'au 28 septembre.</description>
+    <category>economie</category>
+    <enclosure url="https://lesfaits.info/assets/images/commission-europeenne-seconde-consultation-loi-emplois-qualite.jpg" type="image/jpeg" length="0"/>
+    <pubDate>Wed, 16 Dec 2026 13:00:58 GMT</pubDate>
+  </item>
   <item>
     <title>Émissions carbone incendies au plus bas depuis 2003 selon Copernicus</title>
     <link>https://lesfaits.info/articles/emissions-carbone-incendies-plus-bas-2003-copernicus.html</link>
@@ -173,24 +191,6 @@
     <category>environnement</category>
     <enclosure url="https://lesfaits.info/assets/images/secheresse-record-angleterre-pays-galles.jpg" type="image/jpeg" length="0"/>
     <pubDate>Wed, 05 Aug 2026 13:08:17 GMT</pubDate>
-  </item>
-  <item>
-    <title>Fusée SpaceX s’écrase sur la Lune</title>
-    <link>https://lesfaits.info/articles/fusee-spacex-ecrase-lune.html</link>
-    <guid isPermaLink="true">https://lesfaits.info/articles/fusee-spacex-ecrase-lune.html</guid>
-    <description>Un étage de la fusée Falcon 9 de SpaceX s'est écrasé sur la Lune mercredi à plus de 8 500 kilomètres par heure.</description>
-    <category>science</category>
-    <enclosure url="https://lesfaits.info/assets/images/fusee-spacex-ecrase-lune.jpg" type="image/jpeg" length="0"/>
-    <pubDate>Wed, 05 Aug 2026 13:07:48 GMT</pubDate>
-  </item>
-  <item>
-    <title>Inserm et Pasteur identifient anomalie immunitaire dans 10% des cas de pneumonie grave</title>
-    <link>https://lesfaits.info/articles/anomalie-immunitaire-infections-virales.html</link>
-    <guid isPermaLink="true">https://lesfaits.info/articles/anomalie-immunitaire-infections-virales.html</guid>
-    <description>Une étude révèle que certaines infections virales graves sont liées à une anomalie du système immunitaire, selon des chercheurs de l'Inserm et de l'Institut Pasteur.</description>
-    <category>sante</category>
-    <enclosure url="https://lesfaits.info/assets/images/anomalie-immunitaire-infections-virales.jpg" type="image/jpeg" length="0"/>
-    <pubDate>Wed, 05 Aug 2026 03:43:57 GMT</pubDate>
   </item>
 </channel>
 </rss>

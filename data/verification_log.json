@@ -99690,5 +99690,160 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 4,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "wasilab-deux-ans-cooperation-quito-bilan",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T12:58:08",
+    "tentative": 1,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent à une donnée chiffrée ou nommée qui lui est propre : le texte mentionne l'événement du 28 octobre et des autorités présentes, mais ne donne aucun chiffre de participation, de budget, de nombre de projets, de Living Labs créés, ni d'indicateur de résultat propre à cet anniversaire.",
+    "article_type": "breve",
+    "titre": "Le WasiLab fête ses deux ans à Quito avec un bilan de collaborations",
+    "n_sources": 2,
+    "n_mots": 142,
+    "titre_rss": "WasiLab : deux ans de coopération, une dynamique qui se poursuit",
+    "matiere_faits_distincts": 2629,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "commission-europeenne-seconde-consultation-loi-emplois-qualite",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-16T14:00:52",
+    "article_type": "breve",
+    "titre": "La Commission européenne lance la seconde consultation sur la loi pour des emplois de qualité",
+    "n_sources": 2,
+    "n_mots": 220,
+    "titre_rss": "Questions et réponses sur la loi sur les emplois de qualité",
+    "matiere_faits_distincts": 2946,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cerballiance-fuite-donnees-700-laboratoires-14-decembre",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-16T14:03:17",
+    "problemes_initiaux": 7,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'enseigne, qui regroupe environ 700 laboratoires d'analyses médicales en France au sein du groupe Cerba HealthCare",
+          "explication": "Le chiffre de 700 laboratoires n'est confirmé par aucune des six sources fournies ; aucune ne mentionne ce nombre précis, ce qui constitue un chiffre non sourcé."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Linformatique précise que la brèche provient d'une faille affectant le système utilisé pour la gestion des prélèvements.",
+          "explication": "La source Linformatique n'est pas citée dans les extraits fournis ; l'article attribue à cette source une précision technique (faille sur le système de gestion des prélèvements) qui ne figure pas dans les sources autorisées, présentant une hypothèse comme un fait établi."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le réseau rappelle avoir déjà dû gérer une exposition de données par le passé.",
+          "explication": "Aucune des six sources ne mentionne un incident antérieur ; l'article affirme l'existence d'une fuite précédente sans aucune source pour l'étayer."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "L'enseigne, qui regroupe environ 700 laboratoires d'analyses médicales en France au sein du groupe Cerba HealthCare",
+          "explication": "Le chiffre de 700 laboratoires est présenté comme un fait sans qu'aucune des six sources autorisées ne le contienne ; il s'agit donc d'une information inventée par rapport aux sources."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Linformatique précise que la brèche provient d'une faille affectant le système utilisé pour la gestion des prélèvements.",
+          "explication": "L'attribution à Linformatique d'une précision technique sur l'origine de la faille (système de gestion des prélèvements) n'est pas soutenue par les extraits fournis ; la source ne confirme pas ce détail."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Le réseau rappelle avoir déjà dû gérer une exposition de données par le passé.",
+          "explication": "L'affirmation d'un incident antérieur est présentée comme un rappel du réseau, mais aucune des six sources n'évoque de fuite précédente ; l'information est inventée par rapport aux sources."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 6",
+          "explication": "Le champ nb_sources indique 6, mais les qualifications montrent 5 sources secondaires et 1 tertiaire (total 6) alors que la charte exige de compter les sources primaires et secondaires indépendantes ; Linformatique (tertiaire) ne devrait pas être compté comme source indépendante, le compte réel de sources exploitables est donc de 5."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Cerballiance alerte 700 laboratoires après une fuite de données le 14 décembre",
+    "n_sources": 6,
+    "n_mots": 199,
+    "titre_rss": "Laboratoires d’analyses : Cerballiance signale une fuite de données personnelles après une « faille de sécurité »",
+    "matiere_faits_distincts": 1067,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "harouna-drabo-centrafrique-laboratoire-manipulation-informationnelle-rfi",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T14:24:13",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement récent daté (l'émission RFI du 16/12/2026) à une donnée chiffrée ou nommée qui lui est propre ; le texte se contente de reprendre des analyses antérieures (Le Monde 2022) sans fait déclencheur nouveau.",
+    "article_type": "breve",
+    "titre": "Harouna Drabo qualifie la Centrafrique de laboratoire de manipulation informationnelle sur RFI",
+    "n_sources": 3,
+    "n_mots": 212,
+    "titre_rss": "Centrafrique: le pays a été «une sorte de laboratoire des techniques de manipulation informationnelle»",
+    "matiere_faits_distincts": 3492,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "declaration"
+  },
+  {
+    "slug": "guerre-hybride-russie-europe-intensification-attaques",
+    "statut": "rejete_qualite",
+    "date": "2026-12-16T14:37:50",
+    "tentative": 1,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent à une donnée chiffrée ou nommée qui lui est propre ; le texte décrit un phénomène général sans fait déclencheur précis.",
+    "article_type": "breve",
+    "titre": "La guerre hybride russe s'intensifie en Europe selon plusieurs sources",
+    "n_sources": 6,
+    "n_mots": 229,
+    "titre_rss": "Sabotages, drones explosifs: la «guerre hybride» porte-t-elle encore bien son nom?",
+    "matiere_faits_distincts": 3706,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
