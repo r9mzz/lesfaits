@@ -100676,5 +100676,109 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 5,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "bayrou-relaxe-appel-pourvoi-le-pen-4-mars-2027",
+    "statut": "rejete_sensible",
+    "date": "2026-12-18T06:52:32",
+    "sujet_sensible": true,
+    "raison": "L'article porte sur une affaire judiciaire en cours visant des personnes nommément identifiées (François Bayrou, Marine Le Pen, Michel Mercier) avec des décisions de justice non définitives (appel pour Bayrou, pourvoi en cassation pour Le Pen).",
+    "article_type": "breve",
+    "titre": "François Bayrou relaxé en appel, pourvoi de Marine Le Pen fixé au 4 mars 2027",
+    "n_sources": 4,
+    "n_mots": 200,
+    "titre_rss": "Le dessin de Chaunu : François Bayrou à nouveau relaxé en appel, le pourvoi de Marine Le Pen examiné en mars",
+    "matiere_faits_distincts": 1200,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "nouvel-episode-mondial-blanchissement-coraux-prevu-fin-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-18T06:55:28",
+    "tentative": 1,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase dans 'faits' ne lie un événement daté récent à une donnée chiffrée ou nommée qui lui est propre. Le texte cite des sources de 2024 et 2025 pour décrire un épisode en cours et une étude projetant un épisode futur (fin 2026), mais ne rapporte aucune annonce, publication, décision ou résultat rendu public récemment qui justifierait la publication maintenant.",
+    "article_type": "breve",
+    "titre": "Nouvel épisode mondial de blanchissement des coraux prévu fin 2026",
+    "n_sources": 6,
+    "n_mots": 126,
+    "titre_rss": "Un nouvel épisode massif de blanchissement des coraux se profile, selon une étude",
+    "matiere_faits_distincts": 2671,
+    "matiere_redondance": 0.17,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "epidemie-grippe-dix-regions-hopitaux-alerte-fetes",
+    "statut": "rejete_qualite",
+    "date": "2026-12-18T07:04:42",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_restants": 7,
+    "bloquants_restants": 4,
+    "bloquants_types": [
+      "source_inventee",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 2,
+        "type": "source_inventee",
+        "description": "L'information sur l'ARS Normandie et la date du 3 décembre n'apparaît dans aucune des sources autorisées ; la source Sante (ARS Normandie) est datée du 4 décembre 2025 et ne mentionne pas cette date de passage en phase é",
+        "phrase": "L'ARS Normandie, passée en phase épidémique le 3 décembre, rappelle que le vaccin met 15 jours pour être efficace."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source BFM TV est datée du 17 décembre 2026 et ne peut pas contenir un chiffre arrêté au 25 novembre 2026 sans que cela soit explicitement indiqué dans les extraits fournis ; le chiffre n'est pas vérifiable dans la so",
+        "phrase": "Au 25 novembre seuls 46,5 % des 65 ans et plus et 22,4 % des moins de 65 ans à risque étaient vaccinés, selon BFM TV."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Les pourcentages de hausse (63 % et 78 %) ne figurent pas dans les extraits de la source BFM TV fournis ; ils ne sont pas vérifiables à partir des sources autorisées.",
+        "phrase": "Les passages aux urgences pour syndrome grippal ont bondi de 63 % en une semaine et les hospitalisations après passage aux urgences de 78 % selon BFM TV."
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "L'affirmation selon laquelle le Covid-19 dépasse à l'hôpital le pic de l'hiver dernier n'est pas présente dans les extraits de la source BFM TV fournis.",
+        "phrase": "Le Covid-19 augmente surtout chez les plus de 65 ans, dépassant à l'hôpital le pic de l'hiver dernier, selon BFM TV."
+      }
+    ],
+    "types_restants": [
+      "compteur_incoherent",
+      "source_inventee",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chiffre_errone",
+      "chronologie_confuse",
+      "fait_tranche_arbitrairement"
+    ],
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "Grippe : épidémie dans dix régions, hôpitaux en alerte avant les fêtes",
+    "n_sources": 5,
+    "n_mots": 176,
+    "titre_rss": "Avec les épidémies de grippe, de Covid-19 ou de bronchiolite durant les fêtes, l’hôpital se prépare à tous les scénarios",
+    "matiere_faits_distincts": 2618,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 9,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
