@@ -134,7 +134,7 @@ def construire(maintenant: datetime | None = None) -> str:
     pq = _pourquoi(une["slug"])
     srcs = "".join(
         f'<div class="src">{e(s["nom"])} <span class="niv" role="img" aria-label="{LIBELLE_NIVEAU[s["q"]]}">'
-        + "".join(f'<i{" class=\"on\"" if k < NIVEAU[s["q"]] else ""}></i>' for k in range(3))
+        + "".join('<i class="on"></i>' if k < NIVEAU[s["q"]] else "<i></i>" for k in range(3))
         + "</span></div>" for s in pq["sources"][:4])
     regle = pq["lignes"].get("Sources", "")
     verif = pq["lignes"].get("Fact-check", "")
