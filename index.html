@@ -31,91 +31,148 @@
 (function(){var s=localStorage.getItem('theme'),d=false;document.documentElement.setAttribute('data-theme',d?'dark':'light');})();
 </script>
   <style>
-/* Accueil v4 (15/12/2026). Les polices, couleurs, barre et pied viennent de /src/v4.css.
-   Ordre : la DERNIÈRE publication en tête (brève ou article), jamais le dernier
-   article long — la v3 affichait en une un texte du 2 août en décembre. */
-.a4{max-width:1240px;margin:0 auto;padding:0 28px}
-.a4 a{color:inherit;text-decoration:none}
-.a4 img{display:block;width:100%;height:100%;object-fit:cover}
-.a4-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;padding:72px 0 64px;border-bottom:1px solid var(--v4-rule)}
-.a4-pitch{min-width:0}
-.a4-kick{font-size:16px;font-weight:600;color:var(--v4-accent-ink);margin:0 0 18px}
-.a4-hero h1{font-size:clamp(48px,6.4vw,92px);line-height:.95;font-weight:800;letter-spacing:-.04em;margin:0;text-wrap:balance}
-.a4-sub{font-size:20px;line-height:1.5;color:var(--v4-ink2);margin:26px 0 0;max-width:31em}
-.a4-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:32px}
-.a4-cta .a4-btn{margin:0}
-.a4-btn--accent{background:var(--v4-accent)!important;font-size:17px!important;padding:16px 24px!important}
-.a4-btn--accent:hover{background:var(--v4-accent-ink)!important}
-.a4-lien{font-size:16px;font-weight:700;color:var(--v4-ink)!important;border-bottom:2px solid var(--v4-rule)}
-.a4-lien:hover{border-color:var(--v4-ink)}
-.a4-cond{font-size:14px;color:var(--v4-muted);margin:14px 0 0;font-weight:500}
-.a4-preuve{border:1px solid var(--v4-rule);border-radius:42px;padding:30px;background:#fff;box-shadow:0 24px 60px -30px rgba(13,13,15,.18)}
-.a4-when{font-size:14px;font-weight:600;color:var(--v4-muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:14px}
-.a4-when b{color:var(--v4-accent-ink);font-weight:700}
-.a4-dot{width:3px;height:3px;border-radius:50%;background:var(--v4-muted)}
-.a4-preuve h2{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:0}
-.a4-chapo{font-family:var(--v4-serif);font-size:17px;line-height:1.5;color:var(--v4-ink2);margin:12px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.a4-srcs{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--v4-rule);display:grid;gap:9px}
-.a4-srcs-t{font-size:13px;font-weight:700;color:var(--v4-muted);margin:0 0 2px}
-.a4-srcs li{display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:15px;line-height:1.35}
-.a4-srcs li b{color:var(--v4-accent-ink);font-variant-numeric:tabular-nums}
-.a4-srcs li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.a4-srcs li em{font-style:normal;font-weight:700}
-.a4-proof{display:flex;gap:16px;margin-top:18px;font-size:14px;font-weight:600;color:var(--v4-ink2);flex-wrap:wrap}
-.a4-proof span{display:flex;align-items:center;gap:7px}
-.a4-ok{width:18px;height:18px;border-radius:50%;background:var(--v4-accent);color:#fff;display:inline-grid;place-items:center;font-size:11px;font-weight:800;font-style:normal}
-.a4-btn{display:inline-flex;align-items:center;gap:8px;background:var(--v4-ink);color:#fff!important;font-weight:700;font-size:15px;padding:12px 18px;border-radius:12px;margin-top:22px}
-.a4-btn:hover{background:#2A2A30}
-.a4-btn--light{background:#fff;color:var(--v4-ink)!important}.a4-btn--light:hover{background:#E9E9EE}
-.a4-sec{padding:52px 0;border-bottom:1px solid var(--v4-rule)}
-.a4-sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px}
-.a4-sh h2{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:0}
-.a4-sh a{font-size:15px;font-weight:600;color:var(--v4-accent-ink)}
-.a4-fil{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
-.a4-row{display:grid;grid-template-columns:84px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--v4-rule)}
-.a4-row .t{font-size:14px;font-weight:600;color:var(--v4-muted);line-height:1.35}
-.a4-row .t strong{display:block;color:var(--v4-ink);font-size:15px}
-.a4-row h3{font-size:21px;line-height:1.18;font-weight:700;letter-spacing:-.025em;margin:0;transition:color .15s ease-out}
-.a4-row:hover h3{color:var(--v4-accent-ink)}
-.a4-row p{font-size:14px;color:var(--v4-muted);margin:8px 0 0;font-weight:500}
-.a4-dark{background:var(--v4-dark);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px 56px;margin:56px 0}
-.a4-dark h2{font-size:clamp(34px,4vw,52px);line-height:1;font-weight:800;letter-spacing:-.045em;margin:0;color:#fff}
-.a4-dark p{font-family:var(--v4-serif);font-size:19px;line-height:1.5;color:#C9C9D1;margin:20px 0 0;max-width:30em}
-.a4-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start}
-.a4-stat{background:#1C1C21;border-radius:16px;padding:22px}
-.a4-stat b{display:block;font-size:44px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.a4-stat span{font-size:14px;color:#A7A7B0;font-weight:500;line-height:1.35;display:block;margin-top:6px}
-.a4-steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.a4-step{border-top:1px solid #33333A;padding-top:16px;font-size:15px;color:#D6D6DC;line-height:1.45}
-.a4-step b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
-.a4-doss{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.a4-card figure{margin:0 0 16px;border-radius:18px;overflow:hidden;aspect-ratio:3/2;background:var(--v4-soft)}
-.a4-card img{transition:transform .3s ease-out}.a4-card:hover img{transform:scale(1.03)}
-.a4-card .m{font-size:14px;font-weight:600;color:var(--v4-muted);margin-bottom:8px}
-.a4-card h3{font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.03em;margin:0}
-.a4-rubs{display:flex;flex-wrap:wrap;gap:10px}
-.a4-rubs a{font-size:17px;font-weight:600;padding:12px 18px;border:1px solid var(--v4-rule);border-radius:12px}
-.a4-rubs a:hover{border-color:var(--v4-ink)}
-#newsletter{padding:52px 0;border-bottom:1px solid var(--v4-rule)}
+/* Accueil v5 (19/12/2026), refait avec le skill « design-premium ».
+   Une idée par écran : 1. la preuve (dernière publication et ses sources), 2. le fil, 3. un seul chiffre : 3 vérifications,
+   4. les dossiers, 5. les rubriques, 6. la lettre. Polices, couleurs, barre et pied : /src/v4.css.
+   Ordre gardé : la DERNIÈRE publication en tête (brève ou article). Rayons concentriques : extérieur = intérieur + marge. */
+.a5{--a5-r:32px;--a5-ri:12px;--a5-doux:cubic-bezier(.2,.7,.2,1);--a5-sec:clamp(96px,11vw,152px);max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.a5 a{color:inherit;text-decoration:none}
+.a5 img{display:block;width:100%;height:100%;object-fit:cover}
+.a5 h1,.a5 h2,.a5 h3{text-wrap:balance}
+.a5 p{text-wrap:pretty}
+.a5-sur{font-size:15px;font-weight:600;color:var(--v4-accent-ink);margin:0}
+.a5-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--v4-ink);color:#fff!important;font-weight:700;font-size:16px;transition:transform .25s var(--a5-doux),background .2s}
+.a5-btn:hover{background:#2A2A30;transform:translateY(-2px)}
+.a5-btn:active{transform:scale(.97)}
+.a5-btn--bleu{background:var(--v4-accent)}.a5-btn--bleu:hover{background:var(--v4-accent-ink)}
+.a5-btn--blanc{background:#fff;color:var(--v4-ink)!important}.a5-btn--blanc:hover{background:#E9E9EE}
+.a5-lien{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:16px;text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:6px;text-decoration-color:var(--v4-rule)!important;transition:text-decoration-color .2s}
+.a5-lien:hover{text-decoration-color:var(--v4-ink)!important}
+
+/* 1. Premier écran : le titre en grand, puis la preuve posée dessous, sur toute la largeur */
+.a5-une{min-height:calc(100svh - 64px);display:grid;grid-template-rows:1fr auto;gap:clamp(32px,3.5vw,48px);padding:clamp(40px,4.5vw,64px) 0 clamp(32px,4vw,48px)}
+.a5-tete{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px 64px}
+.a5-tete h1{grid-column:1/-1;font-size:clamp(56px,8.4vw,128px);line-height:.9;font-weight:800;letter-spacing:-.055em;margin:16px 0 0}
+.a5-tete h1 span{color:var(--v4-accent)}
+.a5-chapo{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--v4-ink2);margin:0;max-width:40em}
+.a5-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.a5-cond{grid-column:1/-1;font-size:14px;color:var(--v4-muted);margin:-8px 0 0;font-weight:500}
+/* La preuve : un plan gris, deux plans blancs. Le texte à gauche, les sources numérotées à droite */
+.a5-preuve{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;padding:12px;border-radius:var(--a5-r);background:var(--v4-soft)}
+.a5-preuve:empty{min-height:280px}
+.a5-p-txt{display:grid;align-content:start;gap:16px;padding:28px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--v4-rule)}
+.a5-quand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;font-weight:600;color:var(--v4-muted)}
+.a5-quand b{display:inline-flex;align-items:center;gap:8px;color:var(--v4-accent-ink)}
+.a5-quand b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--v4-accent);box-shadow:0 0 0 4px rgba(47,84,255,.16)}
+.a5-p-txt h2{font-size:clamp(26px,2.6vw,36px);line-height:1.08;font-weight:800;letter-spacing:-.035em;margin:0}
+.a5-p-txt h2 a:hover{color:var(--v4-accent-ink)}
+.a5-p-txt p{font-family:var(--v4-serif);font-size:18px;line-height:1.5;color:var(--v4-ink2);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.a5-p-txt .a5-btn{justify-self:start;margin-top:8px}
+.a5-p-src{display:flex;flex-direction:column;gap:8px;padding:24px 24px 20px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--v4-rule)}
+.a5-p-src h3{font-size:14px;font-weight:700;color:var(--v4-muted);margin:0 0 4px}
+.a5-p-src ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.a5-p-src li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:12px;border-radius:var(--a5-ri);background:var(--v4-soft);font-size:15px;line-height:1.35;opacity:0;transform:translateY(12px);animation:a5-entre .6s var(--a5-doux) forwards;animation-delay:calc(var(--i,0)*70ms + 200ms)}
+.a5-p-src li b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--v4-accent-ink);font-variant-numeric:tabular-nums;font-size:14px}
+.a5-p-src li em{display:block;font-style:normal;font-weight:700}
+.a5-p-src li span span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--v4-ink2)}
+.a5-p-ok{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+.a5-p-ok span{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 8px;border-radius:999px;background:rgba(47,84,255,.08);font-size:14px;font-weight:700;color:var(--v4-accent-ink)}
+.a5-p-ok i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--v4-accent);color:#fff;font-style:normal;font-size:12px}
+@keyframes a5-entre{to{opacity:1;transform:none}}
+
+/* En-tête de section : titre à gauche, lien à droite */
+.a5-sec{padding-top:var(--a5-sec)}
+.a5-sh{display:flex;align-items:end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-bottom:40px}
+.a5-sh h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;font-weight:800;letter-spacing:-.05em;margin:0}
+
+/* 2. Le fil : l’heure en colonne fixe */
+.a5-fil{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.a5-ligne{position:relative;display:grid;grid-template-columns:88px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--v4-rule)}
+.a5-ligne .t{font-size:14px;font-weight:600;color:var(--v4-muted);line-height:1.35;font-variant-numeric:tabular-nums}
+.a5-ligne .t strong{display:block;color:var(--v4-ink);font-size:16px}
+.a5-ligne h3{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.025em;margin:0;transition:color .2s}
+.a5-ligne:hover h3{color:var(--v4-accent-ink)}
+.a5-ligne p{font-size:14px;color:var(--v4-muted);margin:8px 0 0;font-weight:500}
+
+/* 3. Un seul chiffre : 3 */
+.a5-trois{margin-top:var(--a5-sec);display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(40px,6vw,88px);border-radius:40px;background:var(--v4-dark);color:#fff;overflow:hidden;position:relative}
+.a5-trois::before{content:"";position:absolute;width:720px;height:720px;left:-260px;top:-320px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,84,255,.35),transparent);pointer-events:none}
+.a5-gros{position:relative;font-size:clamp(200px,30vw,420px);line-height:.75;font-weight:800;letter-spacing:-.08em;color:#fff;font-variant-numeric:tabular-nums;margin:0}
+.a5-trois-txt{position:relative;display:grid;gap:24px}
+.a5-trois-txt h2{font-size:clamp(34px,4vw,56px);line-height:1;font-weight:800;letter-spacing:-.045em;margin:0;color:#fff}
+.a5-trois-txt>p{font-family:var(--v4-serif);font-size:19px;line-height:1.5;color:#C9C9D1;margin:0;max-width:34em}
+.a5-etapes{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:e}
+.a5-etapes li{display:grid;grid-template-columns:36px 1fr;gap:16px;align-items:center;padding:12px 16px 12px 12px;border-radius:20px;background:#1C1C21;font-size:15px;color:#D6D6DC;line-height:1.4;counter-increment:e}
+.a5-etapes li::before{content:counter(e);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--v4-accent);color:#fff;font-weight:800;font-size:15px}
+.a5-etapes b{color:#fff}
+.a5-trois-txt .a5-chiffres{display:flex;flex-wrap:wrap;gap:8px 32px;font-family:var(--v4-sans);font-size:15px;color:#A7A7B0}
+.a5-chiffres b{color:#fff;font-size:22px;font-weight:800;letter-spacing:-.03em;margin-right:6px;font-variant-numeric:tabular-nums}
+.a5-trois-txt .a5-btn{justify-self:start}
+
+/* 4. Dossiers : un grand, deux petits */
+.a5-doss{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:24px 32px}
+.a5-carte{display:grid;align-content:start;gap:12px}
+.a5-carte figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:3/2;background:var(--v4-soft)}
+.a5-carte img{transition:transform .5s var(--a5-doux)}.a5-carte:hover img{transform:scale(1.03)}
+.a5-carte .m{font-size:14px;font-weight:600;color:var(--v4-muted)}
+.a5-carte h3{font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.03em;margin:0;transition:color .2s}
+.a5-carte:hover h3{color:var(--v4-accent-ink)}
+.a5-carte:first-child{grid-row:1/3}
+.a5-carte:first-child figure{aspect-ratio:4/3}
+.a5-carte:first-child h3{font-size:clamp(26px,2.6vw,34px)}
+.a5-carte:not(:first-child){grid-template-columns:160px 1fr;column-gap:20px;align-items:center;align-content:center}
+.a5-carte:not(:first-child) figure{grid-row:1/3;aspect-ratio:1;border-radius:20px}
+
+/* 5. Rubriques : de grands mots */
+.a5-rubs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--v4-rule)}
+.a5-rubs a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:96px;padding:0 4px;border-bottom:1px solid var(--v4-rule);font-size:clamp(24px,2.4vw,34px);font-weight:700;letter-spacing:-.035em;transition:color .2s}
+.a5-rubs a:nth-child(3n+2),.a5-rubs a:nth-child(3n+3){padding-left:24px;border-left:1px solid var(--v4-rule)}
+.a5-rubs a::after{content:"→";font-size:22px;color:var(--v4-muted);transition:transform .3s var(--a5-doux),color .2s}
+.a5-rubs a:hover{color:var(--v4-accent-ink)}.a5-rubs a:hover::after{transform:translateX(4px);color:var(--v4-accent-ink)}
+
+/* 6. La lettre */
+#newsletter{padding:var(--a5-sec) 0 clamp(64px,8vw,112px)}
 #newsletter>*{max-width:none!important;margin:0!important}
-#newsletter .nl-compact{background:var(--v4-soft)!important;border:0!important;box-shadow:none!important;border-radius:24px!important}
-#newsletter .nl-compact__inner{padding:36px!important;max-width:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#newsletter .nl-compact{padding:0!important;min-height:0!important;background:var(--v4-soft)!important;border:0!important;box-shadow:none!important;border-radius:40px!important}
+#newsletter .nl-compact__inner{padding:clamp(28px,5vw,64px)!important;max-width:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
 #newsletter .nl-compact *{box-shadow:none}
 #newsletter .nl-compact__label{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:700!important;color:var(--v4-accent-ink)!important}
-#newsletter .nl-compact__title{font-family:var(--v4-sans)!important;font-size:30px!important;font-weight:800!important;letter-spacing:-.04em!important;color:var(--v4-ink)!important}
-#newsletter .nl-compact__input{font:inherit!important;font-size:16px!important;border:1px solid #CFCFD5!important;border-radius:12px!important;padding:13px 16px!important;background:#fff!important}
-#newsletter .nl-compact__btn{background:var(--v4-accent)!important;border-radius:12px!important;font-weight:700!important;font-size:15px!important;padding:13px 18px!important}
-#newsletter .nl-compact__freq-opt,#newsletter .nl-compact__cat{border-radius:10px!important;font-weight:600!important}
-@media(max-width:860px){
- .a4{padding:0 20px}
- .a4-hero{grid-template-columns:1fr;gap:32px;padding:36px 0 44px}
- .a4-hero h1{font-size:48px}.a4-sub{font-size:18px}.a4-preuve{padding:22px;border-radius:34px}.a4-preuve h2{font-size:23px}
- .a4-cta{flex-direction:column;align-items:stretch}.a4-cta .a4-btn{justify-content:center}.a4-lien{align-self:center}
- .a4-fil{grid-template-columns:1fr}.a4-row{grid-template-columns:72px 1fr;gap:14px}.a4-row h3{font-size:19px}
- .a4-dark{grid-template-columns:1fr;padding:32px 24px;gap:28px;border-radius:22px}
- .a4-stats{gap:8px}.a4-stat{padding:14px}.a4-stat b{font-size:30px}.a4-steps{grid-template-columns:1fr}
- .a4-doss{grid-template-columns:1fr}.a4-sh h2{font-size:26px}.a4-sh{flex-wrap:wrap}.a4-sh a{white-space:nowrap}
- #newsletter .nl-compact__inner{padding:24px!important}
+#newsletter .nl-compact__title{font-family:var(--v4-sans)!important;font-size:clamp(32px,4vw,52px)!important;line-height:1!important;font-weight:800!important;letter-spacing:-.045em!important;color:var(--v4-ink)!important}
+#newsletter .nl-compact__input{font:inherit!important;font-size:16px!important;min-height:52px;border:1px solid #CFCFD5!important;border-radius:999px!important;padding:0 20px!important;background:#fff!important}
+#newsletter .nl-compact__btn{min-height:52px;background:var(--v4-accent)!important;border-radius:999px!important;font-weight:700!important;font-size:16px!important;padding:0 24px!important}
+#newsletter .nl-compact__inner{display:grid!important;grid-template-columns:1fr 1.25fr;gap:32px 64px;align-items:start;min-height:0!important}
+#newsletter .nl-compact__head{display:grid!important;gap:16px;align-content:start;margin:0!important}
+#newsletter .nl-compact__head::after{content:"Chaque matin et chaque soir, les faits du jour avec leurs sources. Gratuit, sans publicité.";font-family:var(--v4-serif);font-size:18px;line-height:1.5;color:var(--v4-ink2)}
+#newsletter form{display:grid;gap:16px;margin:0!important}
+#newsletter .nl-compact__consent{display:flex!important;align-items:center;gap:12px;min-height:44px}
+#newsletter .nl-compact__freq-opt,#newsletter .nl-compact__cat{min-height:44px;border-radius:999px!important;font-weight:600!important}
+
+/* Apparitions au défilement */
+.a5-app{opacity:0;transform:translateY(28px);transition:opacity .8s var(--a5-doux),transform .8s var(--a5-doux);transition-delay:calc(var(--i,0)*60ms)}
+.a5-app.vu{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .a5-une{min-height:auto;padding-top:40px}
+ .a5-tete{grid-template-columns:1fr}
+ .a5-tete h1{font-size:clamp(52px,14vw,88px)}
+ .a5-act{flex-direction:column;align-items:stretch}.a5-act .a5-lien{align-self:center}
+ .a5-preuve{grid-template-columns:1fr;border-radius:28px;padding:8px;gap:8px}
+ .a5-p-txt,.a5-p-src{padding:20px;border-radius:20px}
+ .a5-fil{grid-template-columns:1fr}.a5-ligne{grid-template-columns:72px 1fr;gap:16px}.a5-ligne h3{font-size:19px}
+ .a5-trois{grid-template-columns:1fr;padding:40px 24px 32px;border-radius:32px;gap:24px}
+ .a5-gros{font-size:200px}
+ .a5-doss{grid-template-columns:1fr}.a5-carte:first-child{grid-row:auto}
+ .a5-carte:not(:first-child){grid-template-columns:112px 1fr}
+ .a5-rubs{grid-template-columns:1fr 1fr}
+ .a5-rubs a{min-height:72px;font-size:22px}
+ .a5-rubs a:nth-child(3n+2),.a5-rubs a:nth-child(3n+3){padding-left:4px;border-left:0}
+ .a5-rubs a:nth-child(2n){padding-left:16px;border-left:1px solid var(--v4-rule)}
+ #newsletter .nl-compact{border-radius:32px!important}
+ #newsletter .nl-compact__inner{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ .a5 *,.a5 *::before{animation:none!important;transition:none!important}
+ .a5-p-src li,.a5-app{opacity:1;transform:none}
 }
 </style>
   <script src="/src/newsletter.js?v=6" defer></script>
@@ -132,27 +189,48 @@ var n=function(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]
 $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.length<2){$("pg3qr").innerHTML="";$("pg3qn").textContent="";return}var r=d.filter(function(a){return n(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||"")).indexOf(q)>=0});$("pg3qn").textContent=r.length+" résultat"+(r.length>1?"s":"");$("pg3qr").innerHTML=r.slice(0,24).map(function(a){return pg3Carte(a)}).join("")})};
 })();</script><!--/pg3-barre-->
 
-<main class="a4">
-  <section class="a4-hero">
-    <div class="a4-pitch">
-      <p class="a4-kick">Journal en ligne gratuit, sans publicité</p>
-      <h1>L’actualité, avec ses preuves.</h1>
-      <p class="a4-sub">Des brèves rédigées par IA à partir de documents officiels, d’études et de médias de référence. Chaque fait renvoie à sa source, chaque texte passe trois vérifications. Ce qui ne les passe pas n’est pas publié.</p>
-      <div class="a4-cta"><a class="a4-btn a4-btn--accent" href="#newsletter">Recevoir le résumé du jour</a><a class="a4-lien" href="#fil-sec">Lire les dernières brèves ↓</a></div>
-      <p class="a4-cond">Gratuit · le matin, le soir ou les deux · désabonnement à tout moment</p>
+<main class="a5">
+  <section class="a5-une" aria-labelledby="a5-t">
+    <div class="a5-tete">
+      <p class="a5-sur">Journal en ligne gratuit, sans publicité</p>
+      <h1 id="a5-t">L’actualité, avec <span>ses preuves.</span></h1>
+      <p class="a5-chapo">Des brèves rédigées par IA à partir de documents officiels, d’études et de médias de référence. Chaque fait renvoie à sa source, chaque texte passe trois vérifications. Ce qui ne les passe pas n’est pas publié.</p>
+      <div class="a5-act"><a class="a5-btn a5-btn--bleu" href="#newsletter">Recevoir le résumé du jour</a><a class="a5-lien" href="#fil-sec">Lire les dernières brèves</a></div>
+      <p class="a5-cond">Gratuit · le matin, le soir ou les deux · désabonnement à tout moment</p>
     </div>
-    <article class="a4-preuve" id="une" aria-label="Dernière publication"></article>
+    <article class="a5-preuve" id="une" aria-label="Dernière publication et ses sources"></article>
   </section>
-  <section class="a4-sec" id="fil-sec"><div class="a4-sh"><h2>Les dernières publications</h2><a href="/breves.html">Toutes les brèves →</a></div><div class="a4-fil" id="fil"></div></section>
-  <section class="a4-dark" aria-label="Notre méthode"><div><h2>On ne vous demande pas de nous croire.</h2>
-    <p>Sous chaque texte, on montre ses sources, leur fiabilité et le résultat de trois vérifications. Si un texte ne passe pas, il n’est pas publié.</p>
-    <a class="a4-btn a4-btn--light" href="/methode.html">Voir notre méthode →</a></div>
-    <div class="a4-stats"><div class="a4-stat"><b id="n-art">—</b><span>textes publiés</span></div><div class="a4-stat"><b id="n-src">—</b><span>sources par texte, en moyenne</span></div><div class="a4-stat"><b>3</b><span>vérifications avant publication</span></div></div>
-    <div class="a4-steps"><div class="a4-step"><b>On cherche les documents</b>Textes officiels, rapports, études : ce qui établit le fait.</div>
-    <div class="a4-step"><b>On écrit en citant</b>Chaque fait renvoie à sa source.</div>
-    <div class="a4-step"><b>On vérifie trois fois</b>Au moindre doute, le texte n’est pas publié.</div></div></section>
-  <section class="a4-sec" id="doss-sec"><div class="a4-sh"><h2>Dossiers</h2><a href="/archive.html">Tous les articles →</a></div><div class="a4-doss" id="doss"></div></section>
-  <section class="a4-sec"><div class="a4-sh"><h2>Rubriques</h2></div><nav class="a4-rubs"><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a></nav></section>
+
+  <section class="a5-sec" id="fil-sec" aria-labelledby="a5-fil-t">
+    <div class="a5-sh"><h2 id="a5-fil-t">Le fil.</h2><a class="a5-lien" href="/breves.html">Toutes les brèves</a></div>
+    <div class="a5-fil" id="fil"></div>
+  </section>
+
+  <section class="a5-trois a5-app" aria-label="Notre méthode">
+    <p class="a5-gros" aria-hidden="true">3</p>
+    <div class="a5-trois-txt">
+      <h2>Trois vérifications avant chaque texte.</h2>
+      <p>On ne vous demande pas de nous croire. Sous chaque texte, on montre ses sources, leur fiabilité et le résultat des vérifications. Au moindre doute, il n’est pas publié.</p>
+      <ol class="a5-etapes">
+        <li><span><b>On cherche les documents.</b> Textes officiels, rapports, études : ce qui établit le fait.</span></li>
+        <li><span><b>On écrit en citant.</b> Chaque fait renvoie à sa source.</span></li>
+        <li><span><b>On vérifie trois fois.</b> Ce qui ne passe pas n’est pas publié.</span></li>
+      </ol>
+      <p class="a5-chiffres"><span><b id="n-art">—</b>textes publiés</span><span><b id="n-src">—</b>sources par texte, en moyenne</span></p>
+      <a class="a5-btn a5-btn--blanc" href="/methode.html">Voir notre méthode</a>
+    </div>
+  </section>
+
+  <section class="a5-sec" id="doss-sec" aria-labelledby="a5-doss-t">
+    <div class="a5-sh"><h2 id="a5-doss-t">Dossiers.</h2><a class="a5-lien" href="/archive.html">Tous les articles</a></div>
+    <div class="a5-doss" id="doss"></div>
+  </section>
+
+  <section class="a5-sec" aria-labelledby="a5-rub-t">
+    <div class="a5-sh"><h2 id="a5-rub-t">Rubriques.</h2></div>
+    <nav class="a5-rubs" aria-label="Rubriques"><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a></nav>
+  </section>
+
   <section id="newsletter">
 <section class="nl-compact" id="newsletter" aria-label="S'abonner à la newsletter">
   <div class="nl-compact__inner">
@@ -211,23 +289,33 @@ var esc=function(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"
 var url=function(a){return "/articles/"+a.slug+".html"},img=function(a,p){return "/assets/images/"+a.slug+(p?"-480":"")+".webp"};
 var parts=function(a){var m=/^(\d+) (\S+) (\d{4})(?:, (\d+h\d+))?/.exec(a.date||"");return m?{j:m[1],m:m[2],a:m[3],h:m[4]||""}:{j:"",m:"",a:"",h:""}};
 var fmt=function(a){return a.format==="breve"?"Brève":"Article"};
+var calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function apparait(){
+  var els=[].slice.call(document.querySelectorAll(".a5-app"));
+  if(calme||!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("vu")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vu");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  els.forEach(function(e){if(!e.dataset.obs){e.dataset.obs=1;io.observe(e)}});
+}
+apparait();
 fetch("/data/articles.json").then(function(r){return r.json()}).then(function(d){
   var all=Array.isArray(d)?d:(d.articles||[]);if(!all.length)return;
   var u=all[0],p=parts(u),longs=all.filter(function(a){return a.format!=="breve"});
   var P=window.A4_PREUVE&&window.A4_PREUVE.slug===u.slug?window.A4_PREUVE.sources:[];
-  var lis=P.slice(0,4).map(function(x,i){return '<li><b>'+(i+1)+'</b><span><em>'+esc(x.nom)+'</em>'+(x.titre?' · '+esc(x.titre):'')+'</span></li>'}).join("");
-  if(P.length>4)lis+='<li><b></b><span>et '+(P.length-4)+' autre'+(P.length>5?"s":"")+'</span></li>';
-  $("une").innerHTML='<div class="a4-when"><b>Dernière '+(u.format==="breve"?"brève":"publication")+'</b><span class="a4-dot"></span>'+p.j+" "+(ABR[p.m]||p.m)+(p.h?", "+p.h:"")+'<span class="a4-dot"></span>'+(C[u.categorie]||"")+'</div>'
-    +'<h2><a href="'+url(u)+'">'+esc(u.titre)+'</a></h2><p class="a4-chapo">'+esc([].concat(u.resume||[]).join(" "))+'</p>'
-    +(lis?'<ol class="a4-srcs"><li class="a4-srcs-t" style="display:block">Sources citées</li>'+lis+'</ol>':'')
-    +'<div class="a4-proof"><span><i class="a4-ok">✓</i>'+(u.nb_sources||0)+' sources liées</span><span><i class="a4-ok">✓</i>3 vérifications passées</span></div>'
-    +'<a class="a4-btn" href="'+url(u)+'">Lire '+(u.format==="breve"?"la brève":"l’article")+' →</a>';
-  $("fil").innerHTML=all.slice(1,9).map(function(a){var q=parts(a);return '<a class="a4-row" href="'+url(a)+'"><div class="t"><strong>'+q.j+" "+(ABR[q.m]||q.m)+'</strong>'+(q.h||q.a)+'</div><div><h3>'+esc(a.titre)+'</h3><p>'+(C[a.categorie]||"")+" · "+fmt(a)+" · "+(a.nb_sources||0)+' sources</p></div></a>'}).join("");
+  var lis=P.slice(0,4).map(function(x,i){return '<li style="--i:'+i+'"><b>'+(i+1)+'</b><span><em>'+esc(x.nom)+'</em>'+(x.titre?'<span>'+esc(x.titre)+'</span>':'')+'</span></li>'}).join("");
+  if(P.length>4)lis+='<li style="--i:4"><b>+</b><span><em>et '+(P.length-4)+' autre'+(P.length>5?"s":"")+'</em></span></li>';
+  var lire=u.format==="breve"?"Lire la brève":"Lire l’article";
+  $("une").innerHTML='<div class="a5-p-txt"><div class="a5-quand"><b>Dernière '+(u.format==="breve"?"brève":"publication")+'</b>'+p.j+" "+(ABR[p.m]||p.m)+(p.h?", "+p.h:"")+' · '+(C[u.categorie]||"")+'</div>'
+    +'<h2><a href="'+url(u)+'">'+esc(u.titre)+'</a></h2><p>'+esc([].concat(u.resume||[]).join(" "))+'</p>'
+    +'<a class="a5-btn" href="'+url(u)+'">'+lire+'</a></div>'
+    +'<div class="a5-p-src"><h3>Sources citées</h3>'+(lis?'<ol>'+lis+'</ol>':'')
+    +'<div class="a5-p-ok"><span><i>✓</i>'+(u.nb_sources||0)+' sources liées</span><span><i>✓</i>3 vérifications passées</span></div></div>';
+  $("fil").innerHTML=all.slice(1,9).map(function(a,i){var q=parts(a);return '<a class="a5-ligne a5-app" style="--i:'+(i%2)+'" href="'+url(a)+'"><div class="t"><strong>'+q.j+" "+(ABR[q.m]||q.m)+'</strong>'+(q.h||q.a)+'</div><div><h3>'+esc(a.titre)+'</h3><p>'+(C[a.categorie]||"")+" · "+fmt(a)+" · "+(a.nb_sources||0)+' sources</p></div></a>'}).join("");
   var vus={};all.slice(0,9).forEach(function(a){vus[a.slug]=1});
   var ds=longs.filter(function(a){return !vus[a.slug]}).slice(0,3);
-  if(ds.length)$("doss").innerHTML=ds.map(function(a){var q=parts(a);return '<a class="a4-card" href="'+url(a)+'"><figure><img loading="lazy" src="'+img(a,1)+'" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\''+img(a)+'\'}else{this.parentNode.remove()}"></figure><div class="m">'+(C[a.categorie]||"")+" · "+q.m+" "+q.a+'</div><h3>'+esc(a.titre)+'</h3></a>'}).join("");else $("doss-sec").remove();
+  if(ds.length)$("doss").innerHTML=ds.map(function(a,i){var q=parts(a);return '<a class="a5-carte a5-app" style="--i:'+i+'" href="'+url(a)+'"><figure><img loading="lazy" src="'+img(a,i>0)+'" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\''+img(a)+'\'}else{this.parentNode.remove()}"></figure><div class="m">'+(C[a.categorie]||"")+" · "+q.m+" "+q.a+'</div><h3>'+esc(a.titre)+'</h3></a>'}).join("");else $("doss-sec").remove();
   $("n-art").textContent=all.length;var ns=all.map(function(a){return a.nb_sources||0}).filter(function(x){return x});
-  $("n-src").textContent=(ns.reduce(function(a,b){return a+b},0)/ns.length).toFixed(1).replace(".",",");
+  $("n-src").textContent=ns.length?(ns.reduce(function(a,b){return a+b},0)/ns.length).toFixed(1).replace(".",","):"—";
+  apparait();
 });
 })();
 </script>
