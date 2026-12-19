@@ -101131,5 +101131,89 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 4,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "transmission-patrimoine-6400-milliards-euros-2040-notaires",
+    "statut": "rejete_qualite",
+    "date": "2026-12-19T15:12:14",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase dans les faits ne lie un événement daté récent (publication, décision, annonce) à une donnée chiffrée ou nommée qui lui est propre. L'article expose des mécanismes patrimoniaux généraux sans fait déclencheur identifié.",
+    "article_type": "breve",
+    "titre": "Transmission du patrimoine : 6 400 milliards d'euros en jeu d'ici 2040 selon les notaires",
+    "n_sources": 5,
+    "n_mots": 249,
+    "titre_rss": "Placements : les enveloppes à privilégier pour transmettre votre patrimoine",
+    "matiere_faits_distincts": 3268,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 15,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "sujet_pedagogique"
+  },
+  {
+    "slug": "lexpress-etude-liaison-bureau-productivite-janvier-2025",
+    "statut": "rejete_qualite",
+    "date": "2026-12-19T15:42:11",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent à une donnée chiffrée ou nommée qui lui est propre : l'article se contente de citer trois études anciennes (2022, mai 2023, septembre 2024) sans fait déclencheur actuel, ni publication nouvelle, ni décision, ni résultat rendu public récemment.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "L'Express publie une étude liant liaison au bureau et productivité accrue",
+    "n_sources": 2,
+    "n_mots": 141,
+    "titre_rss": "Avoir une liaison au bureau peut vous rendre plus productif, et c’est la science qui le dit",
+    "matiere_faits_distincts": 2207,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "sujet_pedagogique"
+  },
+  {
+    "slug": "ue-condamne-attaques-drones-russes-navires-mer-noire",
+    "statut": "rejete_qualite",
+    "date": "2026-12-19T16:04:04",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne lie un événement daté récent (la condamnation UE du 19/12/2026) à une donnée chiffrée ou nommée qui lui est propre (ex: nom des navires, pavillon, type de drones, bilan précis, texte exact de la condamnation). Le texte se contente d'affirmations génériques sans détail propre à l'actualité du jour.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "resume_repete_corps"
+    ],
+    "titre": "L'UE condamne des attaques de drones russes contre des navires en mer Noire",
+    "n_sources": 2,
+    "n_mots": 105,
+    "titre_rss": "EN DIRECT, guerre en Ukraine : l’Union européenne condamne des attaques de drones russes contre des navires marchands près des côtes roumaines",
+    "matiere_faits_distincts": 2741,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "ardian-cyberattaque-majeure-whitearmor-rancon",
+    "statut": "rejete_sensible",
+    "date": "2026-12-19T16:21:49",
+    "problemes_initiaux": 8,
+    "bloc5": [
+      "affaire_en_cours_presentee_comme_fait"
+    ],
+    "article_type": "breve",
+    "titre": "Ardian victime d'une cyberattaque majeure revendiquée par WhiteArmor",
+    "n_sources": 6,
+    "n_mots": 149,
+    "titre_rss": "Ardian : la société de gestion victime d’une cyberattaque, qualifiée d’« incident majeur »",
+    "matiere_faits_distincts": 1033,
+    "matiere_redondance": 0.26,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
