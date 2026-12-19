@@ -143,6 +143,13 @@ jobs:
           cp index.html archive.html breves.html feed.xml sitemap.xml recherche.html mentions-legales.html /tmp/site/
           cp robots.txt manifest.json favicon.svg favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png confidentialite.html cgu.html contact.html methode.html a-propos.html corrections.html 404.html favoris.html confirmation.html desabonnement.html /tmp/site/ 2>/dev/null || true
           cp -r src/ /tmp/site/ 2>/dev/null || true
+          # Page de test du design premium (19/12) : noindex, hors sitemap, liée de nulle part.
+          # Jamais bloquante : un échec ici ne doit pas empêcher la mise en ligne du site.
+          if python scripts/build_test_premium.py; then
+            mkdir -p /tmp/site/test && cp -r test/h4t8wq2n /tmp/site/test/
+          else
+            echo "::warning::Page de test premium non générée"
+          fi
           rm -rf /tmp/site/devenir
           manquantes=""
           for f in *.html; do

@@ -1,0 +1,285 @@
+"""Page de test du design « premium » : /test/h4t8wq2n/ (19/12, demande de Nahil).
+
+Reprend la maquette validée (sans l'orbe) et la remplit avec les VRAIES données :
+data/articles.json pour la une, le fil et la rubrique, la page HTML de l'article
+de une pour l'encadré « Pourquoi cet article a été publié ». Aucun texte
+d'exemple de la maquette n'est conservé : pas de chiffre, de source ni de résumé
+inventés.
+
+La page est en noindex, n'entre pas dans le sitemap et n'est liée de nulle part.
+Elle ne touche à aucune page du site : elle n'écrit que test/h4t8wq2n/index.html.
+
+    python scripts/build_test_premium.py            # écrit la page
+    python scripts/build_test_premium.py --check    # vérifie sans écrire
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+SORTIE = ROOT / "test" / "h4t8wq2n" / "index.html"
+
+RUBRIQUES = [("societe", "Société"), ("science", "Science"), ("economie", "Économie"),
+             ("tech", "Tech"), ("sante", "Santé"), ("environnement", "Environnement")]
+NOM_RUBRIQUE = dict(RUBRIQUES)
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+        "septembre", "octobre", "novembre", "décembre"]
+NIVEAU = {"primaire": 3, "secondaire": 2, "tertiaire": 1}
+LIBELLE_NIVEAU = {"primaire": "source primaire", "secondaire": "média de référence",
+                  "tertiaire": "source de contexte"}
+
+e = html.escape
+
+
+def _qualite(url: str) -> str:
+    """Même classement que le pipeline (une seule source de vérité). Pas de
+    repli silencieux : un import raté afficherait de faux niveaux de fiabilité."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from pipeline import qualite_source
+    return qualite_source(url)
+
+
+def _date_article(s: str) -> datetime | None:
+    m = re.match(r"(\d{1,2}) (\w+) (\d{4})(?:, (\d{1,2})h(\d{2}))?", s or "")
+    if not m or m.group(2) not in MOIS:
+        return None
+    return datetime(int(m.group(3)), MOIS.index(m.group(2)) + 1, int(m.group(1)),
+                    int(m.group(4) or 0), int(m.group(5) or 0))
+
+
+def _image(slug: str) -> str | None:
+    d = ROOT / "assets" / "images"
+    for nom in (f"{slug}.webp", f"{slug}.jpg"):
+        if (d / nom).exists():
+            return f"/assets/images/{nom}"
+    return None
+
+
+def _minutes(a: dict) -> str:
+    if a.get("format") == "breve":
+        return "Brève"
+    return f"{max(1, round((a.get('nb_mots') or 0) / 220))} min"
+
+
+def _resume(a: dict) -> str:
+    r = a.get("resume") or ""
+    return " ".join(r) if isinstance(r, list) else str(r)
+
+
+def _pourquoi(slug: str) -> dict:
+    """Lit les sources et les lignes « Pourquoi » réelles de la page de l'article."""
+    p = ROOT / "articles" / f"{slug}.html"
+    h = p.read_text(encoding="utf-8") if p.exists() else ""
+    sources = []
+    for li in re.findall(r'<li id="source-\d+">(.*?)</li>', h, re.S):
+        cite = re.search(r"<cite>(.*?)</cite>", li, re.S)
+        url = re.search(r'href="(https?://[^"]+)"', li)
+        if not cite:
+            continue
+        q = _qualite(url.group(1) if url else "")
+        if q == "interdite":
+            continue
+        sources.append({"nom": html.unescape(re.sub(r"<[^>]+>", "", cite.group(1))).strip(),
+                        "q": q})
+    sources.sort(key=lambda s: -NIVEAU[s["q"]])
+    lignes = {}
+    bloc = re.search(r'<div class="art__pourquoi">(.*?)</div>', h, re.S)
+    for cle, txt in re.findall(r"<li><strong>(.*?)\s*:</strong>(.*?)</li>", bloc.group(1) if bloc else "", re.S):
+        lignes[html.unescape(cle).strip()] = html.unescape(re.sub(r"<[^>]+>", "", txt)).strip()
+    return {"sources": sources, "lignes": lignes}
+
+
+def _lien_lettre() -> str:
+    idx = ROOT / "index.html"
+    m = re.search(r'https://[a-z0-9]+\.sibforms\.com/serve/[^"\']+', idx.read_text(encoding="utf-8")) if idx.exists() else None
+    return m.group(0) if m else "/#newsletter"
+
+
+def construire(maintenant: datetime | None = None) -> str:
+    maintenant = maintenant or datetime.now(ZoneInfo("Europe/Paris"))
+    articles = json.loads((ROOT / "data" / "articles.json").read_text(encoding="utf-8"))
+    articles = [a for a in articles if a.get("slug") and a.get("titre")]
+    articles.sort(key=lambda a: _date_article(a.get("date", "")) or datetime.min, reverse=True)
+    illustres = [a for a in articles if _image(a["slug"])]
+
+    une, pile = illustres[0], illustres[1:3]
+    pris = {a["slug"] for a in [une, *pile]}
+    fil = [a for a in articles if a["slug"] not in pris][:5]
+    pris |= {a["slug"] for a in fil}
+
+    # Rubrique : celle dont les trois articles illustrés suivants sont les plus
+    # récents (sinon on mettrait en avant des textes de juillet).
+    restants = [a for a in illustres if a["slug"] not in pris]
+    par_rub = {c: [a for a in restants if a.get("categorie") == c][:3] for c, _ in RUBRIQUES}
+    par_rub = {c: l for c, l in par_rub.items() if len(l) == 3}
+    rub = max(par_rub, key=lambda c: _date_article(par_rub[c][-1]["date"]) or datetime.min)
+    trois = par_rub[rub]
+
+    def meta(a, extra=""):
+        return (f'<div class="meta"><b>{e(NOM_RUBRIQUE.get(a.get("categorie"), "Société"))}</b>'
+                f'<span class="pt"></span><span>{e(_minutes(a))}</span>{extra}</div>')
+
+    def lien(a):
+        return f'/articles/{e(a["slug"])}.html'
+
+    jour = f"{JOURS[maintenant.weekday()]} {maintenant.day} {MOIS[maintenant.month - 1]}"
+    pq = _pourquoi(une["slug"])
+    srcs = "".join(
+        f'<div class="src">{e(s["nom"])} <span class="niv" role="img" aria-label="{LIBELLE_NIVEAU[s["q"]]}">'
+        + "".join(f'<i{" class=\"on\"" if k < NIVEAU[s["q"]] else ""}></i>' for k in range(3))
+        + "</span></div>" for s in pq["sources"][:4])
+    regle = pq["lignes"].get("Sources", "")
+    verif = pq["lignes"].get("Fact-check", "")
+    nb = une.get("nb_sources")
+
+    pile_html = "".join(
+        f'<a class="carte moy" href="{lien(a)}"><div class="img"><img src="{_image(a["slug"])}" alt="" loading="lazy"></div>'
+        f'<div>{meta(a)}<h3 class="titre">{e(a["titre"])}</h3></div></a>' for a in pile)
+    fil_html = "".join(
+        f'<a href="{lien(a)}"><time>{(_date_article(a["date"]) or maintenant):%d/%m}</time>'
+        f'<span class="rub">{e(NOM_RUBRIQUE.get(a.get("categorie"), "Société"))}</span>'
+        f'<span class="t">{e(a["titre"])}</span><span class="fl">→</span></a>' for a in fil)
+    trois_html = "".join(
+        f'<a class="carte" href="{lien(a)}"><div class="img"><img src="{_image(a["slug"])}" alt="" loading="lazy"></div>'
+        f'<div class="txt">{meta(a)}<h3 class="titre">{e(a["titre"])}</h3></div></a>' for a in trois)
+    nav = "".join(f'<a href="/categories/{c}.html">{n}</a>' for c, n in RUBRIQUES)
+
+    return TEMPLATE.format(
+        date_entete=e(jour.capitalize() + f" {maintenant.year}"),
+        jour=e(jour), total=len(articles), nav=nav,
+        une_lien=lien(une), une_img=_image(une["slug"]), une_meta=meta(une, (
+            f'<span class="pt"></span><span class="verif">{nb} sources</span>' if nb else "")),
+        une_titre=e(une["titre"]), une_resume=e(_resume(une)),
+        pile=pile_html, fil=fil_html,
+        rub_titre=e(NOM_RUBRIQUE[rub]), rub_lien=f"/categories/{rub}.html", trois=trois_html,
+        pq_titre=e(une["titre"]), pq_lien=lien(une), srcs=srcs,
+        regle=e(regle), verif=e(verif), lettre=e(_lien_lettre()),
+        annee=maintenant.year,
+    )
+
+
+TEMPLATE = """<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les Faits — test du nouveau design</title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{{--fond:#fbfbfa;--ink:#111214;--mute:#6e7076;--ligne:#0000000f;--carte:#fff;--blue-ink:#4A66A0;--rayon:28px;--doux:cubic-bezier(.22,1,.36,1)}}
+*{{box-sizing:border-box;margin:0;padding:0}}
+html{{background:var(--fond);color:var(--ink);font:400 16px/1.55 ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}}
+a{{color:inherit;text-decoration:none}}img{{display:block;width:100%;height:100%;object-fit:cover}}
+.titre{{font-family:ui-sans-serif,-apple-system,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:600;letter-spacing:-.035em}}
+.petit{{font-size:12.5px;color:var(--mute)}}.bleu{{color:var(--blue-ink)}}
+.page{{max-width:1180px;margin:0 auto;padding:0 24px}}
+header{{position:sticky;top:0;z-index:5;background:#fbfbfacc;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}}
+.barre{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}}
+.marque{{justify-self:center;font-weight:600;font-size:17px;letter-spacing:-.04em}}.marque i{{font-style:normal;color:var(--blue-ink)}}
+.barre .date{{font-size:13px;color:var(--mute)}}.barre .droite{{justify-self:end;display:flex;gap:8px}}
+.pilule{{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--ligne),0 1px 2px #0000000a;font-size:13.5px;font-weight:500;transition:transform .4s var(--doux)}}.pilule:hover{{transform:translateY(-1px)}}
+.pilule.noire{{background:var(--ink);color:#fff;box-shadow:none}}
+nav.rubriques{{display:flex;justify-content:center;gap:4px;padding:0 0 14px;overflow-x:auto;scrollbar-width:none}}
+nav.rubriques a{{padding:7px 13px;border-radius:99px;font-size:13.5px;color:var(--mute);white-space:nowrap;transition:background .25s,color .25s}}nav.rubriques a:hover,nav.rubriques a[aria-current]{{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--ligne)}}
+.ouverture{{display:grid;justify-items:center;text-align:center;padding:110px 0 84px}}.kicker{{flex-wrap:wrap;justify-content:center;display:flex;align-items:center;gap:14px;margin-bottom:28px;font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-ink);font-variant-numeric:tabular-nums}}.kicker .sep{{width:28px;height:1px;background:currentColor;opacity:.5}}
+.ouverture h1{{font-size:clamp(34px,5.2vw,64px);line-height:1.02;max-width:13em}}
+.ouverture p{{margin-top:16px;color:var(--mute);font-size:17px;max-width:34em}}
+.ouverture .actions{{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;justify-content:center}}
+.une{{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:stretch}}
+.carte{{background:var(--carte);border-radius:var(--rayon);box-shadow:0 0 0 1px var(--ligne),0 1px 2px #00000008,0 24px 48px -36px #00000026;overflow:hidden;transition:transform .6s var(--doux),box-shadow .6s var(--doux)}}
+.carte:hover{{transform:translateY(-3px);box-shadow:0 0 0 1px var(--ligne),0 30px 60px -34px #00000038}}
+.grande .img{{aspect-ratio:16/10;overflow:hidden}}.grande .txt{{padding:24px 26px 26px}}.grande h2{{font-size:clamp(26px,2.8vw,36px);line-height:1.08;margin:10px 0 10px}}.grande p{{color:var(--mute);max-width:40em}}
+.meta{{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--mute)}}.meta b{{font-weight:600;color:var(--blue-ink)}}.meta .pt{{width:3px;height:3px;border-radius:50%;background:#c4c5c9}}
+.verif{{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#2f6b45;background:#eaf6ee;padding:4px 9px;border-radius:99px}}.verif:before{{content:"";width:6px;height:6px;border-radius:50%;background:#3aa363}}
+.pile{{display:grid;gap:22px;grid-template-rows:1fr 1fr}}
+.moy{{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px}}.moy .img{{border-radius:18px;overflow:hidden}}.moy h3{{font-size:19px;line-height:1.16;margin-top:8px}}
+.bloc{{margin-top:84px}}.bloc-tete{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}}.bloc-tete h2{{font-size:clamp(24px,2.6vw,32px)}}
+.fil{{border-radius:var(--rayon);background:#fff;box-shadow:0 0 0 1px var(--ligne);padding:6px 22px}}
+.fil a{{display:grid;grid-template-columns:62px 110px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--ligne);transition:padding .35s var(--doux)}}.fil a:last-child{{border:0}}.fil a:hover{{padding-inline-start:6px}}
+.fil time{{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}}.fil .rub{{font-size:12.5px;font-weight:600;color:var(--blue-ink)}}.fil .t{{font-weight:500}}.fil .fl{{color:#b5b6ba}}
+.trois{{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}}.trois .img{{aspect-ratio:4/3;overflow:hidden}}.trois .txt{{padding:18px 20px 22px}}.trois h3{{font-size:19px;line-height:1.18;margin-top:8px}}
+.pourquoi{{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center;border-radius:36px;background:linear-gradient(160deg,#fff,#f3f5fb);box-shadow:0 0 0 1px var(--ligne);padding:48px}}
+.pourquoi h2{{font-size:clamp(26px,3vw,40px);line-height:1.05}}.pourquoi .intro p{{margin-top:14px;color:var(--mute)}}.pourquoi .intro a{{color:var(--blue-ink)}}
+.encadre{{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--ligne),0 20px 40px -30px #4a66a055;padding:22px 24px}}
+.encadre h3{{font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:14px}}
+.encadre dl{{display:grid;gap:14px}}.encadre dt{{font-size:12.5px;font-weight:600;color:var(--blue-ink);margin-bottom:3px}}.encadre dd{{font-size:14.5px;color:#34363b}}
+.sources{{display:grid;gap:6px;margin-top:6px}}.src{{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;padding:9px 12px;border-radius:12px;background:#f6f7f9}}
+.niv{{display:inline-flex;gap:3px}}.niv i{{width:7px;height:7px;border-radius:2px;background:#d7dbe6}}.niv i.on{{background:var(--blue-ink)}}
+.lettre{{display:grid;justify-items:center;text-align:center;padding:90px 0 70px}}.lettre h2{{font-size:clamp(28px,3.6vw,46px);max-width:14em;line-height:1.05}}.lettre p{{color:var(--mute);margin-top:12px}}.lettre .pilule{{margin-top:26px}}
+footer{{border-top:1px solid var(--ligne);padding:28px 0 40px}}footer .page{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}}footer nav{{display:flex;gap:18px;flex-wrap:wrap}}
+@media(max-width:860px){{.une,.pourquoi{{grid-template-columns:1fr}}.pourquoi{{padding:28px;gap:24px}}.trois{{grid-template-columns:1fr}}.fil a{{grid-template-columns:52px 1fr;gap:4px 12px}}.fil .t{{grid-column:1/-1}}.fil .fl{{display:none}}.barre .date,.barre .droite .pilule:not(.noire){{display:none}}.barre{{grid-template-columns:auto 1fr}}.marque{{justify-self:start}}nav.rubriques{{justify-content:flex-start}}.moy{{grid-template-columns:110px 1fr}}}}
+@media(prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important}}}}
+</style></head>
+<body>
+<header><div class="page">
+ <div class="barre"><span class="date">{date_entete}</span><a class="marque" href="/">les faits<i>.</i></a><div class="droite"><a class="pilule" href="/recherche.html">Rechercher</a><a class="pilule noire" href="#lettre">La lettre</a></div></div>
+ <nav class="rubriques" aria-label="Rubriques"><a href="/" aria-current="page">À la une</a>{nav}<a href="/breves.html">Brèves</a></nav>
+</div></header>
+
+<main class="page">
+ <section class="ouverture">
+  <div class="kicker"><span>Édition du {jour}</span><span class="sep"></span><span>{total} articles vérifiés</span></div>
+  <h1 class="titre">L’actualité vérifiée, expliquée simplement.</h1>
+  <p>Chaque article dit d’où il vient : ses sources, la règle qui a permis de le publier et le résultat de sa vérification.</p>
+  <div class="actions"><a class="pilule noire" href="#une">Lire la une</a><a class="pilule" href="#pourquoi">Comment on vérifie</a></div>
+ </section>
+
+ <section class="une" id="une" aria-label="À la une">
+  <a class="carte grande" href="{une_lien}"><div class="img"><img src="{une_img}" alt=""></div>
+   <div class="txt">{une_meta}
+   <h2 class="titre">{une_titre}</h2><p>{une_resume}</p></div></a>
+  <div class="pile">{pile}</div>
+ </section>
+
+ <section class="bloc" aria-labelledby="fil-t">
+  <div class="bloc-tete"><h2 class="titre" id="fil-t">Le fil</h2><a class="petit bleu" href="/archive.html">Tous les articles →</a></div>
+  <div class="fil">{fil}</div>
+ </section>
+
+ <section class="bloc" aria-labelledby="rub-t">
+  <div class="bloc-tete"><h2 class="titre" id="rub-t">{rub_titre}</h2><a class="petit bleu" href="{rub_lien}">Voir la rubrique →</a></div>
+  <div class="trois">{trois}</div>
+ </section>
+
+ <section class="bloc pourquoi" id="pourquoi" aria-labelledby="pq-t">
+  <div class="intro"><p class="petit bleu">En bas de chaque article</p><h2 class="titre" id="pq-t">Pourquoi cet article a été publié.</h2><p>Pas un badge : une explication en clair, que chacun peut contrôler. Exemple réel, l’article de une : <a href="{pq_lien}">{pq_titre}</a>.</p></div>
+  <div class="encadre">
+   <h3>Pourquoi cet article a été publié</h3>
+   <dl>
+    <div><dt>Sources, de la plus fiable à la moins fiable</dt><dd><div class="sources">{srcs}</div></dd></div>
+    <div><dt>Règle de publication</dt><dd>{regle}</dd></div>
+    <div><dt>Résultat de la vérification</dt><dd>{verif}</dd></div>
+   </dl>
+  </div>
+ </section>
+
+ <section class="lettre" id="lettre">
+  <h2 class="titre">Le résumé du jour dans votre boîte mail.</h2><p>Le matin vers 7 h, le soir vers 18 h, ou les deux.</p>
+  <a class="pilule noire" href="{lettre}" rel="noopener">S’inscrire</a>
+ </section>
+</main>
+<footer><div class="page"><span>© {annee} Les Faits · journal d’actualité</span><nav><a href="/a-propos.html">À propos</a><a href="/methode.html">Méthode</a><a href="/corrections.html">Corrections</a><a href="/contact.html">Contact</a><a href="/confidentialite.html">Confidentialité</a></nav></div></footer>
+</body></html>
+"""
+
+
+def main() -> int:
+    page = construire()
+    if "--check" in sys.argv:
+        print(f"OK — {len(page)} octets, rien écrit")
+        return 0
+    SORTIE.parent.mkdir(parents=True, exist_ok=True)
+    SORTIE.write_text(page, encoding="utf-8")
+    print(f"Écrit : {SORTIE.relative_to(ROOT)} ({len(page)} octets)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

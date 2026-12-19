@@ -35,3 +35,6 @@ pipeline-diagnostic-*/
 
 # Artefacts de run telecharges pour analyse (jamais versionnes)
 .an/
+
+# Page de test générée au déploiement (build_test_premium.py)
+test/
