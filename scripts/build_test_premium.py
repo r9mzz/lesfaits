@@ -175,44 +175,44 @@ TEMPLATE = """<!DOCTYPE html>
 <style>
 :root{{--fond:#fbfbfa;--ink:#111214;--mute:#6e7076;--ligne:#0000000f;--carte:#fff;--blue-ink:#4A66A0;--rayon:28px;--doux:cubic-bezier(.22,1,.36,1)}}
 *{{box-sizing:border-box;margin:0;padding:0}}
-html{{background:var(--fond);color:var(--ink);font:400 16px/1.55 ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}}
+html{{background:var(--fond);color:var(--ink);font:400 16px/1.55 ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased}}
 a{{color:inherit;text-decoration:none}}img{{display:block;width:100%;height:100%;object-fit:cover}}
-.titre{{font-family:ui-sans-serif,-apple-system,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:600;letter-spacing:-.035em}}
+.titre{{font-family:ui-sans-serif,-apple-system,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:600;letter-spacing:-.012em}}
 .petit{{font-size:12.5px;color:var(--mute)}}.bleu{{color:var(--blue-ink)}}
-.page{{max-width:1180px;margin:0 auto;padding:0 24px}}
+.page{{max-width:1360px;margin:0 auto;padding:0 clamp(24px,4vw,64px)}}
 header{{position:sticky;top:0;z-index:5;background:#fbfbfacc;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}}
 .barre{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}}
-.marque{{justify-self:center;font-weight:600;font-size:17px;letter-spacing:-.04em}}.marque i{{font-style:normal;color:var(--blue-ink)}}
+.marque{{justify-self:center;font-weight:600;font-size:17px;letter-spacing:-.02em}}.marque i{{font-style:normal;color:var(--blue-ink)}}
 .barre .date{{font-size:13px;color:var(--mute)}}.barre .droite{{justify-self:end;display:flex;gap:8px}}
 .pilule{{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--ligne),0 1px 2px #0000000a;font-size:13.5px;font-weight:500;transition:transform .4s var(--doux)}}.pilule:hover{{transform:translateY(-1px)}}
 .pilule.noire{{background:var(--ink);color:#fff;box-shadow:none}}
 nav.rubriques{{display:flex;justify-content:center;gap:4px;padding:0 0 14px;overflow-x:auto;scrollbar-width:none}}
 nav.rubriques a{{padding:7px 13px;border-radius:99px;font-size:13.5px;color:var(--mute);white-space:nowrap;transition:background .25s,color .25s}}nav.rubriques a:hover,nav.rubriques a[aria-current]{{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--ligne)}}
 .ouverture{{display:grid;justify-items:center;text-align:center;padding:110px 0 84px}}.kicker{{flex-wrap:wrap;justify-content:center;display:flex;align-items:center;gap:14px;margin-bottom:28px;font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-ink);font-variant-numeric:tabular-nums}}.kicker .sep{{width:28px;height:1px;background:currentColor;opacity:.5}}
-.ouverture h1{{font-size:clamp(34px,5.2vw,64px);line-height:1.02;max-width:13em}}
+.ouverture h1{{font-size:clamp(34px,5.2vw,64px);line-height:1.1;max-width:14em}}
 .ouverture p{{margin-top:16px;color:var(--mute);font-size:17px;max-width:34em}}
 .ouverture .actions{{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;justify-content:center}}
-.une{{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:stretch}}
+.une{{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:stretch}}
 .carte{{background:var(--carte);border-radius:var(--rayon);box-shadow:0 0 0 1px var(--ligne),0 1px 2px #00000008,0 24px 48px -36px #00000026;overflow:hidden;transition:transform .6s var(--doux),box-shadow .6s var(--doux)}}
 .carte:hover{{transform:translateY(-3px);box-shadow:0 0 0 1px var(--ligne),0 30px 60px -34px #00000038}}
-.grande .img{{aspect-ratio:16/10;overflow:hidden}}.grande .txt{{padding:24px 26px 26px}}.grande h2{{font-size:clamp(26px,2.8vw,36px);line-height:1.08;margin:10px 0 10px}}.grande p{{color:var(--mute);max-width:40em}}
-.meta{{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--mute)}}.meta b{{font-weight:600;color:var(--blue-ink)}}.meta .pt{{width:3px;height:3px;border-radius:50%;background:#c4c5c9}}
+.grande .img{{aspect-ratio:16/10;overflow:hidden}}.grande .txt{{padding:30px 34px 34px}}.grande h2{{font-size:clamp(26px,2.8vw,36px);line-height:1.16;margin:14px 0 14px}}.grande p{{color:var(--mute);max-width:40em}}
+.meta{{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mute)}}.meta b{{font-weight:600;color:var(--blue-ink)}}.meta .pt{{width:3px;height:3px;border-radius:50%;background:#c4c5c9}}
 .verif{{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#2f6b45;background:#eaf6ee;padding:4px 9px;border-radius:99px}}.verif:before{{content:"";width:6px;height:6px;border-radius:50%;background:#3aa363}}
-.pile{{display:grid;gap:22px;grid-template-rows:1fr 1fr}}
-.moy{{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px}}.moy .img{{border-radius:18px;overflow:hidden}}.moy h3{{font-size:19px;line-height:1.16;margin-top:8px}}
-.bloc{{margin-top:84px}}.bloc-tete{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}}.bloc-tete h2{{font-size:clamp(24px,2.6vw,32px)}}
-.fil{{border-radius:var(--rayon);background:#fff;box-shadow:0 0 0 1px var(--ligne);padding:6px 22px}}
-.fil a{{display:grid;grid-template-columns:62px 110px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--ligne);transition:padding .35s var(--doux)}}.fil a:last-child{{border:0}}.fil a:hover{{padding-inline-start:6px}}
+.pile{{display:grid;gap:36px;grid-template-rows:1fr 1fr}}
+.moy{{display:grid;grid-template-columns:170px 1fr;gap:26px;padding:18px 26px 18px 18px}}.moy .img{{border-radius:18px;overflow:hidden}}.moy h3{{font-size:20px;line-height:1.28;margin-top:10px}}
+.bloc{{margin-top:112px}}.bloc-tete{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}}.bloc-tete h2{{font-size:clamp(24px,2.6vw,32px)}}
+.fil{{border-radius:var(--rayon);background:#fff;box-shadow:0 0 0 1px var(--ligne);padding:8px 32px}}
+.fil a{{display:grid;grid-template-columns:62px 110px 1fr auto;gap:20px;align-items:center;padding:21px 0;border-bottom:1px solid var(--ligne);transition:padding .35s var(--doux)}}.fil a:last-child{{border:0}}.fil a:hover{{padding-inline-start:6px}}
 .fil time{{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}}.fil .rub{{font-size:12.5px;font-weight:600;color:var(--blue-ink)}}.fil .t{{font-weight:500}}.fil .fl{{color:#b5b6ba}}
-.trois{{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}}.trois .img{{aspect-ratio:4/3;overflow:hidden}}.trois .txt{{padding:18px 20px 22px}}.trois h3{{font-size:19px;line-height:1.18;margin-top:8px}}
+.trois{{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}}.trois .img{{aspect-ratio:4/3;overflow:hidden}}.trois .txt{{padding:24px 26px 28px}}.trois h3{{font-size:20px;line-height:1.28;margin-top:8px}}
 .pourquoi{{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center;border-radius:36px;background:linear-gradient(160deg,#fff,#f3f5fb);box-shadow:0 0 0 1px var(--ligne);padding:48px}}
-.pourquoi h2{{font-size:clamp(26px,3vw,40px);line-height:1.05}}.pourquoi .intro p{{margin-top:14px;color:var(--mute)}}.pourquoi .intro a{{color:var(--blue-ink)}}
+.pourquoi h2{{font-size:clamp(26px,3vw,40px);line-height:1.12}}.pourquoi .intro p{{margin-top:14px;color:var(--mute)}}.pourquoi .intro a{{color:var(--blue-ink)}}
 .encadre{{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--ligne),0 20px 40px -30px #4a66a055;padding:22px 24px}}
 .encadre h3{{font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:14px}}
 .encadre dl{{display:grid;gap:14px}}.encadre dt{{font-size:12.5px;font-weight:600;color:var(--blue-ink);margin-bottom:3px}}.encadre dd{{font-size:14.5px;color:#34363b}}
 .sources{{display:grid;gap:6px;margin-top:6px}}.src{{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;padding:9px 12px;border-radius:12px;background:#f6f7f9}}
 .niv{{display:inline-flex;gap:3px}}.niv i{{width:7px;height:7px;border-radius:2px;background:#d7dbe6}}.niv i.on{{background:var(--blue-ink)}}
-.lettre{{display:grid;justify-items:center;text-align:center;padding:90px 0 70px}}.lettre h2{{font-size:clamp(28px,3.6vw,46px);max-width:14em;line-height:1.05}}.lettre p{{color:var(--mute);margin-top:12px}}.lettre .pilule{{margin-top:26px}}
+.lettre{{display:grid;justify-items:center;text-align:center;padding:90px 0 70px}}.lettre h2{{font-size:clamp(28px,3.6vw,46px);max-width:14em;line-height:1.12}}.lettre p{{color:var(--mute);margin-top:12px}}.lettre .pilule{{margin-top:26px}}
 footer{{border-top:1px solid var(--ligne);padding:28px 0 40px}}footer .page{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}}footer nav{{display:flex;gap:18px;flex-wrap:wrap}}
 @media(max-width:860px){{.une,.pourquoi{{grid-template-columns:1fr}}.pourquoi{{padding:28px;gap:24px}}.trois{{grid-template-columns:1fr}}.fil a{{grid-template-columns:52px 1fr;gap:4px 12px}}.fil .t{{grid-column:1/-1}}.fil .fl{{display:none}}.barre .date,.barre .droite .pilule:not(.noire){{display:none}}.barre{{grid-template-columns:auto 1fr}}.marque{{justify-self:start}}nav.rubriques{{justify-content:flex-start}}.moy{{grid-template-columns:110px 1fr}}}}
 @media(prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important}}}}
