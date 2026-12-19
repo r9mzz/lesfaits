@@ -43,6 +43,8 @@ jobs:
           scripts/test_concordance_retiree.py
           scripts/test_fraicheur_accueil.py
           scripts/test_mesures_lecture.py
+          scripts/test_override_hors_flux.py
+          scripts/test_sources_toutes_anciennes.py
           scripts/test_collision_runs.py
           scripts/test_correction_motifs_bloquants.py
           scripts/test_deploy_publication_time_contract.py

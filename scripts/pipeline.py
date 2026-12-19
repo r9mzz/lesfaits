@@ -4409,6 +4409,58 @@ def source_origine_ancienne(art: dict, url_origine: str, aujourd_hui=None) -> st
     return ""
 
 
+def _fin_de_mois_source(s: str):
+    """« 2026-05 » ou « mai 2026 » → dernier jour du mois ; sinon None."""
+    import calendar
+    from datetime import date as _date
+    try:
+        s = str(s or "").strip()
+        m = re.fullmatch(r"(\d{4})-(\d{2})", s)
+        if m:
+            y, mo = int(m[1]), int(m[2])
+        else:
+            m = re.fullmatch(r"([A-Za-zÀ-ÿ]+)\s+(\d{4})", s)
+            if not m or m[1].lower() not in _MOIS_FR:
+                return None
+            y, mo = int(m[2]), _MOIS_FR[m[1].lower()]
+        return _date(y, mo, calendar.monthrange(y, mo)[1])
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def sources_toutes_anciennes(art: dict, aujourd_hui=None) -> str:
+    """CHAQUE source citée porte une date qui a plus de EVENEMENT_AGE_MAX_J jours :
+    aucun document récent, donc pas d'actualité. Rend l'âge minimal (« 73 jours »),
+    sinon "". Ne lève jamais.
+
+    19/12 : « Budget 2027 : amendement UDR » publiée le 16/12 sur un amendement du
+    4 octobre et un rapport de mai. La date était dans « Les faits » (« présenté
+    par le groupe UDR le 4 octobre »), pas dans le chapeau, et le lien RSS n'était
+    pas parmi les sources : `evenement_ancien` et `source_origine_ancienne` se
+    taisaient. Une source non datée, datée de l'année seule ou récente suffit à
+    ne rien décider : la Cour des comptes européenne (rapport « 2026 ») et France
+    Vaccins (sources non datées) ne déclenchent pas. Un mois seul compte à partir
+    de son dernier jour. Mesuré sur 176 articles publiés : 13 déclenchements (7 %),
+    tous des faits anciens (Alcoomètre, UrBaCS, canicule de juin, Canadair 2025,
+    jeux sur disque 2023…)."""
+    try:
+        ref = aujourd_hui or datetime.now().date()
+        sources = [s for s in (art.get("sources") or []) if isinstance(s, dict)]
+        if not sources:
+            return ""
+        ages = []
+        for s in sources:
+            d = _date_source(s.get("date")) or _fin_de_mois_source(s.get("date"))
+            if not d:
+                return ""
+            ages.append((ref - d).days)
+        if min(ages) > EVENEMENT_AGE_MAX_J:
+            return f"{min(ages)} jours"
+    except Exception:  # noqa: BLE001
+        return ""
+    return ""
+
+
 # ── LES DEUX CONTRÔLES DURS DU GARDE FINAL, VUS AVANT LA VÉRIFICATION (16/12) ─
 # Sur les 30 runs du 13 au 16/12, 19 brèves admises par la vitrine, 8 supprimées
 # ensuite par `editorial_quality` : 3 doublons, et 5 pour « information répétée »
@@ -11242,6 +11294,12 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         _evt_vieux = evenement_ancien(art) if isinstance(art, dict) else ""
         _orig_vieux = (source_origine_ancienne(art, item.get("url") or "")
                        if isinstance(art, dict) else "")
+        _toutes_vieilles = (sources_toutes_anciennes(art)
+                            if isinstance(art, dict) and not (_evt_vieux or _orig_vieux) else "")
+        if _toutes_vieilles:
+            print(f"     [REJET] ÉVÉNEMENT ANCIEN — toutes les sources citées ont plus de "
+                  f"{EVENEMENT_AGE_MAX_J} jours (la plus récente : {_toutes_vieilles}) : pas une actualité")
+            return False
         if _orig_vieux and not _evt_vieux:
             print(f"     [REJET] ÉVÉNEMENT ANCIEN — le document d'origine est daté du {_orig_vieux} "
                   f"(plus de {EVENEMENT_AGE_MAX_J} jours) : pas une actualité")

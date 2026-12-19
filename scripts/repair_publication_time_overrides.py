@@ -177,7 +177,12 @@ def apply(root: Path, *, check: bool = False) -> dict[str, int]:
                 raise RuntimeError(f"{slug}: {index_name} non canonique")
         feed = (root / "feed.xml").read_text(encoding="utf-8")
         item_match = next((m.group(1) for m in ITEM_RE.finditer(feed) if f"/articles/{slug}.html" in m.group(1)), "")
-        if _rfc2822(iso) not in item_match:
+        # 18/12 : le flux ne garde que les 20 derniers textes. L'article du 14/08
+        # en était le 20e ; la première brève nouvelle l'a fait sortir, ce contrôle
+        # a levé « pubDate RSS non canonique », le job a échoué APRÈS la génération
+        # et la brève acceptée (ANSM / Mounjaro) n'a jamais été commitée. Absent du
+        # flux = aucune date RSS à rendre canonique. Présent, la règle est inchangée.
+        if item_match and _rfc2822(iso) not in item_match:
             raise RuntimeError(f"{slug}: pubDate RSS non canonique")
 
     print(f"[HEURE CANONIQUE] {len(OVERRIDES)} article(s) contrôlé(s), {changed} fichier(s) corrigé(s).")

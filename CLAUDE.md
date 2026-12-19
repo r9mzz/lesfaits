@@ -119,6 +119,23 @@ blocages hors presse protégée, et sur quels domaines), puis la part
 d'`[ATTRIBUTION-MESURE]` hors source nommée. Rien n'est à durcir avant d'avoir
 lu ces cas un par un.
 
+### 19/12 — une brève perdue par un contrôle de dates, deux brèves retirées
+
+- **Run du 18/12 16h : 2 brèves générées, 1 admise (ANSM / Mounjaro), job en
+  ÉCHEC après génération, rien commité.** `repair_publication_time_overrides`
+  exigeait que l'article inflation du 14/08 garde sa date canonique DANS
+  `feed.xml` — qui ne garde que 20 items, dont il était le dernier. La première
+  brève nouvelle l'en a sorti → `pubDate RSS non canonique`. Absent du flux,
+  il n'y a plus rien à vérifier (`test_override_hors_flux.py`). ⚠ Un job en
+  échec APRÈS « Terminé — n article(s) » est une perte d'articles, pas une panne :
+  toujours lire la fin du journal.
+- **`sources_toutes_anciennes`** : rejet si CHAQUE source porte une date de plus
+  de 30 jours (un mois seul compte à sa fin ; non daté ou année seule → rien).
+  Mesuré sur 176 articles : 13 déclenchements (7 %), tous des faits anciens.
+  Cas d'origine : la brève UDR (amendement du 4 octobre publié le 16/12).
+- Retirées le 19/12 (hors charte) : UDR, et Nvidia (un seul fait répété, repère
+  « 3 000 milliards en juin » non vérifiable — sources illisibles d'ici).
+
 ## LE JUGE DE PERTINENCE NE VOYAIT PAS LA PRESSE — run du 06/12, corrigé
 
 Run du 06/12 07h26 UTC : 36 sujets, **23 rejetés avant génération** sur
