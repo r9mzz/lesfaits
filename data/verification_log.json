@@ -101365,5 +101365,397 @@
     "date": "2026-12-21T21:00:27",
     "raison": "verification_indisponible",
     "statut_verification_initial": "erreur_verification"
+  },
+  {
+    "slug": "industriels-francais-reduction-emissions-ges-5-pourcent",
+    "statut": "rejete_qualite",
+    "date": "2026-12-21T22:44:29",
+    "problemes_initiaux": 4,
+    "tentatives": 3,
+    "problemes_restants": 3,
+    "bloquants_restants": 2,
+    "bloquants_types": [
+      "chiffre_errone",
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [2] (Vie publique) indique « Voici quelques-unes des mesures de la loi pour soutenir l'industrie verte » ; l'article écrit « avait prévu », ce qui exclut l'idée que ces mesures ne soient qu'une partie d'un ense",
+        "phrase": "La loi industrie verte, promulguée le 23 octobre 2023, soit plus de trois ans avant ce bilan, avait prévu l'ouverture accélérée d'usines, la réhabilitation de friches, un plan d'épargne avenir climat pour les jeunes et u"
+      },
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [2] dit « Ouverture d'usines accélérée » (adjectif après le nom), l'article inverse en « l'ouverture accélérée d'usines » (adjectif avant le nom), ce qui change le sens : la source parle d'une ouverture accélér",
+        "phrase": "La loi industrie verte, promulguée le 23 octobre 2023, soit plus de trois ans avant ce bilan, avait prévu l'ouverture accélérée d'usines, la réhabilitation de friches, un plan d'épargne avenir climat pour les jeunes et u"
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "chiffre_errone",
+      "paraphrase_structurelle"
+    ],
+    "article_type": "breve",
+    "titre": "Les 50 plus grands émetteurs industriels français réduisent leurs émissions de 5%",
+    "n_sources": 2,
+    "n_mots": 121,
+    "titre_rss": "Industrie verte : le difficile chemin vers la décarbonation",
+    "matiere_faits_distincts": 2910,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "experts-europeens-serbie-enquête-explosion-baric",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-21T22:50:23",
+    "problemes_initiaux": 2,
+    "tentatives": 3,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Une équipe d'experts européens coordonnée par l'agence Eurojust est arrivée en Serbie le 22 décembre pour participer à l'enquête sur l'explosion de l'usine d'armement Prva Iskra à Baric, qui a fait 16 morts.",
+          "explication": "La date « 22 décembre » n'apparaît dans aucun extrait fourni. La source [1] (RTBF, 21 décembre) mentionne « lundi » et « dans la journée » sans donner de date explicite ; la source [3] (RFI, 21 décembre) dit « attendus dans le pays ce… » (tronqué). Aucun extrait ne confirme le 22 décembre."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "est arrivée en Serbie le 22 décembre",
+          "explication": "Les sources [1] et [3] décrivent une équipe « attendue » (RFI : « étaient attendus dans le pays » ; RTBF : « était attendue en Serbie dans la journée »). L'article transforme une attente en fait accompli sans qu'aucun extrait ne confirme l'arrivée effective."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Une équipe d'experts européens arrive en Serbie pour l'enquête de Baric",
+    "n_sources": 3,
+    "n_mots": 126,
+    "titre_rss": "Explosion en Serbie : une enquête internationale pour redonner confiance dans la justice et en l'UE",
+    "matiere_faits_distincts": 1157,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "retailleau-percee-lisnard-presidentielle-2027",
+    "statut": "erreur_verification",
+    "date": "2026-12-21T23:00:18",
+    "etape": "detection",
+    "erreur": "'str' object has no attribute 'get'",
+    "article_type": "breve",
+    "titre": "Bruno Retailleau dans la tourmente face à la percée de David Lisnard",
+    "n_sources": 3,
+    "n_mots": 178,
+    "titre_rss": "Présidentielle 2027 : les doutes de Bruno Retailleau sur le phénomène Lisnard",
+    "matiere_faits_distincts": 1407,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5
+  },
+  {
+    "slug": "retailleau-percee-lisnard-presidentielle-2027",
+    "statut": "rejete_qualite",
+    "date": "2026-12-21T23:00:18",
+    "raison": "verification_indisponible",
+    "statut_verification_initial": "erreur_verification"
+  },
+  {
+    "slug": "cnrs-budget-2027-baisse-76-millions-euros-sncs-fsu",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-21T23:23:11",
+    "problemes_initiaux": 2,
+    "tentatives": 3,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le syndicat indique que le CNRS présente un déficit de 296 millions d'euros et une trésorerie réduite à néant fin 2026, ce qui contraint l'organisme à prendre des « mesures d'économie inédites ».",
+          "explication": "Le CNRS est mis en cause (déficit, trésorerie réduite à néant) sans que l'article ne rapporte sa réponse ni n'indique qu'elle n'était pas disponible dans les sources consultées."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "En juin dernier, les renouvellements de nombreux contrats doctoraux et postdoctoraux dans les laboratoires avaient déjà été gelés, ainsi qu'un certain nombre de financements.",
+          "explication": "La source [2] dit : « les renouvellements de nombreux contrats dans des laboratoires ont été gelés comme un certain nombre de financements » ; la phrase de l'article reprend la même structure et l'essentiel du vocabulaire (renouvellements, nombreux contrats, laboratoires, gelés, certain nombre de financements) sans guillemets ni reformulation substantielle."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le syndicat des chercheurs dénonce une baisse de 76 millions d'euros du budget du CNRS",
+    "n_sources": 2,
+    "n_mots": 168,
+    "titre_rss": "Le syndicat des chercheurs scientifiques dénonce \"une situation critique\", face à la baisse du budget du CNRS",
+    "matiere_faits_distincts": 3048,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "tribune-economistes-budget-finances-publiques-pas-tronconneuse",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-21T23:33:03",
+    "problemes_initiaux": 3,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Une tribune publiée le 21 décembre dans Le Monde par des chercheurs du Public Finance Lab écarte une politique d'austérité drastique pour réduire le déficit public français.",
+          "explication": "La tribune est une opinion signée (indiquée comme « TRIBUNE » dans la source [1]) ; la présenter comme « écartant » quelque chose dans le résumé la transforme en fait établi plutôt qu'en position d'auteurs. Le titre dit correctement « excluent », mais le résumé reformule en fait accompli neutre."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Le Monde et 1001rss, les trois économistes du Public Finance Lab",
+          "explication": "1001rss reprend mot pour mot le contenu de la tribune du Monde (mêmes noms, même description de la simulation) ; ce sont deux reprises d'un même document original, pas deux sources indépendantes. Le compteur de sources indépendantes est donc gonflé."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "nb_sources = 3, mais Le Monde et 1001rss dérivent l'un de l'autre (même tribune, même contenu). Le nombre réel de sources indépendantes est 2 (la tribune originale + le Sénat), pas 3."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Trois économistes excluent la rigueur budgétaire dans une tribune au Monde",
+    "n_sources": 3,
+    "n_mots": 108,
+    "titre_rss": "Budget : « Assainir nos finances publiques ne passera pas par la tronçonneuse »",
+    "matiere_faits_distincts": 1419,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "mini-univers-24000-atomes-temps-sans-horloge-birmingham",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-21T23:39:55",
+    "problemes_initiaux": 3,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "etude_scientifique",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Enerzine, EVE, CORDIS et Interestingengineering, les résultats de Giovanni Barontini, publiés dans Physical Review Research, reposent sur un système quantique isolé scindé en deux régions par deux faisceaux laser de fréquences différentes",
+          "explication": "Les quatre sources citées (ainsi que la cinquième, Apollothirteen) reprennent toutes le même communiqué de l'Université de Birmingham et le même article Physical Review Research ; elles ne sont pas des sources indépendantes mais des reprises d'un document unique. Le compteur de sources indépendantes est donc surévalué."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "nb_sources indique 5 et qualite_sources indique 1 source primaire, mais la source primaire réelle est l'article Physical Review Research (ou le communiqué de l'Université de Birmingham), qui n'est aucune des 5 sources listées — toutes sont secondaires ou tertiaires. Le compteur de sources primaires est donc incohérent."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "son rythme accélère ou ralentit selon la vitesse de transit des atomes à travers la barrière laser",
+          "explication": "Les sources attribuent la variation du rythme au déplacement de l'entropie (source [4] : « Its pace could speed up or slow down depending on how entropy shifted within the system ») ou à la vitesse de franchissement de la barrière par les atomes (source [3] : « Lorsque les atomes franchissaient rapidement la barrière laser, le temps semblait s'écouler plus vite »). La source [5] est tronquée sur ce point. L'article reformule en « vitesse de transit des atomes à travers la barrière laser », ce qui conflate deux formulations distinctes des sources et simplifie le mécanisme décrit."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Un physicien de Birmingham démontre la mesure du temps sans horloge externe",
+    "n_sources": 5,
+    "n_mots": 198,
+    "titre_rss": "Grâce à un « mini-univers » de 24 000 atomes, cette expérience ébranle nos certitudes sur le temps",
+    "matiere_faits_distincts": 3698,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "etude_scientifique"
+  },
+  {
+    "slug": "fossiles-rongeur-geant-30-kg-thailande",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-21T23:42:29",
+    "problemes_initiaux": 4,
+    "tentatives": 2,
+    "problemes_residuels_style": 5,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "L'équipe internationale de chercheurs a confirmé en novembre 2026 l'identification de cette espèce disparue depuis plus de 33 millions d'années.",
+          "explication": "Aucun des extraits des sources autorisées [1] (PNAS) et [2] (spj.science.org) ne contient de contenu textuel vérifiable : les extraits se limitent à « PNAS » et « spj.science.org » sans aucun contenu d'article. Les informations clés de la brève (rongeur de 30 kg, Thaïlande, 33 millions d'années, novembre 2026, dents trouvées dans une mine, géologue) ne sont étayées par aucune source autorisée. Le seul extrait qui correspond au contenu de l'article provient de Futura-Sciences, qui n'est PAS dans la liste des sources autorisées."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La géologue qui a trouvé les premiers fossiles a d'abord pensé à un os de rongeur avant de reconnaître la spécificité des dents.",
+          "explication": "Aucune source autorisée ne mentionne de géologue, de mine, ni de confusion initiale avec un os. Cet élément ne figure que dans l'extrait Futura-Sciences (non autorisé)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La découverte repose sur deux fossiles de dents récupérés dans une mine.",
+          "explication": "Aucun extrait de source autorisée ne mentionne de fossiles de dents, de mine, ni de découverte en Thaïlande. Les extraits [1] et [2] sont vides de contenu substantiel."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "nb_sources indique 2 et qualite_sources indique 2 sources primaires, mais les extraits des deux sources autorisées (PNAS et spj.science.org) ne contiennent aucun contenu vérifiable. En pratique, le contenu de la brève semble reposer sur une source Futura-Sciences qui n'est pas dans la liste des sources autorisées, ce qui rend le compteur trompeur."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Fossiles de rongeur géant de 30 kg découverts en Thaïlande",
+    "n_sources": 2,
+    "n_mots": 105,
+    "titre_rss": "La géologue a d'abord cru à un os : ces dents trouvées dans une mine trahissaient un rongeur géant inconnu",
+    "matiere_faits_distincts": 1410,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "couverture-vaccinale-hpv-college-bilan-2026",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-21T23:46:26",
+    "article_type": "breve",
+    "titre": "La couverture vaccinale HPV au collège reste sous les 55 %",
+    "n_sources": 3,
+    "n_mots": 154,
+    "titre_rss": "« Pour vacciner contre les papillomavirus, il faut des soignants au collège toute l’année ! »",
+    "matiere_faits_distincts": 3125,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "grippe-covid-bronchiolite-recrudescence-avant-noel",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-21T23:49:13",
+    "problemes_initiaux": 4,
+    "tentatives": 2,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Santé publique France recense 1 315 passages aux urgences pour syndrome grippal lors de la semaine 47, contre 890 la semaine précédente, ainsi que 123 passages aux urgences pour bronchiolite chez les nourrissons de moins d'un an.",
+          "explication": "Le bulletin [1] indique que les 1 315 passages aux urgences concernent les IRA basses (toutes causes confondues), pas uniquement le syndrome grippal. Les passages aux urgences pour grippe seule sont de 174 en S47 (contre 429 en S46). Les 123 passages aux urgences pour bronchiolite sont également un chiffre global IRA basse, pas spécifique à la bronchiolite (dont le chiffre urgences est de 48). L'article attribue donc à la grippe et à la bronchiolite des chiffres qui correspondent au total toutes causes."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "les hôpitaux signalant une recrudescence des infections respiratoires aiguës sur l'ensemble du territoire",
+          "explication": "Le bulletin [1] est régional (Auvergne-Rhône-Alpes) et précise que « Le seuil d'alerte régional n'est pas dépassé ». L'extension à « l'ensemble du territoire » n'est étayée par aucun des extraits fournis."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "La saison grippale 2025-2026 avait déjà enregistré près de 115 000 passages aux urgences pour syndrome grippal",
+          "explication": "La source [2] (publiée le 08/10/2026) présente ce chiffre comme le bilan de la saison écoulée, mais l'article ne précise pas que la saison 2025-2026 est terminée (le bilan SpF du 15 avril 2026 dans les extraits confirme que l'épidémie s'est achevée mi-février 2026). Le lecteur peut croire qu'il s'agit de données en cours pour la saison actuelle."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Les autorités sanitaires espèrent éviter la concomitance des virus qui entraînerait une saturation des structures hospitalières durant les fêtes.",
+          "explication": "Aucune source autorisée n'attribue cette espérance aux « autorités sanitaires ». L'extrait du Monde (non listé dans les sources) attribue cette formulation aux « acteurs de la santé ». L'attribution à des « autorités sanitaires » n'est pas étayée par les extraits des sources [1], [2] ou [3]."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Grippe, bronchiolite et Covid en recrudescence avant les fêtes de Noël",
+    "n_sources": 3,
+    "n_mots": 172,
+    "titre_rss": "Avec les épidémies de grippe, de Covid-19 ou de bronchiolite durant les fêtes, l’hôpital se prépare à tous les scénarios",
+    "matiere_faits_distincts": 3738,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 17,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
