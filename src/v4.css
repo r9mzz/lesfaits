@@ -276,10 +276,13 @@ p,li,figcaption{text-wrap:pretty}
 }
 body{letter-spacing:0}
 
-/* barre : logo centré et grand, rubriques en pilules dessous */
+/* barre (21/12, Nahil) : logo à gauche, rubriques au centre, boutons à droite,
+   sur UNE ligne — le logo centré laissait un vide en haut à gauche. Deux lignes
+   sous 1 180 px, où les neuf rubriques ne tiennent plus entre logo et boutons. */
 .pg3-bar{background:#FBFBFAcc!important;-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:0!important}
-.pg3-bar>.pg3-in{display:grid!important;grid-template-columns:1fr auto 1fr;grid-template-areas:". brand r" "nav nav nav";align-items:center;height:auto!important;max-width:1680px;padding-top:16px;padding-bottom:12px;row-gap:12px}
-.pg3-bar .pg3-brand{grid-area:brand;justify-self:center}
+.pg3-bar>.pg3-in{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand nav r";column-gap:28px;align-items:center;height:auto!important;max-width:1680px;padding-top:14px;padding-bottom:14px;row-gap:10px}
+.pg3-bar .pg3-brand{grid-area:brand;justify-self:start}
+@media(max-width:1180px){.pg3-bar>.pg3-in{grid-template-columns:auto 1fr;grid-template-areas:"brand r" "nav nav"}.pg3-bar .pg3-nav{justify-content:flex-start!important}}
 .pg3-bar .pg3-r{grid-area:r;justify-self:end;gap:8px!important}
 .pg3-bar .pg3-nav{grid-area:nav;display:flex!important;justify-content:center;gap:4px;overflow-x:auto;scrollbar-width:none}
 .pg3-brand span{font-family:"Schibsted",ui-sans-serif,"Segoe UI",sans-serif!important;font-size:clamp(30px,2.8vw,38px)!important;font-weight:800!important;letter-spacing:-.05em!important}
@@ -402,3 +405,43 @@ body{letter-spacing:0}
 .pg3 a:focus-visible,.pg3 button:focus-visible,.premium a:focus-visible,.premium button:focus-visible{outline:2px solid var(--pm-bleu,#4A66A0)!important;outline-offset:3px;border-radius:8px}
 /* Entrée douce des cartes, coupée si l'utilisateur réduit les animations. */
 @media(prefers-reduced-motion:no-preference){@keyframes pm-entree{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.pg3 main .card3,.pg3 main .k-c,.v4p-retrait,.v4p-carte{animation:pm-entree .7s cubic-bezier(.22,1,.36,1) both}}
+
+/* ═══ 12. CONTACT (21/12/2026, Nahil : « améliore la page contact »). Deux
+   colonnes : présentation à gauche, formulaire dans une carte à droite.
+   Rayons concentriques : carte 32 = champ 14 + marge 18. */
+.pg3 main.v4p:has(.ct-g){max-width:1240px!important}
+.ct-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.ct-intro{position:sticky;top:120px}
+.ct-intro h1{font-size:clamp(44px,5.4vw,76px)!important;line-height:1.02!important;letter-spacing:-.03em!important;text-wrap:balance}
+.ct-intro .v4p-lead{max-width:26em}
+.ct-points{list-style:none;margin:36px 0 0!important;padding:0!important;display:grid;gap:0;border-top:1px solid var(--pm-ligne,#0000000f)}
+.ct-points li{padding:18px 0;border-bottom:1px solid var(--pm-ligne,#0000000f);font-size:15.5px;line-height:1.5;color:var(--v4-muted)}
+.ct-points b{color:var(--v4-ink);font-weight:600}
+.ct-carte{background:#fff;border-radius:32px;box-shadow:0 0 0 1px var(--pm-ligne,#0000000f),0 40px 80px -48px #0000002e;padding:clamp(22px,3vw,36px)}
+.ct-carte .contact-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;padding:4px;border-radius:99px;background:#f1f2f5;margin:0 0 28px!important}
+.ct-carte .contact-tab{box-shadow:none!important;background:transparent!important;color:var(--v4-muted)!important;font-size:14px!important;font-weight:500!important;padding:10px 8px!important;white-space:nowrap;transition:background .3s cubic-bezier(.22,1,.36,1),color .3s}
+.ct-carte .contact-tab.active{background:#fff!important;color:var(--v4-ink)!important;font-weight:600!important;box-shadow:0 1px 2px #0000000f,0 0 0 1px var(--pm-ligne,#0000000f)!important}
+.ct-carte .form-group{margin-bottom:18px!important}
+.ct-carte .form-label{font-size:14px!important;font-weight:600!important;margin-bottom:8px!important;display:block}
+.pg3 .ct-carte input.form-input,.ct-carte .form-textarea,.ct-carte .form-select{border-radius:14px!important;border:0!important;background:#f6f7f9!important;box-shadow:inset 0 0 0 1px #0000000d!important;padding:14px 16px!important;width:100%;transition:box-shadow .25s,background .25s}
+.pg3 .ct-carte input.form-input:focus,.ct-carte .form-textarea:focus,.ct-carte .form-select:focus{background:#fff!important;box-shadow:inset 0 0 0 1px var(--pm-bleu,#4A66A0),0 0 0 4px #4a66a024!important;outline:none}
+.ct-carte .form-textarea{min-height:150px}
+.ct-carte .form-submit{width:100%;justify-content:center;height:52px;border-radius:99px!important;font-size:15px!important;font-weight:600!important;margin-top:6px;transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s}
+.ct-carte .form-submit:active{transform:scale(.98)}
+.ct-carte .contact-panel>p{font-size:15px!important;color:var(--v4-muted)!important;margin-bottom:22px!important}
+@media(max-width:900px){.ct-g{grid-template-columns:minmax(0,1fr)}.ct-intro{position:static}.ct-carte{border-radius:26px}.ct-carte .contact-tab{font-size:13px!important}}
+@media(max-width:420px){.ct-carte .contact-tabs{grid-template-columns:1fr;border-radius:20px}.ct-carte .contact-tab{border-radius:16px!important}}
+/* Barre sur petit téléphone : la recherche devient une icône, pour que
+   « Newsletter » ne sorte plus de l'écran (logo à gauche, 21/12). */
+@media(max-width:420px){.pg3-r #pg3s{font-size:0!important;width:38px;padding:0!important;justify-content:center;gap:0!important}.pg3-r #pg3s svg{width:16px;height:16px}}
+
+/* ═══ 13. RECHERCHE (21/12) : champ en grande pilule, filtres en pastilles. */
+.pg3 main.v4p:has(#search-input){max-width:1240px!important}
+.pg3 .search-header-bar{margin:8px 0 18px!important;border:0!important;padding:0!important;background:none!important}
+.pg3 .search-header-bar input#search-input{width:100%;height:64px;border-radius:99px!important;border:0!important;background:#fff!important;box-shadow:0 0 0 1px var(--pm-ligne,#0000000f),0 24px 48px -36px #00000026!important;padding:0 28px 0 60px!important;font:400 19px var(--v4-sans)!important;transition:box-shadow .25s}
+.pg3 .search-header-bar{position:relative}.pg3 .search-header-bar::before{left:26px!important;border-color:var(--v4-muted)!important}.pg3 .search-header-bar::after{left:41px!important;background:var(--v4-muted)!important}
+.pg3 .search-result__img{border-radius:14px!important}.pg3 .search-mark{background:#e8edfb;color:inherit}
+.pg3 .search-header-bar input#search-input:focus{outline:none;box-shadow:0 0 0 1px var(--pm-bleu,#4A66A0),0 0 0 5px #4a66a024!important}
+.pg3 .search-toolbar label{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--v4-muted)}
+.pg3 .search-toolbar select,.pg3 .search-toolbar input[type=date]{height:40px;border-radius:99px!important;border:0!important;background:#fff!important;box-shadow:0 0 0 1px var(--pm-ligne,#0000000f)!important;padding:0 14px!important;font:500 14px var(--v4-sans)!important;color:var(--v4-ink)}
+.pg3 .search-count{color:var(--v4-muted);font-size:14px;margin:18px 0 8px}

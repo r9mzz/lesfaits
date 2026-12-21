@@ -18,7 +18,7 @@
   <link rel="canonical" href="https://lesfaits.info/contact.html"/>
   <title>Contact — Les Faits</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=4"/>
+  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=6"/>
   <style>
     .contact-tabs { display:flex; gap:0; border-bottom:2px solid var(--rule); margin-bottom:40px; }
     .contact-tab { padding:12px 24px; font-size:.9rem; font-weight:700; cursor:pointer; border:none; background:none; color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-2px; transition:color .15s, border-color .15s; }
@@ -94,11 +94,21 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
 
 <main class="v4p">
 
+  <div class="ct-g">
+  <div class="ct-intro">
   <span class="v4p-kick">Contact</span>
   <h1>Nous écrire</h1>
   <p class="v4p-lead">
     Une question, une erreur à signaler, un sujet que vous aimeriez voir traité — nous lisons tout.
   </p>
+  <ul class="ct-points">
+    <li><b>Réponse sous 48 h</b> à chaque message qui laisse une adresse.</li>
+    <li><b>Erreur confirmée = correction publique</b>, datée, sur <a href="/corrections.html">Corrections publiques</a>.</li>
+    <li><b>Pas de compte à créer.</b> Votre adresse sert uniquement à vous répondre.</li>
+  </ul>
+  </div>
+  <div class="ct-carte">
+
 
   <div class="contact-tabs">
     <button id="general" class="contact-tab active" onclick="switchTab('general', this)">Message général</button>
@@ -210,7 +220,8 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
       </button>
     </form>
   </div>
-
+  </div>
+</div>
 </main>
 
 <!-- LF_AUDIO_GLOBAL_START v9 --><div class="audio-float" id="audio-float" style="display:none" role="region" aria-label="Lecture audio en cours">

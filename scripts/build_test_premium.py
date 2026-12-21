@@ -341,36 +341,9 @@ def main() -> int:
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(page, encoding="utf-8")
     print(f"Écrit : {SORTIE.relative_to(ROOT)} ({len(page)} octets)")
-    v = variante_logo_gauche()
-    if v:
-        print(f"Écrit : {v.relative_to(ROOT)}")
     return 0
 
 
-# Essai du 21/12 (Nahil) : « mets le logo en haut à gauche pour voir ». Copie
-# EXACTE de l'accueil réel, seule la barre change : logo à gauche, rubriques au
-# centre, boutons à droite, sur une seule ligne (deux sous 1 180 px). Non indexée.
-STYLE_LOGO_GAUCHE = (
-    "<style>.pg3-bar>.pg3-in{grid-template-columns:auto minmax(0,1fr) auto!important;"
-    "grid-template-areas:\"brand nav r\"!important;column-gap:28px;padding-top:14px!important;padding-bottom:14px!important}"
-    ".pg3-bar .pg3-brand{justify-self:start!important}"
-    "@media(max-width:1180px){.pg3-bar>.pg3-in{grid-template-columns:auto 1fr!important;"
-    "grid-template-areas:\"brand r\" \"nav nav\"!important}.pg3-bar .pg3-nav{justify-content:flex-start!important}}</style>"
-)
-
-
-def variante_logo_gauche():
-    src = ROOT / "index.html"
-    if not src.exists():
-        return None
-    t = src.read_text(encoding="utf-8")
-    t = re.sub(r'<meta name="robots"[^>]*>', "", t)
-    t = t.replace("</head>", '<meta name="robots" content="noindex, nofollow"/>' + STYLE_LOGO_GAUCHE + "</head>", 1)
-    t = re.sub(r'<link rel="canonical"[^>]*>', "", t)
-    out = SORTIE.parent / "logo-gauche" / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(t, encoding="utf-8")
-    return out
 
 
 if __name__ == "__main__":
