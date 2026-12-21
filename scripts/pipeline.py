@@ -322,6 +322,7 @@ _SOURCES_EXCLUES = (
     "linkedin.com", "facebook.com", "twitter.com", "x.com",
     "instagram.com", "reddit.com", "youtube.com", "tiktok.com", "threads.net",
     "msn.com", "actu.orange.fr", "news.google.com", "flipboard.com",
+    "1001rss.com",  # 21/12 : miroir RSS, compté comme 2e source d'un titre du Monde
 )
 
 
@@ -455,6 +456,9 @@ _MEDIA_NOMS: dict[str, str] = {
     "defense.gouv.fr":              "ministère des Armées",
     "diplomatie.gouv.fr":           "ministère des Affaires étrangères",
     "strategie.gouv.fr":            "France Stratégie",
+    "ansm.sante.fr":               "ANSM",
+    "ars.sante.fr":                "ARS",
+    "sante.fr":                    "Santé.fr",
     "drees.solidarites-sante.gouv.fr": "Drees",
 }
 
@@ -473,18 +477,19 @@ def _media_name_from_url(url: str, title_hint: str = "") -> str:
     # 1. Lookup direct
     if host in _MEDIA_NOMS:
         return _MEDIA_NOMS[host]
-    # Lookup sur le domaine racine (ex. fr.euronews.com → euronews.com)
-    parts = host.split(".")
-    if len(parts) >= 2:
-        root = ".".join(parts[-2:])
-        if root in _MEDIA_NOMS:
-            return _MEDIA_NOMS[root]
     # Sous-domaine d'un site public connu (archeologie.culture.gouv.fr →
     # culture.gouv.fr) : on remonte un niveau à la fois, jamais jusqu'à gouv.fr.
+    # Le plus précis d'abord : une ARS (x.ars.sante.fr) n'est pas « Santé.fr ».
+    parts = host.split(".")
     for i in range(1, len(parts) - 2):
         parent = ".".join(parts[i:])
         if parent in _MEDIA_NOMS:
             return _MEDIA_NOMS[parent]
+    # Lookup sur le domaine racine (ex. fr.euronews.com → euronews.com)
+    if len(parts) >= 2:
+        root = ".".join(parts[-2:])
+        if root in _MEDIA_NOMS:
+            return _MEDIA_NOMS[root]
     # 2. Extraction depuis le titre DDG ("Titre de l'article — Nom du Média")
     if title_hint:
         for sep in (" — ", " | ", " – ", " - "):
@@ -801,9 +806,13 @@ _DOMAINES_NON_CITABLES_RE = re.compile(
 
 
 def _est_source_citables(url: str) -> bool:
-    """False si le domaine est marchand/social/avis — jamais citable comme source."""
+    """False si le domaine est marchand/social/avis/agrégateur — jamais citable.
+
+    21/12 : `_SOURCES_EXCLUES` (agrégateurs) ne servait qu'à un comptage ; une
+    brève citait donc Google Actualités sous le nom « Aperçu », et une autre
+    tenait ses deux sources d'un article du Monde et de son miroir RSS."""
     host = (urlparse(url).hostname or "").lower()
-    return not _DOMAINES_NON_CITABLES_RE.search(host)
+    return not (_DOMAINES_NON_CITABLES_RE.search(host) or _est_source_exclue(url))
 
 
 # ── Hiérarchie de qualité des sources (liste BLANCHE, pas noire) ─────────────
@@ -11819,22 +11828,6 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
             # de plancher validerait des sections qui ne seront pas rendues.
             if article_type == "breve":
                 _reduire_en_breve(art)
-
-            # ── ANCRAGE REJOUÉ APRÈS CORRECTION (21/12) ──────────────────────
-            # Même leçon que les contrôles ci-dessous : l'ancrage ne tournait
-            # qu'AVANT la passe 3, qui réécrit phrases et chiffres. Un nombre
-            # introduit par le correcteur partait en ligne sans avoir jamais été
-            # comparé aux sources.
-            if ANCRAGE_STRICT:
-                _ok_post, _journal_post = ancrer_article(
-                    art, extra, contenu_origine=content,
-                    url_origine=item.get("url") or "")
-                for _ligne_p in _journal_post:
-                    print(f"     [ANCRAGE POST-CORRECTION] phrase retirée — {_ligne_p}")
-                if not _ok_post or _mots_totaux(art) < _seuils(article_type)["plancher"]:
-                    print("     [REJET POST-CORRECTION] la correction a introduit trop de "
-                          "texte absent des sources — non publié")
-                    return False
 
             # ── CONTRÔLES BLOQUANTS LÉGAL / SANITAIRE APRÈS CORRECTION ───────
             # Priorité la plus haute du balayage du 03/08 : ces deux contrôles

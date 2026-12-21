@@ -50,5 +50,14 @@ assert prompts[-1].count("z" * 9000) == 8, "extraits coupés alors que la fenêt
 source = (Path(__file__).parent / "pipeline.py").read_text(encoding="utf-8")
 verdict = source.index("art, statut_verif = verifier_article(")
 assert "extraits=" in source[verdict:verdict + 500], "le pipeline ne transmet pas les extraits"
-assert "ancrer_article(" in source[verdict:], "l'ancrage n'est pas rejoué après correction"
+enveloppe = (Path(__file__).parent / "run_pipeline.py").read_text(encoding="utf-8")
+assert "ancrer_article(art, extra)" in enveloppe, "l'ancrage n'est plus rejoué après correction"
+
+import pipeline as P
+for u in ("https://news.google.com/stories/abc123", "https://www.1001rss.com/article/46651"):
+    assert not P._est_source_citables(u), f"agrégateur citable : {u}"
+assert P._est_source_citables("https://www.lemonde.fr/idees/article/x")
+assert P._media_name_from_url("https://ansm.sante.fr/actualites/x") == "ANSM"
+assert P._media_name_from_url("https://www.bretagne.ars.sante.fr/x") == "ARS"
+assert P._media_name_from_url("https://fr.euronews.com/x") == P._media_name_from_url("https://euronews.com/x")
 print("OK — test_verification_extraits.py")
