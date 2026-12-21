@@ -115,6 +115,7 @@ une ligne dans `corrections.html`. Jamais de correction silencieuse.
     python -m pyflakes scripts/*.py | grep "undefined name"    # doit être vide
     python scripts/check_seo.py
     # puis les tests listés dans .github/workflows/tests.yml (20 s en parallèle)
+    # jamais `scripts/test_*.py` par motif : test_pipeline_reel.py n'est pas un test
 
 Un commit = un sujet, avec ce qui a été mesuré. `git pull --rebase` avant chaque
 push, jamais de force : plusieurs agents travaillent ici (voir [AGENTS.md](AGENTS.md)).

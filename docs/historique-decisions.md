@@ -4,6 +4,33 @@ Ancien `CLAUDE.md`, archivé tel quel le 21/12/2026. Les règles en vigueur sont
 [CLAUDE.md](../CLAUDE.md) ; en cas de contradiction, c'est lui qui fait foi. Dans le
 code, un commentaire « voir CLAUDE.md » daté d'avant le 21/12 renvoie ici.
 
+## QUI VÉRIFIE, ET CE QU'IL VOIT — bancs du 21/12
+
+Banc `essai_verificateur.py` (workflow du même nom) : 9 brèves justes, 12 aux
+chiffres faussés, 8 publiées avec une vraie erreur, 3 refusées à la relecture.
+
+```
+                                  justes  chiffres  erreurs  refusées
+Qwen sans extraits (avant 21/12)    8/9     4/12      0/8       -
+Qwen + extraits                     7/9    12/12      3/8       -
+Qwen + relecture par phrase         5/9    12/12      4/8      1/3
+Nemotron 3.5 super, idem            1/9    12/12      6/8      2/3
+Nemotron 3.5 lightning, idem        7/9     1/12      0/8      0/3
+```
+« justes » = aucun reproche bloquant ; un reproche déclenche une correction, pas un
+rejet. ultra : 404 ; glm, minimax, step, kimi : délai de 180 s dépassé.
+
+- **Second lecteur** : Nemotron ne sert qu'à la date du fait, vérifiée mot pour mot.
+- **Filtres `[JUGE]` : NE PAS les rebrancher tels quels.** Ils lisent
+  `description`/`phrase`, le modèle rend `explication`/`phrase_exacte` : aucun n'a
+  joué en 41 journaux. Rebranchés, ils écarteraient chez Qwen 2 reproches, tous
+  deux sur des brèves réellement fausses.
+- **Titres seuls et juge de pertinence : pas de lien.** Sur 844 sujets, la part de
+  sources vues par leur seul titre ne change pas le résultat (67 à 72 % des sujets
+  ont au moins 2 sources précises, de 0 à 79 % de titres seuls).
+- **Source non lue** : le chapeau doit venir à 35 % au moins d'une source citée et
+  lue (tribune refusée 0,20 ; plus faible brève publiée 0,63 ; 17 brèves mesurées).
+
 ## LE PIPELINE NE LIT PAS LA PRESSE — constat du 13/12, mesures posées
 
 Run du 13/12 (05h UTC), lu dans le journal et le code, non supposé :
