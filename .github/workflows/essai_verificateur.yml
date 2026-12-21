@@ -1,0 +1,56 @@
+# Banc d'essai du fact-check (21/12) : compare des modèles sur des brèves
+# réellement publiées, dont 8 contenaient une vraie erreur. Ne publie rien.
+# Les extraits de presse viennent des artefacts des runs : ils ne sont jamais
+# copiés dans le dépôt, qui est public.
+name: Essai — vérificateur
+
+on:
+  workflow_dispatch:
+    inputs:
+      essais:
+        description: "Un essai par « ; » : modèle [--aveugle] [--reflexion] [--reserve N]"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r requirements.txt
+      - name: Récupérer les extraits conservés
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/art"
+          gh run list --workflow pipeline.yml --limit 120 --json databaseId -q '.[].databaseId' \
+            | xargs -P 8 -I{} sh -c 'timeout 60 gh run download {} -n pipeline-diagnostic-{} -D "$RUNNER_TEMP/art/{}" >/dev/null 2>&1 || true'
+          ls "$RUNNER_TEMP/art" | wc -l
+      - name: Juger
+        env:
+          LLM_BASE_URL: https://integrate.api.nvidia.com/v1
+          LLM_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          ESSAIS: ${{ inputs.essais }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          i=0
+          IFS=';' read -ra LISTE <<< "$ESSAIS"
+          for e in "${LISTE[@]}"; do
+            i=$((i+1))
+            read -ra MOTS <<< "$e"
+            GROQ_MODEL_OVERRIDE="${MOTS[0]}" python scripts/essai_verificateur.py \
+              --artefacts "$RUNNER_TEMP/art" --modele "${MOTS[@]}" > "$RUNNER_TEMP/essai_$i.log" 2>&1 &
+          done
+          wait
+          for f in "$RUNNER_TEMP"/essai_*.log; do echo "################ $(basename "$f")"; cat "$f"; done
+          { echo '```'; grep -h -A8 '^BILAN' "$RUNNER_TEMP"/essai_*.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
