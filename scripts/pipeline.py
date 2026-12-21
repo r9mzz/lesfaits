@@ -4470,6 +4470,55 @@ def sources_toutes_anciennes(art: dict, aujourd_hui=None) -> str:
     return ""
 
 
+# ── UNE BRÈVE S'APPUIE SUR UN TEXTE LU, PAS SUR UN TITRE (21/12) ─────────────
+CHAPEAU_SOURCE_LUE_MIN = 800     # caractères : un titre ou un résumé en fait 200
+CHAPEAU_COUVERTURE_MIN = 0.35
+_CHAPEAU_MOTS_VIDES = frozenset(
+    "apres avant cette leurs entre selon depuis premiere premier contre toute "
+    "toutes comme alors plusieurs notamment ainsi france francais francaise".split())
+
+
+def _mots_du_fait(texte) -> set:
+    plat = "".join(c for c in unicodedata.normalize("NFD", str(texte or "").lower())
+                   if unicodedata.category(c) != "Mn")
+    return ({m[:7] for m in re.findall(r"[a-z0-9]{5,}", plat) if m not in _CHAPEAU_MOTS_VIDES}
+            | set(re.findall(r"\d[\d,.]*", plat)))
+
+
+def chapeau_sans_source_lue(art: dict, sources_fournies: list,
+                            contenu_origine: str = "") -> str:
+    """Aucune source citée, LUE au-delà du titre, ne raconte ce que dit le
+    chapeau : rend la couverture trouvée (« 20 % »), sinon "". Ne lève jamais.
+
+    21/12 : « Tribune d'économistes : pas de tronçonneuse » tenait du seul titre
+    d'un article du Monde (207 caractères reçus) ; la page du Sénat citée à côté
+    parlait d'autre chose. L'ancrage par phrases ne voit rien : chaque mot est
+    bien dans un extrait, mais personne n'a lu l'article.
+    Mesuré sur les 17 brèves de décembre dont les extraits sont conservés : la
+    tribune est à 0,20, la plus faible des publiées à 0,63, et la seule source en
+    anglais qui traite du sujet à 0,42 — d'où 0,35."""
+    try:
+        resume = art.get("resume")
+        fait = _mots_du_fait(f"{art.get('titre') or ''} "
+                             f"{' '.join(resume) if isinstance(resume, list) else resume or ''}")
+        if not fait:
+            return ""
+        citees = [_ancrage_url(s.get("url")) for s in (art.get("sources") or [])
+                  if isinstance(s, dict) and s.get("url")]
+        textes = [str(contenu_origine or "")]
+        for s in sources_fournies or []:
+            u = _ancrage_url(s.get("url")) if isinstance(s, dict) else ""
+            if u and any(u == c or u.startswith(c) or c.startswith(u) for c in citees if c):
+                textes.append(str(s.get("snippet") or ""))
+        meilleur = max((len(fait & _mots_du_fait(t)) / len(fait) for t in textes
+                        if len(t) >= CHAPEAU_SOURCE_LUE_MIN), default=0.0)
+        if meilleur < CHAPEAU_COUVERTURE_MIN:
+            return f"{meilleur:.0%}".replace("%", " %")
+    except Exception:  # noqa: BLE001
+        return ""
+    return ""
+
+
 # ── LES DEUX CONTRÔLES DURS DU GARDE FINAL, VUS AVANT LA VÉRIFICATION (16/12) ─
 # Sur les 30 runs du 13 au 16/12, 19 brèves admises par la vitrine, 8 supprimées
 # ensuite par `editorial_quality` : 3 doublons, et 5 pour « information répétée »
@@ -11330,6 +11379,11 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                        if isinstance(art, dict) else "")
         _toutes_vieilles = (sources_toutes_anciennes(art)
                             if isinstance(art, dict) and not (_evt_vieux or _orig_vieux) else "")
+        _non_lue = chapeau_sans_source_lue(art, extra, content) if isinstance(art, dict) else ""
+        if _non_lue:
+            print(f"     [REJET] SOURCE NON LUE — aucune source citée lue en entier ne raconte le "
+                  f"fait du chapeau (meilleure couverture : {_non_lue}) : bâti sur un titre")
+            return False
         if _toutes_vieilles:
             print(f"     [REJET] ÉVÉNEMENT ANCIEN — toutes les sources citées ont plus de "
                   f"{EVENEMENT_AGE_MAX_J} jours (la plus récente : {_toutes_vieilles}) : pas une actualité")
