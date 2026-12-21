@@ -94,6 +94,21 @@ def corps_sans_reflexion(modele: str, env: dict | None = None) -> dict:
     avec `chat_template_kwargs.enable_thinking = false`, la réflexion tombe à 0
     caractère et le JSON arrive directement (45 tokens au lieu de 128).
 
+    21/12 - MEME PANNE, AUTRE MODELE : `qwen/qwen4-35b-a3b`. Le run 50856853989
+    a genere 57 fois sans une seule erreur (la panne `400 DEGRADED` de nemotron
+    est finie), puis a perdu SIX articles deja ecrits et deja ancres sur
+    `[VERIF] Erreur API detection ('NoneType' object has no attribute 'strip')`.
+    MESURE, lue dans le journal et non supposee : les six appels de detection
+    rendent `completion=4000` - EXACTEMENT le `max_tokens` reserve - et
+    `message.content` a None. Le budget entier est parti en reflexion, la
+    reponse a ete coupee avant le JSON. C'est la pathologie du 24/10 au
+    caractere pres.
+
+    Le parametre n'est PAS une invention nemotron : `enable_thinking` vient du
+    gabarit de conversation Qwen3, dont Qwen4 herite. On ne l'etend donc pas par
+    analogie - c'est la meme option, portee par la meme famille de gabarits. Un
+    fournisseur qui l'ignore repond 400, cas deja traite sans perdre le sujet.
+
     Rend {} partout ailleurs : un paramètre inconnu ne doit pas être envoyé à un
     autre fournisseur. Même corps pour le SDK (`extra_body`) et pour `requests`.
 
@@ -103,6 +118,58 @@ def corps_sans_reflexion(modele: str, env: dict | None = None) -> dict:
     """
     base = ((env or os.environ).get("LLM_BASE_URL", "") or "").lower()
     m = (modele or "").lower()
-    if "nvidia" in base and any(f in m for f in ("nemotron", "qwen/qwen", "z-ai/glm")):
+    if "nvidia" in base and any(f in m for f in ("nemotron", "qwen", "z-ai/glm")):
         return {"chat_template_kwargs": {"enable_thinking": False}}
     return {}
+
+
+# -- UN content A None N'EST PAS UNE PANNE D'API - 21/12 -----------------------
+#
+# Six articles du run 50856853989 sont morts sur
+# `[VERIF] Erreur API detection ('NoneType' object has no attribute 'strip')`.
+# Le message ne dit rien de ce qui s'est passe : il nomme un attribut Python la
+# ou la cause est « le modele a brule tout son budget en reflexion et la
+# reponse a ete coupee avant le JSON » (completion = max_tokens exactement).
+# C'est la famille `finish_reason` du 18/08 : « coupe » et « jamais ecrit » ont
+# le meme symptome et appellent des correctifs OPPOSES.
+#
+# Trois chemins construisaient ce `.strip()` separement (deux dans
+# verification_legacy, un dans pipeline). On partage, parce que « corriger un
+# cote d'un chemin duplique, c'est laisser le bug entier sur l'autre ».
+
+
+class ReponseVide(RuntimeError):
+    """Le fournisseur a repondu, mais sans texte exploitable."""
+
+
+def texte_du_message(message, fin: str | None = None, reserve: int | None = None,
+                     consomme: int | None = None) -> str:
+    """Texte d'une reponse, ou une ReponseVide qui DIT ce qui a manque.
+
+    Accepte un dict (chemin `requests`) comme un objet du SDK. Repli sur
+    `reasoning_content` quand le modele a tout ecrit la : ce n'est pas un
+    contournement, c'est le meme texte range dans un autre champ, et le JSON y
+    est parfois complet.
+
+    Ne decide RIEN : aucune relance, aucun seuil. Elle rend le texte ou leve.
+    """
+    def _champ(nom):
+        if isinstance(message, dict):
+            return message.get(nom)
+        return getattr(message, nom, None)
+
+    for nom in ("content", "reasoning_content"):
+        valeur = _champ(nom)
+        if isinstance(valeur, str) and valeur.strip():
+            return valeur.strip()
+
+    detail = []
+    if fin:
+        detail.append(f"fin={fin}")
+    if consomme is not None and reserve is not None:
+        detail.append(f"completion={consomme}/{reserve} reserves")
+        if consomme >= reserve:
+            detail.append("budget de sortie ENTIEREMENT consomme "
+                          "(reflexion non coupee ? voir corps_sans_reflexion)")
+    raise ReponseVide("reponse sans texte"
+                      + (" - " + " - ".join(detail) if detail else ""))

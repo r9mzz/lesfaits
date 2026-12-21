@@ -6462,7 +6462,11 @@ def _groq_call(api_key: str, messages: list, max_tokens: int = 3500) -> str:
     if getattr(choice, "finish_reason", None) == "length":
         raise TronqueError(f"complétion coupée à {max_tokens} tokens",
                            contenu=(choice.message.content or ""))
-    return choice.message.content.strip()
+    from modele_fournisseur import texte_du_message
+    return texte_du_message(choice.message,
+                           fin=getattr(choice, "finish_reason", None),
+                           reserve=max_tokens,
+                           consomme=getattr(u, "completion_tokens", None))
 
 
 def generate(content: str, category_hint: str, extra_sources: list[dict] | None = None,

@@ -31,6 +31,7 @@ import os, re, json, time
 from datetime import datetime
 from pathlib import Path
 
+from modele_fournisseur import texte_du_message
 from fenetres_modeles import (FENETRE_PAR_DEFAUT, fenetre_du_modele,
                               _TPM_PAR_MODELE_GEN)
 from json_robuste import _echapper_controles_json
@@ -353,7 +354,13 @@ def _llm_call(prompt: str, max_tokens: int = 6000) -> str:
                         )
                         if r2.status_code == 200:
                             print(f"     [VERIF] Solde journalier ~{restant} tokens — appel passé avec réservation réduite à {reservation}")
-                            return (r2.json()["choices"][0]["message"].get("content") or "").strip()
+                            _c2 = r2.json()["choices"][0]
+                            return texte_du_message(
+                                _c2.get("message") or {},
+                                fin=_c2.get("finish_reason"),
+                                reserve=reservation,
+                                consomme=((r2.json().get("usage") or {})
+                                          .get("completion_tokens")))
                     _CLES_MORTES_JOUR.add(key)
                     print(f"     [VERIF] Clé au quota journalier épuisé"
                           f"{f' (solde ~{restant} tokens, insuffisant)' if restant is not None else ''}"
@@ -412,7 +419,12 @@ def _llm_call(prompt: str, max_tokens: int = 6000) -> str:
                       f"completion={_u.get('completion_tokens')} "
                       f"total={_u.get('total_tokens')} "
                       f"(cumul vérification : {_VERIF_TOKENS[0]})")
-            return (_d["choices"][0]["message"].get("content") or "").strip()
+            _choix = _d["choices"][0]
+            return texte_du_message(
+                _choix.get("message") or {},
+                fin=_choix.get("finish_reason"),
+                reserve=max_tokens,
+                consomme=_u.get("completion_tokens"))
         if cycle < MAX_CYCLES - 1:
             print(f"     [VERIF] Toutes les clés Groq en rate limit — attente {WAIT}s")
             time.sleep(WAIT)
