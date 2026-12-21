@@ -6342,7 +6342,8 @@ _CHARS_PAR_TOKEN = 3.8
 # elle réserve contre une fenêtre qui n'est pas celle de l'appel réel.
 # La table des fenêtres vit dans `fenetres_modeles.py` depuis le 19/08 :
 # le fact-checker en a besoin AUSSI, et il portait la valeur Groq en dur.
-from fenetres_modeles import fenetre_essai, _TPM_PAR_MODELE_GEN  # noqa: E402
+from fenetres_modeles import (fenetre_essai, fenetre_du_modele,  # noqa: E402
+                              _TPM_PAR_MODELE_GEN)  # noqa: E402
 
 # Surcharge de raisonnement CONSTATÉE par modèle, remplie à l'exécution par
 # `_groq_call`. Jamais préremplie : une valeur devinée ici serait un réglage de
@@ -6382,7 +6383,7 @@ def _groq_call(api_key: str, messages: list, max_tokens: int = 3500) -> str:
     # réservation d'écriture de `generate()` raisonne sur la même fenêtre.
     # `fenetre_essai()` ne vaut QUE pendant un essai de fournisseur explicite
     # (variable FENETRE_ESSAI). En production elle rend None et rien ne change.
-    tpm = fenetre_essai() or _TPM_PAR_MODELE_GEN.get(GROQ_MODEL, 12_000)
+    tpm = fenetre_essai() or fenetre_du_modele(GROQ_MODEL)
     marge_securite = 500
     prompt_estime = int(sum(len(m.get("content", "")) for m in messages) / _CHARS_PAR_TOKEN)
     # La réflexion déjà OBSERVÉE sur ce modèle s'ajoute à ce qu'on réserve :
@@ -6547,7 +6548,7 @@ def generate(content: str, category_hint: str, extra_sources: list[dict] | None 
     # elle rabotera si le prompt devient trop gros, comme elle le faisait déjà.
     # Même fenêtre que `_groq_call` — sinon un essai garderait la matière
     # coupée au plancher et ne mesurerait pas ce qu'il prétend mesurer.
-    _fenetre_gen = fenetre_essai() or _TPM_PAR_MODELE_GEN.get(GROQ_MODEL, 12_000)
+    _fenetre_gen = fenetre_essai() or fenetre_du_modele(GROQ_MODEL)
     _profond = _fenetre_gen >= 100_000
     snippet_len = (4000 if _profond else 950) if not is_retry else (450 if is_expand else 200)
     # BRÈVE (02/08) : c'est ICI que se fait l'essentiel de l'économie de quota.
@@ -6692,7 +6693,7 @@ def generate(content: str, category_hint: str, extra_sources: list[dict] | None 
     # même de s'appliquer. Rien à re-régler.
     _reserve = 1200 if article_type == "breve" else 2000
     _SLEN_PLANCHER = 300
-    _tpm = fenetre_essai() or _TPM_PAR_MODELE_GEN.get(GROQ_MODEL, 12_000)
+    _tpm = fenetre_essai() or fenetre_du_modele(GROQ_MODEL)
     _sys_len = len(_select_prompt(article_type))
 
     def _prompt_tokens(clen: int, slen: int) -> int:
@@ -11165,7 +11166,7 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
     # correspondent plus à ce qui part dans le prompt, et la boucle s'arrête au
     # mauvais moment. C'est exactement l'erreur que le commentaire ci-dessus
     # signale déjà, rejouée par un changement de fournisseur.
-    _fenetre_inj = fenetre_essai() or _TPM_PAR_MODELE_GEN.get(GROQ_MODEL, 12_000)
+    _fenetre_inj = fenetre_essai() or fenetre_du_modele(GROQ_MODEL)
     _profond_inj = _fenetre_inj >= 100_000
     SNIPPET_LEN_INJ = 4000 if _profond_inj else 950
     BUDGET_MATIERE = 34000 if _profond_inj else 11000
@@ -12352,7 +12353,7 @@ def run(dry_run=False, text_input=None, nb_max=36):
         # le vrai garde-fou reste `_BUDGET_SECONDES`, qui protège du timeout
         # GitHub et qui, lui, est une contrainte réelle.
         MAX_TENTATIVES_PAR_RUN = (
-            999 if _TPM_PAR_MODELE_GEN.get(GROQ_MODEL, 12_000) >= 100_000 else 20)
+            999 if fenetre_du_modele(GROQ_MODEL) >= 100_000 else 20)
         _tentatives = 0
         for item in selection:
             elapsed = time.time() - _pipeline_start

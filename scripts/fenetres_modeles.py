@@ -118,6 +118,14 @@ _TPM_PAR_MODELE_GEN = {
     "moonshotai/kimi-k3.1-pro": 500_000,
     "z-ai/glm-5.3-flash": 500_000,
     "minimaxai/minimax-m3.1-flash": 500_000,
+    # 21/12 - `qwen/qwen4-35b-a3b`, modele de redaction en service depuis la
+    # panne de `nemotron-3-ultra` (400 DEGRADED, 60/60 appels perdus au run
+    # 50735826914). MESURE : sans entree ici, `.get(GROQ_MODEL, 12_000)` rend
+    # le defaut Groq et `_profond` passe a faux, ce qui ramene le budget de
+    # matiere des breves de ~15 000 a 2 600 caracteres - le regime qui avait
+    # produit 13 breves sur 16 sans aucun chiffre. SUPPOSE, comme ses voisins
+    # NVIDIA : pas de TPM publie sur le palier gratuit. A confirmer par
+    # l'en-tete de debit au premier run, pas a deviner une seconde fois.
     "qwen/qwen4-35b-a3b": 500_000,
     "gemini-3.8-flash": 250_000,
     # 21/12 — ids relevés par GET /models le 21/12 (Gemini 3.8 saturé en 503,
@@ -161,3 +169,35 @@ def fenetre_essai() -> int | None:
         print(f"  [ESSAI] FENETRE_ESSAI illisible ({brut!r}) — ignorée")
         return None
     return valeur if valeur > 0 else None
+
+
+# ── LE REPLI SILENCIEUX A DEJA COUTE DEUX PANNES — 21/12 ────────────────────
+_INCONNUS_SIGNALES: set[str] = set()
+
+
+def fenetre_du_modele(modele: str, defaut: int = FENETRE_PAR_DEFAUT) -> int:
+    """Fenêtre du modèle, et un avertissement quand il est INCONNU de la table.
+
+    Le repli `.get(modele, 12_000)` était muet, et ce silence a coûté deux
+    pannes dans ce dépôt : le juge de pertinence mort 36 sujets sur 36 le
+    29/11 (nom de modèle Groq envoyé à NVIDIA), et le 21/12 la bascule de
+    rédaction sur `qwen/qwen4-35b-a3b`, absent de la table — la fenêtre
+    retombait à 12 000, `_profond` passait à faux et le budget de matière
+    des brèves s'effondrait de ~15 000 à 2 600 caractères, SANS une ligne de
+    journal. C'est le régime qui avait produit 13 brèves sur 16 sans aucun
+    chiffre.
+
+    On ne change AUCUNE valeur et on ne bloque rien : le défaut reste le
+    défaut, le run continue. On rend seulement le repli visible, une fois par
+    modèle, pour qu'il cesse d'être indiscernable d'un réglage voulu.
+    """
+    fenetre = _TPM_PAR_MODELE_GEN.get(modele)
+    if fenetre is None:
+        if modele and modele not in _INCONNUS_SIGNALES:
+            _INCONNUS_SIGNALES.add(modele)
+            print(f"  [FENETRE] /!\\ modele {modele!r} ABSENT de la table — "
+                  f"repli sur {defaut} tokens. La matiere sera coupee comme "
+                  f"sur un petit modele ; ajouter son entree dans "
+                  f"fenetres_modeles.py.")
+        return defaut
+    return fenetre

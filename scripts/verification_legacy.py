@@ -31,7 +31,8 @@ import os, re, json, time
 from datetime import datetime
 from pathlib import Path
 
-from fenetres_modeles import FENETRE_PAR_DEFAUT, _TPM_PAR_MODELE_GEN
+from fenetres_modeles import (FENETRE_PAR_DEFAUT, fenetre_du_modele,
+                              _TPM_PAR_MODELE_GEN)
 from json_robuste import _echapper_controles_json
 import requests
 
@@ -301,7 +302,7 @@ def _llm_call(prompt: str, max_tokens: int = 6000) -> str:
     # 15/08 : plus l'article est riche, plus on l'étrangle.
     #
     # La fenêtre se lit maintenant dans la table PARTAGÉE avec la génération.
-    _fenetre = _TPM_PAR_MODELE_GEN.get(GROQ_MODEL, FENETRE_PAR_DEFAUT)
+    _fenetre = fenetre_du_modele(GROQ_MODEL, FENETRE_PAR_DEFAUT)
     max_tokens = max(1500, min(max_tokens, _fenetre - 500 - prompt_estime))
     MAX_CYCLES, WAIT = 2, 62
     last_err = None
