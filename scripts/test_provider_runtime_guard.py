@@ -124,12 +124,26 @@ env_nvidia = {
     "GROQ_MODEL_OVERRIDE": "google/gemma-4-31b-it",
 }
 try:
-    validate_provider_access(env_nvidia, post=post_qui_expire)
+    pauses = []
+    validate_provider_access(env_nvidia, post=post_qui_expire, dormir=pauses.append)
 except RuntimeError as exc:
     assert "injoignable" in str(exc) and "avant collecte" in str(exc)
 else:
     raise AssertionError("une sonde NVIDIA expirée sur toutes les clés n'a pas arrêté le prévol")
 validate_provider_access(env_permanent, post=post_qui_expire)  # Mistral : transitoire
+
+# 21/12 — un silence PASSAGER ne doit plus coûter le créneau, un silence durable
+# arrête toujours le run, et l'attente reste loin du plafond du job (300 min).
+assert pauses, "abandon sans nouvelle sonde"
+assert sum(pauses) < 3600, pauses
+essais = []
+def post_muet_puis_ok(*args, **kwargs):
+    essais.append(1)
+    if len(essais) < 3:
+        return post_qui_expire()
+    return FakeResponse(200, "{}")
+validate_provider_access(env_nvidia, post=post_muet_puis_ok, dormir=lambda s: None)
+assert len(essais) == 3, essais
 
 # 21/12 — NVIDIA « 400 DEGRADED function cannot be invoked » : modèle hors
 # service. Le prévol doit arrêter le run ; un 400 au corps quelconque, lui,
@@ -137,9 +151,11 @@ validate_provider_access(env_permanent, post=post_qui_expire)  # Mistral : trans
 def post_degrade(url, headers=None, json=None, timeout=None):
     return FakeResponse(400, '{"status":400,"title":"Bad Request","detail":"Function id \'x\': DEGRADED function cannot be invoked"}')
 try:
-    validate_provider_access(env_nvidia, post=post_degrade)
+    attentes = []
+    validate_provider_access(env_nvidia, post=post_degrade, dormir=attentes.append)
 except RuntimeError as exc:
     assert "400" in str(exc) and "DEGRADED" in str(exc), exc
+    assert not attentes, "un modèle hors service ne doit pas être resondé"
 else:
     raise AssertionError("un modèle NVIDIA DEGRADED n'a pas arrêté le prévol")
 

@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import os
 import re
+import time
 
 
 _GROQ_RUNTIME_DEFAULT = "openai/gpt-oss-120b"
@@ -52,7 +53,30 @@ def _provider_keys(values) -> list[str]:
     return result
 
 
-def validate_provider_access(values=None, post=None) -> None:
+# 21/12 — le run 50898314054 est mort sur UNE sonde de 30 s, alors que le même
+# modèle avait répondu tout l'après-midi. Un créneau entier perdu pour un silence
+# passager. On resonde avant d'abandonner : ~30 min d'attente au plus, sur les
+# 300 du job, et l'arrêt avant collecte reste le même si le silence dure.
+_PAUSES_RESONDE_S = (60, 120, 240, 480, 900)
+
+
+class FournisseurMuet(RuntimeError):
+    """Toutes les clés ont expiré : silence, pas refus. Seul cas resondé."""
+
+
+def validate_provider_access(values=None, post=None, dormir=None) -> None:
+    """Sonde le fournisseur, en réessayant tant qu'il est seulement MUET."""
+    dormir = time.sleep if dormir is None else dormir
+    for pause in _PAUSES_RESONDE_S:
+        try:
+            return _sonder_une_fois(values, post)
+        except FournisseurMuet:
+            print(f"[PRÉVOL FOURNISSEUR] fournisseur muet — nouvelle sonde dans {pause} s", flush=True)
+            dormir(pause)
+    return _sonder_une_fois(values, post)
+
+
+def _sonder_une_fois(values=None, post=None) -> None:
     """Échoue tôt si toutes les clés ont une panne d'accès permanente.
 
     Ce contrôle est volontairement étroit : 401/402/403/404 seulement. Un 429,
@@ -127,7 +151,7 @@ def validate_provider_access(values=None, post=None) -> None:
         transient_seen = True
 
     if est_nvidia and expirations == len(keys):
-        raise RuntimeError(
+        raise FournisseurMuet(
             f"Fournisseur injoignable avant génération : modèle {model}, la sonde a "
             f"expiré ({delai_sonde} s) sur toutes les clés. Arrêt avant collecte : "
             "inutile de perdre des heures en timeouts, le prochain créneau réessaiera."
