@@ -109,7 +109,7 @@ def _lien_lettre() -> str:
     return m.group(0) if m else "/#newsletter"
 
 
-def construire(maintenant: datetime | None = None) -> str:
+def valeurs(maintenant: datetime | None = None) -> dict:
     maintenant = maintenant or datetime.now(ZoneInfo("Europe/Paris"))
     articles = json.loads((ROOT / "data" / "articles.json").read_text(encoding="utf-8"))
     articles = [a for a in articles if a.get("slug") and a.get("titre")]
@@ -155,7 +155,7 @@ def construire(maintenant: datetime | None = None) -> str:
         f'<div class="txt">{meta(a)}<h3 class="titre">{e(a["titre"])}</h3></div></a>' for a in trois)
     nav = "".join(f'<a href="/categories/{c}.html">{n}</a>' for c, n in RUBRIQUES)
 
-    return TEMPLATE.format(
+    v = dict(
         date_entete=e(jour.capitalize() + f" {maintenant.year}"),
         jour=e(jour), total=len(articles), nav=nav,
         une_lien=lien(une), une_img=_image(une["slug"]), une_meta=meta(une, (
@@ -167,15 +167,71 @@ def construire(maintenant: datetime | None = None) -> str:
         verif=e(verif), lettre=e(_lien_lettre()),
         annee=maintenant.year,
     )
+    v["lettre_html"] = LETTRE.format(**v)
+    return v
 
 
-TEMPLATE = """<!DOCTYPE html>
+def construire(maintenant: datetime | None = None) -> str:
+    """Page de test complète (en-tête et pied propres)."""
+    return TEMPLATE.format(**valeurs(maintenant))
+
+
+def accueil(newsletter_html: str, maintenant: datetime | None = None) -> tuple[str, str]:
+    """Pour l'accueil du site (21/12) : la feuille et le <main>, sans en-tête ni
+    pied (posés par unifier_pages.py), avec le vrai formulaire de la lettre."""
+    v = valeurs(maintenant)
+    # Le vrai formulaire hors du <main> : la remise à zéro de la feuille
+    # (main.page *) écraserait ses propres marges.
+    v["lettre_html"] = ""
+    corps = MAIN.format(**v) + '\n<section class="lettre-site" id="lettre">' + newsletter_html + "</section>"
+    return _style_accueil(), corps
+
+
+def _style_accueil() -> str:
+    """La feuille de la page de test, sans ce qui viserait la barre et le pied
+    communs (posés par unifier_pages.py) : rien de global hors du <main>."""
+    hors = ("@font-face", "header{", ".barre{", ".barre ", ".marque", "nav.rubriques", "footer{")
+    lignes = []
+    for l in STYLE.format().splitlines():
+        if l.startswith(hors):
+            continue
+        if l.startswith("*{box-sizing"):
+            l = "main.page *{box-sizing:border-box;margin:0;padding:0}"
+        elif l.startswith("html{"):
+            l = "body.premium{background:var(--fond)!important}main.page{color:var(--ink);font-size:16px;line-height:1.55}"
+        elif l.startswith("a{color:inherit"):
+            l = ("main.page a{color:inherit;text-decoration:none}"
+                 "main.page img{display:block;width:100%;height:100%;object-fit:cover}")
+        lignes.append(l)
+    return (_sous_main("\n".join(lignes))
+            + "\n.lettre-site{max-width:1680px;margin:112px auto 0;padding:0 clamp(24px,4vw,64px)}")
+
+
+def _sous_main(css: str) -> str:
+    """Préfixe chaque sélecteur par « main.page ». Sur le site, style.css et
+    v4.css posent des règles globales (h2, p, a…) ; préfixer TOUT décale la
+    spécificité d'un cran uniforme : l'ordre interne de la feuille est
+    conservé, et elle l'emporte sur les règles globales sans rien viser hors
+    du <main> (21/12 : un seul « main.page * » écrasait marges et boutons)."""
+    def pref(m):
+        sels = m.group(2)
+        if sels.strip().startswith((":root", "main.page", "body.premium", ":where(")):
+            return m.group(0)
+        tete = sels[: len(sels) - len(sels.lstrip())]
+        out = ",".join(("main" if x.strip().startswith(".page") else "main.page ") + x.strip() for x in sels.split(","))
+        return m.group(1) + tete + out + "{"
+    return re.sub(r"(^|[{}])([^{}@]+)\{", pref, css, flags=re.M)
+
+
+HEAD = """<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Les Faits — test du nouveau design</title>
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
+"""
+
+STYLE = """
 @font-face{{font-family:"Schibsted";src:url(/src/fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}}
 :root{{--fond:#fbfbfa;--ink:#111214;--mute:#6e7076;--ligne:#0000000f;--carte:#fff;--blue-ink:#4A66A0;--rayon:28px;--doux:cubic-bezier(.22,1,.36,1)}}
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -186,7 +242,7 @@ a{{color:inherit;text-decoration:none}}img{{display:block;width:100%;height:100%
 .page{{max-width:1680px;margin:0 auto;padding:0 clamp(24px,4vw,64px)}}
 header{{position:sticky;top:0;z-index:5;background:#fbfbfacc;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}}
 .barre{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}}
-.marque{{justify-self:center;display:inline-flex;align-items:baseline;font-family:"Schibsted",ui-sans-serif,"Segoe UI",sans-serif;font-weight:500;font-size:clamp(28px,2.6vw,36px);letter-spacing:-.05em;color:var(--ink)}}.marque b{{font-weight:800}}.marque::after{{content:"";width:.3em;height:.3em;border-radius:50%;background:#2F54FF;margin-left:.06em}}
+.marque{{justify-self:center;display:inline-flex;align-items:baseline;font-family:"Schibsted",ui-sans-serif,"Segoe UI",sans-serif;font-weight:800;font-size:clamp(30px,2.8vw,38px);letter-spacing:-.05em;color:var(--ink)}}.marque b{{font-weight:800}}.marque::after{{content:"";width:.3em;height:.3em;border-radius:50%;background:#2F54FF;margin-left:.06em}}
 .barre .date{{font-size:13px;color:var(--mute)}}.barre .droite{{justify-self:end;display:flex;gap:8px}}
 .pilule{{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--ligne),0 1px 2px #0000000a;font-size:13.5px;font-weight:500;transition:transform .4s var(--doux)}}.pilule:hover{{transform:translateY(-1px)}}
 .pilule.noire{{background:var(--ink);color:#fff;box-shadow:none}}
@@ -219,14 +275,16 @@ nav.rubriques a{{padding:7px 13px;border-radius:99px;font-size:13.5px;color:var(
 footer{{border-top:1px solid var(--ligne);padding:28px 0 40px}}footer .page{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}}footer nav{{display:flex;gap:18px;flex-wrap:wrap}}
 @media(max-width:860px){{.une,.pourquoi,.une .grande{{grid-template-columns:1fr}}.moy{{grid-template-columns:1fr}}.moy>div:last-child{{padding:20px 22px 24px}}.pourquoi{{padding:28px;gap:24px}}.trois{{grid-template-columns:1fr}}.fil a{{grid-template-columns:52px 1fr;gap:4px 12px}}.fil .t{{grid-column:1/-1}}.fil .fl{{display:none}}.barre .date,.barre .droite .pilule:not(.noire){{display:none}}.barre{{grid-template-columns:auto 1fr}}.marque{{justify-self:start}}nav.rubriques{{justify-content:flex-start}}}}
 @media(prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important}}}}
-</style></head>
-<body>
-<header><div class="page">
+"""
+
+HEADER = """<header><div class="page">
  <div class="barre"><span class="date">{date_entete}</span><a class="marque" href="/" aria-label="Les Faits, accueil"><b>les</b>faits</a><div class="droite"><a class="pilule" href="/recherche.html">Rechercher</a><a class="pilule noire" href="#lettre">La lettre</a></div></div>
  <nav class="rubriques" aria-label="Rubriques"><a href="/" aria-current="page">À la une</a>{nav}<a href="/breves.html">Brèves</a></nav>
 </div></header>
 
-<main class="page">
+"""
+
+MAIN = """<main class="page">
  <section class="ouverture">
   <div class="kicker"><span>Édition du {jour}</span><span class="sep"></span><span>{total} articles vérifiés</span></div>
   <h1 class="titre">Les faits, sans notre avis.</h1>
@@ -260,14 +318,19 @@ footer{{border-top:1px solid var(--ligne);padding:28px 0 40px}}footer .page{{dis
   </div>
  </section>
 
- <section class="lettre" id="lettre">
+{lettre_html}
+</main>"""
+
+LETTRE = """ <section class="lettre" id="lettre">
   <h2 class="titre">Le résumé du jour dans votre boîte mail.</h2><p>Le matin vers 7 h, le soir vers 18 h, ou les deux.</p>
   <a class="pilule noire" href="{lettre}" rel="noopener">S’inscrire</a>
- </section>
-</main>
-<footer><div class="page"><span>© {annee} Les Faits · journal d’actualité</span><nav><a href="/a-propos.html">À propos</a><a href="/methode.html">Méthode</a><a href="/corrections.html">Corrections</a><a href="/contact.html">Contact</a><a href="/confidentialite.html">Confidentialité</a></nav></div></footer>
+ </section>"""
+
+FOOTER = """<footer><div class="page"><span>© {annee} Les Faits · journal d’actualité</span><nav><a href="/a-propos.html">À propos</a><a href="/methode.html">Méthode</a><a href="/corrections.html">Corrections</a><a href="/contact.html">Contact</a><a href="/confidentialite.html">Confidentialité</a></nav></div></footer>
 </body></html>
 """
+
+TEMPLATE = HEAD + "<style>" + STYLE + "</style></head>\n<body>\n" + HEADER + MAIN + "\n" + FOOTER
 
 
 def main() -> int:

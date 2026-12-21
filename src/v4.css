@@ -260,3 +260,89 @@ p,li,figcaption{text-wrap:pretty}
 /* 3. Retour visuel au clic. */
 .pg3-nav a:active,.a4-lien:active,.a4-sh a:active,.pg3-foot a:active,.pg3-cols a:active{opacity:.6}
 .a4-btn:active,.pg3-t:active{transform:scale(.97)}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   9. HABILLAGE PREMIUM (21/12/2026, Nahil) — validé sur /test/h4t8wq2n/
+   Fond blanc cassé, beaucoup d'air, cartes très arrondies, pilules, titres
+   600 non resserrés. Le logo reste celui d'origine (Schibsted 800), en plus
+   grand. Couche posée EN DERNIER : elle prime sur v4 sans le réécrire.
+   ═══════════════════════════════════════════════════════════════════════ */
+:root,[data-theme]{
+  --v4-bg:#FBFBFA;--v4-soft:#F2F3F6;--v4-rule:#0000000F;--v4-ink:#111214;--v4-muted:#6E7076;
+  --v4-sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --pm-ligne:#0000000F;--pm-bleu:#4A66A0;--pm-rayon:28px;--pm-doux:cubic-bezier(.22,1,.36,1);
+  --pm-ombre:0 0 0 1px #0000000F,0 1px 2px #00000008,0 24px 48px -36px #00000026;
+  --pm-ombre-h:0 0 0 1px #0000000F,0 30px 60px -34px #00000038;
+}
+body{letter-spacing:0}
+
+/* barre : logo centré et grand, rubriques en pilules dessous */
+.pg3-bar{background:#FBFBFAcc!important;-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:0!important}
+.pg3-bar>.pg3-in{display:grid!important;grid-template-columns:1fr auto 1fr;grid-template-areas:". brand r" "nav nav nav";align-items:center;height:auto!important;max-width:1680px;padding-top:16px;padding-bottom:12px;row-gap:12px}
+.pg3-bar .pg3-brand{grid-area:brand;justify-self:center}
+.pg3-bar .pg3-r{grid-area:r;justify-self:end;gap:8px!important}
+.pg3-bar .pg3-nav{grid-area:nav;display:flex!important;justify-content:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.pg3-brand span{font-family:"Schibsted",ui-sans-serif,"Segoe UI",sans-serif!important;font-size:clamp(30px,2.8vw,38px)!important;font-weight:800!important;letter-spacing:-.05em!important}
+.pg3-brand span::after{width:.3em;height:.3em}
+.pg3-foot .pg3-brand span{font-size:28px!important}
+.pg3-nav a{border-radius:99px!important;font-size:14px!important;font-weight:500;color:var(--v4-muted)!important;padding:7px 14px!important;transition:background .25s,color .25s}
+.pg3-nav a:hover,.pg3-nav a[aria-current]{background:#fff!important;color:var(--v4-ink)!important;box-shadow:0 0 0 1px var(--pm-ligne)}
+.pg3-r .pg3-t{height:38px;padding:0 16px!important;border-radius:99px!important;background:#fff!important;box-shadow:0 0 0 1px var(--pm-ligne),0 1px 2px #0000000a;font-size:14px!important;font-weight:500!important;color:var(--v4-ink)!important}
+.pg3-nl{height:38px;background:var(--v4-ink)!important;border-radius:99px!important;padding:0 18px!important;font-size:14px!important;font-weight:500!important}
+.pg3-nl:hover{background:#000!important}
+@media(max-width:860px){
+ .pg3-bar>.pg3-in{grid-template-columns:auto 1fr;grid-template-areas:"brand r" "nav nav";padding-top:10px;padding-bottom:8px}
+ .pg3-bar .pg3-brand{justify-self:start}
+ .pg3-bar .pg3-nav{justify-content:flex-start;margin:0 calc(-1 * clamp(18px,3vw,40px));padding:0 clamp(18px,3vw,40px)}
+ .pg3-brand span{font-size:28px!important}
+ .pg3-r #pg3s{padding:0 12px!important}
+}
+
+/* pied */
+.pg3-foot{background:transparent!important;border-top:1px solid var(--pm-ligne)!important}
+
+/* titres : 600, sans resserrage */
+.pg3 main h1,.pg3 main h1[style],.k-tete h1,.v4p h1,.pg3 main>.legal h1,.conf__titre,.art__title{font-weight:600!important;letter-spacing:-.015em!important;line-height:1.1!important}
+.pg3 main h2,.v4p h2,.pg3 main>.legal h2,.art__h2,.sources h3,.art__pourquoi h3,.art__related-title,.pg3 .nl-compact__title,.v4p-appel h3{font-weight:600!important;letter-spacing:-.012em!important}
+.k-tx h3,.k-g .k-tx h3,.card3 .title-sm,.pg3 .title-xl,.pg3 .title-md,.pg3 .title-sm,.art__related-card h3,.art__related-card div:not([style]){font-weight:600!important;letter-spacing:-.008em!important;line-height:1.28!important}
+.pg3-gros a{font-weight:600!important;letter-spacing:-.015em!important}
+
+/* cartes : blanches, très arrondies, légère élévation au survol */
+.k-c,.card3{background:#fff!important;border-radius:var(--pm-rayon)!important;box-shadow:var(--pm-ombre)!important;overflow:hidden;gap:0!important;transition:transform .6s var(--pm-doux),box-shadow .6s var(--pm-doux)}
+.k-c:hover,.card3:hover{transform:translateY(-3px);box-shadow:var(--pm-ombre-h)!important}
+.k-c .k-im,.card3__img{border-radius:0!important}
+.k-c .k-tx{padding:20px 22px 24px}
+.card3__body{padding:20px 22px 24px!important}
+.k-grid{gap:36px!important}
+.pg3 main>div[style*="grid-template-columns:repeat(auto-fill"]{gap:36px!important}
+.pg3 main[style*="max-width:1200px"]{max-width:1680px!important;padding:0 clamp(24px,4vw,64px)!important}
+.card3 .cat,.k-m{color:var(--pm-bleu)!important}
+
+/* filtres et rubriques en pilules */
+.k-filtres button,.pg3 main nav[style*="gap:24px"] a,.contact-tab{border-radius:99px!important;background:#fff;border:0!important;box-shadow:0 0 0 1px var(--pm-ligne)}
+.k-filtres button.on,.pg3 main nav[style*="gap:24px"] a[style*="font-weight:700"],.contact-tab.active{background:var(--v4-ink)!important;box-shadow:none;color:#fff!important}
+
+/* boutons : pilules noires */
+.v4p-btn,.form-submit,.conf__btn,.pg3 .nl-compact__btn{background:var(--v4-ink)!important;border-radius:99px!important}
+.v4p-btn:hover,.form-submit:hover,.conf__btn:hover,.pg3 .nl-compact__btn:hover{background:#000!important}
+.v4p-btn--2{background:#fff!important;color:var(--v4-ink)!important;box-shadow:0 0 0 1px var(--pm-ligne)!important}
+.share-btn,.fav-btn,.audio-player__btn{border-radius:99px!important;background:#fff!important;box-shadow:0 0 0 1px var(--pm-ligne)!important}
+
+/* article */
+.art__hero{border-radius:var(--pm-rayon)!important}
+.art__pourquoi{background:linear-gradient(160deg,#fff,#F3F5FB)!important;color:#34363B!important;box-shadow:0 0 0 1px var(--pm-ligne);border-radius:32px!important}
+.art__pourquoi h3{color:var(--v4-ink)!important}
+.art__pourquoi li{color:#34363B!important}
+.art__pourquoi li strong,.art__pourquoi li b{color:var(--pm-bleu)!important}
+.art__pourquoi a{color:var(--pm-bleu)!important}
+.sources li::before{color:var(--pm-bleu)}
+
+/* encarts des pages de service : clairs, plus de carte sombre */
+.v4p-carte,.v4p-appel,.v4p-note,.pg3 .nl-compact{background:#fff!important;box-shadow:0 0 0 1px var(--pm-ligne);border-radius:24px!important}
+.v4p-carte--lien:hover{background:#fff!important;box-shadow:var(--pm-ombre-h)}
+.v4p-sombre{background:linear-gradient(160deg,#fff,#F3F5FB)!important;color:var(--v4-ink)!important;box-shadow:0 0 0 1px var(--pm-ligne);border-radius:32px!important}
+.v4p-sombre h2{color:var(--v4-ink)!important}
+.v4p-sombre>div>div{background:#fff!important;box-shadow:0 0 0 1px var(--pm-ligne)}
+.v4p-chiffre{color:var(--pm-bleu)!important;font-weight:700!important}
+.v4p-chiffre-l{color:var(--v4-muted)!important}
+@media(prefers-reduced-motion:reduce){.k-c,.card3{transition:none}.k-c:hover,.card3:hover{transform:none}}

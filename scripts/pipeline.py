@@ -9420,7 +9420,9 @@ def rebuild_index():
     list_html  = "\n".join(list_card(i, a) for i, a in enumerate(list_arts))
 
     index_path = ROOT / "index.html"
-    if ACCUEIL_VERSION == "v3":
+    if ACCUEIL_VERSION == "premium":
+        html = build_accueil_premium(articles, articles_longs, main_art, side_arts)
+    elif ACCUEIL_VERSION == "v3":
         html = build_accueil_v3(articles, articles_longs, main_art, side_arts)
     elif ACCUEIL_VERSION == "v2":
         html = build_accueil_v2(articles, articles_longs, main_art, side_arts)
@@ -9576,7 +9578,7 @@ def build_index_html(main, side_html, grid_html, list_html):
 # <style> de la page (exigé par scripts/check_seo.py, classes_sans_css).
 # ══════════════════════════════════════════════════════════════════════════════
 
-ACCUEIL_VERSION = "v3"
+ACCUEIL_VERSION = "premium"  # 21/12 (Nahil) ; "v3" reste en sauvegarde
 
 _A2_CSS = """
 body.a2{--a2-bg:#F7F7F4;--a2-card:#FFFFFF;--a2-ink:#0E0E10;--a2-ink2:#55555C;--a2-rule:#E4E3DE;--a2-acc:#2F54FF;--a2-soft:rgba(47,84,255,.09);--a2-dark:#0E0E10;--a2-dark-ink:#F4F4F1;--a2-dark2:#A3A3AB;--a2-r:24px;--a2-rs:16px;--a2-g:clamp(16px,4.5vw,96px);--a2-ease:cubic-bezier(.2,.7,.2,1);
@@ -9985,6 +9987,24 @@ def build_accueil_v3(articles: list, articles_longs: list, main: dict, side: lis
     corps = corps.replace("__NEWSLETTER__", _build_newsletter_section())
     corps = corps.replace("__PREUVE__", _preuve_accueil(articles))
     return (tete + style + "\n</head>\n<body class=\"a3\">\n" + corps
+            + "\n" + _ANALYTICS_JS + "\n</body>\n</html>\n")
+
+def build_accueil_premium(articles: list, articles_longs: list, main: dict, side: list) -> str:
+    """Accueil « premium » (21/12/2026, validé par Nahil sur /test/h4t8wq2n/).
+    Même <head> que v2 (SEO, Open Graph, JSON-LD), corps rendu côté serveur par
+    scripts/build_test_premium.py à partir de data/articles.json. La barre et le
+    pied communs sont posés ensuite par unifier_pages.py. En cas d'échec on
+    retombe sur v3 : l'accueil ne doit jamais disparaître."""
+    try:
+        import importlib.util as _u
+        _sp = _u.spec_from_file_location("build_test_premium", ROOT / "scripts" / "build_test_premium.py")
+        _m = _u.module_from_spec(_sp); _sp.loader.exec_module(_m)
+        style, corps = _m.accueil(_build_newsletter_section())
+    except Exception as e:
+        print(f"  [ACCUEIL] premium non construit ({e}) — repli sur v3")
+        return build_accueil_v3(articles, articles_longs, main, side)
+    tete = build_accueil_v2(articles, articles_longs, main, side).split("<style>", 1)[0]
+    return (tete + "<style>" + style + "</style>\n</head>\n<body class=\"a3 premium\">\n" + corps
             + "\n" + _ANALYTICS_JS + "\n</body>\n</html>\n")
 
 def build_search_json(articles: list):
