@@ -15,5 +15,8 @@ assert "<script" not in page, "aucun script"
 assert not re.search(r'(?:src|href)="https?://(?!e6ad0381\.sibforms\.com)', page), "aucune ressource tierce hors lettre"
 for chemin in re.findall(r'(?:src|href)="/([^"#]+)"', page):
     assert (ROOT / chemin).exists(), f"lien interne cassé : /{chemin}"
-assert "source primaire" in page, "les niveaux de fiabilité doivent venir de qualite_source"
+assert 'class="niv"' not in page and "plus fiable" not in page, "aucun classement de fiabilité affiché (21/12)"
+assert "<del>" in page, "les mots barrés doivent être affichés"
+for m in b.MOTS_BARRES:
+    assert re.search(re.escape(m.replace("’", "'")).replace("'", "['’]"), (ROOT / "scripts/pipeline.py").read_text(encoding="utf-8"), re.I), f"mot barré absent des règles du pipeline : {m}"
 print("OK test_build_test_premium")

@@ -33,6 +33,11 @@ JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
 NIVEAU = {"primaire": 3, "secondaire": 2, "tertiaire": 1}
+# Extraits RÉELS des listes du pipeline (_TITRE_SENSATIONNALISTE_RE, _CLICHES_IA_RE,
+# _PRISE_DE_POSITION_RE) : ne rien afficher ici que le code ne retire pas.
+MOTS_BARRES = ["incroyable", "choc", "insolite", "stupéfiant",
+               "constitue un enjeu majeur", "s’inscrit dans une dynamique",
+               "pourrait transformer", "il est essentiel de"]
 LIBELLE_NIVEAU = {"primaire": "source primaire", "secondaire": "média de référence",
                   "tertiaire": "source de contexte"}
 
@@ -89,12 +94,13 @@ def _pourquoi(slug: str) -> dict:
             continue
         sources.append({"nom": html.unescape(re.sub(r"<[^>]+>", "", cite.group(1))).strip(),
                         "q": q})
+    sources_ordre = list(sources)
     sources.sort(key=lambda s: -NIVEAU[s["q"]])
     lignes = {}
     bloc = re.search(r'<div class="art__pourquoi">(.*?)</div>', h, re.S)
     for cle, txt in re.findall(r"<li><strong>(.*?)\s*:</strong>(.*?)</li>", bloc.group(1) if bloc else "", re.S):
         lignes[html.unescape(cle).strip()] = html.unescape(re.sub(r"<[^>]+>", "", txt)).strip()
-    return {"sources": sources, "lignes": lignes}
+    return {"sources": sources, "sources_ordre": sources_ordre, "lignes": lignes}
 
 
 def _lien_lettre() -> str:
@@ -115,13 +121,11 @@ def construire(maintenant: datetime | None = None) -> str:
     fil = [a for a in articles if a["slug"] not in pris][:5]
     pris |= {a["slug"] for a in fil}
 
-    # Rubrique : celle dont les trois articles illustrés suivants sont les plus
-    # récents (sinon on mettrait en avant des textes de juillet).
+    # Une carte par rubrique : son article le plus récent pas encore montré.
+    # Aucune rubrique n'est mise en avant (demande de Nahil, 21/12).
     restants = [a for a in illustres if a["slug"] not in pris]
-    par_rub = {c: [a for a in restants if a.get("categorie") == c][:3] for c, _ in RUBRIQUES}
-    par_rub = {c: l for c, l in par_rub.items() if len(l) == 3}
-    rub = max(par_rub, key=lambda c: _date_article(par_rub[c][-1]["date"]) or datetime.min)
-    trois = par_rub[rub]
+    trois = [next(a for a in restants if a.get("categorie") == c)
+             for c, _ in RUBRIQUES if any(a.get("categorie") == c for a in restants)]
 
     def meta(a, extra=""):
         return (f'<div class="meta"><b>{e(NOM_RUBRIQUE.get(a.get("categorie"), "Société"))}</b>'
@@ -132,13 +136,12 @@ def construire(maintenant: datetime | None = None) -> str:
 
     jour = f"{JOURS[maintenant.weekday()]} {maintenant.day} {MOIS[maintenant.month - 1]}"
     pq = _pourquoi(une["slug"])
-    srcs = "".join(
-        f'<div class="src">{e(s["nom"])} <span class="niv" role="img" aria-label="{LIBELLE_NIVEAU[s["q"]]}">'
-        + "".join('<i class="on"></i>' if k < NIVEAU[s["q"]] else "<i></i>" for k in range(3))
-        + "</span></div>" for s in pq["sources"][:4])
-    regle = pq["lignes"].get("Sources", "")
+    # Sources dans l'ordre de l'article : pas de classement de fiabilité affiché
+    # (Nahil, 21/12 : classer, c'est déjà prendre parti).
+    srcs = "".join(f'<li>{e(s["nom"])}</li>' for s in pq["sources_ordre"])
     verif = pq["lignes"].get("Fact-check", "")
-    nb = une.get("nb_sources")
+    nb = une.get("nb_sources") or len(pq["sources_ordre"])
+    barres = "".join(f"<li><del>{e(m)}</del></li>" for m in MOTS_BARRES)
 
     pile_html = "".join(
         f'<a class="carte moy" href="{lien(a)}"><div class="img"><img src="{_image(a["slug"])}" alt="" loading="lazy"></div>'
@@ -159,9 +162,9 @@ def construire(maintenant: datetime | None = None) -> str:
             f'<span class="pt"></span><span class="verif">{nb} sources</span>' if nb else "")),
         une_titre=e(une["titre"]), une_resume=e(_resume(une)),
         pile=pile_html, fil=fil_html,
-        rub_titre=e(NOM_RUBRIQUE[rub]), rub_lien=f"/categories/{rub}.html", trois=trois_html,
-        pq_titre=e(une["titre"]), pq_lien=lien(une), srcs=srcs,
-        regle=e(regle), verif=e(verif), lettre=e(_lien_lettre()),
+        trois=trois_html,
+        pq_titre=e(une["titre"]), pq_lien=lien(une), srcs=srcs, nb=nb, barres=barres,
+        verif=e(verif), lettre=e(_lien_lettre()),
         annee=maintenant.year,
     )
 
@@ -173,6 +176,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
+@font-face{{font-family:"Schibsted";src:url(/src/fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}}
 :root{{--fond:#fbfbfa;--ink:#111214;--mute:#6e7076;--ligne:#0000000f;--carte:#fff;--blue-ink:#4A66A0;--rayon:28px;--doux:cubic-bezier(.22,1,.36,1)}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 html{{background:var(--fond);color:var(--ink);font:400 16px/1.55 ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased}}
@@ -181,14 +185,14 @@ a{{color:inherit;text-decoration:none}}img{{display:block;width:100%;height:100%
 .petit{{font-size:12.5px;color:var(--mute)}}.bleu{{color:var(--blue-ink)}}
 .page{{max-width:1680px;margin:0 auto;padding:0 clamp(24px,4vw,64px)}}
 header{{position:sticky;top:0;z-index:5;background:#fbfbfacc;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}}
-.barre{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}}
-.marque{{justify-self:center;font-weight:600;font-size:17px;letter-spacing:-.02em}}.marque i{{font-style:normal;color:var(--blue-ink)}}
+.barre{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}}
+.marque{{justify-self:center;display:inline-flex;align-items:baseline;font-family:"Schibsted",ui-sans-serif,"Segoe UI",sans-serif;font-weight:500;font-size:clamp(28px,2.6vw,36px);letter-spacing:-.05em;color:var(--ink)}}.marque b{{font-weight:800}}.marque::after{{content:"";width:.3em;height:.3em;border-radius:50%;background:#2F54FF;margin-left:.06em}}
 .barre .date{{font-size:13px;color:var(--mute)}}.barre .droite{{justify-self:end;display:flex;gap:8px}}
 .pilule{{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--ligne),0 1px 2px #0000000a;font-size:13.5px;font-weight:500;transition:transform .4s var(--doux)}}.pilule:hover{{transform:translateY(-1px)}}
 .pilule.noire{{background:var(--ink);color:#fff;box-shadow:none}}
 nav.rubriques{{display:flex;justify-content:center;gap:4px;padding:0 0 14px;overflow-x:auto;scrollbar-width:none}}
 nav.rubriques a{{padding:7px 13px;border-radius:99px;font-size:13.5px;color:var(--mute);white-space:nowrap;transition:background .25s,color .25s}}nav.rubriques a:hover,nav.rubriques a[aria-current]{{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--ligne)}}
-.ouverture{{display:grid;justify-items:center;text-align:center;padding:110px 0 84px}}.kicker{{flex-wrap:wrap;justify-content:center;display:flex;align-items:center;gap:14px;margin-bottom:28px;font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-ink);font-variant-numeric:tabular-nums}}.kicker .sep{{width:28px;height:1px;background:currentColor;opacity:.5}}
+.ouverture{{display:grid;justify-items:center;text-align:center;padding:44px 0 52px}}.kicker{{flex-wrap:wrap;justify-content:center;display:flex;align-items:center;gap:14px;margin-bottom:28px;font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-ink);font-variant-numeric:tabular-nums}}.kicker .sep{{width:28px;height:1px;background:currentColor;opacity:.5}}
 .ouverture h1{{font-size:clamp(34px,5.2vw,64px);line-height:1.1;max-width:14em}}
 .ouverture p{{margin-top:16px;color:var(--mute);font-size:17px;max-width:34em}}
 .ouverture .actions{{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;justify-content:center}}
@@ -205,13 +209,12 @@ nav.rubriques a{{padding:7px 13px;border-radius:99px;font-size:13.5px;color:var(
 .fil a{{display:grid;grid-template-columns:62px 110px 1fr auto;gap:20px;align-items:center;padding:21px 0;border-bottom:1px solid var(--ligne);transition:padding .35s var(--doux)}}.fil a:last-child{{border:0}}.fil a:hover{{padding-inline-start:6px}}
 .fil time{{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}}.fil .rub{{font-size:12.5px;font-weight:600;color:var(--blue-ink)}}.fil .t{{font-weight:500}}.fil .fl{{color:#b5b6ba}}
 .trois{{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}}.trois .img{{aspect-ratio:4/3;overflow:hidden}}.trois .txt{{padding:24px 26px 28px}}.trois h3{{font-size:20px;line-height:1.28;margin-top:8px}}
-.pourquoi{{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center;border-radius:36px;background:linear-gradient(160deg,#fff,#f3f5fb);box-shadow:0 0 0 1px var(--ligne);padding:48px}}
+.pourquoi{{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center;border-radius:36px;background:linear-gradient(160deg,#fff,#f3f5fb);box-shadow:0 0 0 1px var(--ligne);padding:48px}}
 .pourquoi h2{{font-size:clamp(26px,3vw,40px);line-height:1.12}}.pourquoi .intro p{{margin-top:14px;color:var(--mute)}}.pourquoi .intro a{{color:var(--blue-ink)}}
-.encadre{{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--ligne),0 20px 40px -30px #4a66a055;padding:22px 24px}}
-.encadre h3{{font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:14px}}
-.encadre dl{{display:grid;gap:14px}}.encadre dt{{font-size:12.5px;font-weight:600;color:var(--blue-ink);margin-bottom:3px}}.encadre dd{{font-size:14.5px;color:#34363b}}
-.sources{{display:grid;gap:6px;margin-top:6px}}.src{{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;padding:9px 12px;border-radius:12px;background:#f6f7f9}}
-.niv{{display:inline-flex;gap:3px}}.niv i{{width:7px;height:7px;border-radius:2px;background:#d7dbe6}}.niv i.on{{background:var(--blue-ink)}}
+.regles{{display:grid;gap:14px}}.regle{{display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:start;background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--ligne);padding:22px 26px}}
+.regle .num{{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--blue-ink);font-variant-numeric:tabular-nums}}.regle h3{{font-size:17px;font-weight:600;margin:4px 0 6px}}.regle p{{color:#34363b;font-size:15px}}
+.liste{{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}}.liste li{{font-size:13.5px;padding:5px 11px;border-radius:99px;background:#f2f3f6}}
+.barres{{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}}.barres del{{font-size:15px;color:#8a1f1f;text-decoration-thickness:2px;text-decoration-color:#c0392b}}
 .lettre{{display:grid;justify-items:center;text-align:center;padding:90px 0 70px}}.lettre h2{{font-size:clamp(28px,3.6vw,46px);max-width:14em;line-height:1.12}}.lettre p{{color:var(--mute);margin-top:12px}}.lettre .pilule{{margin-top:26px}}
 footer{{border-top:1px solid var(--ligne);padding:28px 0 40px}}footer .page{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}}footer nav{{display:flex;gap:18px;flex-wrap:wrap}}
 @media(max-width:860px){{.une,.pourquoi,.une .grande{{grid-template-columns:1fr}}.moy{{grid-template-columns:1fr}}.moy>div:last-child{{padding:20px 22px 24px}}.pourquoi{{padding:28px;gap:24px}}.trois{{grid-template-columns:1fr}}.fil a{{grid-template-columns:52px 1fr;gap:4px 12px}}.fil .t{{grid-column:1/-1}}.fil .fl{{display:none}}.barre .date,.barre .droite .pilule:not(.noire){{display:none}}.barre{{grid-template-columns:auto 1fr}}.marque{{justify-self:start}}nav.rubriques{{justify-content:flex-start}}}}
@@ -219,16 +222,16 @@ footer{{border-top:1px solid var(--ligne);padding:28px 0 40px}}footer .page{{dis
 </style></head>
 <body>
 <header><div class="page">
- <div class="barre"><span class="date">{date_entete}</span><a class="marque" href="/">les faits<i>.</i></a><div class="droite"><a class="pilule" href="/recherche.html">Rechercher</a><a class="pilule noire" href="#lettre">La lettre</a></div></div>
+ <div class="barre"><span class="date">{date_entete}</span><a class="marque" href="/" aria-label="Les Faits, accueil"><b>les</b>faits</a><div class="droite"><a class="pilule" href="/recherche.html">Rechercher</a><a class="pilule noire" href="#lettre">La lettre</a></div></div>
  <nav class="rubriques" aria-label="Rubriques"><a href="/" aria-current="page">À la une</a>{nav}<a href="/breves.html">Brèves</a></nav>
 </div></header>
 
 <main class="page">
  <section class="ouverture">
   <div class="kicker"><span>Édition du {jour}</span><span class="sep"></span><span>{total} articles vérifiés</span></div>
-  <h1 class="titre">L’actualité vérifiée, expliquée simplement.</h1>
-  <p>Chaque article dit d’où il vient : ses sources, la règle qui a permis de le publier et le résultat de sa vérification.</p>
-  <div class="actions"><a class="pilule noire" href="#une">Lire la une</a><a class="pilule" href="#pourquoi">Comment on vérifie</a></div>
+  <h1 class="titre">Les faits, sans notre avis.</h1>
+  <p>On enlève les mots qui orientent. Chaque article donne ses sources, que vous pouvez ouvrir. Vous vous faites votre opinion.</p>
+  <div class="actions"><a class="pilule noire" href="#une">Lire la une</a><a class="pilule" href="#pourquoi">Ce qu’on enlève</a></div>
  </section>
 
  <section class="une" id="une" aria-label="À la une">
@@ -244,19 +247,16 @@ footer{{border-top:1px solid var(--ligne);padding:28px 0 40px}}footer .page{{dis
  </section>
 
  <section class="bloc" aria-labelledby="rub-t">
-  <div class="bloc-tete"><h2 class="titre" id="rub-t">{rub_titre}</h2><a class="petit bleu" href="{rub_lien}">Voir la rubrique →</a></div>
+  <div class="bloc-tete"><h2 class="titre" id="rub-t">Dans chaque rubrique</h2></div>
   <div class="trois">{trois}</div>
  </section>
 
  <section class="bloc pourquoi" id="pourquoi" aria-labelledby="pq-t">
-  <div class="intro"><p class="petit bleu">En bas de chaque article</p><h2 class="titre" id="pq-t">Pourquoi cet article a été publié.</h2><p>Pas un badge : une explication en clair, que chacun peut contrôler. Exemple réel, l’article de une : <a href="{pq_lien}">{pq_titre}</a>.</p></div>
-  <div class="encadre">
-   <h3>Pourquoi cet article a été publié</h3>
-   <dl>
-    <div><dt>Sources, de la plus fiable à la moins fiable</dt><dd><div class="sources">{srcs}</div></dd></div>
-    <div><dt>Règle de publication</dt><dd>{regle}</dd></div>
-    <div><dt>Résultat de la vérification</dt><dd>{verif}</dd></div>
-   </dl>
+  <div class="intro"><p class="petit bleu">En bas de chaque article</p><h2 class="titre" id="pq-t">Pourquoi cet article a été publié.</h2><p>Avant d’être publié, chaque texte passe les mêmes contrôles. Exemple réel, l’article de une : <a href="{pq_lien}">{pq_titre}</a>.</p></div>
+  <div class="regles">
+   <div class="regle"><span class="num">{nb}</span><div><h3>sources distinctes</h3><p>Toutes citées et ouvrables en bas de l’article :</p><ul class="liste">{srcs}</ul></div></div>
+   <div class="regle"><span class="num">0</span><div><h3>mot qui oriente</h3><p>Ces mots et tournures sont retirés de chaque texte :</p><ul class="barres">{barres}</ul></div></div>
+   <div class="regle"><span class="num">✓</span><div><h3>Vérifié contre les sources</h3><p>{verif} Chaque chiffre et chaque date doivent figurer dans une source.</p></div></div>
   </div>
  </section>
 
