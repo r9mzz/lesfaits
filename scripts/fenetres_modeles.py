@@ -120,6 +120,12 @@ _TPM_PAR_MODELE_GEN = {
     "minimaxai/minimax-m3.1-flash": 500_000,
     "qwen/qwen4-35b-a3b": 500_000,
     "gemini-3.8-flash": 250_000,
+    # 21/12 — ids relevés par GET /models le 21/12 (Gemini 3.8 saturé en 503,
+    # 2.5 retiré aux nouveaux comptes ; Mistral Large interdit au palier).
+    # Valeurs SUPPOSÉES, même convention que les autres paliers gratuits.
+    "gemini-3.7-flash": 250_000,
+    "gemini-3.6-flash": 250_000,
+    "mistral-medium-2604": 300_000,
     "gemini-2.5-flash": 250_000,
     "gemini-2.0-flash": 250_000,
     "mistral-small-latest": 500_000,
