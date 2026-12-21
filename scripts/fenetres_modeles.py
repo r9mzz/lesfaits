@@ -112,6 +112,13 @@ _TPM_PAR_MODELE_GEN = {
     "nvidia/nemotron-3-super-120b-a12b": 500_000,
     "deepseek-ai/deepseek-v4.1-flash": 500_000,
     "google/gemma-4-31b-it": 500_000,
+    # 21/12 — nemotron-3-ultra hors service chez NVIDIA (« DEGRADED ») depuis le
+    # 19/12. Candidats de remplacement relevés par GET /v1/models le 21/12 ;
+    # même convention que ci-dessus (pas de TPM publié, grande fenêtre).
+    "moonshotai/kimi-k3.1-pro": 500_000,
+    "z-ai/glm-5.3-flash": 500_000,
+    "minimaxai/minimax-m3.1-flash": 500_000,
+    "qwen/qwen4-35b-a3b": 500_000,
     "gemini-3.8-flash": 250_000,
     "gemini-2.5-flash": 250_000,
     "gemini-2.0-flash": 250_000,
