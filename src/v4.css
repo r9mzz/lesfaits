@@ -346,3 +346,59 @@ body{letter-spacing:0}
 .v4p-chiffre{color:var(--pm-bleu)!important;font-weight:700!important}
 .v4p-chiffre-l{color:var(--v4-muted)!important}
 @media(prefers-reduced-motion:reduce){.k-c,.card3{transition:none}.k-c:hover,.card3:hover{transform:none}}
+
+/* ═══ 10. NEWSLETTER PREMIUM (21/12/2026, Nahil : « j'aime pas du tout le design
+   de la newsletter »). CSS seule : le balisage du formulaire est verrouillé par
+   harden_newsletter_v3.py et ses tests, on n'y touche pas. Carte sombre en deux
+   colonnes ; rayons concentriques (pilule extérieure = pilule intérieure + marge). */
+:is(.pg3,.premium) .nl-compact{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 clamp(24px,4vw,64px)!important;margin:96px auto 0!important;border-radius:0!important}
+:is(.pg3,.premium) .lettre-site .nl-compact{padding:0!important;margin:0!important}
+:is(.pg3,.premium) .nl-compact__inner{max-width:1552px!important;margin:0 auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,88px);align-items:center;padding:clamp(32px,5vw,72px)!important;border:0!important;border-radius:36px!important;background:radial-gradient(120% 140% at 0% 0%,#1d2233 0%,#111214 55%)!important;color:#fff!important;box-shadow:0 48px 96px -56px #00000066!important}
+:is(.pg3,.premium) .nl-compact__head{display:block!important;margin:0!important}
+:is(.pg3,.premium) .nl-compact__label{display:block;font-size:12px!important;font-weight:600!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#9fb1e6!important;margin-bottom:18px}
+:is(.pg3,.premium) .nl-compact__title{display:block;font-family:var(--v4-sans)!important;font-size:clamp(30px,3.4vw,48px)!important;font-weight:600!important;line-height:1.08!important;letter-spacing:-.02em!important;color:#fff!important;text-wrap:balance;max-width:12em}
+:is(.pg3,.premium) .nl-compact__head::after{content:"Matin, soir ou les deux. Gratuit, sans pistage, désabonnement en un clic.";display:block;margin-top:18px;font-size:16px;line-height:1.5;color:#ffffffa6;max-width:28em}
+:is(.pg3,.premium) .nl-compact form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0;min-width:0}
+:is(.pg3,.premium) .nl-compact__freq{display:inline-flex!important;flex-wrap:nowrap!important;max-width:100%;justify-self:start;gap:4px!important;margin:0!important;padding:4px;border-radius:99px;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff1f}
+:is(.pg3,.premium) .nl-compact__freq-opt{background:transparent!important;border:0!important;border-radius:99px!important;color:#ffffffb3!important;font-size:14px!important;font-weight:500!important;padding:8px 16px!important;transition:background .3s cubic-bezier(.22,1,.36,1),color .3s}
+:is(.pg3,.premium) .nl-compact__freq-opt:has(input:checked){background:#fff!important;color:#111214!important;font-weight:600!important}
+:is(.pg3,.premium) .nl-compact__freq-opt:has(input:focus-visible),:is(.pg3,.premium) .nl-compact__cat:has(input:focus-visible){outline:2px solid #9fb1e6!important;outline-offset:2px}
+:is(.pg3,.premium) .nl-compact__row{display:flex!important;gap:6px!important;margin:0!important;padding:6px;border-radius:99px;background:#fff;transition:box-shadow .3s}
+:is(.pg3,.premium) .nl-compact__row:focus-within{box-shadow:0 0 0 3px #9fb1e680}
+:is(.pg3,.premium) .nl-compact input.nl-compact__input{flex:1;min-width:0;border:0!important;background:transparent!important;color:#111214!important;font:400 17px var(--v4-sans)!important;padding:12px 18px!important;border-radius:99px!important;outline:none!important;box-shadow:none!important}
+:is(.pg3,.premium) .nl-compact__btn{background:#111214!important;color:#fff!important;border-radius:99px!important;font-size:15px!important;font-weight:600!important;padding:12px 24px!important;transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s!important}
+:is(.pg3,.premium) .nl-compact__btn:hover:not(:disabled){background:#2b3fbf!important;opacity:1!important}
+:is(.pg3,.premium) .nl-compact__btn:active:not(:disabled){transform:scale(.97)}
+:is(.pg3,.premium) .nl-compact__cats{gap:8px!important;margin:4px 0 0!important}
+:is(.pg3,.premium) .nl-compact__cat{background:transparent!important;border:1px solid #ffffff2e!important;color:#ffffffc7!important;font-size:13.5px!important;padding:7px 14px!important;border-radius:99px!important;transition:background .3s,color .3s,border-color .3s}
+:is(.pg3,.premium) .nl-compact__cat:hover{border-color:#ffffff66!important;color:#fff!important}
+:is(.pg3,.premium) .nl-compact__cat:has(input:checked){background:#fff!important;border-color:#fff!important;color:#111214!important}
+:is(.pg3,.premium) .nl-compact__hint,:is(.pg3,.premium) .nl-compact__consent{font-size:13px!important;line-height:1.5!important;color:#ffffff8c!important;margin:0!important}
+:is(.pg3,.premium) .nl-compact__consent{display:flex!important;align-items:flex-start;gap:8px}
+:is(.pg3,.premium) .nl-compact__consent input{accent-color:#fff;margin:2px 0 0!important}
+:is(.pg3,.premium) .nl-compact a{color:#fff!important;text-decoration:underline;text-underline-offset:2px}
+:is(.pg3,.premium) .nl-compact__msg{color:#fff!important;margin:0!important;font-size:14px}
+:is(.pg3,.premium) .nl-compact__msg:empty{display:none}
+@media(max-width:860px){:is(.pg3,.premium) .nl-compact__inner{grid-template-columns:minmax(0,1fr);padding:28px 22px!important;border-radius:28px!important}:is(.pg3,.premium) .nl-compact__row{flex-direction:column;border-radius:24px;padding:6px}:is(.pg3,.premium) .nl-compact__btn{width:100%;border-radius:18px!important}:is(.pg3,.premium) .nl-compact input.nl-compact__input{border-radius:18px!important}}
+@media(max-width:420px){:is(.pg3,.premium) .nl-compact__freq-opt{padding:8px 11px!important;font-size:13px!important;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){:is(.pg3,.premium) .nl-compact *{transition:none!important}}
+
+/* ═══ 11. PAGES DE SERVICE PREMIUM (21/12/2026, Nahil : « applique ce design à
+   toutes les pages, même mentions, signaler une erreur, contact »). */
+/* Largeur de lecture : les mentions légales couraient sur 1 040 px. */
+.pg3 main.v4p.wrap:has(.v4p-bloc){max-width:860px!important}
+.pg3 main.v4p p,.pg3 main.v4p li{text-wrap:pretty}
+.pg3 main.v4p h1,.pg3 main.v4p h2{text-wrap:balance}
+/* Liens de texte : encre et soulignement discret, pas de bleu système. */
+.pg3 main.v4p p a:not([class]),.pg3 main.v4p li a:not([class]),.pg3 main>.legal a:not([class]){color:var(--v4-ink)!important;text-decoration:underline!important;text-decoration-color:#11121459!important;text-underline-offset:3px;transition:text-decoration-color .25s}
+.pg3 main.v4p p a:not([class]):hover,.pg3 main.v4p li a:not([class]):hover,.pg3 main>.legal a:not([class]):hover{text-decoration-color:currentColor!important}
+/* Journal des corrections : cartes blanches, comme le reste du site. */
+.v4p-retrait{background:#fff!important;border-radius:var(--pm-rayon,28px)!important;box-shadow:0 0 0 1px var(--pm-ligne,#0000000f),0 24px 48px -36px #00000026;padding:30px 34px!important;margin:0 0 20px!important}
+.v4p-retrait-k{color:var(--pm-bleu,#4A66A0)!important;font-size:13px!important;font-weight:600!important;letter-spacing:.04em}
+/* Favoris vide : une vraie carte d'état, pas deux lignes grises. */
+#favoris-empty{background:#fff;border-radius:28px;box-shadow:0 0 0 1px var(--pm-ligne,#0000000f),0 24px 48px -36px #00000026;padding:56px 32px!important;max-width:620px;margin:0 auto}
+#favoris-empty p:first-child{font-size:22px!important;font-weight:600;color:var(--v4-ink);letter-spacing:-.012em}
+/* Focus visible partout (clavier). */
+.pg3 a:focus-visible,.pg3 button:focus-visible,.premium a:focus-visible,.premium button:focus-visible{outline:2px solid var(--pm-bleu,#4A66A0)!important;outline-offset:3px;border-radius:8px}
+/* Entrée douce des cartes, coupée si l'utilisateur réduit les animations. */
+@media(prefers-reduced-motion:no-preference){@keyframes pm-entree{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.pg3 main .card3,.pg3 main .k-c,.v4p-retrait,.v4p-carte{animation:pm-entree .7s cubic-bezier(.22,1,.36,1) both}}

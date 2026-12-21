@@ -27,6 +27,7 @@ import re
 _GROQ_RUNTIME_DEFAULT = "openai/gpt-oss-120b"
 _MISTRAL_RUNTIME_DEFAULT = "mistral-large-latest"
 _PERMANENT_PROVIDER_STATUS = {401, 402, 403, 404}
+_MODELE_HORS_SERVICE_RE = re.compile(r"DEGRADED function cannot be invoked|function cannot be invoked", re.I)
 
 
 def _provider_keys(values) -> list[str]:
@@ -107,8 +108,18 @@ def validate_provider_access(values=None, post=None) -> None:
         if 200 <= status < 400:
             print(f"[PRÉVOL FOURNISSEUR] accès modèle confirmé : {model}")
             return
+        body_txt = str(getattr(response, "text", "") or "")
+        # 21/12 — NVIDIA a rendu « 400 DEGRADED function cannot be invoked » sur
+        # nemotron-3-ultra du 19/12 au moins jusqu'au 21/12. La sonde est une
+        # requête minimale valide : ce 400 n'est pas un défaut de notre requête
+        # mais un modèle hors service. Lu comme transitoire, il laissait passer
+        # le prévol et le run échouait sur chaque sujet, en vert, 0 article.
+        # Seul ce corps précis est permanent : un 400 quelconque reste transitoire.
+        if status == 400 and _MODELE_HORS_SERVICE_RE.search(body_txt):
+            permanent_failures.append((status, body_txt.replace("\n", " ")[:240]))
+            continue
         if status in _PERMANENT_PROVIDER_STATUS:
-            body = str(getattr(response, "text", "") or "").replace("\n", " ")[:240]
+            body = body_txt.replace("\n", " ")[:240]
             permanent_failures.append((status, body))
             continue
         # 429, 5xx et statuts inconnus : laisser le pipeline appliquer ses

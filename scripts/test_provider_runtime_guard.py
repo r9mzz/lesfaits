@@ -131,4 +131,20 @@ else:
     raise AssertionError("une sonde NVIDIA expirée sur toutes les clés n'a pas arrêté le prévol")
 validate_provider_access(env_permanent, post=post_qui_expire)  # Mistral : transitoire
 
+# 21/12 — NVIDIA « 400 DEGRADED function cannot be invoked » : modèle hors
+# service. Le prévol doit arrêter le run ; un 400 au corps quelconque, lui,
+# reste transitoire (on ne conclut pas à une panne sur un défaut inconnu).
+def post_degrade(url, headers=None, json=None, timeout=None):
+    return FakeResponse(400, '{"status":400,"title":"Bad Request","detail":"Function id \'x\': DEGRADED function cannot be invoked"}')
+try:
+    validate_provider_access(env_nvidia, post=post_degrade)
+except RuntimeError as exc:
+    assert "400" in str(exc) and "DEGRADED" in str(exc), exc
+else:
+    raise AssertionError("un modèle NVIDIA DEGRADED n'a pas arrêté le prévol")
+
+def post_400_autre(url, headers=None, json=None, timeout=None):
+    return FakeResponse(400, '{"error":"max_tokens trop grand"}')
+validate_provider_access(env_nvidia, post=post_400_autre)  # transitoire : ne lève pas
+
 print("OK provider runtime guard")

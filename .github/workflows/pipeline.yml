@@ -308,7 +308,7 @@ jobs:
         run: |
           LOG="${RUNNER_TEMP}/lesfaits-pipeline.log"
           [ -f "$LOG" ] || exit 0
-          REFUS=$(grep -cE "Error code: (401|402|403|404|429)|toutes les clés refusées par erreur permanente" "$LOG" || true)
+          REFUS=$(grep -cE "Error code: (400|401|402|403|404|429)|toutes les clés refusées par erreur permanente|DEGRADED function cannot be invoked" "$LOG" || true)
           OK=$(grep -cE "\[TOKENS\] prompt=" "$LOG" || true)
           echo "Refus/pannes d'accès fournisseur : ${REFUS} · générations abouties : ${OK}"
           if [ "$REFUS" -gt 0 ] && [ "$OK" -eq 0 ]; then
@@ -317,7 +317,7 @@ jobs:
               echo ""
               echo "## ⛔ Panne fournisseur"
               echo ""
-              echo "- Refus/pannes d'accès (401/402/403/404/429 ou prévol permanent) : ${REFUS}"
+              echo "- Refus/pannes d'accès (400/401/402/403/404/429 ou prévol permanent) : ${REFUS}"
               echo "- Générations abouties : ${OK}"
               echo ""
               echo "Ce run n'a produit AUCUN appel modèle réussi. Ce n'est pas un run stérile, c'est une panne d'accès."

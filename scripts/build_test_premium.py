@@ -252,19 +252,19 @@ nav.rubriques a{{padding:7px 13px;border-radius:99px;font-size:13.5px;color:var(
 .ouverture h1{{font-size:clamp(34px,5.2vw,64px);line-height:1.1;max-width:14em}}
 .ouverture p{{margin-top:16px;color:var(--mute);font-size:17px;max-width:34em}}
 .ouverture .actions{{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;justify-content:center}}
-.une{{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}}.une .grande{{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr;align-items:center}}
+.une{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:stretch}}.une .grande{{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}}
 .carte{{background:var(--carte);border-radius:var(--rayon);box-shadow:0 0 0 1px var(--ligne),0 1px 2px #00000008,0 24px 48px -36px #00000026;overflow:hidden;transition:transform .6s var(--doux),box-shadow .6s var(--doux)}}
 .carte:hover{{transform:translateY(-3px);box-shadow:0 0 0 1px var(--ligne),0 30px 60px -34px #00000038}}
-.grande .img{{aspect-ratio:16/10;overflow:hidden;height:100%}}.grande .txt{{padding:clamp(28px,4vw,64px)}}.grande h2{{font-size:clamp(28px,3vw,46px);line-height:1.16;margin:14px 0 14px}}.grande p{{color:var(--mute);max-width:40em}}
+.grande .img{{aspect-ratio:16/10;overflow:hidden;width:100%;height:100%;min-width:0}}.grande .txt{{padding:clamp(28px,4vw,64px)}}.grande h2{{font-size:clamp(28px,3vw,46px);line-height:1.16;margin:14px 0 14px}}.grande p{{color:var(--mute);max-width:40em}}
 .meta{{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mute)}}.meta b{{font-weight:600;color:var(--blue-ink)}}.meta .pt{{width:3px;height:3px;border-radius:50%;background:#c4c5c9}}
 .verif{{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#2f6b45;background:#eaf6ee;padding:4px 9px;border-radius:99px}}.verif:before{{content:"";width:6px;height:6px;border-radius:50%;background:#3aa363}}
 .pile{{display:contents}}
-.moy{{display:grid;grid-template-columns:42% 1fr;align-items:center}}.moy .img{{aspect-ratio:4/3;overflow:hidden;height:100%}}@media(max-width:860px){{.moy .img{{height:auto}}}}.moy>div:last-child{{padding:28px 32px}}.moy h3{{font-size:clamp(20px,1.6vw,26px);line-height:1.25;margin-top:12px}}
+.moy{{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center}}.moy .img{{aspect-ratio:4/3;overflow:hidden;width:100%;height:100%;min-width:0}}@media(max-width:860px){{.moy .img{{height:auto}}}}.moy>div:last-child{{padding:28px 32px}}.moy h3{{font-size:clamp(20px,1.6vw,26px);line-height:1.25;margin-top:12px}}
 .bloc{{margin-top:112px}}.bloc-tete{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}}.bloc-tete h2{{font-size:clamp(24px,2.6vw,32px)}}
 .fil{{border-radius:var(--rayon);background:#fff;box-shadow:0 0 0 1px var(--ligne);padding:8px 32px}}
 .fil a{{display:grid;grid-template-columns:62px 110px 1fr auto;gap:20px;align-items:center;padding:21px 0;border-bottom:1px solid var(--ligne);transition:padding .35s var(--doux)}}.fil a:last-child{{border:0}}.fil a:hover{{padding-inline-start:6px}}
 .fil time{{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}}.fil .rub{{font-size:12.5px;font-weight:600;color:var(--blue-ink)}}.fil .t{{font-weight:500}}.fil .fl{{color:#b5b6ba}}
-.trois{{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}}.trois .img{{aspect-ratio:4/3;overflow:hidden}}.trois .txt{{padding:24px 26px 28px}}.trois h3{{font-size:20px;line-height:1.28;margin-top:8px}}
+.trois{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}.trois .img{{aspect-ratio:4/3;overflow:hidden}}.trois .txt{{padding:24px 26px 28px}}.trois h3{{font-size:20px;line-height:1.28;margin-top:8px}}
 .pourquoi{{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center;border-radius:36px;background:linear-gradient(160deg,#fff,#f3f5fb);box-shadow:0 0 0 1px var(--ligne);padding:48px}}
 .pourquoi h2{{font-size:clamp(26px,3vw,40px);line-height:1.12}}.pourquoi .intro p{{margin-top:14px;color:var(--mute)}}.pourquoi .intro a{{color:var(--blue-ink)}}
 .regles{{display:grid;gap:14px}}.regle{{display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:start;background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--ligne);padding:22px 26px}}
@@ -341,7 +341,36 @@ def main() -> int:
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(page, encoding="utf-8")
     print(f"Écrit : {SORTIE.relative_to(ROOT)} ({len(page)} octets)")
+    v = variante_logo_gauche()
+    if v:
+        print(f"Écrit : {v.relative_to(ROOT)}")
     return 0
+
+
+# Essai du 21/12 (Nahil) : « mets le logo en haut à gauche pour voir ». Copie
+# EXACTE de l'accueil réel, seule la barre change : logo à gauche, rubriques au
+# centre, boutons à droite, sur une seule ligne (deux sous 1 180 px). Non indexée.
+STYLE_LOGO_GAUCHE = (
+    "<style>.pg3-bar>.pg3-in{grid-template-columns:auto minmax(0,1fr) auto!important;"
+    "grid-template-areas:\"brand nav r\"!important;column-gap:28px;padding-top:14px!important;padding-bottom:14px!important}"
+    ".pg3-bar .pg3-brand{justify-self:start!important}"
+    "@media(max-width:1180px){.pg3-bar>.pg3-in{grid-template-columns:auto 1fr!important;"
+    "grid-template-areas:\"brand r\" \"nav nav\"!important}.pg3-bar .pg3-nav{justify-content:flex-start!important}}</style>"
+)
+
+
+def variante_logo_gauche():
+    src = ROOT / "index.html"
+    if not src.exists():
+        return None
+    t = src.read_text(encoding="utf-8")
+    t = re.sub(r'<meta name="robots"[^>]*>', "", t)
+    t = t.replace("</head>", '<meta name="robots" content="noindex, nofollow"/>' + STYLE_LOGO_GAUCHE + "</head>", 1)
+    t = re.sub(r'<link rel="canonical"[^>]*>', "", t)
+    out = SORTIE.parent / "logo-gauche" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(t, encoding="utf-8")
+    return out
 
 
 if __name__ == "__main__":
