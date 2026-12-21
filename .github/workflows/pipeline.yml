@@ -74,6 +74,7 @@ jobs:
     timeout-minutes: 300
     permissions:
       contents: write
+      actions: write   # lancer deploy.yml quand une brève vient d'être créée
 
     steps:
       # ── 1. Checkout ───────────────────────────────────────────────────────
@@ -364,6 +365,7 @@ jobs:
       - name: Sauvegarder les articles générés
         if: steps.garde.outputs.passer != 'true' && vars.PUBLICATION_SUSPENDUE != '1'
         env:
+          GH_TOKEN: ${{ github.token }}
           TZ: Europe/Paris
         run: |
           git config user.name  "Factuel Bot"
@@ -409,3 +411,13 @@ jobs:
             sleep 5
           done
           [ "$PUSHED" = "1" ] || { echo "::error::Push impossible après plusieurs tentatives."; exit 1; }
+
+          # 21/12 — les déploiements étaient à heure fixe : une brève générée à
+          # 7h30 pouvait attendre le créneau suivant, plusieurs heures. On met en
+          # ligne dès qu'il y a du neuf. Pas la nuit : le déploiement déclenche la
+          # newsletter, et le créneau de 6h (Paris) prend le relais.
+          HEURE=$((10#$(date +%H)))
+          if [ "$NB_NEW" -gt 0 ] && [ "$HEURE" -ge 6 ] && [ "$HEURE" -lt 21 ]; then
+            gh workflow run deploy.yml --ref main \
+              || echo "::warning::Déploiement immédiat refusé — le créneau suivant publiera."
+          fi

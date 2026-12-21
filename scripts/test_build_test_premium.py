@@ -8,7 +8,7 @@ import build_test_premium as b
 page = b.construire()
 n = len([a for a in json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8")) if a.get("slug") and a.get("titre")])
 assert 'name="robots" content="noindex' in page
-assert f"{n} articles vérifiés" in page, "le compteur doit venir de articles.json"
+assert f"{n} articles sourcés" in page, "le compteur doit venir de articles.json"
 for faux in ("203 articles", "Maison-Blanche", "Washington Post", "Maquette", "votre@adresse"):
     assert faux not in page, f"texte d'exemple de la maquette resté : {faux}"
 assert "<script" not in page, "aucun script"

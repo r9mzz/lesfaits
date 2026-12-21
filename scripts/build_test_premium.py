@@ -286,7 +286,7 @@ HEADER = """<header><div class="page">
 
 MAIN = """<main class="page">
  <section class="ouverture">
-  <div class="kicker"><span>Édition du {jour}</span><span class="sep"></span><span>{total} articles vérifiés</span></div>
+  <div class="kicker"><span>Édition du {jour}</span><span class="sep"></span><span>{total} articles sourcés</span></div>
   <h1 class="titre">Les faits, sans notre avis.</h1>
   <p>On enlève les mots qui orientent. Chaque article donne ses sources, que vous pouvez ouvrir. Vous vous faites votre opinion.</p>
   <div class="actions"><a class="pilule noire" href="#une">Lire la une</a><a class="pilule" href="#pourquoi">Ce qu’on enlève</a></div>

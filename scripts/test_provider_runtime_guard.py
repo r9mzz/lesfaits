@@ -163,4 +163,32 @@ def post_400_autre(url, headers=None, json=None, timeout=None):
     return FakeResponse(400, '{"error":"max_tokens trop grand"}')
 validate_provider_access(env_nvidia, post=post_400_autre)  # transitoire : ne lève pas
 
+# 21/12 — modèle de secours : pris seulement si le principal est en panne, et
+# l'erreur d'origine remonte si rien ne répond. Aucun nom de modèle figé ici.
+from provider_runtime_guard import _MODELES_SECOURS_NVIDIA, assurer_fournisseur
+from fenetres_modeles import _TPM_PAR_MODELE_GEN
+
+def _post_par_modele(vivants):
+    def post(url, headers=None, json=None, timeout=None):
+        return FakeResponse(200, "{}") if json["model"] in vivants else post_degrade(url)
+    return post
+
+principal = env_nvidia["GROQ_MODEL_OVERRIDE"]
+e = dict(env_nvidia)
+assert assurer_fournisseur(e, _post_par_modele({principal, *_MODELES_SECOURS_NVIDIA})) == principal
+assert e["GROQ_MODEL_OVERRIDE"] == principal, "secours pris alors que le principal répond"
+e = dict(env_nvidia)
+choisi = assurer_fournisseur(e, _post_par_modele(set(_MODELES_SECOURS_NVIDIA)))
+assert choisi in _MODELES_SECOURS_NVIDIA and e["GROQ_MODEL_OVERRIDE"] == choisi
+e = dict(env_nvidia)
+try:
+    assurer_fournisseur(e, _post_par_modele(set()))
+except RuntimeError as exc:
+    assert principal in str(exc), exc
+    assert e["GROQ_MODEL_OVERRIDE"] == principal
+else:
+    raise AssertionError("aucun modèle vivant et le run démarre")
+for m in _MODELES_SECOURS_NVIDIA:
+    assert m in _TPM_PAR_MODELE_GEN, f"{m} sans fenêtre : la matière serait coupée"
+
 print("OK provider runtime guard")

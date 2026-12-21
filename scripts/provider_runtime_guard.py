@@ -76,6 +76,44 @@ def validate_provider_access(values=None, post=None, dormir=None) -> None:
     return _sonder_une_fois(values, post)
 
 
+# 21/12 — UN SEUL MODÈLE GRATUIT, C'EST UN SEUL POINT DE PANNE. Du 19 au 21/12,
+# nemotron-3-ultra hors service = zéro brève pendant trois jours. Le secours ne
+# sert QUE si le modèle principal est refusé ou muet, c'est-à-dire quand le run
+# ne produirait rien ; tous les contrôles éditoriaux s'appliquent à l'identique.
+# Écarté le 21/12 sur « 141-149 mots, plancher 350 » : c'est le plancher d'un
+# ARTICLE. La production est en brèves (110-200 mots), où cette longueur convient.
+_MODELES_SECOURS_NVIDIA = ("nvidia/nemotron-3.5-super-vl-120b-a12b",)
+
+
+def assurer_fournisseur(values=None, post=None, dormir=None) -> str:
+    """Garde le modèle principal s'il répond, sinon bascule sur un secours.
+
+    Rend le modèle retenu. Lève l'erreur D'ORIGINE si aucun secours ne répond :
+    c'est elle qui dit ce qui est en panne.
+    """
+    values = os.environ if values is None else values
+    principal = str(values.get("GROQ_MODEL_OVERRIDE", "") or "").strip()
+    try:
+        validate_provider_access(values, post, dormir)
+        return principal
+    except RuntimeError as erreur:
+        if "nvidia" not in str(values.get("LLM_BASE_URL", "") or "").lower():
+            raise
+        for secours in _MODELES_SECOURS_NVIDIA:
+            if secours == principal:
+                continue
+            values["GROQ_MODEL_OVERRIDE"] = secours
+            try:
+                _sonder_une_fois(values, post)
+            except RuntimeError:
+                continue
+            print(f"[PRÉVOL FOURNISSEUR] /!\\ {principal} indisponible — ce run "
+                  f"utilise le modèle de SECOURS {secours}. Cause : {erreur}", flush=True)
+            return secours
+        values["GROQ_MODEL_OVERRIDE"] = principal
+        raise
+
+
 def _sonder_une_fois(values=None, post=None) -> None:
     """Échoue tôt si toutes les clés ont une panne d'accès permanente.
 
@@ -196,4 +234,4 @@ def validate_provider_env(env: dict[str, str] | None = None) -> None:
     # la production sonde toujours réellement le fournisseur.
     skip_probe = str(values.get("LLM_SKIP_ACCESS_PROBE", "") or "").strip() == "1"
     if env is None and base_url and not skip_probe:
-        validate_provider_access(values)
+        assurer_fournisseur(values)
