@@ -11774,9 +11774,19 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                 "veille_age_h": _v.get("age_h"),
                 "veille_n_flux_grappe": _v.get("n_flux_grappe"),
             })
+        # 21/12 : la matière du rédacteur, à l'identique (mêmes coupes que
+        # `generate`). Sans elle, le juge et le correcteur répondaient de mémoire.
+        _extraits_verif = [{"url": _s.get("url"), "titre": _s.get("title"),
+                            "texte": (_s.get("snippet") or "")[:SNIPPET_LEN_INJ]}
+                           for _s in extra]
+        if len(content or "") >= 200:
+            _extraits_verif.append({
+                "url": item.get("url"), "titre": item.get("title"),
+                "texte": content[:20000 if _profond_inj else 2500]})
         art, statut_verif = verifier_article(art, article_type=article_type,
                                             avertissements=avertissements,
-                                            contexte=_contexte_verdict)
+                                            contexte=_contexte_verdict,
+                                            extraits=_extraits_verif)
         if statut_verif in ("rejete_sensible", "rejete_qualite"):
             # Messages déjà affichés dans verifier_article
             return False
@@ -11809,6 +11819,22 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
             # de plancher validerait des sections qui ne seront pas rendues.
             if article_type == "breve":
                 _reduire_en_breve(art)
+
+            # ── ANCRAGE REJOUÉ APRÈS CORRECTION (21/12) ──────────────────────
+            # Même leçon que les contrôles ci-dessous : l'ancrage ne tournait
+            # qu'AVANT la passe 3, qui réécrit phrases et chiffres. Un nombre
+            # introduit par le correcteur partait en ligne sans avoir jamais été
+            # comparé aux sources.
+            if ANCRAGE_STRICT:
+                _ok_post, _journal_post = ancrer_article(
+                    art, extra, contenu_origine=content,
+                    url_origine=item.get("url") or "")
+                for _ligne_p in _journal_post:
+                    print(f"     [ANCRAGE POST-CORRECTION] phrase retirée — {_ligne_p}")
+                if not _ok_post or _mots_totaux(art) < _seuils(article_type)["plancher"]:
+                    print("     [REJET POST-CORRECTION] la correction a introduit trop de "
+                          "texte absent des sources — non publié")
+                    return False
 
             # ── CONTRÔLES BLOQUANTS LÉGAL / SANITAIRE APRÈS CORRECTION ───────
             # Priorité la plus haute du balayage du 03/08 : ces deux contrôles
