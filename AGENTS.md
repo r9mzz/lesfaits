@@ -10,10 +10,10 @@ Lire [le prompt maître](docs/prompt-maitre-lesfaits.txt) avant de choisir une �
 
 ## 1. Lire CLAUDE.md avant d'écrire une ligne
 
-`CLAUDE.md` est la mémoire du projet, pas de la documentation d'ambiance. Il
-contient les mesures faites, les décisions prises, **et surtout les pistes
-déjà essayées qui ont échoué**. Plusieurs sections y sont écrites précisément
-pour empêcher qu'on refasse une erreur :
+`CLAUDE.md` tient les règles en vigueur et les arbitrages clos. Les mesures faites
+**et les pistes déjà essayées qui ont échoué** sont dans
+`docs/historique-decisions.md` : y chercher le sujet (`grep`) avant de le rouvrir.
+Par exemple :
 
 - le filtre anti-doublon par mots de titre a été rustiné trois fois (26/07,
   28/07, 02/08), chaque fois à l'intuition, chaque fois faux ;
@@ -22,7 +22,7 @@ pour empêcher qu'on refasse une erreur :
 - l'hypothèse « les motifs bloquants du 31/07 expliquent le zéro du 01/08 » a
   été réfutée par les données.
 
-Une piste marquée comme écartée dans `CLAUDE.md` l'a été **après mesure**. La
+Une piste marquée comme écartée l'a été **après mesure**. La
 rouvrir demande une nouvelle mesure, pas une nouvelle intuition.
 
 ## 2. Mesurer avant de décider — c'est la règle du projet

@@ -1,6 +1,6 @@
 # Les Faits — pipeline éditorial
 
-Dépôt privé : génération des articles, données et gabarits HTML. Le dépôt public
+Dépôt source (public) : génération des articles, données et gabarits HTML. Le dépôt
 [`lesfaits-site`](https://github.com/r9mzz/lesfaits-site) (GitHub Pages, domaine
 `lesfaits.info`) est un simple miroir déployé automatiquement — ne jamais éditer
 `lesfaits-site` directement pour un changement durable : il sera écrasé au
