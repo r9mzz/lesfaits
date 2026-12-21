@@ -55,10 +55,13 @@ class _Msg:
 
 verifier("objet SDK : texte rendu", texte_du_message(_Msg()) == '{"a": 1}')
 
-# 3 - REPLI SUR reasoning_content SEULEMENT S'IL PORTE QUELQUE CHOSE
-verifier("repli reasoning_content",
-         texte_du_message({"content": None,
-                           "reasoning_content": "{\"a\": 1}"}) == '{"a": 1}')
+# 3 - UN BROUILLON DE REFLEXION N'EST JAMAIS UN VERDICT (fail-closed)
+try:
+    texte_du_message({"content": None,
+                      "reasoning_content": '{"problemes": []}'})
+    verifier("la reflexion n'est jamais lue comme reponse", False)
+except ReponseVide:
+    verifier("la reflexion n'est jamais lue comme reponse", True)
 verifier("content non vide prime sur reasoning_content",
          texte_du_message({"content": "VRAI",
                            "reasoning_content": "REFLEXION"}) == "VRAI")

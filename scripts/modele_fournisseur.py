@@ -146,10 +146,11 @@ def texte_du_message(message, fin: str | None = None, reserve: int | None = None
                      consomme: int | None = None) -> str:
     """Texte d'une reponse, ou une ReponseVide qui DIT ce qui a manque.
 
-    Accepte un dict (chemin `requests`) comme un objet du SDK. Repli sur
-    `reasoning_content` quand le modele a tout ecrit la : ce n'est pas un
-    contournement, c'est le meme texte range dans un autre champ, et le JSON y
-    est parfois complet.
+    Accepte un dict (chemin `requests`) comme un objet du SDK.
+
+    `reasoning_content` n'est JAMAIS lu. Une reflexion contient des brouillons :
+    un rapport de fact-check esquisse (« problemes: [] ») y serait pris pour le
+    verdict, et un article non verifie serait publie. Pas de reponse = rejet.
 
     Ne decide RIEN : aucune relance, aucun seuil. Elle rend le texte ou leve.
     """
@@ -158,10 +159,9 @@ def texte_du_message(message, fin: str | None = None, reserve: int | None = None
             return message.get(nom)
         return getattr(message, nom, None)
 
-    for nom in ("content", "reasoning_content"):
-        valeur = _champ(nom)
-        if isinstance(valeur, str) and valeur.strip():
-            return valeur.strip()
+    valeur = _champ("content")
+    if isinstance(valeur, str) and valeur.strip():
+        return valeur.strip()
 
     detail = []
     if fin:
