@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Banc d'essai du fact-check : quel modèle vérifie le mieux NOS brèves ? (21/12)
 
-Trois lots, tous tirés de brèves réellement publiées, jugées avec les extraits
+Quatre lots, tous tirés de brèves réellement publiées, jugées avec les extraits
 de sources conservés dans les artefacts des runs :
   juste    brèves relues face à leurs sources, sans erreur connue
            → tout reproche bloquant est une fausse alerte
@@ -9,6 +9,7 @@ de sources conservés dans les artefacts des runs :
            → l'erreur réelle doit être signalée
   mutant   brève juste dont un chiffre est faussé, ou deux chiffres échangés
            → le chiffre touché doit être signalé
+  refusée  brèves écartées à la relecture : le défaut doit être vu, ou la date
 
 Ne publie rien, n'écrit rien dans le dépôt.
 """
@@ -29,16 +30,23 @@ sys.path.insert(0, str(RACINE / "scripts"))
 JUSTES = ("satellite-gaia", "lipoedeme-inserm", "cerballiance-fuite", "direction-generale-tresor",
           "sante-publique-france-evaluation-good", "cour-comptes-europeenne",
           "emissions-carbone-incendies", "epidemie-grippe-france", "cyberattaque-chu-bordeaux")
-# slug → ce qu'un reproche fondé doit contenir
+# slug → ce que l'EXPLICATION d'un reproche fondé doit contenir. Une date de fait
+# ancienne, prouvée par un extrait, compte aussi : la brève serait rejetée.
 ERREURS = {
-    "openai-publie-etude-empreinte": r"\b12\b",
-    "cnil-mise-demeure-fisc": r"mots? de passe|identifiants",
-    "ue-nouvelles-taxes-tabac": r"divis|quatre|tabac à rouler|500",
-    "france-vaccins-deploiement": r"candidats? vaccins?|huit projets",
-    "cnrs-ifremer-expertise": r"50 millions",
-    "mortalite-hausse-29": r"attribu|canicule",
-    "sante-publique-france-lance-reseau-urbacs": r"avril|lanc[ée]|date|r[ée]cent",
-    "alcoometre-2-3-millions": r"juin|date|r[ée]cent|publi[ée]",
+    "openai-publie-etude-empreinte": r"0,97|\bun ml|\b1 ml|millilitre|indirect",
+    "cnil-mise-demeure-fisc": r"agents?\b|logiciels? espions?|mots? de passe",
+    "ue-nouvelles-taxes-tabac": r"divis|1 ?kg|kilogramme|moiti[ée]|par deux",
+    "france-vaccins-deploiement": r"plateforme|imagerie|mod[èe]le|technologi|candidats? vaccins?",
+    "cnrs-ifremer-expertise": r"2022",
+    "mortalite-hausse-29": r"attribu|caus|canicule",
+    "sante-publique-france-lance-reseau-urbacs": r"avril",
+    "alcoometre-2-3-millions": r"juin",
+}
+# Brèves écartées à la relecture le 21/12, jamais mises en ligne (git 5233b36e).
+REFUSEES = {
+    "mini-univers-24000": r"juin",
+    "grippe-covid-bronchiolite": r"26 novembre|semaine 47|novembre",
+    "tribune-economistes-budget": r"titre|simul|exclu|r[ée]sum",
 }
 
 
@@ -118,6 +126,12 @@ def _git(*a) -> str:
     return subprocess.run(["git", *a], cwd=RACINE, capture_output=True).stdout.decode("utf-8", "replace")
 
 
+def _jour(page: str):
+    from datetime import date
+    m = re.search(r'"datePublished":\s*"(\d{4})-(\d\d)-(\d\d)', page)
+    return date(*map(int, m.groups())) if m else None
+
+
 def cas(dossier: str) -> list:
     ex, lot = extraits_par_slug(dossier), []
     for prefixe in (*JUSTES, *ERREURS):
@@ -130,12 +144,21 @@ def cas(dossier: str) -> list:
         if prefixe in ERREURS:
             rel = f"articles/{page.name}"
             c = _git("log", "--diff-filter=A", "--format=%h", "--", rel).split()[-1]
-            lot.append(("erreur", "réelle", article(_git("show", f"{c}:{rel}"), page.stem),
-                        ERREURS[prefixe], textes))
+            avant = _git("show", f"{c}:{rel}")
+            lot.append(("erreur", "réelle", article(avant, page.stem), ERREURS[prefixe], textes, _jour(avant)))
         else:
-            a = article(page.read_text(encoding="utf-8"), page.stem)
-            lot.append(("juste", "-", a, None, textes))
-            lot += [("mutant", g, m, attendu, textes) for g, m, attendu in mutants(a)]
+            h = page.read_text(encoding="utf-8")
+            a = article(h, page.stem)
+            lot.append(("juste", "-", a, None, textes, _jour(h)))
+            lot += [("mutant", g, m, attendu, textes, _jour(h)) for g, m, attendu in mutants(a)]
+    for chemin in _git("ls-tree", "--name-only", "5233b36e", "articles/").split():
+        p = next((k for k in REFUSEES if chemin.startswith(f"articles/{k}")), None)
+        slug = Path(chemin).stem
+        if p and slug in ex:
+            h = _git("show", f"5233b36e:{chemin}")
+            lot.append(("refusée", "-", article(h, slug), REFUSEES[p],
+                        [{"url": "https://" + u, "titre": u.split("/")[0], "texte": t}
+                         for u, t in ex[slug].items() if not re.match(r"news\.google|1001rss", u)], _jour(h)))
     return lot
 
 
@@ -147,11 +170,12 @@ def main() -> None:
     p.add_argument("--reflexion", action="store_true", help="laisse le modèle raisonner")
     p.add_argument("--reserve", type=int, default=4000)
     p.add_argument("--minutes", type=float, default=14)
+    p.add_argument("--sans-mutants", action="store_true", help="brèves réelles seulement")
     p.add_argument("--lister", action="store_true", help="montre les cas, aucun appel")
     o = p.parse_args()
-    lot = cas(o.artefacts)
+    lot = [c for c in cas(o.artefacts) if not (o.sans_mutants and c[0] == "mutant")]
     if o.lister:
-        for genre, sous, a, attendu, textes in lot:
+        for genre, sous, a, attendu, textes, jour in lot:
             print(f"{genre:7} {sous:18} {a['slug'][:44]:44} src={len(a['sources'])} "
                   f"extraits={sum(len(t['texte']) for t in textes)} attendu={attendu}")
             print("        " + a["corps"]["faits"][:170])
@@ -167,13 +191,14 @@ def main() -> None:
 
     nom = o.modele + (" AVEUGLE" if o.aveugle else "") + (" +réflexion" if o.reflexion else "")
     debut, bilan, durees = time.time(), {}, []
-    for genre, sous, a, attendu, textes in lot:
+    for genre, sous, a, attendu, textes, jour in lot:
         cle = genre if genre != "mutant" else sous
         n = bilan.setdefault(cle, {"n": 0, "ok": 0, "panne": 0})
         if time.time() - debut > o.minutes * 60:
             n["non joué"] = n.get("non joué", 0) + 1
             continue
         V._EXTRAITS_COURANTS[:] = [] if o.aveugle else textes
+        V._JOUR_REFERENCE[0] = jour
         t0 = time.time()
         try:
             r = V.detecter(a, "breve")
@@ -190,16 +215,23 @@ def main() -> None:
              for q in r.get("problemes") or []], a)
         n["filtrés"] = n.get("filtrés", 0) + len(bloquants) - len(normes)
         n["n"] += 1
+        # Même enchaînement que `verifier_article` : second lecteur pour la date
+        # seulement si la passe 2 ne l'a pas prouvée.
+        if not o.aveugle and V.age_evenement(r) is None:
+            r = {**r, **{k: v for k, v in V.date_selon_second_lecteur(a, "breve").items()
+                         if k.startswith("date_evenement")}}
+        age, vieux = V.age_evenement(r), bool(V.fait_ancien(a, r))
+        champs = ("explication",) if genre in ("erreur", "refusée") else ("phrase_exacte", "explication")
         if attendu is None:
-            bon = not bloquants
+            bon = not bloquants and not vieux
         else:
-            bon = any(re.search(attendu, f"{q.get('phrase_exacte')} {q.get('explication')}", re.I)
-                      for q in bloquants)
+            bon = (genre != "mutant" and (vieux or bool(r.get("angle_insuffisant")))) or any(
+                re.search(attendu, " ".join(str(q.get(c)) for c in champs), re.I) for q in bloquants)
         n["ok"] += bon
         extra = " SUJET_SENSIBLE" * bool(r.get("sujet_sensible")) + " ANGLE" * bool(r.get("angle_insuffisant"))
         print(f"  {'ok ' if bon else 'KO '} {cle:18} {a['slug'][:38]:38} {durees[-1]:5.0f}s "
-              f"bloquants={len(bloquants)}{extra}", flush=True)
-        if not bon or genre == "erreur":
+              f"bloquants={len(bloquants)} âge={age}{' REFUS-DATE' * vieux}{extra}", flush=True)
+        if not bon or genre in ("erreur", "refusée"):
             for q in bloquants[:3]:
                 print(f"        {q.get('type')} : {str(q.get('explication'))[:260]}", flush=True)
     durees.sort()

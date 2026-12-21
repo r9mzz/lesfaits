@@ -502,6 +502,79 @@ _REGLES_EXTRAITS = """EXTRAITS DES SOURCES — le texte exact que le rédacteur 
 - Dans "explication", recopie le passage de l'extrait sur lequel tu t'appuies. Ne prête jamais à une source un contenu que tu ne lis pas ci-dessous."""
 
 
+# 21/12 — le vérificateur lit enfin les sources : on lui demande la DATE du fait.
+# Les contrôles par règles ne voient que les dates écrites dans le chapeau ou
+# dans la liste des sources ; « mini-univers de Birmingham » (étude de juin,
+# une source datée, quatre sans date) leur échappait. La date n'est retenue que
+# si le passage cité se retrouve mot pour mot dans un extrait.
+_RESERVE_LECTURE = 8000
+_JOUR_REFERENCE = [None]  # banc d'essai seulement ; None = aujourd'hui
+
+_CONSIGNE_LECTURE = """
+
+MÉTHODE — nous sommes le {JOUR}. Avant de remplir "problemes", relis l'article phrase par phrase, chapeau compris, face aux extraits. Place ces clés EN TÊTE du JSON :
+- "controle" : un objet par phrase, {"phrase": "ses premiers mots", "passage": "le passage de l'extrait qui l'établit, recopié mot pour mot, ou vide", "ecart": "ce que la phrase affirme et que le passage ne dit pas, ou vide"}. Cherche surtout : un chiffre rattaché à un autre objet ou à une autre période ; une cause affirmée là où la source constate seulement ; une catégorie trop large pour ce que la source énumère ; une exclusion que la source ne pose que pour une partie des personnes ; un fait ancien donné sans sa date.
+- "date_evenement" : AAAA-MM-JJ (ou AAAA-MM), le jour où le fait PRINCIPAL annoncé par le titre s'est produit ou a été rendu public, LU dans un extrait. Si l'article rapporte une étape nouvelle d'un sujet ancien (vote, décision, publication), c'est la date de cette étape. La date d'une page qui reprend un fait plus ancien n'est pas la date du fait. Chaîne vide si aucun extrait ne la donne.
+- "date_evenement_extrait" : le passage exact de l'extrait qui porte cette date, recopié mot pour mot.
+Tout écart qui change le sens devient un problème. Une différence de forme n'en est pas un : synonyme, pluriel, arrondi fidèle."""
+
+
+def _jour_reference():
+    return _JOUR_REFERENCE[0] or datetime.now().date()
+
+
+def _compact(t) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFD", str(t or "").lower())
+    return re.sub(r"[^a-z0-9]+", " ", "".join(c for c in t if unicodedata.category(c) != "Mn")).strip()
+
+
+AGE_EVENEMENT_MAX_J = 30  # même seuil que pipeline.EVENEMENT_AGE_MAX_J
+AGE_EVENEMENT_A_DATER_J = 14
+_MOIS = ("janvier fevrier mars avril mai juin juillet aout septembre octobre "
+         "novembre decembre").split()
+
+
+def fait_ancien(art: dict, rapport: dict) -> str:
+    """Motif de refus si le fait est ancien, sinon "".
+
+    Au-delà de 30 jours, ce n'est plus une actualité. Entre 15 et 30 jours, la
+    brève passe si son titre ou son chapeau DIT la date : l'évaluation du Good
+    Behavior Game (19 jours, « publie le 26 novembre 2026 ») le fait ; la brève
+    grippe du 21/12, tirée d'un bulletin du 26 novembre, ne le faisait pas."""
+    age = age_evenement(rapport)
+    if age is None or age <= AGE_EVENEMENT_A_DATER_J:
+        return ""
+    preuve = f"« {str(rapport.get('date_evenement_extrait'))[:120]} »"
+    if age > AGE_EVENEMENT_MAX_J:
+        return f"fait vieux de {age} jours, {preuve}"
+    resume = art.get("resume")
+    tete = _compact(f"{art.get('titre') or ''} "
+                    f"{' '.join(map(str, resume)) if isinstance(resume, list) else resume or ''}")
+    mois = _MOIS[int(str(rapport["date_evenement"]).strip()[5:7]) - 1]
+    if mois in tete.split():
+        return ""
+    return f"fait vieux de {age} jours sans que le chapeau donne sa date, {preuve}"
+
+
+def age_evenement(rapport: dict):
+    """Âge en jours du fait principal, ou None si la date n'est pas prouvée."""
+    import calendar
+    from datetime import date
+    m = re.fullmatch(r"\s*(20\d\d)-(\d\d)(?:-(\d\d))?\s*", str(rapport.get("date_evenement") or ""))
+    preuve = _compact(rapport.get("date_evenement_extrait"))
+    if not m or len(preuve) < 6 or not re.search(r"\d", preuve):
+        return None
+    if not any(preuve in _compact(e.get("texte")) for e in _EXTRAITS_COURANTS):
+        return None
+    try:
+        a, mo = int(m[1]), int(m[2])
+        jour = int(m[3]) if m[3] else calendar.monthrange(a, mo)[1]
+        return (_jour_reference() - date(a, mo, jour)).days
+    except ValueError:
+        return None
+
+
 def _cle_url(u) -> str:
     u = str(u or "").strip().lower().split("#", 1)[0].split("?", 1)[0]
     return re.sub(r"^https?://(www\.)?", "", u).rstrip("/")
@@ -520,8 +593,9 @@ def _extraits_block(art: dict) -> str:
     # Place laissée par la fenêtre du modèle une fois comptés les consignes,
     # l'article (deux fois : article et rapport) et la réponse réservée.
     base = (max(len(PROMPT_DETECTION), len(PROMPT_CORRECTION)) + len(PREAMBULE_BREVE)
-            + len(_REGLES_EXTRAITS) + 2 * len(json.dumps(art, ensure_ascii=False)))
-    place = int((fenetre_du_modele(GROQ_MODEL, FENETRE_PAR_DEFAUT) - 500 - 4500)
+            + len(_REGLES_EXTRAITS) + len(_CONSIGNE_LECTURE)
+            + 2 * len(json.dumps(art, ensure_ascii=False)))
+    place = int((fenetre_du_modele(GROQ_MODEL, FENETRE_PAR_DEFAUT) - 500 - _RESERVE_LECTURE)
                 * _CHARS_PAR_TOKEN) - base
     if place < _EXTRAIT_PLANCHER * len(fournis):
         print(f"     [VERIF] /!\\ fenêtre de {GROQ_MODEL} trop étroite pour les extraits : "
@@ -576,8 +650,8 @@ Conséquences pour ton analyse, à respecter strictement :
 """
 
 
-def detecter(art: dict, article_type: str = "actu") -> dict:
-    """Passe 2 — fact-check indépendant. Retourne le rapport JSON."""
+def _prompt_de_detection(art: dict, article_type: str = "actu") -> tuple:
+    """(prompt, tokens de réponse à réserver) — commun aux deux lecteurs."""
     prompt = (PROMPT_DETECTION
               .replace("{ARTICLE_JSON}", json.dumps(art, ensure_ascii=False))
               .replace("{SOURCES}", _sources_block(art)))
@@ -600,15 +674,67 @@ def detecter(art: dict, article_type: str = "actu") -> dict:
                   "remplir, et n'invente aucune réserve pour la combler. Juge "
                   "l'article sur ce qu'il affirme, pas sur cette section absente.\n\n"
                   ) + prompt
+    if "<<<" in prompt and _EXTRAITS_COURANTS:
+        # La relecture phrase par phrase allonge la réponse (médiane 1 600 tokens,
+        # maximum 7 400 au banc du 21/12). Les extraits ne sont joints que si la
+        # fenêtre laisse cette place (`_extraits_block`).
+        return (prompt + _CONSIGNE_LECTURE.replace("{JOUR}", _jour_reference().isoformat()),
+                _RESERVE_LECTURE)
     # Groq compte prompt + max_tokens réservés dans la limite TPM (12 000) :
     # avec 8000 réservés, une détection à prompt ~4 400 tokens dépassait le
     # plafond en un seul appel (413 "Requested 12366") et ne pouvait JAMAIS
     # passer. Un rapport de détection tient largement en 4 000 tokens.
-    return _extract_json(_llm_call(prompt, max_tokens=4000))
+    return prompt, 4000
+
+
+def detecter(art: dict, article_type: str = "actu") -> dict:
+    """Passe 2 — fact-check indépendant. Retourne le rapport JSON."""
+    prompt, reserve = _prompt_de_detection(art, article_type)
+    return _extract_json(_llm_call(prompt, max_tokens=reserve))
+
+
+_SECOND_LECTEUR_COUPE = [False]  # après une panne : ne pas la payer à chaque article
+
+
+def date_selon_second_lecteur(art: dict, article_type: str = "actu") -> dict:
+    """Rapport d'un modèle d'une autre famille, dont on ne lit QUE la date du fait.
+
+    Rend {} sans extraits, sans second modèle ou en cas de panne : la passe 2 a
+    déjà jugé l'article, ce lecteur ne peut qu'ajouter un refus."""
+    global GROQ_MODEL, GROQ_KEYS
+    from modele_fournisseur import modele_second_lecteur
+    if _SECOND_LECTEUR_COUPE[0] or not _EXTRAITS_COURANTS:
+        return {}
+    second = modele_second_lecteur()
+    if not second:
+        return {}
+    # Appel direct, hors de l'enveloppe de `verification.py` : un refus propre à
+    # CE modèle y retirerait la clé, donc le vérificateur principal avec.
+    appel = globals().get("_provider_original_llm_call") or _llm_call
+    modele, cles = GROQ_MODEL, list(GROQ_KEYS)
+    try:
+        GROQ_MODEL = second
+        prompt, reserve = _prompt_de_detection(art, article_type)
+        rapport = _extract_json(appel(prompt, max_tokens=reserve))
+        return rapport if isinstance(rapport, dict) else {}
+    except ValueError as e:
+        print(f"     [SECOND LECTEUR] réponse illisible ({e}) — date non relue", flush=True)
+        return {}
+    except Exception as e:  # noqa: BLE001
+        _SECOND_LECTEUR_COUPE[0] = True
+        print(f"     [SECOND LECTEUR] /!\\ {second} en panne ({type(e).__name__} : {str(e)[:120]}) — "
+              "coupé pour la suite du run", flush=True)
+        return {}
+    finally:
+        GROQ_MODEL, GROQ_KEYS = modele, cles
 
 
 def corriger(art: dict, rapport: dict, article_type: str = "actu") -> dict:
     """Passe 3 — correction ciblée. Retourne l'article corrigé."""
+    # La relecture phrase par phrase sert au juge ; le correcteur garde le rapport
+    # qu'il a toujours reçu : les problèmes, rien d'autre.
+    rapport = {k: v for k, v in rapport.items()
+               if k != "controle" and not k.startswith("date_evenement")}
     prompt = (PROMPT_CORRECTION
               .replace("{ARTICLE_JSON}", json.dumps(art, ensure_ascii=False))
               .replace("{RAPPORT}", json.dumps(rapport, ensure_ascii=False))
@@ -1058,6 +1184,22 @@ def verifier_article(art: dict, article_type: str = "actu",
         raison = rapport.get("angle_insuffisant_raison", "")
         print(f"     [REJET] angle insuffisant — rejet définitif ({raison})")
         _log(slug, "rejete_qualite", {"angle_insuffisant": True, "raison": raison, **_type_detail})
+        return art, "rejete_qualite"
+
+    # Fait ancien (21/12) : aucune correction ne le rajeunit. Le second lecteur
+    # n'est appelé que si la passe 2 n'a pas su prouver la date.
+    _date = rapport
+    if age_evenement(rapport) is None:
+        _date = date_selon_second_lecteur(art, article_type)
+    _age = age_evenement(_date)
+    if _age is not None:
+        _type_detail["age_evenement_j"] = _age
+        print(f"     [DATE DU FAIT] {_date.get('date_evenement')} ({_age} jours)"
+              + ("" if _date is rapport else " — second lecteur"))
+    _vieux = fait_ancien(art, _date)
+    if _vieux:
+        print(f"     [REJET] ÉVÉNEMENT ANCIEN — {_vieux}")
+        _log(slug, "rejete_qualite", {"evenement_ancien": True, "raison": _vieux, **_type_detail})
         return art, "rejete_qualite"
 
     if rapport.get("conforme"):

@@ -114,6 +114,24 @@ def assurer_fournisseur(values=None, post=None, dormir=None) -> str:
         raise
 
 
+def assurer_second_lecteur(values=None, post=None) -> str:
+    """Sonde le second lecteur (date du fait) et le coupe s'il est refusé : il ne
+    doit ni arrêter le run ni disparaître en silence. Rend le modèle retenu."""
+    from modele_fournisseur import modele_second_lecteur
+    values = os.environ if values is None else values
+    second = modele_second_lecteur(values)
+    if not second:
+        return ""
+    try:
+        _sonder_une_fois({**values, "GROQ_MODEL_OVERRIDE": second}, post)
+        return second
+    except RuntimeError as erreur:
+        values["SECOND_LECTEUR"] = "aucun"
+        print(f"[PRÉVOL FOURNISSEUR] /!\\ second lecteur {second} indisponible — la date du "
+              f"fait n'est relue que par le vérificateur. Cause : {erreur}", flush=True)
+        return ""
+
+
 def _sonder_une_fois(values=None, post=None) -> None:
     """Échoue tôt si toutes les clés ont une panne d'accès permanente.
 
@@ -235,3 +253,4 @@ def validate_provider_env(env: dict[str, str] | None = None) -> None:
     skip_probe = str(values.get("LLM_SKIP_ACCESS_PROBE", "") or "").strip() == "1"
     if env is None and base_url and not skip_probe:
         assurer_fournisseur(values)
+        assurer_second_lecteur(values)

@@ -85,6 +85,27 @@ def modele_redaction(env: dict | None = None) -> str:
     )
 
 
+SECOND_LECTEUR_NVIDIA = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+
+
+def modele_second_lecteur(env: dict | None = None) -> str:
+    """Modèle d'une AUTRE famille que le rédacteur, qui relit la date du fait.
+
+    21/12, banc de 35 brèves (`essai_verificateur.py`) : Qwen, qui rédige, voit
+    12 chiffres faussés sur 12 mais rate des faits anciens ; Nemotron trouve ces
+    dates sans une seule fausse, mais reproche à tort 8 brèves justes sur 9. On ne
+    lui demande donc que la date, que le code vérifie mot pour mot.
+    `SECOND_LECTEUR` impose un modèle ; « aucun » le coupe (posé par le prévol
+    quand il ne répond pas). Rend "" s'il n'y a pas de second lecteur distinct."""
+    lire = (env or os.environ).get
+    choix = (lire("SECOND_LECTEUR", "") or "").strip()
+    if not choix and "nvidia" in (lire("LLM_BASE_URL", "") or "").lower():
+        choix = SECOND_LECTEUR_NVIDIA
+    if not choix or choix == "aucun" or choix == modele_redaction(env):
+        return ""
+    return choix
+
+
 def corps_sans_reflexion(modele: str, env: dict | None = None) -> dict:
     """Paramètres de requête qui coupent la « réflexion » d'un modèle raisonneur.
 

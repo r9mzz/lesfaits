@@ -61,7 +61,8 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
 3. Rédaction → garde-fous déterministes → **ancrage** (`ancrer_article` : chaque
    phrase chiffrée est comparée au texte des sources)
 4. Fact-check et correction (`verification.py` enveloppe `verification_legacy.py`),
-   sur le **même texte de sources que le rédacteur** → ancrage rejoué
+   sur le **même texte de sources que le rédacteur**, phrase par phrase ; un second
+   lecteur d'une autre famille ne donne que la date du fait → ancrage rejoué
 5. Grille vitrine (`showcase_quality.py`) → HTML → commit
 
 - Modèle, base et fenêtre : variables GitHub `GROQ_MODEL_OVERRIDE`, `LLM_BASE_URL` ;

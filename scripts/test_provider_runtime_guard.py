@@ -191,4 +191,16 @@ else:
 for m in _MODELES_SECOURS_NVIDIA:
     assert m in _TPM_PAR_MODELE_GEN, f"{m} sans fenêtre : la matière serait coupée"
 
+# 21/12 — second lecteur : d'une autre famille que le rédacteur, coupé s'il est
+# refusé, sans jamais arrêter le run ni toucher au modèle de rédaction.
+from modele_fournisseur import SECOND_LECTEUR_NVIDIA, modele_second_lecteur
+from provider_runtime_guard import assurer_second_lecteur
+e = {**env_nvidia, "GROQ_MODEL_OVERRIDE": "autre/redacteur"}
+assert assurer_second_lecteur(e, _post_par_modele({SECOND_LECTEUR_NVIDIA})) == SECOND_LECTEUR_NVIDIA
+assert assurer_second_lecteur(e, _post_par_modele(set())) == "" and modele_second_lecteur(e) == ""
+assert e["GROQ_MODEL_OVERRIDE"] == "autre/redacteur"
+assert modele_second_lecteur({**env_nvidia, "GROQ_MODEL_OVERRIDE": SECOND_LECTEUR_NVIDIA}) == ""
+assert modele_second_lecteur({"GROQ_MODEL_OVERRIDE": "x"}) == "", "hors NVIDIA : rien par défaut"
+assert SECOND_LECTEUR_NVIDIA in _TPM_PAR_MODELE_GEN, "sans fenêtre : extraits coupés"
+
 print("OK provider runtime guard")
