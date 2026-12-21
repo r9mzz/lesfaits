@@ -96,8 +96,13 @@ def corps_sans_reflexion(modele: str, env: dict | None = None) -> dict:
 
     Rend {} partout ailleurs : un paramètre inconnu ne doit pas être envoyé à un
     autre fournisseur. Même corps pour le SDK (`extra_body`) et pour `requests`.
+
+    21/12 — même défaut sur `qwen/qwen4-35b-a3b` : 6 vérifications perdues,
+    4 000 tokens de complétion tous en réflexion, `content` nul. Les modèles
+    Qwen et GLM servis par NIM lisent le même interrupteur de gabarit.
     """
     base = ((env or os.environ).get("LLM_BASE_URL", "") or "").lower()
-    if "nvidia" in base and "nemotron" in (modele or "").lower():
+    m = (modele or "").lower()
+    if "nvidia" in base and any(f in m for f in ("nemotron", "qwen/qwen", "z-ai/glm")):
         return {"chat_template_kwargs": {"enable_thinking": False}}
     return {}

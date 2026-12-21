@@ -81,6 +81,7 @@ Il a demandé « Quel classement ? ». Il s'agit de l'encadré « Pourquoi cet a
   - Attention : le même modèle sert aussi au fact-check.
 - Pas encore testé : `nvidia/nemotron-3.5-lightning-30b-a3b`, `minimaxai/minimax-m3.1-flash`, `stepfun-ai/step-5-preview`.
   - Corriger aussi `corps_sans_reflexion` (dans `modele_fournisseur.py`) : il ne coupe la réflexion que pour les modèles « nemotron » sur NVIDIA.
+- **Run 50856853989 (Qwen4), 21/12 : 0 article.** 63 générations ; 6 brèves perdues au fact-check (`content` nul, 4 000 tokens partis en réflexion). Corrigé : `corps_sans_reflexion` coupe aussi la réflexion de Qwen et GLM sur NVIDIA, et `verification_legacy.py` ne plante plus sur un `content` nul. Run relancé après correction. Les autres rejets : sources (0 primaire, 1 secondaire), matière (1 seule source), HORS_PERIMETRE ×8 (refus honnêtes).
 - Mise en garde : lancer plusieurs essais en parallèle bride le moteur de recherche (« TOUS les axes documentaires rendent 0 »). Ces rejets ne sont pas des verdicts éditoriaux.
 
 ## Outils pratiques

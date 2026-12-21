@@ -20,6 +20,11 @@ def test_coupe_la_reflexion_de_nemotron_sur_nvidia():
     assert corps_sans_reflexion("nvidia/nemotron-3-ultra-550b-a55b", NVIDIA) == ATTENDU
 
 
+def test_coupe_la_reflexion_de_qwen_sur_nvidia():
+    # 21/12 : 6 fact-checks perdus, toute la complétion partie en réflexion.
+    assert corps_sans_reflexion("qwen/qwen4-35b-a3b", NVIDIA) == ATTENDU
+
+
 def test_ne_touche_pas_gemma_sur_nvidia():
     assert corps_sans_reflexion("google/gemma-4-31b-it", NVIDIA) == {}
 

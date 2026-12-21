@@ -352,7 +352,7 @@ def _llm_call(prompt: str, max_tokens: int = 6000) -> str:
                         )
                         if r2.status_code == 200:
                             print(f"     [VERIF] Solde journalier ~{restant} tokens — appel passé avec réservation réduite à {reservation}")
-                            return r2.json()["choices"][0]["message"]["content"].strip()
+                            return (r2.json()["choices"][0]["message"].get("content") or "").strip()
                     _CLES_MORTES_JOUR.add(key)
                     print(f"     [VERIF] Clé au quota journalier épuisé"
                           f"{f' (solde ~{restant} tokens, insuffisant)' if restant is not None else ''}"
@@ -411,7 +411,7 @@ def _llm_call(prompt: str, max_tokens: int = 6000) -> str:
                       f"completion={_u.get('completion_tokens')} "
                       f"total={_u.get('total_tokens')} "
                       f"(cumul vérification : {_VERIF_TOKENS[0]})")
-            return _d["choices"][0]["message"]["content"].strip()
+            return (_d["choices"][0]["message"].get("content") or "").strip()
         if cycle < MAX_CYCLES - 1:
             print(f"     [VERIF] Toutes les clés Groq en rate limit — attente {WAIT}s")
             time.sleep(WAIT)
