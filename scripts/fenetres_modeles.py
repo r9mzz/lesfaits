@@ -124,6 +124,8 @@ _TPM_PAR_MODELE_GEN = {
     # 2.5 retiré aux nouveaux comptes ; Mistral Large interdit au palier).
     # Valeurs SUPPOSÉES, même convention que les autres paliers gratuits.
     "gemini-3.7-flash": 250_000,
+    "gemini-3.5-flash": 250_000,
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": 500_000,
     "gemini-3.6-flash": 250_000,
     "mistral-medium-2604": 300_000,
     "gemini-2.5-flash": 250_000,
