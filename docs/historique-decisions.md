@@ -50,7 +50,7 @@ changements :
   l'événement. Rejeu : les 2 brèves retirées refusées, 16 des 18 autres gardées
   (les 2 perdues reposaient sur le seul communiqué de Santé publique France).
 
-Comparé au Courrier de France le même jour (25 articles) : 19 sources par article
+Comparé au Courrier de France le même jour (25 articles) : 17 sources par article
 en médiane, surtout lois, arrêts et rapports, et des sujets du jour traités par
 la question que se pose le lecteur (« ce que la loi garantit au client »).
 
