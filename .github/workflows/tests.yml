@@ -46,6 +46,7 @@ jobs:
           scripts/test_override_hors_flux.py
           scripts/test_sources_toutes_anciennes.py
           scripts/test_build_test_premium.py
+          scripts/test_affichage_telephone.py
           scripts/test_collision_runs.py
           scripts/test_correction_motifs_bloquants.py
           scripts/test_deploy_publication_time_contract.py

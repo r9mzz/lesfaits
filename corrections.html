@@ -636,7 +636,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
 (function(){
   var btn=document.getElementById('dark-toggle');
   var s=localStorage.getItem('theme');
-  var dark=s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+  var dark=false;
   document.documentElement.setAttribute('data-theme',dark?'dark':'light');
   if(btn){btn.textContent=dark?'☀️':'🌙';btn.setAttribute('aria-label',dark?'Passer en mode clair':'Passer en mode sombre');}
   if(btn)btn.addEventListener('click',function(){

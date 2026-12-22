@@ -124,6 +124,15 @@ def test_category_quotas_are_preserved():
     assert sum(1 for i in selection if i["_cat"] == "sante") <= 2
 
 
+def test_depression_tropicale_n_est_pas_une_maladie():
+    # 22/12 : « dépression tropicale » classait une alerte météo en Santé.
+    import pipeline
+    assert pipeline.detect_category(
+        "Quatre îles des Tuamotu en vigilance orange face à la dépression tropicale") == "environnement"
+    assert pipeline.detect_category(
+        "La dépression touche un adulte sur dix, la psychiatrie manque de médecins") == "sante"
+
+
 def main():
     test_multisource_event_beats_isolated_magazine()
     test_one_subject_one_representative()
@@ -132,6 +141,7 @@ def main():
     test_rejected_rss_title_is_not_retried_when_generated_slug_differs()
     test_cooldown_never_uses_fuzzy_topic_similarity()
     test_category_quotas_are_preserved()
+    test_depression_tropicale_n_est_pas_une_maladie()
     print("OK — editorial_ranking")
 
 

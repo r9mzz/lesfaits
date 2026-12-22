@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
 <!-- LF_AUDIO_GLOBAL_END -->
 
 <script>
-(function(){var btn=document.getElementById('dark-toggle');var s=localStorage.getItem('theme');var dark=s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');if(btn)btn.textContent=dark?'☀️':'🌙';if(btn)btn.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.setAttribute('data-theme',d?'light':'dark');localStorage.setItem('theme',d?'light':'dark');btn.textContent=d?'🌙':'☀️';});
+(function(){var btn=document.getElementById('dark-toggle');var s=localStorage.getItem('theme');var dark=false;document.documentElement.setAttribute('data-theme',dark?'dark':'light');if(btn)btn.textContent=dark?'☀️':'🌙';if(btn)btn.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.setAttribute('data-theme',d?'light':'dark');localStorage.setItem('theme',d?'light':'dark');btn.textContent=d?'🌙':'☀️';});
   // Header scroll shadow
   var hdr=document.querySelector('.header');
   if(hdr) window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',window.scrollY>40);},{passive:true});

@@ -2204,11 +2204,17 @@ _MOTS_FAIBLES = {
 }
 
 
+# 22/12 : « dépression tropicale » (Tuamotu, vigilance orange) comptait comme
+# la maladie et classait l'alerte météo en Santé.
+_DEPRESSION_METEO = re.compile(
+    r"d[ée]pressions? (?:tropicales?|subtropicales?|atmosph[ée]riques?|m[ée]t[ée]o\w*|cycloniques?)")
+
+
 def _scores_categories(text: str) -> dict:
     """Score lexical brut par catégorie : un mot-clé trouvé dans le titre
     (≈120 premiers caractères) pèse 3, dans le corps 1. Les mots-clés à faible
     pouvoir discriminant (_MOTS_FAIBLES) ne comptent que dans le titre, pour 2."""
-    text_l = text.lower()
+    text_l = _DEPRESSION_METEO.sub("cyclone", text.lower())
     head   = text_l[:120]
     scores = {}
     for cat, kws in CATEGORIES_MAP.items():
@@ -10498,7 +10504,7 @@ def build_category_pages():
             <h3 class="title-sm">{_esc(a['titre'])}</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">{a['nb_sources']} sources</span>
-              <span class="meta__sep">·</span><span>{a['date']}</span>{_fmt_badge(a)}
+              <span class="meta__sep">·</span><span>{a['date'].partition(',')[0]}<span class="meta__h">{''.join(a['date'].partition(',')[1:])}</span></span>{_fmt_badge(a)}
             </div>
           </div>
         </a>""" for a in arts)

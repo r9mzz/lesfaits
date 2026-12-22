@@ -1,0 +1,42 @@
+"""Affichage sur téléphone (22/12, Nahil : « pas trop adaptée téléphone »).
+
+Verrouille ce qui avait dérivé sans que personne ne le voie : menu illisible,
+cartes sur deux colonnes étroites, feuille de style en cache, pages qui
+suivaient encore le mode sombre."""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_test_premium as b
+import unifier_pages as u
+
+css = (ROOT / "src/v4.css").read_text(encoding="utf-8")
+tel = css.split("14. TÉLÉPHONE", 1)[1]
+
+# Le menu héritait de « nav a{opacity:.6} » (style.css) : gris sous 3:1.
+assert ".pg3-nav a{opacity:1}" in tel
+# Listes et rubriques : une seule colonne, vignette + titre.
+assert re.search(r"@media\(max-width:640px\)", tel)
+for regle in (".k-grid{grid-template-columns:minmax(0,1fr)!important",
+              ".k-c:not(.k-g){display:grid;grid-template-columns:108px minmax(0,1fr)",
+              "a.card3:not(:first-child){display:grid;grid-template-columns:108px minmax(0,1fr)"):
+    assert regle in tel, f"règle téléphone perdue : {regle}"
+# La barre se replie quand on descend, jamais sous le doigt du clavier.
+assert ".pg3-bar.replie:not(:focus-within)" in tel
+assert 'classList.toggle("replie"' in u.JS and 'setAttribute("aria-current","page")' in u.JS
+
+# Accueil : même règle, avec ses propres sélecteurs (préfixés par main.page).
+accueil = b._style_accueil()
+assert "@media(max-width:640px)" in accueil
+assert "main.page .regle>div{display:contents}" in accueil, "les blocs « 0 mot qui oriente » reperdent la moitié de l'écran"
+
+# Une feuille modifiée sans changer ?v= reste en cache chez le lecteur.
+assert int(re.search(r"v4\.css\?v=(\d+)", u.V4).group(1)) >= 7
+
+# Le site est clair partout : aucune page ne suit le mode sombre du téléphone.
+sombres = [p.name for p in ROOT.glob("*.html")
+           if re.search(r"matchMedia\(\s*['\"]\(prefers-color-scheme:\s*dark", p.read_text(encoding="utf-8"))]
+assert not sombres, f"pages qui suivent encore le mode sombre : {sombres}"
+print("OK test_affichage_telephone")
