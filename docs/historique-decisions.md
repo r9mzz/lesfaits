@@ -37,6 +37,23 @@ chiffre que la source ne porte que dans un tableau aplati : 4 retraits sur 3 483
 phrases, les 4 fausses). PIB : bâtie sur RT ; les médias d'État russes interdits
 dans l'UE rejoignent `_SOURCES_EXCLUES`.
 
+**RT n'était pas un accident (22/12).** Seule une liste noire filtrait les sites :
+tout inconnu passait. Sur 533 brèves rédigées, 706 sites inconnus remis au
+rédacteur, dont RT (7 fois), Sputnik (4), Walmart, un site pornographique. Trois
+changements :
+
+- liste blanche `sources_connues.py`, sans aucun poids dans la règle « 1 primaire
+  ou 2 secondaires ». Presse d'opinion des deux bords dehors ;
+- axe « actualités » (`ddgs.news`) : sur la récession, la recherche de pages
+  rendait RT et des sites personnels, celle d'actualités rend la presse ;
+- `editeurs_de_l_evenement` : refus si moins de deux éditeurs connus portent
+  l'événement. Rejeu : les 2 brèves retirées refusées, 16 des 18 autres gardées
+  (les 2 perdues reposaient sur le seul communiqué de Santé publique France).
+
+Comparé au Courrier de France le même jour (25 articles) : 19 sources par article
+en médiane, surtout lois, arrêts et rapports, et des sujets du jour traités par
+la question que se pose le lecteur (« ce que la loi garantit au client »).
+
 À relire après quelques runs : le champ `couverture` de `verification_log.json`
 face à l'issue, pour savoir si un fait très couvert est mieux publié.
 

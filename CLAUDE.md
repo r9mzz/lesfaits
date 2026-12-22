@@ -49,6 +49,9 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
   jamais ce qu'un acteur devrait faire. Conditionnel pour ce qui n'est pas acquis.
 - Au moins 1 source primaire ou 2 secondaires indépendantes (liste blanche de
   domaines). Jamais de marchand ni de réseau social. Santé : source officielle.
+- **Un site inconnu est refusé** (`sources_connues.py`) ; en ajouter un exige une
+  rédaction ou une institution identifiée. Une brève repose sur au moins deux
+  éditeurs connus qui parlent du même événement.
 - Rejet sec : mineur, affaire pénale en cours, personne nommée mise en cause.
 - Vérification impossible (panne, quota) = non publié. Jamais « par défaut ».
 

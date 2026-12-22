@@ -53,6 +53,7 @@ jobs:
           scripts/test_editorial_depth.py
           scripts/test_editorial_quality.py
           scripts/test_couverture.py
+          scripts/test_sources_connues.py
           scripts/test_editorial_ranking.py
           scripts/test_essai_juge_corpus_v2.py
           scripts/test_essai_modele_avant_import.py

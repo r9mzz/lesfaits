@@ -30,6 +30,7 @@ from json_robuste import _echapper_controles_json
 from verification import verifier_article
 from html import escape as _esc
 import couverture
+import sources_connues
 
 def _esc_json(s: str) -> str:
     """Échappement sûr pour insertion dans un bloc <script type=application/ld+json>."""
@@ -339,7 +340,7 @@ _PRESSE_PROTEGEE = (
     # 22/12 : leurs flux servent à mesurer la couverture ; mêmes limites que
     # le reste de la presse privée française, on ne lit pas l'article.
     "huffingtonpost.fr", "europe1.fr", "latribune.fr",
-)
+) + sources_connues.PRESSE_FR
 
 
 def _est_presse_protegee(url: str) -> bool:
@@ -849,13 +850,19 @@ _DOMAINES_NON_CITABLES_RE = re.compile(
 
 
 def _est_source_citables(url: str) -> bool:
-    """False si le domaine est marchand/social/avis/agrégateur — jamais citable.
+    """True si le site est CONNU : primaire, secondaire ou `sources_connues`.
+
+    22/12 : jusque-là tout site absent d'une liste noire passait. Une brève a
+    été bâtie sur RT, et 706 sites inconnus ont été remis au rédacteur.
 
     21/12 : `_SOURCES_EXCLUES` (agrégateurs) ne servait qu'à un comptage ; une
     brève citait donc Google Actualités sous le nom « Aperçu », et une autre
     tenait ses deux sources d'un article du Monde et de son miroir RSS."""
     host = (urlparse(url).hostname or "").lower()
-    return not (_DOMAINES_NON_CITABLES_RE.search(host) or _est_source_exclue(url))
+    if _DOMAINES_NON_CITABLES_RE.search(host) or _est_source_exclue(url):
+        return False
+    return (qualite_source(url) in ("primaire", "secondaire")
+            or sources_connues.reconnu(url))
 
 
 # ── Hiérarchie de qualité des sources (liste BLANCHE, pas noire) ─────────────
@@ -921,7 +928,7 @@ def qualite_source(url: str) -> str:
     if _DOMAINES_NON_CITABLES_RE.search(host):
         return "interdite"
     for d in _DOMAINES_PRIMAIRES:
-        if host == d.lstrip(".") or host.endswith(d):
+        if sources_connues.sous_domaine(host, d):
             return "primaire"
     for d in _DOMAINES_SECONDAIRES:
         if host == d or host.endswith("." + d):
@@ -1304,6 +1311,16 @@ def _requetes_recherche(query: str, categorie: str = "") -> list[tuple[str, str]
     return [(nom, f"{query} {suffixe}".strip()) for nom, suffixe in axes]
 
 
+def _recherche_actualites(ddgs, titre: str) -> list[dict]:
+    """La presse du moment sur ce fait, au format des autres résultats.
+
+    22/12 : sur la récession, la recherche de pages rendait RT et des sites
+    personnels ; la recherche d'ACTUALITÉS du même outil rendait Midi Libre,
+    France 24, RFI, franceinfo et Le Figaro. Une requête de plus par sujet."""
+    return [{"href": r.get("url", ""), "title": r.get("title", ""), "body": r.get("body", "")}
+            for r in ddgs.news(titre, region="fr-fr", max_results=20)]
+
+
 def duckduckgo_search(query: str, max_results: int = 8, categorie: str = "") -> list[dict]:
     """Recherche DuckDuckGo via la librairie duckduckgo-search (endpoint API, pas scraping HTML)."""
     try:
@@ -1327,11 +1344,20 @@ def duckduckgo_search(query: str, max_results: int = 8, categorie: str = "") -> 
         return " ".join(sorted(mots)[:8])
 
     rendement_axes: list[str] = []
-    for nom_axe, q in _requetes_recherche(query, categorie):
+    _titre_seul = query.removesuffix(" " + categorie) if categorie else query
+
+    def _resultats(ddgs, q):
+        if q is None:
+            yield from _recherche_actualites(ddgs, _titre_seul)
+            return
+        for r in ddgs.text(q, max_results=10, region="fr-fr"):
+            yield r
+
+    for nom_axe, q in [("actualités", None), *_requetes_recherche(query, categorie)]:
         avant = len(results)
         try:
             with DDGS() as ddgs:
-                for r in ddgs.text(q, max_results=10, region="fr-fr"):
+                for r in _resultats(ddgs, q):
                     # Certains moteurs servis par `ddgs` rendent des liens sans
                     # « https:// » : 32 `MissingSchema` le 13/12, autant de
                     # documents trouvés puis jamais lus.
@@ -1413,7 +1439,7 @@ def duckduckgo_search(query: str, max_results: int = 8, categorie: str = "") -> 
     # n'est plus la ressource rare, la RECHERCHE l'est. Ce message ne décide
     # rien, il empêche seulement une mauvaise attribution — la même erreur qui
     # a coûté trois semaines sur la brièveté des articles.
-    _axes_docs = [a for a in rendement_axes if not a.startswith("générique")]
+    _axes_docs = [a for a in rendement_axes if not a.startswith(("générique", "actualités"))]
     if _axes_docs and all(a.endswith("+0") for a in _axes_docs):
         print("     [SOURCING] ⚠ TOUS les axes documentaires rendent 0 — moteur de "
               "recherche probablement limité (runs trop rapprochés). Un rejet de "
@@ -6445,6 +6471,39 @@ _PROMPT_CHAPEAU = (
     "N'utilise QUE ce qui est écrit dans les faits, avec leurs mots. AUCUN "
     "chiffre, AUCUNE date, aucun commentaire, aucune cause ni conséquence "
     "ajoutée, aucun renvoi entre crochets. Réponds par la phrase seule.")
+
+
+# Part des mots du titre et du chapeau qu'un éditeur doit porter pour compter
+# comme parlant du MÊME événement. Mesuré le 22/12 sur 20 brèves publiées, au
+# deuxième éditeur : les 2 retirées étaient à 0,20 et 0,23, un vrai sujet lu
+# seulement en résumés à 0,32, les 17 autres à 0,45 et plus.
+EVENEMENT_PART_MOTS = 0.30
+EVENEMENT_EDITEURS_MIN = 2
+
+
+def editeurs_de_l_evenement(art: dict, sources_fournies: list,
+                            contenu_origine: str = "", url_origine: str = "") -> set[str]:
+    """Éditeurs CONNUS dont le texte parle de l'événement de la brève.
+
+    « Jamais de brève construite sur une seule source » : compter les sources
+    citées ne suffisait pas. La brève sur le PIB citait RT et une page générale
+    de l'OCDE ; un seul éditeur portait le fait."""
+    resume = art.get("resume") or ""
+    resume = " ".join(map(str, resume)) if isinstance(resume, list) else str(resume)
+    mots = set(_ancrage_mots(f"{art.get('titre') or ''} {resume}"))
+    if not mots:
+        return set()
+    textes = [(s.get("url") or "", str(s.get("snippet") or ""))
+              for s in sources_fournies or [] if isinstance(s, dict)]
+    textes.append((url_origine or "", str(contenu_origine or "")))
+    trouves = set()
+    for url, texte in textes:
+        if not _est_source_citables(url):
+            continue
+        t = _ancrage_norm(texte[:1500])
+        if sum(m in t for m in mots) / len(mots) >= EVENEMENT_PART_MOTS:
+            trouves.add(couverture.editeur(url))
+    return trouves
 
 
 def chapeau_de_secours(art: dict, sources_fournies: list, contenu_origine: str = "",
@@ -11968,6 +12027,15 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                     return False
                 art["resume"] = [_chapeau]
                 print(f"     [CHAPEAU] réécrit depuis les faits étayés — « {_chapeau[:110]} »")
+            if article_type == "breve":
+                _editeurs = editeurs_de_l_evenement(art, extra, contenu_origine=content,
+                                                    url_origine=item.get("url") or "")
+                print(f"     [ÉVÉNEMENT] {len(_editeurs)} éditeur(s) connu(s) sur le même "
+                      f"fait : {', '.join(sorted(_editeurs)) or 'aucun'}")
+                if len(_editeurs) < EVENEMENT_EDITEURS_MIN:
+                    print("     [REJET ÉVÉNEMENT] un seul éditeur porte le fait : une brève "
+                          "ne se construit jamais sur une seule source")
+                    return False
             for _fait_a in _mise_en_forme_vitrine(art):
                 print(f"     [MISE EN FORME] {_fait_a}")
             _plancher_a = _seuils(article_type)["plancher"]

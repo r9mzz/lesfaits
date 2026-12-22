@@ -144,7 +144,7 @@ verifie("RT et ses miroirs ne sont pas citables",
         not any(P._est_source_citables(u) for u in (
             "https://rtenfrancais.tv/economie/1", "https://francais.rt.com/x",
             "https://sputniknews.africa/x")))
-verifie("un domaine qui finit pareil reste citable", P._est_source_citables("https://www.smart.com/x"))
+verifie("un domaine qui finit pareil n'est pas pris pour RT", not P._est_source_exclue("https://www.smart.com/x"))
 
 print()
 sys.exit(1 if echecs else 0)
