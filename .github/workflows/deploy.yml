@@ -216,7 +216,9 @@ jobs:
             for i in 1 2 3 4; do
               if git push; then ok=1; break; fi
               sleep $((i * 5))
-              git pull --rebase --no-edit origin main || { git rebase --abort || true; }
+              # 22/12 : le --rebuild laisse des pages modifiées, et git refusait
+              # le rebase (« You have unstaged changes ») aux quatre essais.
+              git pull --rebase --autostash --no-edit origin main || { git rebase --abort || true; }
             done
             [ "$ok" = 1 ]
           fi

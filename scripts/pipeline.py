@@ -31,6 +31,7 @@ from verification import verifier_article
 from html import escape as _esc
 import couverture
 import sources_connues
+import dates_sources
 
 def _esc_json(s: str) -> str:
     """Échappement sûr pour insertion dans un bloc <script type=application/ld+json>."""
@@ -766,6 +767,7 @@ def _lire_url(url: str, headers: dict | None = None) -> tuple[str, str]:
             _pdf = _extraire_texte_pdf(r.content)[:8000]
             return _pdf, ("lue" if len(_pdf) > 500 else "pdf_illisible")
         content = _texte_html(r.text)
+        dates_sources.noter(url, r.text)
         issue = _issue_lecture(content)
         if issue != "lue":
             _echantillon(url, issue,
@@ -937,6 +939,11 @@ def qualite_source(url: str) -> str:
         if host == d or host.endswith("." + d):
             return "secondaire"
     return "tertiaire"
+
+
+def source_officielle(url: str) -> bool:
+    """Document primaire, institution ou recherche : pas soumis à l'âge."""
+    return qualite_source(url) == "primaire" or sources_connues.officiel_ou_recherche(url)
 
 
 # ── Juge de pertinence documentaire ──────────────────────────────────────────
@@ -4624,6 +4631,23 @@ def _mots_du_fait(texte) -> set:
             | set(re.findall(r"\d[\d,.]*", plat)))
 
 
+# Les 13 pages ouvertes trouvées le 22/12 sur dix sujets couvraient de 0,50 à 1
+# du titre ; « Donald Trump » seul en couvre 0,4 sur « Eisenkot va rencontrer
+# Donald Trump », d'où au moins trois mots.
+LUE_COUVERTURE_MIN, LUE_MOTS_MIN = 0.5, 3
+
+
+def couverture_lue(source: dict, fait: set) -> float:
+    """Part du titre du sujet que porte ce texte, s'il a été lu en entier ;
+    0 pour un titre, un résumé, ou une page qui parle d'autre chose."""
+    texte = str(source.get("snippet") or "")
+    if not fait or len(texte) < CHAPEAU_SOURCE_LUE_MIN:
+        return 0.0
+    communs = len(fait & _mots_du_fait(texte))
+    part = communs / len(fait)
+    return part if part >= LUE_COUVERTURE_MIN and communs >= LUE_MOTS_MIN else 0.0
+
+
 def chapeau_sans_source_lue(art: dict, sources_fournies: list,
                             contenu_origine: str = "") -> str:
     """Aucune source citée, LUE au-delà du titre, ne raconte ce que dit le
@@ -6964,6 +6988,9 @@ def generate(content: str, category_hint: str, extra_sources: list[dict] | None 
                 bloc += f"--- SOURCE {i} ---\n"
                 bloc += f"NOM_SOURCE : {nom}\n"
                 bloc += f"URL        : {s['url']}\n"
+                _date_vraie = dates_sources.connue(s)
+                if _date_vraie:
+                    bloc += f"DATE       : {dates_sources.en_clair(_date_vraie)}\n"
                 if snippet:
                     bloc += f"CONTENU    :\n{snippet[:slen]}\n"
                 else:
@@ -11107,10 +11134,20 @@ def _fenetre_du_juge(extra: list[dict]) -> list[dict]:
     Tri stable : l'ordre de qualité déjà appliqué par l'appelant est conservé
     à l'intérieur de chaque groupe.
     """
-    candidats = [s for s in extra if s.get("_meme_fait") or s.get("_reprise_veille")]
+    # `_presse_lue` (22/12) : `_meme_fait` ne compare que les TITRES. L'article
+    # d'Euronews sur le missile de Zelensky, lu en entier et couvrant tout le
+    # sujet, partageait moins de deux mots de titre et n'était jamais jugé.
+    def _candidat(s):
+        return s.get("_meme_fait") or s.get("_reprise_veille") or s.get("_presse_lue")
+    candidats = [s for s in extra if _candidat(s)]
     if not candidats:
         return list(extra)
-    autres = [s for s in extra if not (s.get("_meme_fait") or s.get("_reprise_veille"))]
+    # LUES D'ABORD (22/12) : 21 sujets sur 63 rejetés après génération pour
+    # « source non lue ». Sur dix rejoués, sept avaient une page ouverte qui
+    # racontait le fait (Euronews, La Croix, Courrier international…), classée
+    # derrière dix articles payants dont on ne reçoit que le titre.
+    candidats.sort(key=lambda s: -(s.get("_lue") or 0))
+    autres = [s for s in extra if not _candidat(s)]
     return candidats + autres
 
 
@@ -11347,6 +11384,30 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
     if _lect_txt:
         print(f"     [LECTURE] {_lect_txt} (MESURE SEULE)")
 
+    # Une brève raconte le jour même : ni presse de plus de trois mois, ni
+    # extrait de presse que rien ne date (voir `dates_sources`).
+    if article_type == "breve":
+        _motifs_date = Counter()
+        _gardees = []
+        for src in extra:
+            _motif = dates_sources.hors_actualite(
+                src, source_officielle(src.get("url", "")))
+            if _motif:
+                _motifs_date["sans date" if "sans date" in _motif else "trop ancienne"] += 1
+            else:
+                _gardees.append(src)
+        if _motifs_date:
+            print("     [DATES] sources écartées : "
+                  + ", ".join(f"{n} {m}" for m, n in _motifs_date.items()))
+        extra = _gardees
+    _fait_titre = _mots_du_fait(item.get("title", ""))
+    for src in extra:
+        # Priorité aux pages lues ET du moment : une page de novembre sur une
+        # autre frappe au Yémen couvre 86 % du titre d'une frappe de décembre.
+        src["_lue"] = (couverture_lue(src, _fait_titre)
+                       if dates_sources.du_moment(src, AGE_MAX_ITEM_JOURS) else 0.0)
+        src["_presse_lue"] = bool(src["_lue"]) and not source_officielle(src.get("url", ""))
+
     # Plafond d'injection dans le prompt : les 8 meilleures par qualité
     # (primaire d'abord, puis secondaire, puis tertiaire), stable à qualité
     # égale (tri stable + ordre de découverte conservé en second critère).
@@ -11401,6 +11462,7 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         extra = sorted(
             extra,
             key=lambda s: (_RANG_PERTINENCE.get(s.get("_pertinence", ""), 1),
+                           not s.get("_lue"),
                            _QUALITE_RANG.get(qualite_source(s.get("url", "")), 3))
         )
         _n_pert = sum(1 for s in extra if s.get("_pertinence") == "pertinente")
@@ -11562,8 +11624,14 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
     # redondance de 0 % dans 18 sujets sur 36 le 28/11, donc aucune deuxième
     # source à citer. Ce n'est PAS un seuil deviné, c'est une répartition de
     # budget ; aucun rejet n'en dépend.
-    _reprises = [x for x in extra if x.get("_meme_fait")]
-    _general  = [x for x in extra if not x.get("_meme_fait")]
+    # Une reprise des flux du run, ou une page de presse lue sur le fait, compte
+    # comme « même fait » dès que le juge l'a dite pertinente : son titre peut
+    # partager moins de deux mots avec celui du sujet.
+    def _du_fait(x):
+        return x.get("_meme_fait") or ((x.get("_reprise_veille") or x.get("_presse_lue"))
+                                       and x.get("_pertinence") == "pertinente")
+    _reprises = [x for x in extra if _du_fait(x)]
+    _general  = [x for x in extra if not _du_fait(x)]
     if article_type == "breve" and _reprises:
         _ordre = _reprises[:6] + _general[:2] + _reprises[6:] + _general[2:]
     else:
@@ -11591,6 +11659,15 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         print(f"     [MATIÈRE] {_budget} caractères sur {len(_retenues)} sources "
               f"(sources fines : {MIN_SOURCES_INJ} n'auraient pas suffi)")
     extra = _retenues
+    print(f"     [LUES] {sum(1 for s in extra if s.get('_lue'))} source(s) retenue(s) "
+          f"lue(s) en entier sur le fait")
+    # Sans aucun texte lu, `chapeau_sans_source_lue` rejettera à coup sûr : on
+    # le sait avant de payer la génération, et le créneau va au sujet suivant.
+    if (article_type == "breve" and len(content or "") < CHAPEAU_SOURCE_LUE_MIN
+            and not any(len(s.get("snippet") or "") >= CHAPEAU_SOURCE_LUE_MIN for s in extra)):
+        print("     [REJET] SOURCE NON LUE — aucune des sources retenues n'a pu être lue "
+              "en entier : génération évitée")
+        return False
 
     # Bloquer si moins de 5 sources réelles trouvées AVANT même de générer.
     # Seuil relevé de 3 à 5 : avec seulement 3-4 sources, le correcteur (passe 3
@@ -11660,6 +11737,10 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         # ── Événement ancien présenté comme une actualité (15/12) ─────────────
         # Avant le fact-check : la date est celle que le chapeau affirme, aucune
         # relance ne la rendra récente. Rejet sec, ~45 k tokens économisés.
+        # Les vraies dates d'abord : les règles d'âge lisaient celles du rédacteur.
+        if isinstance(art, dict):
+            for _l in dates_sources.dater(art, extra, _date_source):
+                print(f"     [DATES] {_l}")
         _evt_vieux = evenement_ancien(art) if isinstance(art, dict) else ""
         _orig_vieux = (source_origine_ancienne(art, item.get("url") or "")
                        if isinstance(art, dict) else "")
@@ -12452,6 +12533,9 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         # mots et pas un article. C'est la contrepartie honnête du format.
         art["format"] = "breve" if article_type == "breve" else "article"
 
+        # Après la correction, qui peut réécrire les sources : dernière lecture.
+        for _l in dates_sources.dater(art, extra, _date_source, effacer=True):
+            print(f"     [DATES] {_l}")
         try:
             html = build_article_html(art, date_pub)
         except Exception as _html_err:

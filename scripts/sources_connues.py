@@ -250,6 +250,17 @@ def sous_domaine(hote: str, domaine: str) -> bool:
     return hote == domaine or hote.endswith("." + domaine)
 
 
+def officiel_ou_recherche(url: str) -> bool:
+    """Institution, organisme de recherche ou université : un document ancien y
+    reste une référence, contrairement à une page de presse."""
+    try:
+        hote = (urlparse(url).hostname or "").lower()
+    except ValueError:
+        return False
+    return (any(sous_domaine(hote, d) for d in INSTITUTIONS + RECHERCHE)
+            or bool(_UNIVERSITE_RE.search(hote)))
+
+
 def reconnu(url: str) -> bool:
     try:
         hote = (urlparse(url).hostname or "").lower()

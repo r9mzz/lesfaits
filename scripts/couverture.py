@@ -141,6 +141,7 @@ def reprises(item: dict, plafond: int = 6) -> list[dict]:
         vues.add(e)
         out.append({"title": v.get("title", ""), "url": v.get("url", ""),
                     "snippet": v.get("content", ""),
+                    "date_flux": v.get("date", ""),
                     "institution": v.get("source_name", "")})
         if len(out) >= plafond:
             break

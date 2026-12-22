@@ -61,6 +61,23 @@ recevait les sources SANS l'article d'origine (`run_pipeline.py`), depuis le
 « 24 » de « France 24 » réclamé comme un chiffre, un titre « Denzel, 9 ans » pris
 comme fait du jour alors que la vérification rejette toujours un mineur.
 
+**Une date se lit (22/12, soir).** La brève Tuamotu donnait à Tahiti la météo
+d'un article de février 2024 (dépression Nat), que le rédacteur avait daté du
+« 23 décembre 2026 ». `dates_sources.py` lit la date dans la page, l'adresse, le
+flux ou le préfixe du moteur ; elle part dans le prompt, remplace celle du
+rédacteur, et une date que rien n'établit n'est plus affichée. Pour une brève,
+la presse de plus de 90 jours et les extraits de presse sans date sont écartés
+(sources de presse de décembre datées par leur adresse : 37 ont 30 jours ou
+moins, 1 a 38 jours, 2 ont plus de 200 jours). Les dates de `ddgs.news` sont
+fausses de plusieurs semaines : ne pas s'en servir.
+
+**21 rejets « source non lue » sur 63 sujets le même jour.** Sur dix sujets
+rejoués, sept avaient une page ouverte, lue en entier et sur le fait, mais classée
+derrière des articles payants, ou jamais jugée car seuls les titres étaient
+comparés. Les pages lues et du moment passent devant ; si rien n'a pu être lu, le
+sujet est quitté avant la génération. Aucun seuil de publication n'a bougé. À
+suivre : la ligne `[LUES]` du journal.
+
 À relire après quelques runs : le champ `couverture` de `verification_log.json`
 face à l'issue, pour savoir si un fait très couvert est mieux publié.
 
