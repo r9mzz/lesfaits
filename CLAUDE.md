@@ -57,7 +57,10 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
 `scripts/run_pipeline_v3.py` → `pipeline.py` (12 400 lignes) :
 
 1. Prévol : le modèle répond-il ? (`provider_runtime_guard.py`, bascule sur un secours)
-2. Collecte RSS → sélection → recherche de sources → juge de pertinence
+2. Collecte RSS → sélection → recherche de sources → juge de pertinence.
+   **La sélection part du nombre de rédactions qui couvrent le fait**
+   (`couverture.py`), sans quota de rubrique ; le barème et le quota ne
+   remplissent que les places restantes. `RSS_SIGNAL` : flux de mesure seule.
 3. Rédaction → garde-fous déterministes → **ancrage** (`ancrer_article` : chaque
    phrase chiffrée est comparée au texte des sources)
 4. Fact-check et correction (`verification.py` enveloppe `verification_legacy.py`),

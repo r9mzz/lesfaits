@@ -29,6 +29,7 @@ from modele_fournisseur import modele_redaction
 from json_robuste import _echapper_controles_json
 from verification import verifier_article
 from html import escape as _esc
+import couverture
 
 def _esc_json(s: str) -> str:
     """Échappement sûr pour insertion dans un bloc <script type=application/ld+json>."""
@@ -289,6 +290,37 @@ RSS_SOURCES = [
     # prouve rien, c'est exactement l'erreur que ce commentaire documente.
     {"name": "Commission européenne", "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=fr&pagesize=30"},
     {"name": "France Stratégie",     "url": "https://www.strategie.gouv.fr/rss.xml"},
+    # ── Actualité générale LISIBLE (22/12) ───────────────────────────────────
+    # Aucun flux « une » n'était collecté : 9 flux du Monde par rubrique, des
+    # flux de science, et l'actualité du jour presque absente. Médias publics
+    # et institutions, dont l'article d'origine peut être lu en entier.
+    {"name": "TV5Monde", "url": "https://information.tv5monde.com/rss.xml"},
+    {"name": "LCP", "url": "https://lcp.fr/rss.xml"},
+    {"name": "Public Sénat", "url": "https://www.publicsenat.fr/feed"},
+    {"name": "Euronews", "url": "https://fr.euronews.com/rss?format=mrss&level=theme&name=news"},
+    {"name": "ONU Info", "url": "https://news.un.org/feed/subscribe/fr/news/all/rss.xml"},
+]
+
+# Flux lus pour MESURER l'importance d'un fait (`couverture.py`) et fournir ses
+# reprises comme sources candidates. Jamais point de départ d'une brève.
+RSS_SIGNAL = [
+    {"name": "Le Monde Une", "url": "https://www.lemonde.fr/rss/une.xml"},
+    {"name": "Le Monde Politique", "url": "https://www.lemonde.fr/politique/rss_full.xml"},
+    {"name": "Le Figaro Une", "url": "https://www.lefigaro.fr/rss/figaro_actualites.xml"},
+    {"name": "BFM", "url": "https://www.bfmtv.com/rss/news-24-7/"},
+    {"name": "HuffPost", "url": "https://www.huffingtonpost.fr/rss/all_headline.xml"},
+    {"name": "Sud Ouest", "url": "https://www.sudouest.fr/rss.xml"},
+    {"name": "Europe 1", "url": "https://www.europe1.fr/rss.xml"},
+    {"name": "La Tribune", "url": "https://www.latribune.fr/feed.xml"},
+    {"name": "France Info Monde", "url": "https://www.francetvinfo.fr/monde.rss"},
+    {"name": "France Info Politique", "url": "https://www.francetvinfo.fr/politique.rss"},
+    {"name": "France Info Economie", "url": "https://www.francetvinfo.fr/economie.rss"},
+    {"name": "RTS", "url": "https://www.rts.ch/info/?format=rss/news"},
+    {"name": "RTBF", "url": "https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml"},
+    {"name": "Radio-Canada", "url": "https://ici.radio-canada.ca/rss/4159"},
+    {"name": "Le Devoir", "url": "https://www.ledevoir.com/rss/manchettes.xml"},
+    {"name": "Le Temps", "url": "https://www.letemps.ch/articles.rss"},
+    {"name": "La Presse", "url": "https://www.lapresse.ca/actualites/rss"},
 ]
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
@@ -304,6 +336,9 @@ _PRESSE_PROTEGEE = (
     "nouvelobs.com", "20minutes.fr", "bfmtv.com", "nicematin.com",
     "ouest-france.fr", "sudouest.fr", "lavoixdunord.fr", "letelegramme.fr",
     "ft.com",
+    # 22/12 : leurs flux servent à mesurer la couverture ; mêmes limites que
+    # le reste de la presse privée française, on ne lit pas l'article.
+    "huffingtonpost.fr", "europe1.fr", "latribune.fr",
 )
 
 
@@ -1747,6 +1782,13 @@ BLACKLIST = [
     "le goût musical", "les carnets de",
 ]
 
+# Partie de BLACKLIST qui vise une FORME (promotion, rubrique), pas un sujet
+# sensible. Levée quand plusieurs rédactions couvrent le fait (22/12).
+_BLACKLIST_FORME = frozenset({
+    "prime day", "black friday", "soldes", "promo ", "promotion ",
+    "moins cher", "réduction ", "de la semaine", "sélection ",
+})
+
 # Patterns de titres à faible valeur éditoriale (malus fort)
 _TITRE_MALUS = [
     "guide ", "comment ", "pourquoi ", "où ", "quand ",
@@ -1959,6 +2001,9 @@ AGE_MAX_ITEM_JOURS = 7
 _OFFRE_EMPLOI_RE = re.compile(
     r"^\s*(?:stagiaire|stage\b|offre (?:de stage|d['’]emploi)"
     r"|on recrute|nous recrutons|appel à candidatures)"
+    # 22/12 : « École thématique : […] sols tassés », premier du classement.
+    r"|^\s*(?:école thématique|webinaire|appel à (?:projets|contributions|communications)"
+    r"|save the date)\b"
     r"|\brecrute(?:nt)? (?:un|une|des)\s+(?:stagiaire|alternante?|chargée?|responsable)"
     r"|\((?:h/f|f/h)\)",
     re.IGNORECASE,
@@ -2160,6 +2205,16 @@ def _age_heures(date_str: str) -> float:
         dt = dt.replace(tzinfo=None)
         return max(0, (datetime.now() - dt).total_seconds() / 3600)
     except Exception:
+        pass
+    # Atom date en ISO (« 2026-12-22T08:00:00Z ») : jamais lue jusqu'au 22/12,
+    # tout The Conversation passait pour vieux de 48 h. Fuseau EXIGÉ : une date
+    # sans fuseau est celle que `fetch_rss` pose quand le flux n'en donne pas.
+    try:
+        dt = datetime.fromisoformat(str(date_str).strip().replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            return 48.0
+        return max(0, (datetime.now(dt.tzinfo) - dt).total_seconds() / 3600)
+    except Exception:
         return 48.0  # inconnu → considéré comme vieux
 
 
@@ -2251,7 +2306,14 @@ def score_editorial(item: dict, source_name: str, published_topics: set) -> tupl
     # (\botage\b) casserait en revanche les pluriels et les accords, qui sont
     # de VRAIS positifs : « bombardements » (6), « inculpée », « meurtres ».
     # Ancrer le début seul récupère les 5 faux positifs et n'en perd aucun.
+    _couvert = item.get("_couverture", 1) >= couverture.COUVERTURE_MIN
     for kw in BLACKLIST:
+        # « Le gouvernement prolonge les soldes », 9 rédactions le 22/12, était
+        # rejeté sur « soldes ». Ces mots visent la promotion et les rubriques :
+        # un fait repris par plusieurs rédactions n'en est pas une. Les mots
+        # sensibles (victimes, procédures), eux, rejettent toujours.
+        if _couvert and kw in _BLACKLIST_FORME:
+            continue
         if re.search(r"\b" + re.escape(kw), text):
             return -1, [f"Blacklist : '{kw}'"]
 
@@ -2830,7 +2892,11 @@ def filtrer_et_classer(
         else:
             item["_score"]   = score
             item["_reasons"] = reasons
-            item["_reject"]  = score < seuil_score
+            # Un fait couvert par plusieurs rédactions n'a pas à prouver sa
+            # forme (22/12). Le malus « déjà publié » (-500) reste éliminatoire.
+            _fait_couvert = (item.get("_couverture", 1) >= couverture.COUVERTURE_MIN
+                             and score > -200)
+            item["_reject"]  = score < seuil_score and not _fait_couvert
             item["_cat"]     = detect_category(item["title"] + " " + item["content"])
             if item["_reject"]:
                 _STATS_REJETS[f"Score sous le seuil ({seuil_score})"] += 1
@@ -3053,9 +3119,32 @@ def selectionner_meilleurs(
         print(f"     [ACHARNEMENT] {len(condamnes)} sujet(s) rejeté(s) "
               f"≥{ACHARNEMENT_MIN_REJETS} fois sur l'angle — non retentés")
 
+    # ── LES FAITS DU JOUR D'ABORD (22/12) ────────────────────────────────────
+    # Classés par nombre de rédactions, un seul article par fait, SANS quota de
+    # rubrique : 6 places par rubrique garantissaient 6 sujets « science » par
+    # run et n'en laissaient que 6 à toute la politique, l'international et la
+    # société. Le critère est le même pour tous les sujets, donc neutre.
+    # Le barème et le quota ne servent plus qu'à remplir les places restantes.
+    for item in couverture.faits_du_jour(
+            [c for c in candidats if not _est_procedure_penale_personne(
+                f"{c.get('title', '')} {c.get('content', '')[:600]}")],
+            lambda u: not _est_presse_protegee(u)):
+        if len(selection) >= nb_max:
+            break
+        if _titre_est_condamne(item.get("title", ""), condamnes):
+            continue
+        selection.append(item)
+        titres_retenus.append(item.get("title", ""))
+        print(f"     [FAIT DU JOUR] {item['_couverture']} rédactions — "
+              f"« {item.get('title', '')[:90]} » ({item.get('source_name', '')})")
+    _faits = {id(i) for i in selection}
+    _voisins_faits = {id(v) for i in selection for _s, v in i.get("_voisins", [])}
+
     for item in candidats:
         if len(selection) >= nb_max:
             break
+        if id(item) in _faits or id(item) in _voisins_faits:
+            continue
         if _titre_est_condamne(item.get("title", ""), condamnes):
             print(f"     [ACHARNEMENT] déjà condamné {ACHARNEMENT_MIN_REJETS}× — "
                   f"« {item.get('title', '')[:64]} »")
@@ -5113,6 +5202,19 @@ _MINEUR_RE = re.compile(
 )
 
 
+# « Mineurs » au pluriel, catégorie du DROIT et non personne impliquée (22/12) :
+# l'amende de la Commission à TikTok, sur la protection des mineurs, était
+# rejetée comme « mineur impliqué ». On neutralise ces tournures seulement ;
+# tout autre « mineur » du texte continue de rejeter.
+_MINEURS_CATEGORIE_RE = re.compile(
+    r"\b(?:protection|protéger|sécurité|accès|exposition|données|comptes?|vente|"
+    r"publicités?|interdi\w+|interdiction|vérification de l['’]âge)\s+"
+    r"(?:(?:en ligne|numérique)\s+)?(?:des|les|aux|pour les|de)\s+"
+    r"(?:utilisateurs\s+)?mineurs\b",
+    re.IGNORECASE,
+)
+
+
 def _est_rejete_sensible_deterministe(art: dict) -> tuple[bool, str]:
     """Détection déterministe (sans LLM) des articles à rejeter définitivement.
     Retourne (True, raison) si l'article doit être rejeté, (False, '') sinon.
@@ -5124,7 +5226,7 @@ def _est_rejete_sensible_deterministe(art: dict) -> tuple[bool, str]:
         corps.get("faits", ""), corps.get("contexte", ""), corps.get("nuances", ""),
     ])
 
-    if _MINEUR_RE.search(texte):
+    if _MINEUR_RE.search(_MINEURS_CATEGORIE_RE.sub(" ", texte)):
         return True, "mineur impliqué détecté"
 
     # Volet pénal / sécurité uniquement : le volet sanitaire a été retiré de ce
@@ -6293,6 +6395,56 @@ def ancrer_article(art: dict, sources_fournies: list,
         except Exception as _e:  # noqa: BLE001
             print(f"     [ANCRAGE-MESURE] journal non ecrit ({type(_e).__name__})")
     return part <= _ANCRAGE_REJET_PART, journal
+
+
+_PROMPT_CHAPEAU = (
+    "Tu reçois le titre et les faits déjà vérifiés d'une brève de presse. Écris "
+    "son chapeau : UNE phrase de 12 à 30 mots qui dit le fait principal. "
+    "N'utilise QUE ce qui est écrit dans les faits, avec leurs mots. AUCUN "
+    "chiffre, AUCUNE date, aucun commentaire, aucune cause ni conséquence "
+    "ajoutée, aucun renvoi entre crochets. Réponds par la phrase seule.")
+
+
+def chapeau_de_secours(art: dict, sources_fournies: list, contenu_origine: str = "",
+                       url_origine: str = "", appel=None) -> str:
+    """Réécrit UNE fois le chapeau que l'ancrage vient de retirer, sinon "".
+
+    22/12 : explosion en Serbie, grand âge, budget 2027. Trois sujets du jour
+    ont perdu leur seule phrase de chapeau à l'ancrage, sont quand même passés
+    par toute la vérification, puis ont été refusés faute de chapeau.
+
+    Aucun contrôle n'est assoupli : la nouvelle phrase part des phrases
+    restées après l'ancrage, repasse le MÊME ancrage, puis la vérification.
+    Ne lève jamais : en cas d'échec la brève est refusée, comme avant."""
+    faits = str((art.get("corps") or {}).get("faits") or "").strip()
+    if not faits:
+        return ""
+    messages = [{"role": "system", "content": _PROMPT_CHAPEAU},
+                {"role": "user", "content": f"TITRE : {art.get('titre') or ''}\n\nFAITS :\n"
+                 + re.sub(r"\s*\[\d+\]", "", faits)}]
+    try:
+        if appel is None:
+            r = _client(GROQ_ALL_KEYS[0][0]).chat.completions.create(
+                model=GROQ_MODEL, messages=messages, temperature=0, max_tokens=200,
+                **_extra_corps(GROQ_MODEL))
+            texte = r.choices[0].message.content
+        else:
+            texte = appel(messages)
+        if not texte:
+            print("     [CHAPEAU] réponse vide du modèle — réécriture abandonnée")
+            return ""
+    except Exception as e:  # noqa: BLE001
+        print(f"     [CHAPEAU] réécriture impossible ({type(e).__name__})")
+        return ""
+    phrase = " ".join(texte.split()).strip(" \"«»")
+    if (not 8 <= len(phrase.split()) <= 40 or not phrase.endswith(".")
+            or re.search(r"[.!?]\s+[A-ZÀ-Ý]", phrase)):
+        return ""
+    essai = {"titre": art.get("titre"), "resume": [phrase], "corps": {},
+             "sources": art.get("sources") or []}
+    ancrer_article(essai, sources_fournies, contenu_origine=contenu_origine,
+                   url_origine=url_origine)
+    return phrase if essai["resume"] == [phrase] else ""
 
 
 def _extra_corps(modele: str) -> dict:
@@ -11033,6 +11185,12 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
     except Exception as _e:  # noqa: BLE001
         print(f"     [ÉVÉNEMENT] reprises indisponibles ({type(_e).__name__})")
         _reprises = []
+    # Les reprises vues dans les flux de CE run (22/12) : le journal de la
+    # veille n'est plus alimenté depuis septembre, cette voie ne rendait rien.
+    _deja = seen_urls | {r["url"] for r in _reprises}
+    _reprises += [r for r in couverture.reprises(item)
+                  if r["url"] not in _deja and _est_source_citables(r["url"])
+                  and _url_normalisee(r["url"])]
     if _reprises:
         for r in _reprises:
             # Marqueur distinct de `_meme_fait` : il ne sert qu'à faire entrer
@@ -11043,11 +11201,14 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
             # fetch_full_content rend "" pour la presse protégée, sans réseau :
             # l'appeler directement ne change rien, mais la lecture est comptée.
             full = fetch_full_content(r["url"])
-            r["snippet"] = full[:8000] if len(full) > 500 else (r.get("title") or "")
+            # À défaut de lecture, le résumé public du flux (déjà coupé par
+            # `fetch_rss` pour la presse protégée), sinon le titre.
+            r["snippet"] = (full[:8000] if len(full) > 500
+                            else r.get("snippet") or r.get("title") or "")
             extra.append(r)
             seen_urls.add(r["url"])
         print(f"     [ÉVÉNEMENT] {len(_reprises)} reprise(s) du même fait "
-              f"ajoutée(s) au vivier (vues par la veille)")
+              f"ajoutée(s) au vivier (flux du run, veille)")
 
     # Enrichissement : remplacer les snippets DDG (~200 car.) par le contenu
     # complet scrapé pour les sources non protégées par droits voisins.
@@ -11756,6 +11917,15 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                 print(f"     [REJET ANCRAGE] {len(_journal_a)} phrase(s) absentes des sources : "
                       "trop de texte non étayé pour publier")
                 return False
+            if article_type == "breve" and not art.get("resume"):
+                _chapeau = chapeau_de_secours(art, extra, contenu_origine=content,
+                                              url_origine=item.get("url") or "")
+                if not _chapeau:
+                    print("     [REJET ANCRAGE] chapeau retiré et réécriture non "
+                          "étayée — vérification évitée")
+                    return False
+                art["resume"] = [_chapeau]
+                print(f"     [CHAPEAU] réécrit depuis les faits étayés — « {_chapeau[:110]} »")
             for _fait_a in _mise_en_forme_vitrine(art):
                 print(f"     [MISE EN FORME] {_fait_a}")
             _plancher_a = _seuils(article_type)["plancher"]
@@ -11829,6 +11999,7 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         # des deux signaux prédit la publication ». Sans ça, la veille alimente
         # la sélection depuis trois jours sans qu'on puisse dire si elle sert.
         # Diagnostic seul — rien ne le relit, aucune décision n'en dépend.
+        _contexte_verdict["couverture"] = item.get("_couverture", 1)
         _v = item.get("_veille") or {}
         if _v:
             _contexte_verdict.update({
@@ -12270,8 +12441,13 @@ def run(dry_run=False, text_input=None, nb_max=36):
         _SOUS_SEUIL.clear()
         rendement: dict[str, tuple[int, int]] = {}  # source → (collectés, retenus)
         brut_total = 0
-        for src in RSS_SOURCES:
-            items = fetch_rss(src)
+        _flux = [(src, fetch_rss(src)) for src in RSS_SOURCES]
+        _signal = [i for src in RSS_SIGNAL for i in fetch_rss(src)]
+        _n_couverts = couverture.annoter(
+            [i for _, items in _flux for i in items] + _signal, _age_heures)
+        print(f"  [COUVERTURE] {_n_couverts} article(s) sur un fait repris par au moins "
+              f"{couverture.COUVERTURE_MIN} rédactions ({len(_signal)} lus pour la mesure seule)")
+        for src, items in _flux:
             brut_total += len(items)
             retenus_src = 0
             deja_vus = {i["id"] for i in tous_candidats}

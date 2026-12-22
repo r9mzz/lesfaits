@@ -4,6 +4,36 @@ Ancien `CLAUDE.md`, archivé tel quel le 21/12/2026. Les règles en vigueur sont
 [CLAUDE.md](../CLAUDE.md) ; en cas de contradiction, c'est lui qui fait foi. Dans le
 code, un commentaire « voir CLAUDE.md » daté d'avant le 21/12 renvoie ici.
 
+## QUELS SUJETS — la couverture de presse décide, 22/12
+
+Constat du propriétaire, répété depuis août : toujours les mêmes sujets, peu
+intéressants. Mesuré le 22/12 au matin, flux rejoués :
+
+- sur les 34 titres à la une de Google Actualités, **0 retenu** ; premier du
+  classement, une « École thématique » sur les sols tassés (125 points) ;
+- 6 places par rubrique × 6 rubriques = 36 : toute la politique,
+  l'international et la société se partageaient 6 places ;
+- sur ~790 générations et 40 journaux, au moins 440 sujets sont morts faute de
+  sources sur le fait : la conséquence directe de sujets que personne ne couvre.
+
+`couverture.py` compte les rédactions qui parlent du même fait (titre + résumé,
+TF-IDF, voisins directs). Après : 26 faits du jour sur 36 places. Le
+regroupement par mots de titre, trois fois abandonné, n'est PAS réutilisé.
+La couverture mesure l'importance, jamais la vérité : une même dépêche peut être
+reprise partout. Aucun contrôle de fond n'en dépend.
+
+Assouplis, parce qu'ils visaient à côté : « soldes », « promotion »… ne rejettent
+plus un fait couvert par 3 rédactions ; « protection des mineurs » n'est plus un
+mineur impliqué (amende TikTok rejetée deux fois). Inchangés : affaires pénales,
+victimes, mineurs, ancrage, vérification, 2 sources.
+
+**Chapeau perdu à l'ancrage** (Serbie, grand âge, budget 2027 le 22/12) :
+réécrit une fois depuis les faits étayés, ré-ancré, sinon refusé AVANT la
+vérification.
+
+À relire après quelques runs : le champ `couverture` de `verification_log.json`
+face à l'issue, pour savoir si un fait très couvert est mieux publié.
+
 ## QUI VÉRIFIE, ET CE QU'IL VOIT — bancs du 21/12
 
 Banc `essai_verificateur.py` (workflow du même nom) : 9 brèves justes, 12 aux
