@@ -101757,5 +101757,458 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 5,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cartographie-intelligence-artificielle-theconversation-apprentissage-profond",
+    "statut": "rejete_qualite",
+    "date": "2026-12-22T07:43:48",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des faits ne contient à la fois un événement précis daté ou datable et une donnée chiffrée ou nommée qui lui est propre. L'article résume un contenu pédagogique sans identifier ce qui s'est passé concrètement (date de publication de l'article de Theconversation, annonce d'un rapport, etc.). Le titre mentionne 'Theconversation publie' mais aucun extrait ne donne la date de cette publication.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "Theconversation publie une cartographie des familles d'intelligence artificielle, de l'apprentissage profond aux modèles de raisonnement",
+    "n_sources": 2,
+    "n_mots": 198,
+    "titre_rss": "Une cartographie de l’IA entre logiciels de preuves mathématiques et IA génératives",
+    "matiere_faits_distincts": 2692,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cinquante-sites-industriels-francais-reduction-emissions-ges",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-22T07:47:41",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12",
+        "date_evenement_extrait": "17 décembre 2026",
+        "phrases": [
+          {
+            "phrase": "Les 50 sites industriels français les plus émetteurs de gaz à effet de serre ont réduit leurs émissions de plus de 5% l'année dernière, selon un bilan établi par le Réseau action climat et France nature environnement.",
+            "passage": "Les 50 sites industriels les plus émetteurs de gaz à effet de serre ont réduit leurs émissions de plus de 5% l'année dernière.",
+            "ecart": "L'ajout de 'français' n'est pas dans l'extrait mais est déduit du contexte ('sites industriels français' apparaît plus loin dans le même article Novethic). Pas d'écart substantiel."
+          },
+          {
+            "phrase": "Selon Novethic, cette baisse est tirée en partie par la diminution de la production industrielle, et non par des transformations structurelles des procédés.",
+            "passage": "Une décarbonation jugée trop lente par les ONG et tirée en partie par la baisse de la production industrielle.",
+            "ecart": "L'extrait dit 'tirée en partie par la baisse de la production industrielle' mais ne dit pas 'et non par des transformations structurelles des procédés'. Cette précision absente de l'extrait Novethic pourrait venir de la source EEA ('much of emission reductions to date has not come from fundamental shifts towards decarbonized production processes') mais cette source n'est pas dans la liste autorisée et n'est pas citée dans l'article. L'attribution 'Selon Novethic' couvre un fait que Novethic ne dit pas dans l'extrait fourni."
+          },
+          {
+            "phrase": "Les deux ONG considèrent le rythme de décarbonation comme trop lent au regard des objectifs climatiques nationaux.",
+            "passage": "Une décarbonation jugée trop lente par les ONG",
+            "ecart": "L'extrait dit 'jugée trop lente par les ONG' sans mentionner 'au regard des objectifs climatiques nationaux'. Cette précision est absente de l'extrait."
+          },
+          {
+            "phrase": "La réindustrialisation verte du territoire peine à décoller, faute de financements suffisants, d'après le même bilan.",
+            "passage": "La réindustrialisation verte du territoire semble de son côté peiner à décoller, faute de financements suffisants.",
+            "ecart": "L'extrait dit 'semble peiner' (conditionnel d'apparence) alors que l'article écrit 'peine' (indicatif catégorique). Légère différence de ton, mais l'extrait source utilise 'semble' qui atténue. Écart mineur."
+          },
+          {
+            "phrase": "L'industrie française représente 15% des émissions nationales de gaz à effet de serre, principalement concentrées dans neuf secteurs stratégiques tels que l'acier, le ciment, l'aluminium, le verre, le papier-carton ou la chimie de base, selon Citepa.",
+            "passage": "L'industrie française (hors production d'énergie) représente à elle seule 15 % des émissions nationales de gaz à effet de serre (GES), principalement concentrées dans neuf secteurs stratégiques tels que l'acier, le ciment, l'aluminium, le verre, le sucre, le papier-carton ou encore la chimie de base.",
+            "ecart": "La source Citepa précise '(hors production d'énergie)' et mentionne 'le sucre' dans la liste des secteurs. L'article omet la précision '(hors production d'énergie)' et omet 'le sucre'. L'omission du périmètre est un écart de périmètre."
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Selon Novethic, cette baisse est tirée en partie par la diminution de la production industrielle, et non par des transformations structurelles des procédés.",
+          "explication": "L'extrait Novethic dit 'tirée en partie par la baisse de la production industrielle' mais n'ajoute pas 'et non par des transformations structurelles des procédés'. Cette négation explicite est absente de la source citée et va au-delà de ce que l'extrait affirme."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Les deux ONG considèrent le rythme de décarbonation comme trop lent au regard des objectifs climatiques nationaux.",
+          "explication": "L'extrait Novethic dit 'jugée trop lente par les ONG' sans mentionner 'au regard des objectifs climatiques nationaux'. Le critère de comparaison est ajouté sans support dans la source citée."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'industrie française représente 15% des émissions nationales de gaz à effet de serre, principalement concentrées dans neuf secteurs stratégiques tels que l'acier, le ciment, l'aluminium, le verre, le papier-carton ou la chimie de base, selon Citepa.",
+          "explication": "La source Citepa précise que ce chiffre concerne l'industrie française 'hors production d'énergie'. L'article omet cette restriction de périmètre, ce qui élargit indûment la portée du chiffre de 15%."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "La réindustrialisation verte du territoire peine à décoller, faute de financements suffisants, d'après le même bilan.",
+          "explication": "La source Novethic écrit 'semble peiner à décoller' (atténué), alors que l'article écrit 'peine à décoller' (affirmation catégorique), supprimant la nuance d'incertitude présente dans la source."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Les 50 sites industriels français les plus émetteurs réduisent leurs émissions de 5%",
+    "n_sources": 2,
+    "n_mots": 129,
+    "titre_rss": "Industrie verte : le difficile chemin vers la décarbonation",
+    "matiere_faits_distincts": 3683,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "serbie-explosion-baric-enquete-internationale",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-22T07:52:37",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 5,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon AP News, Mediapart et RFI, l'enquête actuelle, confiée au procureur pour le crime organisé, a commencé sur le terrain mais nécessite des compétences dont la Serbie ne dispose plus.",
+          "passage": "L'enquête actuelle, confiée au procureur pour le crime organisé, a commencé sur le terrain mais nécessite visiblement des compétences dont la Serbie ne dispose plus.",
+          "ecart": "L'article omet le mot « visiblement » qui nuance l'affirmation dans la source RFI [3]."
+        },
+        {
+          "phrase": "L'usine, spécialisée dans la fabrication d'explosifs à usage militaire et civil, a été détruite quasi totalement dans la nuit de vendredi à samedi, selon Le Monde.",
+          "passage": "L'usine est spécialisée dans la fabrication d'explosifs à usages militaire et civil. [4] / La destruction quasi totale du site industriel, dans la nuit de vendredi à samedi [5]",
+          "ecart": ""
+        },
+        {
+          "phrase": "À ce stade, il est impossible de dire avec certitude s'il s'agit d'un acte de sabotage ou d'un accident, indique Le Monde.",
+          "passage": "Il est impossible à ce stade « de dire avec certitude s'il s'agit d'un acte de sabotage, d'un ... [4]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le renseignement états-unien estime que les services secrets russes sont à l'origine de l'explosion, rapporte Mediapart d'après le New York Times.",
+          "passage": "Le renseignement états-unien estime que les services secrets russes sont à l'origine de l'explosion d'un site d'armement en Serbie la semaine dernière, a rapporté samedi le New York Times [2]",
+          "ecart": ""
+        },
+        {
+          "phrase": "La destruction du site prive les Européens de l'un des rares fabricants d'explosifs, au moment où l'Ukraine a un besoin urgent de ces produits, selon Le Monde.",
+          "passage": "La destruction quasi totale du site industriel, dans la nuit de vendredi à samedi, prive les Européens de l'un des rares fabricants d'explosifs, au moment où l'Ukraine a un besoin urgent [5]",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-20",
+      "date_evenement_extrait": "Agence France-Presse 20 décembre 2026 à 08h47",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Selon AP News, Mediapart et RFI, l'enquête actuelle, confiée au procureur pour le crime organisé, a commencé sur le terrain mais nécessite des compétences dont la Serbie ne dispose plus.",
+          "explication": "La source RFI [3] écrit « nécessite visiblement des compétences dont la Serbie ne dispose plus » ; l'article supprime le conditionnel « visiblement » qui nuance l'affirmation, la présentant comme un fait acquis alors que la source la formule avec prudence."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "L'usine, spécialisée dans la fabrication d'explosifs à usage militaire et civil, a été détruite quasi totalement dans la nuit de vendredi à samedi, selon Le Monde.",
+          "explication": "La date exacte de l'explosion (12 décembre 2026, selon l'extrait non cité du Monde du 14/12 : « samedi 12 décembre ») n'est pas précisée ; « la nuit de vendredi à samedi » est repris de la source [5] mais sans ancrage temporel, rendant l'événement non datable pour le lecteur."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le renseignement états-unien estime que les services secrets russes sont à l'origine de l'explosion, rapporte Mediapart d'après le New York Times.",
+          "explication": "La Russie est nommément mise en cause comme responsable de l'explosion sans que sa réponse (démenti, absence de commentaire) ne soit rapportée ni son indisponibilité signalée."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Le renseignement états-unien estime que les services secrets russes sont à l'origine de l'explosion, rapporte Mediapart d'après le New York Times.",
+          "explication": "Mediapart [2] et RFI [3] reprennent tous deux l'article du New York Times (le titre de RFI inclut « selon le New York Times », l'extrait de Mediapart mentionne « a rapporté samedi le New York Times ») ; ils ne sont pas des sources indépendantes l'un de l'autre mais des relais d'une même dépêche, ce qui gonfle artificiellement le nombre de sources distinctes."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "nb_sources indique 5 mais la qualité de sources elle-même ne compte que 4 sources secondaires (primaire: 0, secondaire: 4, tertiaire: 0) ; de plus, Mediapart et RFI dérivent tous deux du New York Times, réduisant le nombre réel de sources indépendantes à 3 (AP News, NYT via Mediapart/RFI, Le Monde)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La Serbie sollicite une enquête internationale sur l'explosion de Baric",
+    "n_sources": 5,
+    "n_mots": 126,
+    "titre_rss": "Explosion en Serbie : une enquête internationale pour redonner confiance dans la justice et en l'UE",
+    "matiere_faits_distincts": 929,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 2
+  },
+  {
+    "slug": "plfss-trois-reformes-financement-ehpad-departements",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-22T07:57:06",
+    "problemes_initiaux": 3,
+    "tentatives": 2,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Le Monde, Paris Times et Sosehpad, l'une des réformes porte sur la fusion des sections soins et dépendance des Ehpad, expérimentée dans 23 départements dans le cadre de la LFSS 2025.",
+          "passage": "[3] LFSS 2025, fusion soins-dépendance 23 départements, fonds urgence 300 M€ CNSA, convergence tarifaire : tout sur la réforme financement EHPAD 2025-2026. / [1] Le projet de loi de financement de la Sécurité sociale (PLFSS), adopté le 18 décembre, revoit les équilibres budgétaires, au bénéfice des départements et en partie aux dépens de la Sécurité sociale.",
+          "ecart": "Le titre et le chapeau parlent du PLFSS (adopté le 18/12/2026) mais le corps décrit la réforme comme relevant de la LFSS 2025 (source [3]). Le lien entre le PLFSS 2027 et la LFSS 2025 n'est pas explicité."
+        },
+        {
+          "phrase": "Un fonds d'urgence de 300 millions d'euros a été adossé à la CNSA, avec une convergence tarifaire entre les deux sections.",
+          "passage": "[3] fonds urgence 300 M€ CNSA, convergence tarifaire",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon l'Assemblée nationale, 85 % des Ehpad publics étaient déficitaires à la fin de l'année 2023, avec un déficit moyen par place de 3 850 euros, contre 3 226 euros en 2022.",
+          "passage": "[4] 85 % des Ehpad publics étaient déficitaires à la fin de l'année 2023 [...] le niveau de déficit moyen par place d'Ehpad s'est aggravé en 2023, passant à 3 850 euros contre 3 226 euros en 2022.",
+          "ecart": "L'article attribue ces chiffres à l'Assemblée nationale alors que la source [4] les attribue à une enquête de la Fédération hospitalière de France publiée en avril 2024. L'Assemblée nationale est le lieu de publication d'une question écrite, pas l'émetteur des données."
+        },
+        {
+          "phrase": "Un fonds de soutien exceptionnel de 100 millions d'euros avait été débloqué pendant l'été 2023, puis une aide de 650 millions d'euros annoncée en avril 2024.",
+          "passage": "[4] un fonds de soutien exceptionnel de 100 millions d'euros avait été débloqué pendant l'été 2023 [...] En avril 2024, une aide de 650 millions d'euros a été annoncée pour les Ehpad.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'effort public de soutien à l'autonomie des personnes âgées a atteint 29,5 milliards d'euros en 2023, selon l'Igas.",
+          "passage": "[5] L'effort public de soutien à l'autonomie des personnes âgées a atteint 29,5 milliards d'euros en 2023.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-18",
+      "date_evenement_extrait": "Le projet de loi de financement de la Sécurité sociale (PLFSS), adopté le 18 décembre, revoit les équilibres budgétaires, au bénéfice des départements et en partie aux dépens de la Sécurité sociale.",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "decision_officielle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Selon l'Assemblée nationale, 85 % des Ehpad publics étaient déficitaires à la fin de l'année 2023, avec un déficit moyen par place de 3 850 euros, contre 3 226 euros en 2022.",
+          "explication": "La source [4] (question écrite de Mme Lepvraud à l'Assemblée nationale) attribue ces chiffres à une enquête de la Fédération hospitalière de France publiée en avril 2024, et non à l'Assemblée nationale elle-même. Attribuer les données à l'institution qui publie la question écrite plutôt qu'à l'organisme qui les a produites est une erreur d'attribution."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "l'une des réformes porte sur la fusion des sections soins et dépendance des Ehpad, expérimentée dans 23 départements dans le cadre de la LFSS 2025",
+          "explication": "Le titre et le chapeau renvoient au PLFSS (adopté le 18/12/2026 selon la source [1]) mais le corps décrit la réforme comme relevant de la LFSS 2025 (source [3]). Le lien entre le PLFSS 2027 et la LFSS 2025 n'est pas explicité, créant une confusion entre deux textes de financement de lois distincts."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "Un fonds de soutien exceptionnel de 100 millions d'euros avait été débloqué pendant l'été 2023, puis une aide de 650 millions d'euros annoncée en avril 2024.",
+          "explication": "Cette phrase relate des faits de 2023-2024 sans lien explicite avec l'actualité du PLFSS adopté le 18/12/2026. Le lecteur ne sait pas pourquoi ces données historiques sont présentées dans le corps de l'article ni quel rapport elles entretiennent avec la réforme annoncée."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le PLFSS adopte trois réformes pour le financement des Ehpad",
+    "n_sources": 5,
+    "n_mots": 129,
+    "titre_rss": "Grand âge : les départements bénéficiaires de trois réformes, dont l’une sur le financement des Ehpad",
+    "matiere_faits_distincts": 1525,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 10,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "decision_officielle",
+    "age_evenement_j": 4
+  },
+  {
+    "slug": "budgets-2027-definitivement-adoptes-parlement",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-22T08:07:41",
+    "article_type": "breve",
+    "titre": "Les budgets de l'État et de la Sécurité sociale 2027 définitivement adoptés",
+    "n_sources": 5,
+    "n_mots": 166,
+    "titre_rss": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement",
+    "matiere_faits_distincts": 1951,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 13,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 4
+  },
+  {
+    "slug": "anssi-ia-acceleration-cyberattaques",
+    "statut": "rejete_qualite",
+    "date": "2026-12-22T08:13:45",
+    "evenement_ancien": true,
+    "raison": "fait vieux de 34 jours, « lors de l'European Cyber Week, une conférence organisée à Rennes du 16 au 18 novembre 2026 »",
+    "article_type": "breve",
+    "titre": "À Rennes, l'ANSSI appelle à maintenir les pratiques de sécurité informatique de base",
+    "n_sources": 2,
+    "n_mots": 164,
+    "titre_rss": "Cyberattaques : «Face à l’IA, il faut s’inquiéter, mais pas paniquer»",
+    "matiere_faits_distincts": 2144,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 11,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 34
+  },
+  {
+    "slug": "plf-2027-49-3-solde-effectif-84-milliards",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-22T09:35:19",
+    "article_type": "breve",
+    "titre": "Le projet de loi de finances 2027 engage la responsabilité du gouvernement",
+    "n_sources": 2,
+    "n_mots": 149,
+    "titre_rss": "CA du 15 décembre : budget 2027, travaux de préfiguration avec le CNRS et cadre d’usage de l’IA générative",
+    "matiere_faits_distincts": 1368,
+    "matiere_redondance": 0.27,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "france-recession-insee-pib-trimestre-3-2026",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-22T09:49:00",
+    "article_type": "breve",
+    "titre": "La France officiellement en récession selon les données révisées de l'Insee",
+    "n_sources": 2,
+    "n_mots": 194,
+    "titre_rss": "2026 : 10 chiffres pour comprendre l'économie française au-delà du PIB",
+    "matiere_faits_distincts": 2366,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 25
+  },
+  {
+    "slug": "quatre-accidents-mortels-chasse-mi-saison-2025-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-22T10:05:34",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Le Monde, Libération et ofb.gouv.fr, l'OFB a fait état de quatre accidents mortels et de 47 accidents de chasse recensés à ce stade de la saison en cours.",
+          "passage": "[2] « quatre accidents mortels depuis le début de la saison » ; [3] « 47 accidents de chasse ont eu lieu »",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'an dernier à la même époque, 54 accidents, dont trois mortels, avaient été constatés par l'organisme public.",
+          "passage": "[2] « L'an dernier à la même époque, 54 accidents de chasse, dont trois mortels, avaient été constatés par l'organisme public. »",
+          "ecart": ""
+        },
+        {
+          "phrase": "La saison complète 2025-2026 s'était soldée par 92 accidents au total, dont quatre mortels — un chiffre qualifié de plus bas jamais enregistré par l'OFB, contre onze la saison précédente.",
+          "passage": "[2] « La saison complète 2025-2026 s'est soldée par 92 accidents, dont quatre mortels. » ; [1] « 11 accidents mortels » pour la saison 2024-2025",
+          "ecart": "L'article dit « contre onze la saison précédente » pour les accidents mortels. La source [1] confirme bien 11 morts pour la saison 2024-2025. Le chiffre est correct."
+        },
+        {
+          "phrase": "Libération indique que 1 523 opérations de contrôle ont également été menées depuis le début de la saison.",
+          "passage": "[3] « qui a également réalisé 1 523 opérations de contrôles depuis le début de la saison »",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-21",
+      "date_evenement_extrait": "1 day ago · L'an dernier à la même époque, 54 accidents de chasse, dont trois mortels, avaient été constatés par l'organisme public.",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "La saison complète 2025-2026 s'était soldée par 92 accidents au total, dont quatre mortels — un chiffre qualifié de plus bas jamais enregistré par l'OFB, contre onze la saison précédente.",
+          "explication": "La phrase mélange deux temporalités sans les distinguer clairement : la saison 2025-2026 complète (92 accidents, 4 morts) est présentée dans le même paragraphe que le bilan à mi-saison 2026-2027 (47 accidents, 4 morts). Le lecteur ne sait pas si les « quatre accidents mortels » du titre concernent la saison écoulée (2025-2026, déjà terminée) ou la saison en cours (2026-2027, à mi-parcours). L'extrait [2] (daté du 21/12/2026) utilise le passé composé « s'est soldée » pour la saison 2025-2026, ce qui confirme qu'elle est terminée, mais l'article ne précise pas explicitement que le titre et le chapeau parlent de la saison EN COURS 2026-2027 et non de la saison 2025-2026 close."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La saison complète 2025-2026 s'était soldée par 92 accidents au total, dont quatre mortels — un chiffre qualifié de plus bas jamais enregistré par l'OFB, contre onze la saison précédente.",
+          "explication": "L'article attribue à l'OFB la qualification de « plus bas jamais enregistré » pour les 4 morts de la saison 2025-2026. Or cette expression n'apparaît dans aucun des trois extraits des sources autorisées ([1], [2], [3]). Elle figure dans des sources non autorisées (Sud Ouest, Reporterre, CoeurDeChasse) qui ne font pas partie de la liste. Le rédacteur ne pouvait pas utiliser cette information au regard de sa charte (règle 5 : ne rien écrire qui ne figure pas dans les sources)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La saison complète 2025-2026 s'était soldée par 92 accidents au total, dont quatre mortels — un chiffre qualifié de plus bas jamais enregistré par l'OFB, contre onze la saison précédente.",
+          "explication": "L'article dit « contre onze la saison précédente » pour les accidents mortels. La source [1] (bilan saison 2024-2025) confirme bien 11 décès pour cette saison. En revanche, l'extrait [2] (Le Monde) ne mentionne pas ce chiffre de 11. Le chiffre est donc étayé par la source [1] et n'est pas en soi erroné — ce point est levé."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Quatre chasseurs sont morts lors d'accidents de chasse depuis le début de la saison 2025-2026, selon l'Office français de la biodiversité, qui a publié ce bilan à mi-parcours.",
+          "explication": "Le chapeau dit « depuis le début de la saison 2025-2026 » et « à mi-parcours », ce qui implique que la saison 2025-2026 est en cours. Or l'extrait [2] (daté du 21/12/2026) utilise le passé composé « s'est soldée par 92 accidents » pour la saison 2025-2026, indiquant qu'elle est TERMINÉE. La saison en cours à la date du 22/12/2026 est la saison 2026-2027. Le chapeau et le titre confondent donc la saison écoulée (2025-2026, close) et la saison en cours (2026-2027, à mi-parcours)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "L'an dernier à la même époque, 54 accidents, dont trois mortels, avaient été constatés par l'organisme public.",
+          "explication": "La source [2] dit « L'an dernier à la même époque, 54 accidents de chasse, dont trois mortels » — ce qui est correct par rapport à la date de publication (décembre 2026). Mais l'article place cette comparaison dans un paragraphe qui enchaîne immédiatement avec le bilan de la saison 2025-2026 complète, créant une confusion : le lecteur ne sait pas si « l'an dernier à la même époque » se réfère à décembre 2025 (mi-saison 2025-2026) ou à un autre moment. La juxtaposition des deux bilans (mi-saison en cours et saison complète écoulée) sans transition explicite brouille la chronologie."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Quatre accidents mortels de chasse recensés à mi-saison 2025-2026",
+    "n_sources": 3,
+    "n_mots": 123,
+    "titre_rss": "Chasse : quatre accidents mortels depuis le début de la saison, selon l’Office français de la biodiversité",
+    "matiere_faits_distincts": 2045,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
   }
 ]
