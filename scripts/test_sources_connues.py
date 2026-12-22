@@ -110,5 +110,26 @@ Faux.panne = True
 verifie("actualités en panne : les autres axes répondent",
         any("insee.fr" in r["url"] for r in P.duckduckgo_search("France récession Insee", 10, "economie")))
 
+print("9. Défauts vus dans le run du 22/12")
+REF = ("Le Conseil de sécurité a adopté la résolution 2846 et recommande la nomination de "
+       "Catherine Pollard au poste de Secrétaire générale. " * 3)
+verifie("le 24 de « France 24 » n'est pas un chiffre à retrouver",
+        P._phrase_ancree("Selon France 24, le Conseil de sécurité a adopté la résolution 2846.", REF,
+                         frozenset({"france"}))[0])
+verifie("une durée de 20 minutes reste vérifiée",
+        not P._phrase_ancree("Le Conseil de sécurité a adopté la résolution 2846 en 20 minutes.", REF)[0])
+verifie("noms lisibles", [P._media_name_from_url(f"https://{h}/x") for h in (
+    "www.un.org", "news.un.org", "www.ladepeche.fr", "lesoir.be")]
+    == ["ONU", "ONU Info", "La Dépêche du Midi", "Le Soir"])
+for t, attendu in (("Placement de Denzel, 9 ans : après des jours de tensions", True),
+                   ("Une fille de 12 ans portée disparue", True),
+                   ("Interdiction des réseaux sociaux aux moins de 15 ans: feu vert", False),
+                   ("Le chanteur Mohamed Mounir, 72 ans, est mort", False)):
+    verifie(f"mineur en titre : {t}", bool(P._MINEUR_EN_TITRE_RE.search(t)) == attendu)
+verifie("« prison à vie pour un homme » n'est pas un fait du jour",
+        P._est_procedure_penale_personne("Grande-Bretagne : prison à vie pour un homme") == 1)
+verifie("la prison comme sujet public reste permise",
+        P._est_procedure_penale_personne("Surpopulation : la prison en hausse de 3 %") == 0)
+
 print()
 sys.exit(1 if echecs else 0)

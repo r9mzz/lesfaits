@@ -52,7 +52,8 @@ source = (Path(__file__).parent / "pipeline.py").read_text(encoding="utf-8")
 verdict = source.index("art, statut_verif = verifier_article(")
 assert "extraits=" in source[verdict:verdict + 500], "le pipeline ne transmet pas les extraits"
 enveloppe = (Path(__file__).parent / "run_pipeline.py").read_text(encoding="utf-8")
-assert "ancrer_article(art, extra)" in enveloppe, "l'ancrage n'est plus rejoué après correction"
+assert "ancrer_article(art, extra, contenu_origine=content," in enveloppe, (
+    "l'ancrage n'est plus rejoué après correction, ou l'est sans l'article d'origine")
 
 # Date du fait : retenue seulement si la citation existe dans un extrait.
 from datetime import date

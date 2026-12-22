@@ -505,6 +505,9 @@ _MEDIA_NOMS: dict[str, str] = {
     "sante.fr":                    "Santé.fr",
     "drees.solidarites-sante.gouv.fr": "Drees",
 }
+# Noms des sites de `sources_connues` ; cette table garde la priorité. Sans eux,
+# le texte publié disait « Selon Ladepeche », « Selon UN » (22/12).
+_MEDIA_NOMS = {**sources_connues.NOMS, **_MEDIA_NOMS}
 
 
 def _media_name_from_url(url: str, title_hint: str = "") -> str:
@@ -2963,7 +2966,10 @@ _PROCEDURE_PENALE_RE = re.compile(
     # `\d+` et non `\d` : sur « condamné à 18 mois », un `\d` unique laisse la
     # frontière de mot tomber entre le 1 et le 8 et le motif échoue. Même piège
     # de `\b` que celui trouvé dans le filtre commercial le 11/08.
-    r"condamn[ée] [àa] (?:\d+|de la prison|(?:une|la) peine|la perp[ée]tuit[ée]|mort)|"
+    # 22/12 : « prison à vie pour un homme ayant drogué… », pris comme fait du jour.
+    r"condamn[ée]e?s? [àa] (?:\d+|de la prison|la prison|la r[ée]clusion|"
+    r"(?:une|la) peine|la perp[ée]tuit[ée]|mort)|"
+    r"prison [àa] vie|r[ée]clusion criminelle|"
     r"plainte contre|"
     r"mandat d'arr[êe]t|perquisition|"
     # ── Ce qui PRÉCÈDE la procédure (14/08) ─────────────────────────────────
@@ -3001,6 +3007,15 @@ _PROCEDURE_PENALE_RE = re.compile(
     r"|parquet (?:de |du |saisi|a ouvert|ouvre))",
     re.IGNORECASE,
 )
+
+
+# Un mineur désigné par son âge dans un titre (« Placement de Denzel, 9 ans »).
+# La vérification rejette toujours ces sujets : ne pas leur donner une place.
+# « moins de 15 ans » (une règle) et « après 9 ans » (une durée) ne sont pas visés.
+_MINEUR_EN_TITRE_RE = re.compile(
+    r"\b[A-ZÀ-Ý][\w’'-]+, (?:[1-9]|1[0-7]) ans\b(?! après)"
+    r"|\b(?i:b[ée]b[ée]|enfant|fille|fillette|gar[çc]on|adolescente?|coll[ée]gien(?:ne)?|"
+    r"lyc[ée]en(?:ne)?|[ée]coli[èe]re?|[ée]l[èe]ve) (?:[âa]g[ée]e? )?de (?:[1-9]|1[0-7]) (?:ans|mois)\b")
 
 
 def _est_procedure_penale_personne(texte: str) -> int:
@@ -3160,7 +3175,8 @@ def selectionner_meilleurs(
     # société. Le critère est le même pour tous les sujets, donc neutre.
     # Le barème et le quota ne servent plus qu'à remplir les places restantes.
     for item in couverture.faits_du_jour(
-            [c for c in candidats if not _est_procedure_penale_personne(
+            [c for c in candidats if not _MINEUR_EN_TITRE_RE.search(c.get("title", ""))
+             and not _est_procedure_penale_personne(
                 f"{c.get('title', '')} {c.get('content', '')[:600]}")],
             lambda u: not _est_presse_protegee(u)):
         if len(selection) >= nb_max:
@@ -5900,13 +5916,21 @@ def _nombres_de_tableau(phrase: str, ref_nombres: str) -> list[str]:
     return out
 
 
+# « Selon France 24 » : 24 est le nom du média, pas une donnée. Une phrase exacte
+# sur l'ONU a été retirée pour « nombre absent de la source : 24 » (22/12).
+# Casse stricte : « 20 minutes » reste une durée, donc un chiffre à vérifier.
+_MEDIAS_A_CHIFFRE_RE = re.compile("|".join(sorted(
+    rf"\b{re.escape(n)}\b" for n in set(_MEDIA_NOMS.values())
+    if re.search(r"(?:^|\s)\d+(?:\s|$)", n))))
+
+
 def _phrase_ancree(phrase: str, reference: str,
                    noms_sources: frozenset = frozenset()) -> tuple[bool, str]:
     ref = _ancrage_norm(reference)
     if len(ref) < 200:
         return False, "source sans texte vérifiable"
     ref_nombres = re.sub(r"(?<=\d)[  \xa0.](?=\d{3}\b)", "", ref).replace(",", ".")
-    for n in _ancrage_nombres(phrase):
+    for n in _ancrage_nombres(_MEDIAS_A_CHIFFRE_RE.sub(" ", phrase)):
         if not re.search(r"(?<![\d.])" + re.escape(n) + r"(?![\d])", ref_nombres):
             return False, f"nombre absent de la source : {n}"
     _tab = _nombres_de_tableau(phrase, ref_nombres)

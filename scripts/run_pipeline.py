@@ -277,7 +277,11 @@ def _prepared_pipeline_source() -> str:
         # frontières de phrases, sources jamais citées) qui ne change aucun mot
         # de fond. Fournisseur gratuit seulement, comme le reste du dispositif.
         if ANCRAGE_STRICT:
-            _ok_av, _journal_av = ancrer_article(art, extra)
+            # 22/12 : l'article d'origine manquait ici, alors que le premier
+            # ancrage le lit. Depuis le 25/11, 31 des 46 phrases retirées à cette
+            # étape (runs rejoués) étaient exactes, et 10 brèves touchées.
+            _ok_av, _journal_av = ancrer_article(art, extra, contenu_origine=content,
+                                                 url_origine=item.get("url") or "")
             for _ligne_av in _journal_av:
                 print(f"     [ANCRAGE] (après vérification) phrase retirée — {_ligne_av}")
             if not _ok_av or _mots_totaux(art) < _seuils(article_type)["plancher"]:

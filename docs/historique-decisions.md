@@ -54,6 +54,13 @@ Comparé au Courrier de France le même jour (25 articles) : 17 sources par arti
 en médiane, surtout lois, arrêts et rapports, et des sujets du jour traités par
 la question que se pose le lecteur (« ce que la loi garantit au client »).
 
+**Trop strict, prouvé (22/12).** Le second ancrage, rejoué après la correction,
+recevait les sources SANS l'article d'origine (`run_pipeline.py`), depuis le
+25/11. Rejoué sur les runs conservés : 31 des 46 phrases retirées à cette étape
+étaient exactes, 10 brèves touchées, dont Macron-Liban le jour même. Aussi : le
+« 24 » de « France 24 » réclamé comme un chiffre, un titre « Denzel, 9 ans » pris
+comme fait du jour alors que la vérification rejette toujours un mineur.
+
 À relire après quelques runs : le champ `couverture` de `verification_log.json`
 face à l'issue, pour savoir si un fait très couvert est mieux publié.
 
