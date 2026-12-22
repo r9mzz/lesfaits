@@ -31,6 +31,12 @@ victimes, mineurs, ancrage, vérification, 2 sources.
 réécrit une fois depuis les faits étayés, ré-ancré, sinon refusé AVANT la
 vérification.
 
+**Relu le 22/12, dernier run de l'ancien choix : 3 brèves, 2 retirées.** Budget
+2027 : chiffres d'une autre colonne (`_nombres_de_tableau` refuse désormais un
+chiffre que la source ne porte que dans un tableau aplati : 4 retraits sur 3 483
+phrases, les 4 fausses). PIB : bâtie sur RT ; les médias d'État russes interdits
+dans l'UE rejoignent `_SOURCES_EXCLUES`.
+
 À relire après quelques runs : le champ `couverture` de `verification_log.json`
 face à l'issue, pour savoir si un fait très couvert est mieux publié.
 

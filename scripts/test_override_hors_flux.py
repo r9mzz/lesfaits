@@ -35,6 +35,11 @@ with tempfile.TemporaryDirectory() as d:
     R.apply(d)
 
     # 2) présent avec une date fausse en mode contrôle → lève toujours
+    # L'article finit par quitter le vrai flux (22/12) : on l'y remet, sinon ce
+    # test ne contrôle plus rien et échoue selon l'actualité du jour.
+    if "/articles/%s.html" % slug not in feed:
+        feed = feed.replace("<item>", "<item><title>x</title><link>https://lesfaits.info/articles/%s.html"
+                            "</link><pubDate>x</pubDate></item><item>" % slug, 1)
     faux = re.sub(r"(<item>(?:(?!</item>).)*?/articles/%s\.html.*?<pubDate>).*?(</pubDate>)" % re.escape(slug),
                   r"\1Mon, 01 Jan 2024 00:00:00 GMT\2", feed, flags=re.S)
     (d / "feed.xml").write_text(faux, encoding="utf-8")

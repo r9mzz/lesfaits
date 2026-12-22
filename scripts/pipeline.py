@@ -358,6 +358,14 @@ _SOURCES_EXCLUES = (
     "instagram.com", "reddit.com", "youtube.com", "tiktok.com", "threads.net",
     "msn.com", "actu.orange.fr", "news.google.com", "flipboard.com",
     "1001rss.com",  # 21/12 : miroir RSS, compté comme 2e source d'un titre du Monde
+    # 22/12 : médias d'État russes et relais dont l'Union européenne interdit la
+    # diffusion (règlement 833/2014, article 2 septies, et ses mises à jour).
+    # Une brève sur le PIB reposait sur RT : publiée, puis retirée.
+    "rt.com", "rtenfrancais.tv", "rtfrance.tv", "sputniknews.com",
+    "sputnikglobe.com", "sputniknews.africa", "ria.ru", "iz.ru", "rg.ru",
+    "lenta.ru", "tsargrad.tv", "eadaily.com", "fondsk.ru", "news-front.su",
+    "southfront.press", "strategic-culture.su", "voiceofeurope.com",
+    "news-pravda.com",
 )
 
 
@@ -5835,6 +5843,37 @@ def _ancrage_mots(phrase: str) -> list[str]:
     return [m[:6] for m in mots if m not in _MOTS_VIDES]
 
 
+# Trois nombres ou plus qui se suivent, séparés par du blanc seul : une ligne de
+# tableau dont le PDF a perdu les colonnes. Une énumération de texte porte des
+# virgules ou « et ».
+_LIGNE_DE_TABLEAU_RE = re.compile(
+    r"(?<![\w.,])[-−–+]?\d+(?:\.\d+)?%?(?:\s+[-−–+]?\d+(?:\.\d+)?%?(?![\w.,/])){2,}")
+
+
+_TELEPHONE_RE = re.compile(r"\s*0\d(?:\d\d)?(?:\s\d\d){3,4}\s*")
+
+
+def _nombres_de_tableau(phrase: str, ref_nombres: str) -> list[str]:
+    """Nombres de `phrase` que la source ne porte QUE dans un tableau aplati.
+
+    22/12 : « solde effectif : -5,1 -5,4 -5,0 -2,7 ». La brève a pris le dernier
+    chiffre, celui de la loi de programmation de 2023, pour le budget 2027. Le
+    nombre EXISTE dans la source, l'ancrage le validait donc ; mais sans les
+    colonnes, rien ne dit à quoi il se rapporte. Années et petits entiers
+    exclus : trop communs pour désigner une case. Rejoué sur 3 483 phrases
+    ancrées : 4 retraits, les 4 phrases fausses de cette brève."""
+    hors_tableau = _LIGNE_DE_TABLEAU_RE.sub(
+        lambda m: m.group(0) if _TELEPHONE_RE.match(m.group(0)) else " ¦ ", ref_nombres)
+    out = []
+    for n in _ancrage_nombres(phrase):
+        if "." not in n and (int(n) < 32 or 1900 <= int(n) <= 2100):
+            continue
+        motif = r"(?<![\d.])" + re.escape(n) + r"(?![\d])"
+        if re.search(motif, ref_nombres) and not re.search(motif, hors_tableau):
+            out.append(n)
+    return out
+
+
 def _phrase_ancree(phrase: str, reference: str,
                    noms_sources: frozenset = frozenset()) -> tuple[bool, str]:
     ref = _ancrage_norm(reference)
@@ -5844,6 +5883,9 @@ def _phrase_ancree(phrase: str, reference: str,
     for n in _ancrage_nombres(phrase):
         if not re.search(r"(?<![\d.])" + re.escape(n) + r"(?![\d])", ref_nombres):
             return False, f"nombre absent de la source : {n}"
+    _tab = _nombres_de_tableau(phrase, ref_nombres)
+    if _tab:
+        return False, f"chiffre lu dans un tableau sans colonnes : {', '.join(_tab[:3])}"
     for nom in _ancrage_noms(phrase):
         # 27/11 : le nom du media cite est exempte. Le prompt EXIGE « Selon X »
         # avec X = nom de la source ; or un journal ne se nomme presque jamais

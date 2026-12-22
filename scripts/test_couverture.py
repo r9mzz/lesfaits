@@ -127,5 +127,24 @@ iso = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M
 verifie("date ISO avec fuseau lue", 2.9 < P._age_heures(iso) < 3.1, P._age_heures(iso))
 verifie("date posée faute de mieux : âge inconnu", P._age_heures(datetime.now().isoformat()) == 48.0)
 
+print("8. Tableau aplati et sources interdites (brèves retirées le 22/12)")
+TAB = ("Prévisions de solde des administrations publiques. Solde effectif (en % du PIB) "
+       "........ -5,1 -5,4 -5,0 -2,7 Solde effectif (en milliards d'euros) "
+       "-151,6 -166,2 -159,9 -84,8 Taux de prélèvements. " + "Texte du projet de loi. " * 8)
+verifie("chiffre d'une case de tableau : refusé",
+        not P._phrase_ancree("Le solde effectif des administrations est de −2,7 % du PIB.", TAB)[0])
+verifie("le même chiffre écrit dans une phrase : accepté",
+        P._phrase_ancree("Le solde effectif des administrations est de −2,7 % du PIB.",
+                         TAB + "Le solde effectif des administrations atteint 2,7 % du PIB.")[0])
+verifie("énumération de texte : pas un tableau",
+        not P._nombres_de_tableau("Il cite 45 cas.", "on compte 40, 45 et 52 cas"))
+verifie("numéro de téléphone : pas un tableau",
+        not P._nombres_de_tableau("Un numéro vert (0800 95 27 27).", "numéro vert 0800 95 27 27 ouvert"))
+verifie("RT et ses miroirs ne sont pas citables",
+        not any(P._est_source_citables(u) for u in (
+            "https://rtenfrancais.tv/economie/1", "https://francais.rt.com/x",
+            "https://sputniknews.africa/x")))
+verifie("un domaine qui finit pareil reste citable", P._est_source_citables("https://www.smart.com/x"))
+
 print()
 sys.exit(1 if echecs else 0)
