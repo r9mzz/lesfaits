@@ -5,13 +5,22 @@
   <link>https://lesfaits.info/</link>
   <description>Journal numérique français rédigé par IA. Juste les faits. Aucun parti pris.</description>
   <language>fr</language>
-  <lastBuildDate>Tue, 22 Dec 2026 11:31:16 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 17:56:15 GMT</lastBuildDate>
   <atom:link href="https://lesfaits.info/feed.xml" rel="self" type="application/rss+xml"/>
   <image>
     <url>https://lesfaits.info/assets/images/og-default.jpg</url>
     <title>Les Faits</title>
     <link>https://lesfaits.info/</link>
   </image>
+  <item>
+    <title>Cyberattaque contre la Commission de la carte de presse, des milliers de journalistes concernés</title>
+    <link>https://lesfaits.info/articles/cyberattaque-commission-carte-presse-donnees-journalistes.html</link>
+    <guid isPermaLink="true">https://lesfaits.info/articles/cyberattaque-commission-carte-presse-donnees-journalistes.html</guid>
+    <description>La Commission de la carte d'identité des journalistes professionnels a été victime d'une cyberattaque lundi, selon le parquet de Paris, qui a ouvert une enquête.</description>
+    <category>tech</category>
+    <enclosure url="https://lesfaits.info/assets/images/cyberattaque-commission-carte-presse-donnees-journalistes.jpg" type="image/jpeg" length="0"/>
+    <pubDate>Tue, 22 Dec 2026 17:11:39 GMT</pubDate>
+  </item>
   <item>
     <title>Le Parlement européen adopte de nouvelles règles sur les services de paiement</title>
     <link>https://lesfaits.info/articles/parlement-europeen-nouvelles-regles-services-paiement.html</link>
@@ -182,15 +191,6 @@
     <category>environnement</category>
     <enclosure url="https://lesfaits.info/assets/images/cnrs-ifremer-expertise-eolien-mer-biodiversite-juin-2026.jpg" type="image/jpeg" length="0"/>
     <pubDate>Tue, 15 Dec 2026 10:29:57 GMT</pubDate>
-  </item>
-  <item>
-    <title>Alcoomètre : 2,3 millions de questionnaires en six ans</title>
-    <link>https://lesfaits.info/articles/alcoometre-2-3-millions-questionnaires-six-ans.html</link>
-    <guid isPermaLink="true">https://lesfaits.info/articles/alcoometre-2-3-millions-questionnaires-six-ans.html</guid>
-    <description>Santé publique France a publié le 23 juin 2026 le bilan de six années d'utilisation de l'Alcoomètre, outil d'autoévaluation en ligne ayant enregistré 2,3 millions de questionnaires complets entre 2019 et 2024.</description>
-    <category>sante</category>
-    <enclosure url="https://lesfaits.info/assets/images/alcoometre-2-3-millions-questionnaires-six-ans.jpg" type="image/jpeg" length="0"/>
-    <pubDate>Tue, 15 Dec 2026 03:05:30 GMT</pubDate>
   </item>
 </channel>
 </rss>

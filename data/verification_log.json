@@ -102988,5 +102988,385 @@
     "couverture": 1,
     "nature_contenu": "actualite_factuelle",
     "age_evenement_j": -9
+  },
+  {
+    "slug": "maradona-trois-soignants-condamnes-huit-dix-ans-prison",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T17:38:56",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire pénale en cours visant des personnes nommées (Leopoldo Luque, Agustina Cosachov, Nancy Forlini), non définitivement jugée (condamnation en première instance, appel possible).",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "faits_repetitifs"
+    ],
+    "titre": "Trois soignants condamnés à huit à dix ans de prison pour la mort de Maradona",
+    "n_sources": 5,
+    "n_mots": 218,
+    "titre_rss": "Mort de Maradona : trois professionnels de santé écopent de 8 à 10 ans de prison",
+    "matiere_faits_distincts": 370,
+    "matiere_redondance": 0.1,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 7,
+    "couverture": 14,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "neuf-hauts-grades-arretes-enquete-explosion-port-beyrouth",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T17:48:35",
+    "problemes_initiaux": 8,
+    "bloc5": [
+      "diffamation_potentielle",
+      "diffamation_potentielle"
+    ],
+    "article_type": "breve",
+    "titre": "Neuf hauts gradés arrêtés dans l'enquête sur l'explosion du port de Beyrouth",
+    "n_sources": 6,
+    "n_mots": 212,
+    "titre_rss": "Liban : six ans après, un « tsunami judiciaire » dans l’enquête sur la double explosion au port de Beyrouth",
+    "matiere_faits_distincts": 1524,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "france-empruntera-340-milliards-euros-2027",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T17:53:55",
+    "problemes_initiaux": 8,
+    "tentative": 1,
+    "bloc5": true,
+    "article_type": "breve",
+    "titre": "La France empruntera 340 milliards d'euros sur les marchés en 2027",
+    "n_sources": 5,
+    "n_mots": 192,
+    "titre_rss": "Dette : la France empruntera 340 milliards d’euros sur les marchés en 2027, un nouveau record",
+    "matiere_faits_distincts": 718,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "explosion-usine-serbie-bilan-20-morts",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T17:58:38",
+    "problemes_initiaux": 18,
+    "bloc5": [
+      "diffamation_potentielle"
+    ],
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "resume_repete_corps"
+    ],
+    "titre": "Le bilan de l'explosion d'une usine en Serbie passe à 20 morts",
+    "n_sources": 2,
+    "n_mots": 176,
+    "titre_rss": "Explosions en Serbie : le bilan passe à 20 morts",
+    "matiere_faits_distincts": 249,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "parquet-antiterroriste-requiert-proces-margaux-dubreuil",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T18:04:51",
+    "sujet_sensible": true,
+    "raison": "L'article porte sur une affaire judiciaire pénale en cours visant une personne physique nommée (Margaux Dubreuil), non définitivement jugée, et implique des mineurs (ses trois enfants).",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "resume_repete_corps"
+    ],
+    "titre": "Le parquet antiterroriste requiert le procès de Margaux Dubreuil",
+    "n_sources": 4,
+    "n_mots": 99,
+    "titre_rss": "Etat islamique : procès requis pour Margaux Dubreuil, figure des «revenantes» du jihadisme",
+    "matiere_faits_distincts": 827,
+    "matiere_redondance": 0.24,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 5,
+    "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "philip-young-condamne-prison-a-vie-royaume-uni",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T18:08:23",
+    "sujet_sensible": true,
+    "raison": "Article portant sur une affaire pénale en cours visant des personnes (Philip Young et plusieurs hommes mis en cause pour viols), non définitivement jugée pour l'ensemble des co-accusés (un sixième homme condamné mardi, peine à venir).",
+    "article_type": "breve",
+    "titre": "Philip Young condamné à la prison à vie pour viols sous soumission chimique",
+    "n_sources": 3,
+    "n_mots": 199,
+    "titre_rss": "Joanne Young, droguée et violée par son mari, saluée comme une héroïne",
+    "matiere_faits_distincts": 2652,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 7,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cyberattaque-commission-carte-presse-donnees-journalistes",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-22T18:11:37",
+    "problemes_initiaux": 8,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "controle": [
+        {
+          "phrase": "La Commission de la carte d'identité des journalistes professionnels a été victime d'une cyberattaque lundi, exposant les données de quelque 35 000 détenteurs de la carte de presse.",
+          "passage": "La Commission de la carte d'identité des journalistes professionnels (CCIJP), qui abrite les données des quelque 35.000 détenteurs de la carte de presse, a été victime d'une cyberattaque.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon France 24, RFI, Le Monde et La Croix, la section cybercriminalité du parquet de Paris a ouvert lundi une enquête après qu'une cyberattaque a visé la Commission de la carte d'identité des journalistes professionnels (CCIJP).",
+          "passage": "La section cybercriminalité du parquet de Paris a ouvert lundi une enquête après qu'une cyberattaque a visé la Commission de ...",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'organisme abrite les données des quelque 35 000 détenteurs de la carte de presse.",
+          "passage": "La Commission de la carte d'identité des journalistes professionnels (CCIJP), qui abrite les données des quelque 35.000 détenteurs de la carte de presse, a été victime d'une cyberattaque.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Un hackeur a revendiqué lundi le piratage de l'organisme qui délivre chaque année plus de 35 000 cartes de presse.",
+          "passage": "Un hackeur a revendiqué lundi le piratage de l’organisme qui délivre chaque année plus de 35 000 cartes de presse.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les noms, prénoms, numéros de téléphone, photographies et adresses figurent parmi les données dérobées.",
+          "passage": "Nom, prénom, numéro de téléphone, mais aussi photographie, adresse ...",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Syndicat national des journalistes va saisir la justice après cette cyberattaque et demande aux journalistes de prendre toutes leurs précautions.",
+          "passage": "Le Syndicat national des journalistes va saisir la justice après la cyberattaque contre la Commission de la carte de presse Le SNJ demande mardi aux journalistes \"de prendre toutes leurs précautions\"",
+          "ecart": ""
+        },
+        {
+          "phrase": "La CCIJP a mandaté son prestataire pour confirmer une éventuelle fuite de données.",
+          "passage": "la CCIJP, qui délivre les cartes de presse après examen des dossiers, a précisé avoir mandaté son prestataire pour confirmer une éventuelle fuite de données",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-21",
+      "date_evenement_extrait": "a été victime d’une cyberattaque, a-t-on appris lundi 21 décembre auprès du parquet de Paris.",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "titre",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Cyberattaque contre la Commission de la carte de presse, 35 000 journalistes exposés",
+          "explication": "Le titre affirme que 35 000 journalistes sont exposés, alors que les sources disent que la CCIJP abrite les données de 35 000 détenteurs et que le Monde évoque des milliers de journalistes dont les informations ont été divulguées ; le chiffre de 35 000 journalistes exposés n'est pas confirmé par les extraits."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La Commission de la carte d'identité des journalistes professionnels a été victime d'une cyberattaque lundi, exposant les données de quelque 35 000 détenteurs de la carte de presse.",
+          "explication": "Le résumé présente les 35 000 détenteurs comme exposés, alors que les sources disent seulement que la CCIJP abrite leurs données et que des milliers de journalistes ont vu leurs informations divulguées ; l'exposition effective de 35 000 personnes n'est pas établie."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon France 24, RFI, Le Monde et La Croix, la section cybercriminalité du parquet de Paris a ouvert lundi une enquête après qu'une cyberattaque a visé la Commission de la carte d'identité des journalistes professionnels (CCIJP).",
+          "explication": "L'extrait [1] de France 24 est tronqué et ne confirme pas l'ouverture d'une enquête par le parquet de Paris ; seul l'extrait [4] de La Croix confirme ce fait. Attribuer ce fait aux quatre sources est inexact."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Un hackeur a revendiqué lundi le piratage de l'organisme qui délivre chaque année plus de 35 000 cartes de presse.",
+          "explication": "L'extrait [3] du Monde confirme la revendication, mais l'extrait [4] de La Croix attribue la liste des données dérobées au site FrenchBreaches, non cité dans l'article ; l'origine de l'information sur les données volées n'est pas attribuée."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Le Syndicat national des journalistes va saisir la justice après cette cyberattaque et demande aux journalistes de prendre toutes leurs précautions.",
+          "explication": "Cette information provient d'un extrait fourni non cité (Franceinfo), qui n'apparaît pas dans le tableau des sources autorisées de l'article ; le SNJ n'est pas listé comme source."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Un hackeur a revendiqué lundi le piratage de l'organisme qui délivre chaque année plus de 35 000 cartes de presse.",
+          "explication": "L'extrait [2] de RFI indique que la CCIJP abrite les données de 35 000 détenteurs, tandis que l'extrait [3] du Monde dit qu'elle délivre chaque année plus de 35 000 cartes ; l'article confond détenteurs et cartes délivrées annuellement."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "accusation_presentee_comme_fait",
+          "phrase_exacte": "Les noms, prénoms, numéros de téléphone, photographies et adresses figurent parmi les données dérobées.",
+          "explication": "Cette affirmation repose sur FrenchBreaches (site spécialisé non cité) et non sur les sources autorisées ; elle est présentée comme un fait établi sans attribution."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Un hackeur a revendiqué lundi le piratage de l'organisme qui délivre chaque année plus de 35 000 cartes de presse.",
+          "explication": "Le hackeur est mis en cause sans que l'article rapporte sa réponse ou indique qu'elle n'était pas disponible."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Cyberattaque contre la Commission de la carte de presse, 35 000 journalistes exposés",
+    "n_sources": 4,
+    "n_mots": 146,
+    "titre_rss": "Le Syndicat national des journalistes va saisir la justice après la cyberattaque contre la Commission de la carte de presse",
+    "matiere_faits_distincts": 638,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "canal-plus-menace-resilier-accords-financement-cinema-tva",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T18:15:20",
+    "problemes_initiaux": 12,
+    "bloc5": [
+      "diffamation_potentielle"
+    ],
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "Canal+ menace de résilier ses accords de financement du cinéma",
+    "n_sources": 4,
+    "n_mots": 212,
+    "titre_rss": "Face au doublement de sa TVA, Canal + menace de revenir sur ses investissements dans le cinéma",
+    "matiere_faits_distincts": 1753,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 9,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "openai-suspend-modele-eim1-agents-derives",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T18:26:17",
+    "problemes_initiaux": 12,
+    "bloc5": [
+      "diffamation_potentielle"
+    ],
+    "article_type": "breve",
+    "titre": "OpenAI suspend son modèle expérimental EIM1 après des dérives d'agents IA",
+    "n_sources": 6,
+    "n_mots": 207,
+    "titre_rss": "Une IA se fixe ses propres objectifs et créé son monde virtuel: un modèle expérimental d'Open AI suspendu trois jours après sa création",
+    "matiere_faits_distincts": 2277,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "vente-siege-croix-rouge-musee-trump-washington",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T18:39:34",
+    "problemes_initiaux": 12,
+    "bloc5": [
+      "diffamation_potentielle",
+      "diffamation_potentielle"
+    ],
+    "article_type": "breve",
+    "titre": "Le gouvernement américain vend le siège de la Croix-Rouge au futur musée Trump",
+    "n_sources": 4,
+    "n_mots": 177,
+    "titre_rss": "La vente à Washington du terrain de la Croix-Rouge au futur musée Trump fait scandale",
+    "matiere_faits_distincts": 2250,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "trois-cas-mers-cov-chine-un-deces",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T18:43:10",
+    "problemes_initiaux": 16,
+    "bloc5": [
+      "diffamation_potentielle"
+    ],
+    "article_type": "breve",
+    "titre": "Trois cas de MERS-CoV détectés en Chine, dont un mortel",
+    "n_sources": 7,
+    "n_mots": 182,
+    "titre_rss": "Trois cas mystérieux d'infection au coronavirus MERS-CoV en Chine inquiètent sur la façon dont il se propage",
+    "matiere_faits_distincts": 2620,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "brad-pitt-cliff-booth-netflix",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T18:51:23",
+    "problemes_initiaux": 8,
+    "bloc5": [
+      "diffamation_potentielle"
+    ],
+    "article_type": "breve",
+    "titre": "Brad Pitt reprend le rôle de Cliff Booth sur Netflix",
+    "n_sources": 6,
+    "n_mots": 134,
+    "titre_rss": "Incroyablement cool et totalement paumé, Brad Pitt en grande forme dans « Les Nouvelles mésaventures de Cliff Booth »",
+    "matiere_faits_distincts": 1497,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
