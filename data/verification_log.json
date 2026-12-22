@@ -102210,5 +102210,783 @@
     "n_sources_pertinentes": 6,
     "nature_contenu": "actualite_factuelle",
     "age_evenement_j": 1
+  },
+  {
+    "slug": "congres-americain-restrictions-exportation-puces",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-22T10:58:17",
+    "problemes_initiaux": 0,
+    "tentatives": 1,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon La Croix, RTS et Le Figaro, le texte a été voté à l'unanimité par les élus de la Chambre des représentants, 331 voix contre zéro, après son adoption dimanche au Sénat.",
+          "passage": "La Croix [1] : « le projet de loi a été adopté à l'unanimité par les élus de la Chambre des représentants » ; RTS [2] : idem ; Le Figaro [3] : « Adopté à l'unanimité par les élus républicains comme démocrates ». Le chiffre « 331 voix contre 0 » n'apparaît dans AUCUN des trois extraits cités ; il figure dans la source TV5Monde [fournie, non citée dans sources].",
+          "ecart": "Le chiffre 331 contre 0 est attribué à des sources qui ne le contiennent pas dans leurs extraits."
+        },
+        {
+          "phrase": "Il cible les exportations vers la Chine, Cuba, l'Iran, la Russie et la Corée du Nord.",
+          "passage": "Aucun des extraits [1], [2], [3], [4] ne mentionne ces pays. La liste figure dans la source TV5Monde [fournie, non citée dans sources].",
+          "ecart": "Fait absent des sources citées dans le corps de l'article."
+        },
+        {
+          "phrase": "La loi impose un mécanisme de vérification de l'emplacement des puces destinées à l'exportation et exige des personnes habilitées qu'elles signalent toute suspicion de détournement.",
+          "passage": "[1] : « D'autres mesures du texte voté à Washington imposent un mécanisme de vérification de l'emplacement des puces destinées à l'exportation ou exigent que les personnes habilitées à exporter ces puces fassent état de toute suspicion de détournement. »",
+          "ecart": ""
+        },
+        {
+          "phrase": "Elle inclut une clause imposant aux alliés des États-Unis des restrictions similaires, avec de possibles mesures de rétorsion.",
+          "passage": "[1] : « la loi américaine inclut une clause imposant aux alliés des États-Unis des restrictions similaires, avec de possibles mesures de rétorsion à la clé. »",
+          "ecart": ""
+        },
+        {
+          "phrase": "Donald Trump pourrait opposer son veto, mais la majorité recueillie dans les deux chambres amoindrit cette probabilité.",
+          "passage": "[1] : « Le président américain pourrait cependant y opposer son veto… Mais la majorité recueillie par le texte dans les deux chambres du Congrès amoindrit la probabilité… »",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Chine a promis des « mesures vigoureuses pour préserver fermement ses intérêts », selon un porte-parole du ministère des Affaires étrangères.",
+          "passage": "[1] : « la Chine… a promis de prendre ",
+          "explication": "La source [4] (Le Monde) est listée dans le champ sources et comptée dans nb_sources (4) mais n'est jamais citée dans le corps de l'article. Le compteur de sources distinctes utilisées est donc 3, pas 4."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, RTS et Le Figaro",
+          "explication": "Les extraits de La Croix [1] et de RTS [2] sont quasi identiques (mêmes formulations, même structure, même citation de Guo Jiakun, même référence au veto d'Epstein), indiquant une même dépêche d'agence relayée par les deux médias ; ils ne constituent pas deux sources indépendantes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Congrès américain adopte des restrictions à l'exportation de puces",
+    "n_sources": 4,
+    "n_mots": 192,
+    "titre_rss": "États-Unis: le congrès américain adopte des restrictions à l'exportation de puces après le scandale de l'affaire Nvidia",
+    "matiere_faits_distincts": 993,
+    "matiere_redondance": 0.28,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 13,
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "onu-catherine-pollard-secretaire-generale-interim-conseil-securite",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-22T11:01:07",
+    "article_type": "breve",
+    "titre": "Le Conseil de sécurité recommande Catherine Pollard comme Secrétaire générale intérimaire",
+    "n_sources": 3,
+    "n_mots": 121,
+    "titre_rss": "Le Conseil de sécurité recommande la nomination de Catherine Pollard au poste de Secrétaire générale par intérim de l’ONU",
+    "matiere_faits_distincts": 1006,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 13,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "macron-mission-multinationale-liban-finul",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-22T11:05:38",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Emmanuel Macron, en visite au Liban le 21 décembre auprès des Casques bleus français, a appelé au déploiement d'une « nouvelle mission multinationale » pour accompagner l'armée libanaise après le retrait progressif de la Finul.",
+          "passage": "Emmanuel Macron, en déplacement au Liban, a appelé lundi 21 décembre au déploiement d'une « nouvelle mission multinationale » pour accompagner l'armée libanaise après le retrait progressif des Casques bleus de la Finul",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon La Croix, RFI, Le Monde et Europe1, cette nouvelle mission devra reposer sur un « cadre clair », respectueux de la souveraineté libanaise, avec un « mécanisme de coordination » dans lequel la France « doit absolument être présente ».",
+          "passage": "Mais cette nouvelle mission devra reposer sur un « cadre clair » , « c'est-à-dire le respect de la souveraineté du Liban, la demande assumée par les autorités libanaises » et un « mécanisme de coordination (…) où la France doit absolument être présente » , a-t-il souligné.",
+          "ecart": "L'attribution groupée aux quatre médias est trompeuse : Le Monde (source [3]) ne contient aucun extrait mentionnant ces citations ; elles proviennent de La Croix, RFI et Europe1."
+        },
+        {
+          "phrase": "Le président français, qui effectue son quatrième déplacement au Liban, a dîné Noël avec 500 militaires français de la Finul.",
+          "passage": "Emmanuel Macron, qui débute son quatrième déplacement au Liban, a rendu visite aux soldats français de la Finul pour un dîner de Noël avec 500 militaires.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Il a également insisté sur le retrait des soldats israéliens déployés dans le sud du Liban et sur le désarmement du Hezbollah, condition d'une « sécurité durable pour les populations du nord d'Israël comme pour celle du sud du Liban », selon La Croix.",
+          "passage": "Le président français, en visite auprès des soldats français de la force onusienne au Liban (Finul) pour le Noël des troupes, a également insisté sur le retrait des soldats israéliens qui occupent une partie du sud du Liban, tout comme le désarmement du Hezbollah. « C'est aussi la condition d'une sécurité durable pour les populations du nord d'Israël comme pour celle du sud du Liban » , a-t-il relevé.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Finul, déployée depuis 1978, compte environ 7 500 membres issus de près de 50 pays et doit entamer un retrait progressif à partir du 31 décembre, tout en restant autorisée à poursuivre certaines missions en 2027.",
+          "passage": "Déployée depuis 1978 pour surveiller les hostilités avec Israël, la Finul compte environ 7 500 membres issus de près de 50 pays. [...] doit entamer un retrait progressif à partir du 31 décembre, même si elle reste autorisée à poursuivre certaines missions en 2027.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Conseil de sécurité de l'ONU se donne jusqu'au 31 mars 2027 pour se prononcer sur le soutien multilatéral futur au Liban.",
+          "passage": "Le Conseil de sécurité se donne par ailleurs jusqu'au 31 mars 2027 pour se prononcer sur « le soutien multilatéral futur au Liban »",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-21",
+      "date_evenement_extrait": "a appelé lundi 21 décembre au déploiement d'une « nouvelle mission multinationale »",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon La Croix, RFI, Le Monde et Europe1, cette nouvelle mission devra reposer sur un « cadre clair », respectueux de la souveraineté libanaise, avec un « mécanisme de coordination » dans lequel la France « doit absolument être présente ».",
+          "explication": "L'attribution groupée à quatre médias inclut Le Monde (source [3]), dont l'extrait ne mentionne ni « cadre clair », ni « mécanisme de coordination », ni « doit absolument être présente » ; ces citations proviennent uniquement de La Croix, RFI et Europe1. Attribuer un contenu à une source qui ne le contient pas est un source_inventee."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, RFI, Le Monde et Europe1",
+          "explication": "Les quatre médias (La Croix, RFI, Europe1 et Le Monde) couvrent le même événement — la visite de Macron au Liban le 21 décembre — et leurs extraits sont très similaires ; ils ne sont pas indépendants les uns des autres mais relayent le même déplacement présidentiel, ce qui gonfle artificiellement le nombre de sources indépendantes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Macron appelle à une mission multinationale au Liban après la Finul",
+    "n_sources": 4,
+    "n_mots": 189,
+    "titre_rss": "Liban : Macron appelle au déploiement d’une « nouvelle mission multinationale »",
+    "matiere_faits_distincts": 327,
+    "matiere_redondance": 0.13,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 7,
+    "couverture": 10,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "philip-young-prison-vie-angleterre",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-22T11:09:11",
+    "article_type": "breve",
+    "titre": "Philip Young condamné à la prison à vie à Winchester",
+    "n_sources": 7,
+    "n_mots": 162,
+    "titre_rss": "Grande-Bretagne : prison à vie pour un homme ayant drogué et livré sa femme à des inconnus",
+    "matiere_faits_distincts": 980,
+    "matiere_redondance": 0.11,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 8,
+    "couverture": 11,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "soldes-hiver-prolonges-semaine-soutien-commercants",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-22T11:12:52",
+    "article_type": "breve",
+    "titre": "Soldes d'hiver prolongées d'une semaine jusqu'au 9 février par Sébastien Lecornu",
+    "n_sources": 5,
+    "n_mots": 122,
+    "titre_rss": "Soutien aux commerçants : les soldes d'hiver vont être prolongées d'une semaine",
+    "matiere_faits_distincts": 956,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 7,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "denzel-9-ans-confie-famille-noel-morbihan",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T11:17:16",
+    "sujet_sensible": true,
+    "raison": "L'article implique un mineur (Denzel, 9 ans) dans une affaire de violences physiques et d'agressions sexuelles intrafamiliales, ce qui le rend vulnérable même s'il n'est pas identifié par son nom complet dans le corps de l'article.",
+    "article_type": "breve",
+    "titre": "L'enfant de 9 ans placé dans le Morbihan sera confié à sa famille avant Noël",
+    "n_sources": 3,
+    "n_mots": 162,
+    "titre_rss": "Placement de Denzel, 9 ans : après des jours de tensions, l’enfant va être confié à des membres de sa famille",
+    "matiere_faits_distincts": 1247,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "canal-plus-resiliation-accords-financement-cinema-tva",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-22T11:25:02",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Canal+ a envoyé lundi aux organisations du cinéma un courrier annonçant qu'il mettra en œuvre la procédure de résiliation de ses accords de financement du 7e art, en réaction à la hausse de la TVA de 10 % à 20 % adoptée dans le budget 2027.",
+          "passage": "Canal+ a envoyé lundi aux organisations du cinéma un courrier annonçant qu'il « mettra en œuvre » la procédure ouvrant la voie à une résiliation des accords de financement actuel et futur du 7e art [1]. Le groupe audiovisuel réagit ainsi à l'adoption du budget 2027 qui prévoit la hausse de 10 % à 20 % de la TVA applicable au groupe audiovisuel [1].",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon La Croix, Le Temps et Le Monde, le groupe actionne l'article 21 de chacun des deux accords le liant à la filière, incluant une procédure de concertation de 30 jours.",
+          "passage": "Canal+ mettra en œuvre l'article 21 de chacun de ces accords, incluant la procédure de concertation de 30 jours [2]. Canal+ annonce qu'il entend activer pour ces deux accords la clause de résiliation prévue notamment en cas d'« alourdissement du régime de TVA applicable à la télévision payante » [1].",
+          "ecart": ""
+        },
+        {
+          "phrase": "À défaut de solution rétablissant l'équilibre des accords, une résiliation de plein droit pourra être prononcée.",
+          "passage": "« A défaut de solution rétablissant l'équilibre des accords, une résiliation de plein droit pourra être prononcée », ajoute le courrier [2].",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'accord en cours jusqu'à 2027 prévoyait des investissements de 170 millions d'euros par an dans le cinéma français, en contrepartie du droit de diffuser les films six mois après leur sortie en salles.",
+          "passage": "Canal+ investit jusqu'à 170 millions d'euros par an dans le cinéma français en contrepartie du droit de diffuser les films six mois après leur sortie en salles [2]. Le groupe, qui investit jusqu'à 170 millions d'euros par an dans le cinéma français [4].",
+          "ecart": "L'article dit « des investissements de 170 millions » alors que les sources disent « jusqu'à 170 millions » — différence entre un montant fixe et un plafond."
+        },
+        {
+          "phrase": "Un second accord, signé en juillet 2026, devait porter ces investissements à 196 millions en moyenne pour 2028-2032, soit environ un milliard d'euros sur la période selon Le Monde.",
+          "passage": "Le second accord, signé en juillet dernier, prévoit de porter ces investissements annuels à 196 millions en moyenne pour 2028-2032 [2]. Un nouvel accord, signé en juillet dernier, prévoit de porter ces investissements annuels à 196 millions en moyenne pour 2028-2032 [1]. Le groupe menace de revenir sur ses engagements d'investir 980 millions d'euros sur la période 2028-2032 [3].",
+          "ecart": "L'article attribue le chiffre « environ un milliard d'euros » à Le Monde, mais Le Monde dit « 980 millions d'euros » — l'arrondi à « environ un milliard » est discutable mais acceptable. Le titre de La Croix mentionne « Un milliard d'investissements entre 2028 et 2032 »."
+        },
+        {
+          "phrase": "Le gouvernement avait porté la TVA applicable aux abonnements à la chaîne de 10 % à 20 %, une hausse que le président de Canal+, Maxime Saada, a combattue durant les débats parlementaires, indique Le Figaro.",
+          "passage": "Le gouvernement porte à 20 % la TVA sur les abonnements à la chaîne. Maxime Saada, président du [groupe] [5]. La hausse de TVA, rejetée au Parlement mais réintégrée à la faveur du recours au 49.3 [1].",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-21",
+      "date_evenement_extrait": "Canal+ a envoyé lundi aux organisations du cinéma un courrier annonçant qu'il « mettra en œuvre » la procédure ouvrant la voie à une résiliation des accords de financement actuel et futur du 7e art [1]",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'accord en cours jusqu'à 2027 prévoyait des investissements de 170 millions d'euros par an dans le cinéma français, en contrepartie du droit de diffuser les films six mois après leur sortie en salles.",
+          "explication": "Les sources (La Croix, Le Temps, Sud Ouest) indiquent toutes « jusqu'à 170 millions d'euros par an », c'est-à-dire un plafond, alors que l'article présente ce montant comme un engagement ferme (« des investissements de 170 millions »), ce qui est plus affirmatif qu'un maximum."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "soit environ un milliard d'euros sur la période selon Le Monde",
+          "explication": "Le Monde (source [3]) chiffre l'engagement à « 980 millions d'euros sur la période 2028-2032 », non « environ un milliard ». L'arrondi à un milliard gonfle le montant de 20 millions par rapport au chiffre exact de la source citée."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le gouvernement avait porté la TVA applicable aux abonnements à la chaîne de 10 % à 20 %, une hausse que le président de Canal+, Maxime Saada, a combattue durant les débats parlementaires, indique Le Figaro.",
+          "explication": "Le gouvernement est mis en cause comme ayant pris une mesure nuisible au cinéma, mais aucune position du gouvernement n'est rapportée dans l'article ni dans les sources fournies."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "À défaut de solution rétablissant l'équilibre des accords, une résiliation de plein droit pourra être prononcée.",
+          "explication": "Cette phrase reprend mot pour mot le contenu du courrier de Canal+ tel que rapporté par La Croix et Le Temps, sans guillemets ni attribution directe — c'est une citation du courrier qui devrait être entre guillemets."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "citation_non_attribuee",
+          "phrase_exacte": "À défaut de solution rétablissant l'équilibre des accords, une résiliation de plein droit pourra être prononcée.",
+          "explication": "Il s'agit d'une citation exacte du courrier de Canal+ (visible entre guillemets dans les extraits de La Croix et Le Temps) mais elle est reproduite sans guillemets dans l'article."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Canal+ actionne la résiliation de ses accords cinéma face à la hausse de TVA",
+    "n_sources": 5,
+    "n_mots": 187,
+    "titre_rss": "Hausse de la TVA : Canal+ ouvre la voie à la résiliation de ses accords de financement du cinéma",
+    "matiere_faits_distincts": 809,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 8,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 7,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "enquete-explosion-port-beyrouth-arrestations-hauts-responsables",
+    "statut": "rejete_sensible",
+    "date": "2026-12-22T11:29:12",
+    "tentative": 1,
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire pénale en cours visant des personnes nommément identifiées (ancien Premier ministre sous mandat d'arrêt, anciens hauts gradés arrêtés, juge d'instruction Tarek Bitar), non définitivement jugée.",
+    "article_type": "breve",
+    "titre": "L'enquête sur l'explosion du port de Beyrouth débouche sur des arrestations",
+    "n_sources": 5,
+    "n_mots": 169,
+    "titre_rss": "Liban : six ans après, un « tsunami judiciaire » dans l’enquête sur la double explosion au port de Beyrouth",
+    "matiere_faits_distincts": 2488,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "spacex-starship-vol-16-double-rattrapage-etages",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-22T11:31:36",
+    "article_type": "breve",
+    "titre": "SpaceX tente un double rattrapage des deux étages de Starship",
+    "n_sources": 3,
+    "n_mots": 176,
+    "titre_rss": "La fusée Starship de SpaceX décolle pour tenter de rattraper ses deux étages",
+    "matiere_faits_distincts": 1431,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "ue-echoue-made-in-europe-automobile-decembre-2026",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-22T11:36:35",
+    "article_type": "breve",
+    "titre": "L'UE échoue à définir le « Made in Europe » pour l'automobile",
+    "n_sources": 4,
+    "n_mots": 166,
+    "titre_rss": "Automobile : les Vingt-Sept échouent sur une définition commune du « Made in Europe »",
+    "matiere_faits_distincts": 713,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "perou-coulee-boue-25-morts-huancavelica",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-22T11:47:38",
+    "article_type": "breve",
+    "titre": "Au Pérou, une coulée de boue fait 25 morts après cinq jours de recherches",
+    "n_sources": 3,
+    "n_mots": 148,
+    "titre_rss": "Pérou : au moins 25 morts dans une coulée de boue après cinq jours de recherches",
+    "matiere_faits_distincts": 619,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0
+  },
+  {
+    "slug": "fnac-darty-cyberattaque-donnees-clients-compromises",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-22T11:51:04",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 5,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Fnac Darty a annoncé le 21 décembre 2026 avoir été victime d'une cyberattaque ayant pu compromettre des données personnelles de clients, a confirmé le groupe dans un courriel adressé à ses abonnés.",
+          "passage": "Fnac Darty a été visé par une cyberattaque ayant pu compromettre des données personnelles de clients, a annoncé lundi le groupe de distribution dans un courriel envoyé à ses clients et consulté par l'AFP.",
+          "ecart": "L'article dit « abonnés », la source dit « clients ». Un abonné (à une newsletter, un programme de fidélité) et un client (ayant passé commande) sont des catégories différentes."
+        },
+        {
+          "phrase": "Fnac Darty a confirmé dans un courriel envoyé le 21 décembre à ses clients qu'un attaquant avait exploité une faille applicative pour extraire des informations hébergées dans une base de données.",
+          "passage": "Dans un courrier électronique adressé aux personnes concernées le 21 décembre 2026, le groupe explique qu'un attaquant a exploité une faille applicative pour extraire des informations hébergées dans une base de données.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les données susceptibles d'avoir été exposées comprennent les noms, prénoms, adresses électroniques et adresses postales.",
+          "passage": "les données compromises comprennent les noms, les prénoms, les adresses électroniques et les adresses postales",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le groupe précise qu'aucune donnée bancaire ni aucun mot de passe n'est concerné par l'incident.",
+          "passage": "Le groupe assure par ailleurs qu'aucune donnée bancaire ni aucun mot de passe ne sont concernés par cet incident.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Fnac Darty indique avoir mis en œuvre des mesures correctives, notamment l'isolement et la sécurisation des serveurs concernés, ainsi que le déploiement de dispositifs de supervision supplémentaires.",
+          "passage": "Fnac Darty indique avoir mis en œuvre des mesures correctives, notamment l'isolement et la sécurisation des serveurs concernés. Des dispositifs de supervision supplémentaires ont également été déployés afin de renforcer la surveillance de l'infrastructure informatique.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le nombre de personnes potentiellement concernées n'a pas été communiqué, de même que la date exacte de l'intrusion et la vulnérabilité exploitée.",
+          "passage": "Le groupe ne précise ni la date exacte de l'intrusion, ni la vulnérabilité exploitée, ni le nombre de personnes concernées.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Contrairement à plusieurs incidents récents dans la grande distribution impliquant des prestataires externes, cette compromission concerne directement un serveur du groupe.",
+          "passage": "Contrairement à plusieurs incidents récents dans la grande distribution impliquant des prestataires externes, cette compromission concerne directement un serveur du groupe, selon la notification adressée aux clients.",
+          "ecart": "La source attribue cette comparaison à la notification de Fnac Darty elle-même ; l'article la reformule en constat éditorial sans attribution."
+        }
+      ],
+      "date_evenement": "2026-12-21",
+      "date_evenement_extrait": "Dans un courrier électronique adressé aux personnes concernées le 21 décembre 2026, le groupe explique qu'un attaquant a exploité une faille applicative pour extraire des informations hébergées dans une base de données.",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Fnac Darty a annoncé le 21 décembre 2026 avoir été victime d'une cyberattaque ayant pu compromettre des données personnelles de clients, a confirmé le groupe dans un courriel adressé à ses abonnés.",
+          "explication": "La source [1] (Europe1) dit « un courriel envoyé à ses clients », l'article écrit « adressé à ses abonnés ». Un abonné et un client ne désignent pas la même catégorie de personnes ; le terme « abonnés » est une déformation du fait rapporté par la source."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "cadrage_emprunte",
+          "phrase_exacte": "Contrairement à plusieurs incidents récents dans la grande distribution impliquant des prestataires externes, cette compromission concerne directement un serveur du groupe.",
+          "explication": "La source [2] (Lemondeinformatique) attribue cette comparaison à la notification de Fnac Darty elle-même (« selon la notification adressée aux clients ») ; l'article la reformule en constat éditorial sans attribution, présentant comme un fait neutre un cadrage qui est en réalité celui de l'entreprise concernée."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Fnac Darty victime d'une cyberattaque, des données clients compromises",
+    "n_sources": 4,
+    "n_mots": 170,
+    "titre_rss": "Fnac Darty visé par une cyberattaque, des coordonnées susceptibles d’être compromises",
+    "matiere_faits_distincts": 821,
+    "matiere_redondance": 0.07,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 8,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "kim-jong-un-renforcement-arsenal-nucleaire-coree-nord",
+    "statut": "rejete_qualite",
+    "date": "2026-12-22T11:55:11",
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase de « faits » ne contient à la fois un événement daté précisément et une donnée chiffrée ou nommée qui lui est propre. Le texte rapporte des déclarations et des faits (élection, défilé) mais sans aucune date calendaire (jour, mois, année) et sans aucun chiffre. Un lecteur ne peut pas situer quand ces événements se sont produits.",
+    "article_type": "breve",
+    "titre": "Kim Jong-un promet de renforcer l'arsenal nucléaire nord-coréen",
+    "n_sources": 2,
+    "n_mots": 186,
+    "titre_rss": "Kim Jong-un promet de renforcer les forces nucléaires de la Corée du Nord",
+    "matiere_faits_distincts": 1137,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "polynesie-depression-tropicale-tuamotu-vigilance-orange",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-22T11:59:13",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Le Figaro, France Info et Europe1, le Haut-Commissariat de la République en Polynésie française a déclenché le plan ORSEC cyclone dimanche 20 décembre.",
+          "passage": "Le Haut-Commissariat de la République en Polynésie française vient de déclencher le plan ORSEC cyclone [fournie, non citée] ; Le haut-commissaire de la République en Polynésie française a déclenché dimanche 20 décembre le plan Orsec cyclone [fournie, non citée]",
+          "ecart": "La date du dimanche 20 décembre et le fait du déclenchement sont confirmés par les extraits [fournie, non citée], mais ceux-ci ne figurent pas dans les sources autorisées numérotées [1]-[5]. L'attribution [1] Le Figaro renvoie à un article du 21 décembre dont l'extrait ne mentionne ni la date du 20 décembre ni le déclenchement du plan ORSEC."
+        },
+        {
+          "phrase": "Neuf îles du nord-ouest de l'archipel, situées entre 220 et 500 kilomètres au nord-est de Tahiti, sont concernées par la mesure de sécurité.",
+          "passage": "La mesure de sécurité vise neuf îles du nord-ouest de l'archipel des Tuamotu, situées entre 220 et 500 kilomètres environ au [1]",
+          "ecart": "L'extrait [1] s'arrête avant de préciser « de Tahiti » ; la mention « au nord-est de Tahiti » apparaît dans un extrait [fournie, non citée] mais pas dans l'extrait [1] cité. Écart mineur."
+        },
+        {
+          "phrase": "Des rafales pouvant atteindre 150 km/h et des vagues de 6 mètres sont attendues, et des évacuations aériennes ont été organisées à Mataiva.",
+          "passage": "Des rafales pouvant atteindre 150 km/h et des vagues de 6 mètres sont attendues. À Mataiva, près de 140 habitants sur 300 ont déjà choisi d'être évacués vers Tahiti [2]",
+          "ecart": "Faits confirmés par l'extrait [2]."
+        },
+        {
+          "phrase": "Le centre de la dépression tropicale modérée est passé à environ 100 km au sud de Tahiti dans la nuit de mercredi à jeudi, entre minuit et 2h, engendrant des vents moyens de 60 à 80 km/h, selon France Info.",
+          "passage": "Le centre de la dépression tropicale modérée pourrait passer à 100km au Sud de Tahiti dans la nuit de mercredi à jeudi, entre minuit et 2h, engendrant des vents moyens de 60 à 80km/h [4]",
+          "ecart": "La source [4] utilise le conditionnel « pourrait passer » (projection), alors que l'article écrit l'indicatif « est passé » (fait accompli). L'article transforme une prévision en fait accompli."
+        }
+      ],
+      "date_evenement": "2026-12-21",
+      "date_evenement_extrait": "ont été placées lundi en vigilance orange [3]",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le centre de la dépression tropicale modérée est passé à environ 100 km au sud de Tahiti dans la nuit de mercredi à jeudi, entre minuit et 2h, engendrant des vents moyens de 60 à 80 km/h, selon France Info.",
+          "explication": "La source [4] écrit « pourrait passer à 100km au Sud de Tahiti » (conditionnel de projection), alors que l'article utilise l'indicatif « est passé », transformant une prévision météorologique en fait accompli sans qu'aucun extrait plus récent ne confirme que le passage a effectivement eu lieu."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon Le Figaro, France Info et Europe1, le Haut-Commissariat de la République en Polynésie française a déclenché le plan ORSEC cyclone dimanche 20 décembre.",
+          "explication": "La date « dimanche 20 décembre » et le fait du déclenchement du plan ORSEC ne figurent dans aucun extrait des sources [1]-[5] autorisées ; l'extrait [1] (Le Figaro) ne mentionne que la mesure de sécurité visant neuf îles, sans indiquer la date du 20 décembre ni le déclenchement du plan ORSEC. Ces informations proviennent d'extraits [fournie, non citée] hors de la liste autorisée."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Des rafales pouvant atteindre 150 km/h et des vagues de 6 mètres sont attendues, et des évacuations aériennes ont été organisées à Mataiva.",
+          "explication": "La source [5] (Le Parisien) titre « vagues de 10 m » alors que l'article retient « vagues de 6 mètres » d'après la source [2] (France Info). L'article ne signale pas l'écart entre les deux valeurs (6 m vs 10 m) pour le même événement, ce qui constitue une divergence non réconciliée entre sources."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Quatre îles des Tuamotu en vigilance orange face à la dépression tropicale",
+    "n_sources": 5,
+    "n_mots": 141,
+    "titre_rss": "En Polynésie, la dépression tropicale s’intensifie, des évacuations aériennes organisées aux Tuamotu",
+    "matiere_faits_distincts": 303,
+    "matiere_redondance": 0.08,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 8,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "240-migrants-decouverts-iles-krabi-traite-etres-humains",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-22T12:05:22",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon La Croix, RFI, Le Parisien et Sud Ouest, les découvertes ont eu lieu sur deux îles distinctes de la province de Krabi, dans le sud de la Thaïlande.",
+          "passage": "Les autorités thaïlandaises ont découvert sur une île inhabitée au large des côtes plus de 120 migrants originaires du Bangladesh et de Birmanie, dont des Rohingyas, a annoncé dimanche la police, qui a ouvert une enquête pour traite d'êtres humains. [1] / Les autorités thaïlandaises ont découvert 240 migrants, pour la plupart des Bangladais, sur deux îles au large de Krabi. [3]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Quarante-deux personnes — dont 18 Rohingyas et 24 Bangladais — ont d'abord été retrouvées samedi 19 décembre sur Koh Kam, puis 80 autres — 57 Bangladais et 23 Birmans — sur la même île dimanche.",
+          "passage": "Quarante-deux migrants, dont 18 Rohingyas et 24 Bangladais, ont été retrouvés samedi sur Koh Kam, une petite île au large de Krabi, destination touristique prisée du sud de la Thaïlande. Puis 80 autres personnes — 57 Bangladais et 23 Birmans — ont été retrouvées sur la même île dimanche, a indiqué Narong Onthong, commandant de l'unité locale de police des frontières. [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Vendredi, un campement de fortune abandonné entouré de barbelés a été mis au jour au sein d'une plantation d'hévéas sur Koh Tao Than, avec des abris, des armes à feu et des provisions.",
+          "passage": "Les migrants ont été retrouvés après la découverte vendredi, sur une autre île, d'un campement de fortune abandonné entouré de barbelés [1]. Dans le campement dissimulé dans la jungle, au sein d'une plantation d'hévéas sur Koh Tao Than, les autorités thaïlandaises ont trouvé des abris de fortune, des armes à feu, ainsi que de la nourriture et d'autres provisions abandonnées, selon un communiqué de police publié samedi. [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Deux Bangladais qui se sont échappés ont déclaré avoir été attirés par des promesses d'emploi en Malaisie puis retenus dans le campement avec plus de 170 personnes, dont des femmes et des enfants.",
+          "passage": "Les deux Bangladais qui se sont échappés ont raconté aux autorités qu'ils avaient été attirés par des promesses d'emploi en Malaisie et retenus dans le campement avec plus de 170 personnes, dont des femmes et des enfants, selon la police. [1]",
+          "ecart": "L'article omet l'attribution « selon la police » présente dans la source pour ce témoignage."
+        },
+        {
+          "phrase": "Les migrants pris en charge subissent des examens médicaux et des entretiens.",
+          "passage": "Les migrants pris en charge par les autorités subissent des examens médicaux et des entretiens visant à déterminer s'ils ont été victimes de la traite, a précisé M. Narong. [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Aucun trafiquant présumé n'a été arrêté pour l'heure.",
+          "passage": "Narong Onthong a précisé à l'AFP qu'aucun trafiquant présumé ni aucun captif n'avaient été trouvés dans le campement et aucune poursuite engagée. [1] / Aucun trafiquant présumé ni aucun captif n'a été trouvé pour l'heure, a ajouté la police. [6]",
+          "ecart": "La source dit « trouvés » (dans le campement), l'article dit « arrêté » — sens différent."
+        }
+      ],
+      "date_evenement": "2026-12-19",
+      "date_evenement_extrait": "samedi 19 décembre [1] / samedi 19 et dimanche 20 décembre [4]",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Aucun trafiquant présumé n'a été arrêté pour l'heure.",
+          "explication": "La source [1] dit « aucun trafiquant présumé ni aucun captif n'avaient été trouvés dans le campement » et la source [6] « Aucun trafiquant présumé ni aucun captif n'a été trouvé pour l'heure ». L'article remplace « trouvé » (localisés dans le campement) par « arrêté » (interpellés par la police), ce qui change le sens : il ne s'agit pas de l'absence d'interpellation mais de l'absence de localisation des suspects dans le camp."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "accusation_presentee_comme_fait",
+          "phrase_exacte": "Deux Bangladais qui se sont échappés ont déclaré avoir été attirés par des promesses d'emploi en Malaisie puis retenus dans le campement avec plus de 170 personnes, dont des femmes et des enfants.",
+          "explication": "La source [1] attribue ce témoignage à la police (« selon la police »). L'article reformule « ont raconté aux autorités » en « ont déclaré », supprimant le filtre de l'attribution policière. Bien que le verbe « déclarer » soit plus neutre que « affirmer », la mention « selon la police » qui identifie l'origine du témoignage a disparu."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "Selon La Croix, RFI, Le Parisien et Sud Ouest",
+          "explication": "Le champ nb_sources indique 6 et le tableau sources en liste 6 (incluant Le Monde et France Info), mais le texte n'attribue les faits qu'à 4 médias. Le Monde (source 5) et France Info (source 6) sont listés et comptés sans être cités dans le corps de l'article."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "240 migrants découverts sur des îles de Krabi, enquête pour traite ouverte",
+    "n_sources": 6,
+    "n_mots": 180,
+    "titre_rss": "Des migrants abandonnés sur une île thaïlandaise après avoir été retenus contre rançon",
+    "matiere_faits_distincts": 895,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "budget-2027-adopte-assemblee-nationale-sept-49-3",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-22T12:11:03",
+    "article_type": "breve",
+    "titre": "Le budget 2027 adopté à l'Assemblée nationale après sept 49.3",
+    "n_sources": 4,
+    "n_mots": 184,
+    "titre_rss": "Budget 2027: adoption définitive en vue, quatre motions de censure pour une journée décisive à l’Assemblée nationale",
+    "matiere_faits_distincts": 590,
+    "matiere_redondance": 0.09,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "parlement-europeen-nouvelles-regles-services-paiement",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-22T12:20:11",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon le Parlement européen, le vote intervient alors que les escroqueries numériques se multiplient en Europe.",
+          "passage": "",
+          "ecart": "Aucune source [1] ni [2] n'attribue cette mise en relation causale/temporelle au Parlement européen. L'extrait [1] ne mentionne pas l'augmentation des escroqueries ; l'extrait [2] (LCP) mentionne les escroqueries mais sans lien avec le vote ni attribution au Parlement."
+        },
+        {
+          "phrase": "LCP indique que 345 millions d'Européens achètent en ligne et que les faux vendeurs représentent 35 % des arnaques recensées par l'Agence des droits fondamentaux de l'UE",
+          "passage": "345 millions d'Européens achètent en ligne [...] les escroqueries se multiplient, qu'il s'agisse de faux vendeurs (35 % des arnaques selon une étude de l'Agence des droits fondamentaux de l'UE)",
+          "ecart": ""
+        },
+        {
+          "phrase": "devant les demandes d'aide usurpant l'identité d'un proche (25 %), les faux contacts professionnels (24 %) et les faux messages bancaires (22 %).",
+          "passage": "de demandes d'aide usurpant l'identité d'un proche (25 %), de faux contacts professionnels (24 %) ou de faux messages bancaires (22 %)",
+          "ecart": ""
+        },
+        {
+          "phrase": "Une enquête du Bureau européen des unions de consommateurs menée en 2025 révélait que 20 % des personnes interrogées étaient touchées par la fraude en ligne.",
+          "passage": "Une enquête menée en 2025 par le Bureau européen des unions de consommateurs (BEUC) révélait déjà que 20 % des personnes interrogées étaient touchées par la fraude en ligne",
+          "ecart": ""
+        },
+        {
+          "phrase": "En France, le nombre de victimes d'escroqueries bancaires a bondi de 31 % en un an pour atteindre 21 % de la population, selon LCP.",
+          "passage": "le nombre de victimes a bondi de 31 % en un an en France pour atteindre 21 % de la population",
+          "ecart": ""
+        },
+        {
+          "phrase": "Un nouveau règlement européen attendu fin 2028 prévoit le remboursement intégral du client manipulé par un faux conseiller, avec inversion de la charge de la preuve, qui reviendrait à la banque.",
+          "passage": "un nouveau règlement européen attendu fin 2028 prévoit le remboursement intégral du client manipulé par un faux conseiller, avec inversion de la charge de la preuve, qui reviendrait à la banque",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-15",
+      "date_evenement_extrait": "Dec 15, 2026 · Mardi, le Parlement a approuvé de nouvelles règles sur les services de paiement afin de renforcer la concurrence et de mieux protéger les consommateurs contre la fraude et les frais cachés.",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon le Parlement européen, le vote intervient alors que les escroqueries numériques se multiplient en Europe.",
+          "explication": "Aucune source ne confirme cette attribution : l'extrait [1] (Parlement européen) ne mentionne ni l'augmentation des escroqueries ni de lien avec le vote ; l'extrait [2] (LCP) mentionne les escroqueries mais sans les rattacher au vote ni au Parlement. L'attribution « Selon le Parlement européen » de cette mise en relation est inventée."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Un nouveau règlement européen attendu fin 2028 prévoit le remboursement intégral du client manipulé par un faux conseiller, avec inversion de la charge de la preuve, qui reviendrait à la banque.",
+          "explication": "La phrase reprend mot pour mot la structure et l'essentiel du vocabulaire de la source [2] : « un nouveau règlement européen attendu fin 2028 prévoit le remboursement intégral du client manipulé par un faux conseiller, avec inversion de la charge de la preuve, qui reviendrait à la banque » — aucune reformulation."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Parlement européen adopte de nouvelles règles sur les services de paiement",
+    "n_sources": 2,
+    "n_mots": 176,
+    "titre_rss": "Fraudes bancaires, arnaques en ligne : Bruxelles veut mieux protéger les consommateurs",
+    "matiere_faits_distincts": 1828,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 7
+  },
+  {
+    "slug": "sites-industriels-francais-reduction-emissions-ges",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-22T12:31:10",
+    "article_type": "breve",
+    "titre": "Les 50 sites industriels les plus émetteurs réduisent leurs émissions de 5%",
+    "n_sources": 3,
+    "n_mots": 139,
+    "titre_rss": "Industrie verte : le difficile chemin vers la décarbonation",
+    "matiere_faits_distincts": 1498,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": -9
   }
 ]
