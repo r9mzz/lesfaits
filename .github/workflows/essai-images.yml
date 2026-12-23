@@ -1,0 +1,39 @@
+name: Essai images
+
+# Propose des photos pour des brèves déjà publiées. Ne publie et ne commit rien :
+# le résultat est un artefact à regarder.
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Slugs séparés par des espaces, ou derniers:40"
+        required: true
+        default: "derniers:10"
+      mots:
+        description: "Mots-clés anglais imposés (facultatif, pour une seule brève)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests pillow
+      - run: python scripts/essai_images.py
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          SLUGS: ${{ inputs.slugs }}
+          MOTS: ${{ inputs.mots }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: essai-images
+          path: essai-images/
+          retention-days: 5
