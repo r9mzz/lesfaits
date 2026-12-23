@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Toute l'actualité Environnement de Les Faits."/>
   <meta name="twitter:image" content="https://lesfaits.info/assets/images/og-home.jpg"/>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=6"/>
+  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=8"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
@@ -40,12 +40,16 @@
 function ouvre(o){o.classList.add("o");o.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden"}
 function ferme(){document.querySelectorAll(".pg3-ov.o").forEach(function(o){o.classList.remove("o");o.setAttribute("aria-hidden","true")});document.documentElement.style.overflow=""}
 function data(cb){if(D)return cb(D);fetch("/data/articles.json").then(function(r){return r.json()}).then(function(d){D=(Array.isArray(d)?d:d.articles||[]);cb(D)})}
-window.pg3Carte=function(a,grand){var c=C[a.categorie]||"";return '<a class="k-c'+(grand?' k-g':'')+'" href="/articles/'+a.slug+'.html"><div class="k-im k-'+a.categorie+'"><img loading="lazy" src="/assets/images/'+a.slug+(grand?'':'-480')+'.webp" alt="" onerror="this.remove()"><span>'+c+'</span></div><div class="k-tx"><span class="k-m">'+c+' · '+(a.date||"").split(",")[0]+(a.format==="breve"?' · Brève':'')+'</span><h3>'+a.titre+'</h3></div></a>'};
+window.pg3Carte=function(a,grand){var c=C[a.categorie]||"";return '<a class="k-c'+(grand?' k-g':'')+'" href="/articles/'+a.slug+'.html"><div class="k-im k-'+a.categorie+'"><img loading="lazy" src="/assets/images/'+a.slug+(grand?'':'-480')+'.webp" alt="" onerror="this.remove()"><span>'+c+'</span></div><div class="k-tx"><span class="k-m">'+c+' · '+(a.date||"").split(",")[0].replace(" "+new Date().getFullYear(),function(y){return '<span class="k-an">'+y+'</span>'})+(a.format==="breve"?'<span class="k-fmt"> · Brève</span>':'')+'</span><h3>'+a.titre+'</h3></div></a>'};
 window.pg3Data=data;
 $("pg3b").onclick=function(){ouvre($("pg3m"))};$("pg3s").onclick=function(){ouvre($("pg3r"));setTimeout(function(){$("pg3q").focus()},60);data(function(){})};
 document.querySelectorAll(".pg3-x").forEach(function(b){b.onclick=ferme});document.addEventListener("keydown",function(e){if(e.key==="Escape")ferme()});
 var n=function(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")};
 $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.length<2){$("pg3qr").innerHTML="";$("pg3qn").textContent="";return}var r=d.filter(function(a){return n(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||"")).indexOf(q)>=0});$("pg3qn").textContent=r.length+" résultat"+(r.length>1?"s":"");$("pg3qr").innerHTML=r.slice(0,24).map(function(a){return pg3Carte(a)}).join("")})};
+/* Téléphone (22/12) : la rubrique ouverte est marquée et visible, et la ligne des rubriques se replie quand on descend. */
+var B=document.querySelector(".pg3-bar"),N=B.querySelector(".pg3-nav"),y0=scrollY;
+N.querySelectorAll("a").forEach(function(a){if(a.pathname===location.pathname){a.setAttribute("aria-current","page");var x=a.offsetLeft-N.offsetLeft;if(x+a.offsetWidth>N.clientWidth-40)N.scrollLeft=x-24}});
+addEventListener("scroll",function(){var y=scrollY;if(Math.abs(y-y0)<8)return;B.classList.toggle("replie",y>y0&&y>160);y0=y},{passive:true});
 })();</script><!--/pg3-barre-->
 
 
@@ -74,14 +78,14 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
   </nav>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px">
     
-        <a class="card3" href="articles/perou-coulee-boue-25-morts-huancavelica.html">
-          <img class="card3__img" src="assets/images/perou-coulee-boue-25-morts-huancavelica-480.webp" alt="Une coulée de boue fait 25 morts dans l’est du Pérou" loading="lazy">
+        <a class="card3" href="articles/polynesie-depression-tropicale-tuamotu-vigilance-orange.html">
+          <img class="card3__img" src="assets/images/polynesie-depression-tropicale-tuamotu-vigilance-orange-480.webp" alt="Quatre îles des Tuamotu en vigilance orange face à la dépression tropicale" loading="lazy">
           <div class="card3__body">
             <span class="cat cat--environnement">ENVIRONNEMENT</span>
-            <h3 class="title-sm">Une coulée de boue fait 25 morts dans l’est du Pérou</h3>
+            <h3 class="title-sm">Quatre îles des Tuamotu en vigilance orange face à la dépression tropicale</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>22 décembre 2026, 23h19</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>22 décembre 2026<span class="meta__h">, 11h55</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -93,7 +97,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Émissions carbone incendies au plus bas depuis 2003 selon Copernicus</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>16 décembre 2026, 11h55</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>16 décembre 2026<span class="meta__h">, 11h55</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -105,7 +109,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Santé publique France lance le réseau UrBaCS pour adapter les villes aux canicules</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">2 sources</span>
-              <span class="meta__sep">·</span><span>16 décembre 2026, 11h36</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>16 décembre 2026<span class="meta__h">, 11h36</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -117,7 +121,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Le CNRS et l’Ifremer publient une expertise sur l’éolien en mer et la biodiversité</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>15 décembre 2026, 11h27</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>15 décembre 2026<span class="meta__h">, 11h27</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -129,7 +133,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Sécheresse record en Angleterre et au Pays de Galles</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>5 août 2026, 15h07</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>5 août 2026<span class="meta__h">, 15h07</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -141,7 +145,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Eric Coquerel réclame un budget rectificatif pour la lutte contre les incendies</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>4 août 2026, 05h45</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>4 août 2026<span class="meta__h">, 05h45</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -153,7 +157,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Gouvernement français lance carte interactive pour refuges climatiques</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>3 août 2026, 15h53</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>3 août 2026<span class="meta__h">, 15h53</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -165,7 +169,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Incendie dans un entrepôt Seveso en Moselle</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>3 août 2026, 05h58</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>3 août 2026<span class="meta__h">, 05h58</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -177,7 +181,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Éclipse solaire du 12 août 2026</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>1 août 2026, 14h13</span>
+              <span class="meta__sep">·</span><span>1 août 2026<span class="meta__h">, 14h13</span></span>
             </div>
           </div>
         </a>
@@ -189,7 +193,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Perenco accusée de pollution en RDC par Human Rights Watch</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">9 sources</span>
-              <span class="meta__sep">·</span><span>28 juillet 2026, 14h59</span>
+              <span class="meta__sep">·</span><span>28 juillet 2026<span class="meta__h">, 14h59</span></span>
             </div>
           </div>
         </a>
@@ -201,7 +205,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">La France cherche à remplacer les Canadair pour lutter contre les incendies</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">8 sources</span>
-              <span class="meta__sep">·</span><span>24 juillet 2026, 17h06</span>
+              <span class="meta__sep">·</span><span>24 juillet 2026<span class="meta__h">, 17h06</span></span>
             </div>
           </div>
         </a>
@@ -213,7 +217,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Découverte sur les larves de mollusques abyssaux</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">8 sources</span>
-              <span class="meta__sep">·</span><span>24 juillet 2026, 17h02</span>
+              <span class="meta__sep">·</span><span>24 juillet 2026<span class="meta__h">, 17h02</span></span>
             </div>
           </div>
         </a>
@@ -225,7 +229,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Incendie dans le Var : 1 700 hectares parcourus et centaines de personnes évacuées</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>22 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>22 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -237,7 +241,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Pompiers volontaires : sentiment d’épuisement et de manque de reconnaissance</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>12 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>12 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -249,7 +253,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Découverte d’une symbiose inattendue entre mousses et champignons</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>3 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>3 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -261,7 +265,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Danemark priorise services essentiels sur centres de données</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -273,7 +277,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Construction de ponts et d’autoroutes en Chine, un modèle de développement à bout de souffle</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -285,7 +289,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Le climat de nos parents n’existe plus selon 26 scientifiques</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>1 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>1 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -297,7 +301,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Vague de chaleur historique dans le nord-ouest de la Méditerranée</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>1 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>1 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -309,7 +313,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Legami présente de nouveaux accessoires pour les vacances</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>1 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>1 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -321,7 +325,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Le Sénat vote le retour de l’acétamipride dans la loi d’urgence agricole</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>1 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>1 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -333,7 +337,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">La ministre de la Transition écologique alerte sur la tension sur la ressource en eau</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>30 juin 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>30 juin 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -345,7 +349,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Double séisme au Venezuela : bilan humain et économique</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>29 juin 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>29 juin 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -357,7 +361,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">La tache froide de l’Atlantique et ses effets sur les canicules</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>29 juin 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>29 juin 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -369,7 +373,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Le coucou, un oiseau stratège aux talents sans limites</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>29 juin 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>29 juin 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -381,7 +385,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">L&#x27;Espagne met en place des refuges climatiques pour lutter contre les canicules</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>27 juin 2026, 09h36</span>
+              <span class="meta__sep">·</span><span>27 juin 2026<span class="meta__h">, 09h36</span></span>
             </div>
           </div>
         </a>
@@ -393,7 +397,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Réchauffement climatique et biodiversité en danger</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>27 juin 2026, 09h36</span>
+              <span class="meta__sep">·</span><span>27 juin 2026<span class="meta__h">, 09h36</span></span>
             </div>
           </div>
         </a>
@@ -405,7 +409,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Canicule en France : fin des vigilances rouges prévue pour dimanche</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>27 juin 2026, 09h36</span>
+              <span class="meta__sep">·</span><span>27 juin 2026<span class="meta__h">, 09h36</span></span>
             </div>
           </div>
         </a>
@@ -417,7 +421,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">La température ressentie, un indice complexe</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>26 juin 2026, 19h42</span>
+              <span class="meta__sep">·</span><span>26 juin 2026<span class="meta__h">, 19h42</span></span>
             </div>
           </div>
         </a>
@@ -429,7 +433,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">L&#x27;agriculture face aux défis climatiques extrêmes</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>24 juin 2026, 17h03</span>
+              <span class="meta__sep">·</span><span>24 juin 2026<span class="meta__h">, 17h03</span></span>
             </div>
           </div>
         </a>
@@ -441,7 +445,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Sécheresse estivale en France : les conséquences du changement climatique</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>25 juin 2026, 21h50</span>
+              <span class="meta__sep">·</span><span>25 juin 2026<span class="meta__h">, 21h50</span></span>
             </div>
           </div>
         </a>
@@ -453,7 +457,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Émissions de CO2 en France : un recul de 5,8% en 2023</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>25 juin 2026, 21h51</span>
+              <span class="meta__sep">·</span><span>25 juin 2026<span class="meta__h">, 21h51</span></span>
             </div>
           </div>
         </a>
@@ -465,7 +469,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Loi contre l&#x27;ultra fast fashion adoptée</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>25 juin 2026, 21h55</span>
+              <span class="meta__sep">·</span><span>25 juin 2026<span class="meta__h">, 21h55</span></span>
             </div>
           </div>
         </a>

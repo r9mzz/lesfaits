@@ -103762,5 +103762,989 @@
     "n_sources_trouvees": 8,
     "n_sources_pertinentes": 5,
     "couverture": 4
+  },
+  {
+    "slug": "eisenkot-trump-mar-a-lago-premiere-rencontre-iran",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-23T07:01:39",
+    "article_type": "breve",
+    "titre": "Eisenkot rencontre Trump à Mar-a-Lago, l'Iran au cœur des discussions",
+    "n_sources": 6,
+    "n_mots": 158,
+    "titre_rss": "Gadi Eisenkot aux États-Unis pour rencontrer Donald Trump",
+    "matiere_faits_distincts": 2062,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 14,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "amine-kessaci-quitte-ecologistes-soutient-glucksmann",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-23T07:06:53",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Amine Kessaci, porte-parole des Écologistes et adjoint au maire de Marseille, a annoncé le 22 décembre son départ du parti et son ralliement à la campagne présidentielle de Raphaël Glucksmann.",
+          "passage": "Après avoir annoncé lundi soir qu'il quittait Les Écologistes dont il était l'un des porte-paroles, Amine Kessaci a officiellement annoncé son ralliement à la campagne de Raphaël Glucksmann pour l'élection présidentielle. [1]",
+          "ecart": "Le resume utilise le présent 'porte-parole' alors que la source et le corps de l'article indiquent qu'il avait déjà démissionné la veille ; le titre dit 'quitte' (fait accompli). Incohérence interne entre resume et corps."
+        },
+        {
+          "phrase": "Selon LCP, Europe 1, Radio France et ICI, le soutien a été officialisé lors d'un déplacement commun dans les quartiers nord de Marseille, à la cité de La Paternelle.",
+          "passage": "L'annonce était attendue ce mardi 22 décembre, Amine Kessaci confirme : le désormais ex-porte-parole des Écologistes annonce son soutien à Raphaël Glucksmann [...] à l'occasion d'une visite de Raphaël Glucksmann dans les quartiers nord de Marseille, à la cité de La Paternelle. [4]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Âgé de 23 ans, Amine Kessaci avait démissionné la veille de ses fonctions de porte-parole national des Écologistes, en désaccord avec l'accord de coalition conclu par le parti avec La France insoumise en vue de la présidentielle.",
+          "passage": "Ce lundi, Amine Kessaci avait déjà annoncé qu'il démissionnait de ses fonctions de porte-parole national du parti Les Écologistes, expliquant ce retrait par le ralliement du parti vert à une coalition politique autour de Jean-Luc Mélenchon. [4] — Le jeune élu marseillais de 23 ans avait rejoint les Écologistes en 2024. [4] — Après avoir annoncé lundi soir qu'il quittait Les Écologistes dont il était l'un des porte-paroles [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Il a indiqué ne pas pouvoir « ni la partager, ni l'incarner », invoquant son opposition à la vision de l'Europe et aux orientations internationales défendues par Jean-Luc Mélenchon.",
+          "passage": "Amine Kessaci avait dit ne pouvoir \"ni la partager, ni l'incarner\". L'adjoint au maire de Marseille avait notamment fait part de son désaccord avec la vision de l'Europe et les orientations internationales défendues par Jean-Luc Mélenchon. [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Kessaci, figure médiatique de la lutte contre le narcotrafic à Marseille, vit sous protection policière après l'assassinat de ses deux frères en 2020 et 2025.",
+          "passage": "saluant ainsi le 4e adjoint au maire de Marseille, qui vit sous protection policière en raison de son implication contre le narcotrafic après l'assassinat de ses deux frères en 2020 et en 2025. [4]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Il rejoint Yannick Jadot et Jérémie Iordanoff, qui avaient quitté Les Écologistes en novembre pour le même candidat.",
+          "passage": "rejoint Yannick Jadot et Jérémie Iordanoff, qui avaient également quitté les Verts en novembre après avoir rallié Raphaël Glucksmann. [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Samia Lakehal, membre du secrétariat exécutif du parti, a également annoncé quitter Les Écologistes pour rejoindre la campagne de Raphaël Glucksmann.",
+          "passage": "Samia Lakehal, membre du secrétariat exécutif du parti, a aussi annoncé quitter le parti pour rejoindre la campagne de Raphaël Glucksmann. [4]",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-22",
+      "date_evenement_extrait": "Amine Kessaci a annoncé ce mardi 22 décembre son départ du parti Les Écologistes [2]",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Amine Kessaci, porte-parole des Écologistes et adjoint au maire de Marseille, a annoncé le 22 décembre son départ du parti et son ralliement à la campagne présidentielle de Raphaël Glucksmann.",
+          "explication": "Le résumé utilise le présent « porte-parole des Écologistes » pour décrire Kessaci au moment de l'annonce, alors que le corps précise qu'il « avait démissionné la veille de ses fonctions de porte-parole national » et que le titre lui-même écrit « quitte » (fait accompli). La source [1] confirme qu'il avait déjà annoncé son départ la veille. Le résumé devrait employer « ex-porte-parole » ou une formulation au passé pour être cohérent avec le reste de l'article."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Il rejoint Yannick Jadot et Jérémie Iordanoff, qui avaient quitté Les Écologistes en novembre pour le même candidat.",
+          "explication": "La phrase reprend la structure et l'essentiel du vocabulaire de la source [1] : « rejoint Yannick Jadot et Jérémie Iordanoff, qui avaient également quitté les Verts en novembre après avoir rallié Raphaël Glucksmann ». Le seul changement notable est « Les Écologistes » pour « les Verts » et « pour le même candidat » pour « après avoir rallié Raphaël Glucksmann ».",
+          " » et « avait notamment fait part de son désaccord avec la vision de l'Europe et les orientations internationales défendues par Jean-Luc Mélenchon ». La citation entre guillemets est attribuée, mais la paraphrase qui l'entoure reconstruit la même phrase source avec un synonyme léger (« invoquant son opposition » pour « avait fait part de son désaccord »).": {
+            "bloc": 3,
+            "section": "faits",
+            "type": "paraphrase_structurelle",
+            "phrase_exacte": "Kessaci, figure médiatique de la lutte contre le narcotrafic à Marseille, vit sous protection policière après l'assassinat de ses deux frères en 2020 et 2025.",
+            "explication": "La phrase reprend quasi mot pour mot la formulation de la source [4] : « le 4e adjoint au maire de Marseille, qui vit sous protection policière en raison de son implication contre le narcotrafic après l'assassinat de ses deux frères en 2020 et en 2025 », sans reformulation substantielle."
+          }
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Amine Kessaci quitte Les Écologistes et rallie Raphaël Glucksmann",
+    "n_sources": 4,
+    "n_mots": 188,
+    "titre_rss": "Présidentielle 2027 : À Marseille, Raphaël Glucksmann et Amine Kessaci affichent leur entente",
+    "matiere_faits_distincts": 2691,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 12,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "etats-unis-exercices-militaires-proxite-cuba",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-23T07:12:25",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "phrases": [
+          {
+            "phrase": "Les États-Unis ont lancé le 22 décembre des exercices d'entraînement maritime et amphibie dans les Caraïbes, à proximité de la base navale de Guantánamo en Cuba, a annoncé le commandement militaire américain Southcom.",
+            "passage": "Les forces américaines «mènent une série d'exercices d'entraînement maritime et amphibie dans les Caraïbes, y compris à proximité de la base navale américaine de Guantanamo à Cuba», a déclaré le commandement américain pour les Caraïbes et l'Amérique centrale (Southcom) dans un communiqué. [1]",
+            "ecart": "L'extrait [6] indique que les exercices ont été 'initiés le lundi 21 décembre', et non lancés le 22 décembre. La date du chapeau semble erronée."
+          },
+          {
+            "phrase": "le commandement américain pour les Caraïbes et l'Amérique centrale (Southcom) a confirmé la tenue de ces exercices d'entraînement dans les Caraïbes, sur fond de tensions croissantes entre Washington et La Havane.",
+            "passage": "Les tensions montent entre les deux gouvernements, sur fond de spéculations autour d'une éventuelle action militaire de Washington sur l'île. [1]",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon Le Parisien, Washington préparerait une opération des forces spéciales contre l'île, selon la presse américaine.",
+            "passage": "Washington préparerait une opération des forces spéciales contre Cuba, selon CNN. [4]",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le chef d'état-major cubain, Roberto Legra Sotolongo, a fait état devant le Parlement de l'île d'« un niveau accru » d'activités de reconnaissance militaire américaine, selon Le Monde.",
+            "passage": "Le chef d'état-major cubain, Roberto Legra Sotolongo, a fait état, devant le Parlement de l'île, d'« un niveau accru [5]",
+            "ecart": ""
+          },
+          {
+            "phrase": "Margault François, chercheuse à l'Institut français de géopolitique et spécialiste de Cuba, a déclaré à RFI que « Cuba est très isolée sur le plan militaire » face à cette menace.",
+            "passage": "Margault François, chercheuse à l'Institut français de géopolitique, spécialiste de Cuba, décrypte les scénarios d'intervention possibles et l'isolement de l'île face à une telle menace. [6]",
+            "ecart": ""
+          }
+        ],
+        "date_evenement": "2026-12-21",
+        "date_evenement_extrait": "Les États-Unis poursuivent des exercices militaires initiés le lundi 21 décembre près de Guantánamo, la base américaine à Cuba. [6]"
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les États-Unis ont lancé le 22 décembre des exercices d'entraînement maritime et amphibie dans les Caraïbes, à proximité de la base navale de Guantánamo en Cuba, a annoncé le commandement militaire américain Southcom.",
+          "explication": "La source [6] (RFI) indique que les exercices ont été « initiés le lundi 21 décembre », et non lancés le 22 décembre. Le 22 correspond à la date de l'annonce de Southcom, pas au début des exercices."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "formule_vague",
+          "phrase_exacte": "Selon Le Parisien, Washington préparerait une opération des forces spéciales contre l'île, selon la presse américaine.",
+          "explication": "L'attribution « selon la presse américaine » est vague ; la source [4] identifie précisément CNN comme la source de cette information."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Le Temps, TV5 Monde et France 24, le commandement américain pour les Caraïbes et l'Amérique centrale (Southcom) a confirmé la tenue de ces exercices d'entraînement dans les Caraïbes",
+          "explication": "Les sources [1], [2] et [3] reprennent le même communiqué de Southcom relayé par l'AFP ; elles ne constituent pas trois sources indépendantes mais une seule information primaire (le communiqué) reprise par trois médias."
+        },
+        {
+          "bloc": 2,
+          "section": "positions",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ qualite_sources indique 5 secondaires et 1 tertiaire, mais la classification est incohérente : RFI [6] est un média journalistique (secondaire), pas une source tertiaire ; et les 6 médias listés sont tous des reprises d'informations issues de communiqués ou de dépêches AFP, ce qui rend le décompte secondaire/tertiaire peu fiable."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "attributions_trop_repetitives",
+      "article_sans_date"
+    ],
+    "titre": "Les États-Unis mènent des exercices militaires près de Cuba",
+    "n_sources": 6,
+    "n_mots": 144,
+    "titre_rss": "Face à la menace américaine, «Cuba est très isolée sur le plan militaire»",
+    "matiere_faits_distincts": 1049,
+    "matiere_redondance": 0.26,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 10,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "six-soignants-condamnes-mort-maradona-argentine",
+    "statut": "rejete_sensible",
+    "date": "2026-12-23T07:18:25",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire pénale en cours (appel annoncé) visant des personnes nommément condamnées ; les condamnés font appel, la décision n'est donc pas définitive.",
+    "article_type": "breve",
+    "titre": "Six soignants condamnés en Argentine pour la mort de Maradona",
+    "n_sources": 4,
+    "n_mots": 191,
+    "titre_rss": "Condamnations pour la mort de Diego Maradona : l’impossible justice pour la mort d’un « Dieu »",
+    "matiere_faits_distincts": 1493,
+    "matiere_redondance": 0.46,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "macron-visite-liban-noel-casques-bleus-finul",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-23T07:20:47",
+    "article_type": "breve",
+    "titre": "Macron en visite au Liban pour Noël avec les Casques bleus de la FINUL",
+    "n_sources": 3,
+    "n_mots": 179,
+    "titre_rss": "En visite au Liban, Emmanuel Macron veut défendre la stabilité du pays et maintenir l'engagement français",
+    "matiere_faits_distincts": 436,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cyberattaques-banques-europees-doublees-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-23T07:29:07",
+    "problemes_initiaux": 4,
+    "tentatives": 3,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le nombre d'attaques informatiques ciblant des banques a doublé en Europe en 2026, selon la Banque centrale européenne, qui recommande aux particuliers de conserver une réserve d'argent liquide.",
+          "passage": "Le nombre d'attaques informatiques ayant ciblé des banques a doublé en Europe en 2026, d'après la Banque centrale européenne (BCE). […] La BCE va même jusqu'à recommander de garder chez soi une réserve d'argent liquide pour faire face en cas d'urgence.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon RFI et La Croix, la BCE a constaté cette progression et a recommandé aux particuliers de garder des espèces chez eux « au cas où ».",
+          "passage": "RFI : « d'après la Banque centrale européenne (BCE) […] La BCE va même jusqu'à recommander de garder chez soi une réserve d'argent liquide » ; La Croix : « elles recommandent aux particuliers un retour aux bonnes vieilles méthodes : garder quelques pièces et billets sur soi, « au cas où » »",
+          "ecart": "L'attribution de la citation « au cas où » à la BCE est ambiguë : dans La Croix, les guillemets s'appliquent à la recommandation des banques, pas de la BCE."
+        },
+        {
+          "phrase": "l'agence nationale des titres sécurisés a subi une attaque le 15 avril 2026, exposant près de 11,7 millions de comptes",
+          "passage": "En France, ce sont près de 11,7 millions de comptes qui seraient concernés par la fuite de données après que l'agence nationale des titres sécurisés a fait l'objet d'une attaque le 15 avril 2026.",
+          "ecart": "La source [4] utilise le conditionnel « seraient concernés » ; l'article le reformule en indicatif « exposant », durcissant le niveau de preuve."
+        },
+        {
+          "phrase": "le Fichier central des comptes bancaires a fait l'objet d'une violation entre le 28 janvier et le 13 février 2026, concernant 1,2 million de contribuables, selon l'Assemblée nationale",
+          "passage": "La direction générale des finances publiques annonçait une violation de données bancaires de 1,2 million de contribuables, post cyberattaque du Fichier central des comptes bancaires entre le 28 janvier et le 13 février 2026.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Une cyberattaque visant Crédit Mutuel Arkéa a entraîné neuf mises en examen et un préjudice revu à 220 millions d'euros, a indiqué La Croix.",
+          "passage": "Cyberattaque visant Crédit Mutuel Arkéa : neuf mises en examen, le préjudice revu à 220 millions d'euros 20 déc.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le rapport annuel du ministère de l'Intérieur sur la cybercriminalité, publié en avril 2026, recensait 453 200 atteintes numériques en France en 2025, en hausse de 87 % sur cinq ans, selon Vie publique.",
+          "passage": "453 200 atteintes numériques ont été enregistrées en 2025 (+87 % sur les cinq dernières années)",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-22",
+      "date_evenement_extrait": "22 décembre 2026",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "l'agence nationale des titres sécurisés a subi une attaque le 15 avril 2026, exposant près de 11,7 millions de comptes",
+          "explication": "La source [4] écrit « près de 11,7 millions de comptes qui seraient concernés » (conditionnel journalistique), l'article reformule en indicatif assertorique « exposant », transformant une information non confirmée en fait établi."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "l'agence nationale des titres sécurisés a subi une attaque le 15 avril 2026, exposant près de 11,7 millions de comptes",
+          "explication": "L'ANTS est nommément mise en cause (faille de sécurité exposant des données) sans que l'article ne rapporte sa réponse ni n'indique qu'elle n'était pas disponible."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "le Fichier central des comptes bancaires a fait l'objet d'une violation entre le 28 janvier et le 13 février 2026, concernant 1,2 million de contribuables, selon l'Assemblée nationale.",
+          "explication": "La DGFiP (citant la source [4] : « La direction générale des finances publiques annonçait une violation ») est mise en cause sans que sa réponse soit rapportée ni son indisponibilité signalée."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Une cyberattaque visant Crédit Mutuel Arkéa a entraîné neuf mises en examen et un préjudice revu à 220 millions d'euros, a indiqué La Croix.",
+          "explication": "Crédit Mutuel Arkéa est nommé dans le contexte d'une cyberattaque sans que l'article ne rapporte sa réaction ou n'indique qu'elle n'était pas disponible."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les cyberattaques contre les banques européennes ont doublé en 2026",
+    "n_sources": 4,
+    "n_mots": 171,
+    "titre_rss": "Cyberattaques massives: les institutions bancaires tirent la sonnette d’alarme",
+    "matiere_faits_distincts": 2826,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 10,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "spacex-double-rattrapage-inedit-starship",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-23T07:35:49",
+    "article_type": "breve",
+    "titre": "SpaceX réussit un double rattrapage inédit des deux étages de Starship",
+    "n_sources": 3,
+    "n_mots": 153,
+    "titre_rss": "SpaceX franchit une étape majeure vers des fusées réutilisables, « fondamentales pour permettre à l’humanité de vivre sur plusieurs planètes »",
+    "matiere_faits_distincts": 1880,
+    "matiere_redondance": 0.2,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "trump-vente-siege-croix-rouge-maison-blanche",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-23T07:44:43",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 5,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Donald Trump a annoncé le 22 décembre la vente du bâtiment du siège de la Croix-Rouge américaine à 25 millions de dollars, en vue de l'intégrer au complexe de la Maison-Blanche pour l'agrandir.",
+          "passage": "Le prix de vente s'élèverait à 25 millions de dollars, soit une forte sous-estimation de la valeur réelle du bâtiment, selon le journal américain. [2] / Montant de la vente : 25 millions de dollars, selon le Washington Post, affirmant qu'il s'agit là d'une forte sous-estimation de la valeur réelle de la parcelle. [1]",
+          "ecart": "Le résumé et le titre présentent la vente comme un fait accompli ('a annoncé la vente'), alors que les sources utilisent le conditionnel ('s'élèverait') et décrivent un projet/accord en cours, pas une vente conclue."
+        },
+        {
+          "phrase": "Selon La Croix, TV5 Monde et Le Monde, l'annonce a été faite sur Truth Social, où le président a affirmé qu'un contrat avait été signé par la bibliothèque présidentielle pour l'achat du bâtiment situé en face de l'entrée principale de la Maison-Blanche.",
+          "passage": "« Un contrat vient d'être signé par la bibliothèque présidentielle/musée Trump pour l'achat du bâtiment de la Croix-Rouge, situé juste à côté de la Maison Blanche », a affirmé Donald Trump dans une publication sur sa plateforme Truth Social. [2] / Il a également indiqué que le bâtiment de la Croix-Rouge serait « le meilleur endroit pour procéder à cet agrandissement car il est en face de l'entrée principale de la Maison Blanche ». [2]",
+          "ecart": "L'article condense deux citations distinctes de Trump (le contrat signé d'un côté, la localisation 'en face de l'entrée principale' de l'autre) en une seule affirmation, ce qui est un condensé acceptable."
+        },
+        {
+          "phrase": "Le président a justifié la transaction par le caractère exigu de l'aile ouest et par le coût de gestion du bâtiment, qui nécessiterait d'importants travaux.",
+          "passage": "L'objectif principal de cet achat serait d'intégrer le bâtiment au complexe de la Maison Blanche, car elle est, et en particulier l'aile ouest, extrêmement petite et a désespérément besoin de beaucoup plus d'espace [2] / Le président américain a lui justifié la vente par le fait que le bâtiment de la Croix-Rouge « nécessitait d'importants travaux » et que sa gestion « coûtait très cher ». [2]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Cliff Holtz, président de la Croix-Rouge américaine, a dénoncé une transaction « terriblement décevante », affirmant ne voir « aucune base juridique » permettant à la General Services Administration de vendre ce bâtiment.",
+          "passage": "« Terriblement décevante », a dénoncé Cliff Holtz, le président de la Croix-Rouge américaine, dans un communiqué transmis à l'AFP. [2] / « Nous ne voyons aucune base juridique permettant à la General Services Administration (GSA) de vendre ce bâtiment », a-t-il affirmé [2]",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'organisation a rappelé que son siège avait été établi comme site permanent par des décisions du Congrès à partir de 1913 et a indiqué n'avoir pas été consultée.",
+          "passage": "la Croix-Rouge américaine avait protesté contre toute possibilité d'éviction, rappelant que son siège « avait été établi comme site permanent via une série de décisions du Congrès à partir de 1913 ». [2] / Selon Cliff Holtz, la Croix-Rouge n'a pas été consultée au sujet de cette vente. [2]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Hakeem Jeffries, chef des députés démocrates, a qualifié la transaction d'« illustration parfaite d'un acte de corruption », tandis que le député démocrate Mike Levin a promis de « bloquer » le projet.",
+          "passage": "Hakeem Jeffries, le chef des députés démocrates, a qualifié cette transaction « d'illustration parfaite d'un acte de corruption au service de ses propres intérêts ». [2] / « C'est scandaleux, et nous ferons tout notre possible pour bloquer cela », a réagi sur X Mike Levin, un député démocrate. [1]",
+          "ecart": "Mike Levin est dit avoir 'promis de bloquer le projet' alors que la source dit 'nous ferons tout notre possible pour bloquer cela' — nuance mineure, le sens est préservé."
+        }
+      ],
+      "date_evenement": "2026-12-22",
+      "date_evenement_extrait": "Donald Trump a déclaré mardi 22 décembre que le bâtiment hébergeant le siège de la Croix-Rouge américaine serait intégré à la Maison-Blanche [1]",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Donald Trump a annoncé le 22 décembre la vente du bâtiment du siège de la Croix-Rouge américaine à 25 millions de dollars, en vue de l'intégrer au complexe de la Maison-Blanche pour l'agrandir.",
+          "explication": "Le résumé et le titre présentent la vente comme un fait acquis ('a annoncé la vente'), alors que les sources utilisent le conditionnel ('Le prix de vente s'élèverait à 25 millions de dollars' [2]) et décrivent un projet d'accord dénoncé, pas une vente consommée. La source [1] titre même 'Trump VEUT s'emparer du siège' et la source [3] 'Donald Trump VEUT intégrer'. Le caractère projeté/non abouti de la transaction est omis au profit d'une formulation définitive."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "la vente du bâtiment du siège de la Croix-Rouge américaine à 25 millions de dollars",
+          "explication": "Le résumé attribue le chiffre de 25 millions de dollars à Trump comme s'il l'avait annoncé, alors que les sources [1] et [2] indiquent que ce montant provient du Washington Post ('Montant de la vente : 25 millions de dollars, selon le Washington Post' [1] ; 'Le prix de vente s'élèverait à 25 millions de dollars [...] selon le journal américain' [2]). Trump n'a pas cité ce montant dans sa publication sur Truth Social."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Selon La Croix, TV5 Monde et Le Monde, l'annonce a été faite sur Truth Social, où le président a affirmé qu'un contrat avait été signé par la bibliothèque présidentielle pour l'achat du bâtiment situé en face de l'entrée principale de la Maison-Blanche.",
+          "explication": "La source [2] rapporte que la GSA et la Maison Blanche répondent 'aux demandes de rencontre et travaillent actuellement à organiser ces discussions' (position de Cliff Holtz). L'article ne mentionne pas cette disponibilité à discuter, ni la position de la Maison Blanche ou de la GSA sur le fond de l'affaire."
+        },
+        {
+          "bloc": 2,
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, TV5 Monde et Le Monde",
+          "explication": "Les sources [1] (La Croix), [2] (TV5 Monde, qui crédite explicitement l'AFP) et [3] (Le Monde) reprennent toutes les mêmes éléments issus de l'AFP et du Washington Post. TV5 Monde cite 'Par AFP' en tête. Les trois médias ne sont pas des sources indépendantes : ils recopient la même dépêche d'agence et les mêmes informations du Washington Post. Le compteur de sources indépendantes est surestimé."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 3 et qualite_sources indique 0 primaire, 2 secondaire, 1 tertiaire. Or TV5 Monde crédite explicitement l'AFP ('Par AFP © 2026 AFP'), La Croix et Le Monde reprennent les mêmes éléments du Washington Post et de l'AFP. En réalité, il y a 1 source primaire (l'AFP/Washington Post) et 2 reprises, ou 0 source indépendante et 3 dérivés. La classification en 3 sources de qualité distincte est trompeuse."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Trump annonce la vente du siège de la Croix-Rouge pour agrandir la Maison-Blanche",
+    "n_sources": 3,
+    "n_mots": 187,
+    "titre_rss": "Trump veut s’emparer du siège de la Croix-Rouge américaine pour agrandir la Maison-Blanche",
+    "matiere_faits_distincts": 769,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "grand-paris-express-ligne-18-report-premier-trimestre-2027",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-23T07:50:00",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le lancement avait d'abord été annoncé pour début 2026, puis repoussé à la rentrée de septembre, avant la fin de l'automne et enfin mi-décembre.",
+          "passage": "après avoir été annoncé pour début 2026, puis à la rentrée de septembre, ensuite avant la fin de l'automne. [...] le premier tronçon de la ligne 18, qui devait entrer en service mi-décembre",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le tronçon, d'une longueur incluant le plus long viaduc ferroviaire de France (6,7 kilomètres), relie Massy Palaiseau aux gares Polytechnique, Université Paris-Saclay et Christ de Saclay.",
+          "passage": "va relier trois gares : Polytechnique, Université Paris-Saclay et Christ de Saclay, avec le plus long viaduc ferroviaire de France (6,7 kilomètres).",
+          "ecart": "L'article dit 'd'une longueur incluant le plus long viaduc' alors que la source dit 'avec le plus long viaduc' — le viaduc est un élément du tracé, pas une mesure de la longueur du tronçon. Tournure ambiguë mais pas fausse en soi."
+        },
+        {
+          "phrase": "La Société des grands projets a remis les clés de l'infrastructure le 13 octobre à Île-de-France Mobilités et à la RATP GI, Keolis devant exploiter les rames.",
+          "passage": "la Société des grands projets (SGP), maître d'ouvrage, a remis le 13 octobre les clés de ce tronçon à IDFM, ainsi qu'au gestionnaire d'infrastructure RATP GI, accompagné de Keolis qui exploitera les rames",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le blocage porte sur le système d'automatisme, coordonné par Alstom : les deux mois de « marche à blanc » sans passagers n'avaient pas débuté fin novembre, selon Le Monde et Le Parisien.",
+          "passage": "Le point majeur concerne le système d'automatisme de la ligne, coordonné par Alstom. [...] les deux mois de « marche à blanc » (sans passagers) n'ayant alors pas débuté.",
+          "ecart": "L'article attribue l'info sur la marche à blanc à Le Monde et Le Parisien, mais les extraits de ces deux sources ne contiennent pas cette information ; elle figure dans La Croix et Europe 1. Attribution de source inexacte."
+        },
+        {
+          "phrase": "À terme, la ligne 18 doit relier Versailles à l'aéroport d'Orly dans le cadre du Grand Paris Express, projet de 200 kilomètres de métro automatique et 68 gares.",
+          "passage": "À terme, cette nouvelle ligne de métro doit relier Versailles à l'aéroport d'Orly [...] dans le cadre d'un vaste projet d'infrastructures prévoyant 200 kilomètres de métro automatique et 68 gares, baptisé Grand Paris Express",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-22",
+      "date_evenement_extrait": "a indiqué mardi 22 décembre Île-de-France Mobilités (IDFM)",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "les deux mois de « marche à blanc » sans passagers n'avaient pas débuté fin novembre, selon Le Monde et Le Parisien",
+          "explication": "L'information sur la « marche à blanc » non débutée fin novembre figure dans les extraits de La Croix et d'Europe 1, pas dans ceux de Le Monde ni de Le Parisien (dont les extraits ne parlent que du report de décembre). L'attribution aux mauvaises sources constitue une erreur factuelle de sourcing."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "Le lancement avait d'abord été annoncé pour début 2026, puis repoussé à la rentrée de septembre, avant la fin de l'automne et enfin mi-décembre.",
+          "explication": "La source [1] (La Croix) liste trois reports successifs (début 2026 → rentrée de septembre → avant la fin de l'automne) et mentionne séparément que le lancement était prévu mi-décembre. L'article fusionne ces deux niveaux en une chronologie à quatre étapes sans indiquer que 'mi-décembre' était le dernier délai avant le report final, ce qui pourrait laisser croire qu'il s'agit d'un report officiel supplémentaire."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "",
+          "explication": "Les sources La Croix et Europe 1 (22 décembre) reprennent manifestement le même communiqué d'Île-de-France Mobilités du même jour (mêmes faits, mêmes dates, mêmes citations). Le Monde et Le Parisien (23 novembre) reprennent également la même déclaration de Valérie Pécresse. Les 4 sources secondaires ne représentent en réalité que 2 dépêches indépendantes, ce qui ne change pas le seuil de publication mais fausse le comptage de sources indépendantes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Grand Paris Express ligne 18 reporté au premier trimestre 2027",
+    "n_sources": 4,
+    "n_mots": 181,
+    "titre_rss": "Grand Paris Express : le lancement de la ligne 18 repoussé au 1er trimestre 2027",
+    "matiere_faits_distincts": 265,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "france-emprunter-340-milliards-euros-marches-2027",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-23T07:55:15",
+    "article_type": "breve",
+    "titre": "La France va emprunter 340 milliards d'euros sur les marchés en 2027",
+    "n_sources": 5,
+    "n_mots": 154,
+    "titre_rss": "Dette : la France empruntera 340 milliards d’euros sur les marchés en 2027, un nouveau record",
+    "matiere_faits_distincts": 418,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "el-nino-pic-janvier-2027-omm-previsions",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-23T07:59:26",
+    "article_type": "breve",
+    "titre": "El Niño devrait rester très intense jusqu'en mars selon l'OMM",
+    "n_sources": 4,
+    "n_mots": 192,
+    "titre_rss": "El Niño : le pic approche, mais ses conséquences vont durer jusqu’en 2027",
+    "matiere_faits_distincts": 2032,
+    "matiere_redondance": 0.09,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "perou-coulee-boue-23-morts-san-gaban",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-23T08:06:17",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-21",
+        "date_evenement_extrait": "L'accident s'est produit lundi soir dans le département de Puno",
+        "phrases": [
+          {
+            "phrase": "Au moins 23 personnes sont mortes lundi soir dans une coulée de boue sur une route des Andes dans le sud-est du Pérou, près de San Gaban, selon le gouvernement.",
+            "passage": "Au moins 23 personnes sont mortes dans une nouvelle coulée de boue qui a enseveli plusieurs véhicules circulant sur une route des Andes, dans le sud-est du Pérou, a annoncé mardi le gouvernement. [1] / La catastrophe s'est déroulée lundi soir à San Gaban, dans le département de Puno, à 1 400 kilomètres au sud-est de Lima [3]",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon Mediapart, Europe 1 et Le Monde, la coulée de boue a enseveli plusieurs véhicules circulant sur une route du département de Puno, à 1 400 kilomètres au sud-est de Lima, à la suite de pluies torrentielles que les autorités attribuent au phénomène El Niño.",
+            "passage": "enseveli plusieurs véhicules circulant sur une route des Andes [1] / L'accident s'est produit lundi soir dans le département de Puno [2] / La catastrophe s'est déroulée lundi soir à San Gaban, dans le département de Puno, à 1 400 kilomètres au sud-est de Lima, à la suite de pluies torrentielles que les autorités attribuent au phénomène c[3]",
+            "ecart": ""
+          },
+          {
+            "phrase": "Marco Vinelli, président de la Commission nationale de gestion des risques liés à El Niño, a annoncé le bilan lors d'une conférence de presse.",
+            "passage": "Marco Vinelli, qui préside la Commission nationale de gestion des risques liés au phénomène El Niño, lors d'une conférence de presse. [2]",
+            "ecart": ""
+          },
+          {
+            "phrase": "L'événement survient cinq jours après une première coulée de boue qui avait enseveli des dizaines de maisons à Huancavelica, plus à l'ouest, selon Europe 1.",
+            "passage": "cinq jours après qu'une première coulée eut enseveli des dizaines de maisons dans la ville de Huancavelica [2]",
+            "ecart": ""
+          },
+          {
+            "phrase": "La présidente Keiko Fujimori a annoncé l'envoi d'un hélicoptère de l'armée et d'une compagnie d'intervention rapide pour renforcer les opérations de secours et évacuer les blessés.",
+            "passage": "La présidente Keiko Fujimori a présenté ses condoléances aux familles des victimes et a annoncé sur le réseau social X 'l'envoi d'un hélicoptère de l'armée et d'une compagnie d'intervention rapide pour renforcer les opérations de secours et évacuer les blessés nécessitant des soins spécialisés'. [source non citée TV5Monde]",
+            "ecart": "L'information sur Keiko Fujimori n'apparaît dans aucun des trois extraits des sources autorisées [1], [2], [3]. Elle provient d'une source non listée (TV5Monde, non dans sources autorisées)."
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La présidente Keiko Fujimori a annoncé l'envoi d'un hélicoptère de l'armée et d'une compagnie d'intervention rapide pour renforcer les opérations de secours et évacuer les blessés.",
+          "explication": "Ce fait n'apparaît dans aucun des trois extraits des sources autorisées [1] Mediapart, [2] Europe 1, [3] Le Monde. Il provient d'une source non listée (TV5Monde) et ne peut donc pas être attribué aux sources fournies."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Mediapart, Europe 1 et Le Monde",
+          "explication": "Les trois sources (Mediapart, Europe 1, Le Monde) reprennent la même dépêche AFP (le titre de [1] mentionne explicitement 'Agence France-Presse'). Elles ne constituent qu'une seule source primaire relayée trois fois, et non trois sources indépendantes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Au Pérou, une coulée de boue fait au moins 23 morts dans les Andes",
+    "n_sources": 3,
+    "n_mots": 151,
+    "titre_rss": "Pérou : au moins 31 morts dans une nouvelle coulée de boue dans les Andes",
+    "matiere_faits_distincts": 1539,
+    "matiere_redondance": 0.11,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "explosion-serbie-bilan-20-morts-russie-dement",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-23T08:18:51",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": {
+        "phrases": [
+          {
+            "phrase": "Les explosions survenues le 12 décembre dans une usine d'armement à Baric, en Serbie, ont fait 20 morts et plus de 1 800 blessés, selon le bilan provisoire actualisé mardi du ministère serbe de l'Intérieur.",
+            "passage": "Le bilan provisoire de la déflagration encore inexpliquée du 12 décembre dans une usine d'armement près de Belgrade est passé de 16 à 20 morts, a indiqué mardi le ministère serbe de l'Intérieur. [...] a fait plus de 1.800 blessés et dévasté la localité de Baric",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon Europe 1, Radio-Canada et France 24, le bilan de la déflagration survenue dans l'usine d'explosifs de Baric est passé de 16 à 20 morts.",
+            "passage": "Le bilan provisoire de la déflagration encore inexpliquée du 12 décembre dans une usine d'armement près de Belgrade est passé de 16 à 20 morts, a indiqué mardi le ministère serbe de l'Intérieur.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le ministre serbe de l'Intérieur Ivica Dacic a précisé qu'une personne est décédée à l'hôpital et que trois autres victimes ont été confirmées par l'Institut de médecine légale.",
+            "passage": "« Une personne est décédée à l'hôpital, tandis que l'Institut de médecine légale a confirmé que trois autres personnes figuraient parmi les victimes de l'explosion », a déclaré le ministre de l'Intérieur Ivica Dacic à la télévision K1.",
+            "ecart": ""
+          },
+          {
+            "phrase": "La localité de Baric, qui compte 6 600 habitants, a été dévastée.",
+            "passage": "a fait plus de 1.800 blessés et dévasté la localité de Baric, qui compte 6.600 habitants",
+            "ecart": ""
+          },
+          {
+            "phrase": "Aucune piste, y compris celle du sabotage, n'est écartée par les enquêteurs.",
+            "passage": "aucune piste, y compris celle du sabotage, n'est écartée par les enquêteurs",
+            "ecart": ""
+          },
+          {
+            "phrase": "Radio-Canada rapporte que le renseignement américain estime, selon le New York Times, que des drones lancés sur ordre du renseignement militaire russe (GRU) seraient à l'origine de l'explosion.",
+            "passage": "Le renseignement américain estime que les services secrets russes sont à l'origine de l'explosion [...] a rapporté samedi le New York Times [...] Selon le New York Times, l'agence de renseignement militaire russe (GRU) est pointée du doigt par les agences américaines de renseignement.",
+            "ecart": ""
+          },
+          {
+            "phrase": "La porte-parole de la diplomatie russe Maria Zakharova a qualifié ces spéculations d'inacceptables.",
+            "passage": "Pour Maria Zakharova, Moscou estime inacceptable de se livrer à la spéculation et au blabla politique sans scrupules face à la souffrance humaine.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Trois magistrats et deux experts d'Eurojust ont été déployés en Serbie pour l'enquête, et la présidente de la Commission européenne Ursula von der Leyen a annoncé un soutien de 60 millions d'euros pour la reconstruction.",
+            "passage": "Trois magistrats et deux experts doivent arriver en Serbie lundi dans le cadre d'une mission d'Eurojust [...] La présidente de la Commission européenne Ursula von der Leyen a, elle, annoncé jeudi un soutien de 60 millions d'euros, notamment pour la reconstruction.",
+            "ecart": "La source [2] (datée du 20 décembre) dit que les magistrats et experts 'doivent arriver lundi' (futur) ; l'article les présente comme déjà 'déployés' (passé composé). L'annonce de Von der Leyen est datée de 'jeudi' dans la source, antérieure à la publication du 20 décembre."
+          }
+        ],
+        "date_evenement": "2026-12-22",
+        "date_evenement_extrait": "Le bilan s'élève ce mardi 2 décembre à 20 morts."
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Trois magistrats et deux experts d'Eurojust ont été déployés en Serbie pour l'enquête",
+          "explication": "La source [2] (datée du 20 décembre) indique que les magistrats et experts « doivent arriver en Serbie lundi » (futur, soit le 22 décembre). L'article, publié le 23 décembre, utilise le passé composé « ont été déployés » pour présenter comme accompli un événement qui, au moment de la publication de la source, n'était pas encore réalisé. Aucun extrait ne confirme leur arrivée effective."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 5 et la qualité_sources liste 0 primaire, 4 secondaires et 1 tertiaire (total 5), mais seuls 4 médias sont cités dans le corps de l'article (Europe 1, Radio-Canada, France 24, New York Times via Radio-Canada). La source [4] Swissinfo figure dans le tableau sources mais n'est citée nulle part dans le texte."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Explosion en Serbie : le bilan s'alourdit à 20 morts, Moscou dément",
+    "n_sources": 5,
+    "n_mots": 188,
+    "titre_rss": "Explosion en Serbie : le bilan passe à 20 morts, la Russie dément toute implication",
+    "matiere_faits_distincts": 1302,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "saisies-cocaine-record-84-tonnes-france-2025",
+    "statut": "rejete_qualite",
+    "date": "2026-12-23T08:22:07",
+    "evenement_ancien": true,
+    "raison": "fait vieux de 366 jours, « selon une note de l'Office antistupéfiants (Ofast) consultée mardi 22 décembre »",
+    "article_type": "breve",
+    "titre": "Les saisies de cocaïne en France ont atteint 84,3 tonnes en 2025",
+    "n_sources": 5,
+    "n_mots": 167,
+    "titre_rss": "La France traverse \"une crise\" de la cocaïne avec une nouvelle année record de saisies",
+    "matiere_faits_distincts": 870,
+    "matiere_redondance": 0.11,
+    "matiere_donnees_chiffrees": 9,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 366
+  },
+  {
+    "slug": "coree-du-nord-menace-japon-cible-militaire",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-23T08:27:33",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-22",
+        "date_evenement_extrait": "a rapporté mercredi l'agence de presse officielle nord-coréenne KCNA",
+        "phrases": [
+          {
+            "phrase": "La Corée du Nord a désigné le Japon comme cible potentielle de ses systèmes d'armes stratégiques, en réaction au renforcement « imprudent » des capacités militaires japonaises, a annoncé l'agence officielle KCNA.",
+            "passage": "La Corée du Nord a averti que le Japon pourrait devenir une cible en raison du renforcement \"imprudent\" de ses capacités militaires, a rapporté mercredi l'agence de presse officielle nord-coréenne KCNA.",
+            "ecart": "L'article dit « a désigné » (fait accompli) alors que la source dit « a averti que le Japon pourrait devenir une cible » (menace conditionnelle). Le conditionnel de la source est remplacé par un indicatif qui transforme une menace en acte posé."
+          },
+          {
+            "phrase": "Selon RTS et Le Parisien, un porte-parole du ministère nord-coréen des Affaires étrangères a déclaré que Pyongyang avait déjà averti qu'elle ne pouvait que désigner les zones où sont déployées des armes d'attaque de longue portée comme des cibles importantes de ses systèmes d'armes stratégiques.",
+            "passage": "\"En ce qui concerne les initiatives militaires imprudentes du Japon, la RPDC (Corée du Nord, ndlr) a déjà averti qu'elle ne pouvait que désigner les zones où sont déployées des armes d'attaque de longue portée (...) comme des cibles importantes des systèmes d'armes stratégiques de la RPDC\", a déclaré un porte-parole du ministère des Affaires étrangères, cité par KCNA.",
+            "ecart": "Reprise mot pour mot de la citation de la source [1] sans guillemets."
+          },
+          {
+            "phrase": "Ces déclarations sont intervenues après le remaniement, le vendredi précédent, de la stratégie de sécurité nationale japonais, qui a augmenté fortement le budget de défense.",
+            "passage": "Le Japon a remanié vendredi sa stratégie de sécurité nationale, notamment en augmentant fortement son budget de défense",
+            "ecart": "La source dit « notamment en augmentant » (l'augmentation est un aspect parmi d'autres du remaniement) ; l'article dit « qui a augmenté fortement le budget » comme si c'était le fait principal du remaniement. Écart mineur de cadrage."
+          },
+          {
+            "phrase": "Le Japon justifie ce renforcement par des tensions croissantes avec plusieurs Etats de la région, dont la Chine, la Corée du Nord et la Russie.",
+            "passage": "dans un contexte de tensions croissantes avec d'autres Etats de la région, tels que la Chine, la Corée du Nord et la Russie",
+            "ecart": "La source dit « dans un contexte de tensions » (circonstance) ; l'article dit « Le Japon justifie ce renforcement par des tensions » (causalité active). L'article attribue au Japon une justification explicite que la source ne formule pas comme telle."
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "La Corée du Nord a désigné le Japon comme cible potentielle de ses systèmes d'armes stratégiques, en réaction au renforcement « imprudent » des capacités militaires japonaises, a annoncé l'agence officielle KCNA.",
+          "explication": "La source [1] dit que la Corée du Nord « a averti que le Japon pourrait devenir une cible » (menace conditionnelle au conditionnel). L'article remplace le conditionnel par « a désigné » (fait accompli au passé composé), transformant une menace en acte posé. Même si le Japon n'est pas encore une cible effective, « désigner » implique un acte de désignation accompli, alors que la source ne décrit qu'un avertissement conditionnel."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "un porte-parole du ministère nord-coréen des Affaires étrangères a déclaré que Pyongyang avait déjà averti qu'elle ne pouvait que désigner les zones où sont déployées des armes d'attaque de longue portée comme des cibles importantes de ses systèmes d'armes stratégiques",
+          "explication": "La phrase reprend mot pour mot la citation de la source [1] (« a déjà averti qu'elle ne pouvait que désigner les zones où sont déployées des armes d'attaque de longue portée (...) comme des cibles importantes des systèmes d'armes stratégiques de la RPDC ») sans guillemets ni reformulation."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Ces déclarations sont intervenues après le remaniement, le vendredi précédent, de la stratégie de sécurité nationale japonais, qui a augmenté fortement le budget de défense.",
+          "explication": "Reprise quasi-identique de la source [1] : « Le Japon a remanié vendredi sa stratégie de sécurité nationale, notamment en augmentant fortement son budget de défense » — même structure, même vocabulaire (« remaniement/remanié », « stratégie de sécurité nationale », « augmenté fortement le budget de défense ») sans guillemets."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Le Japon justifie ce renforcement par des tensions croissantes avec plusieurs Etats de la région, dont la Chine, la Corée du Nord et la Russie.",
+          "explication": "Reprise de la fin de la source [1] (« dans un contexte de tensions croissantes avec d'autres Etats de la région, tels que la Chine, la Corée du Nord et la Russie ») avec la même énumération et le même vocabulaire, sans guillemets ni reformulation substantielle."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "La Corée du Nord menace le Japon de le prendre pour cible militaire",
+    "n_sources": 2,
+    "n_mots": 125,
+    "titre_rss": "La Corée du Nord menace le Japon en raison du renforcement « imprudent » de ses capacités militaires",
+    "matiere_faits_distincts": 319,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0
+  },
+  {
+    "slug": "fmi-approuve-pret-2-milliards-dollars-senegal",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-23T08:39:31",
+    "article_type": "breve",
+    "titre": "Le FMI approuve un prêt de 2 milliards de dollars pour le Sénégal",
+    "n_sources": 5,
+    "n_mots": 158,
+    "titre_rss": "Le FMI valide un prêt de 2 milliards de dollars pour le Sénégal",
+    "matiere_faits_distincts": 785,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 2
+  },
+  {
+    "slug": "bresil-flavio-bolsonaro-perquisitionne-blanchiment-argent",
+    "statut": "rejete_sensible",
+    "date": "2026-12-23T08:41:52",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire en cours visant une personne nommée (Flavio Bolsonaro), non définitivement jugée — le dossier est sous secret de l'instruction.",
+    "article_type": "breve",
+    "titre": "Le domicile de Flavio Bolsonaro perquisitionné dans une enquête sur le blanchiment",
+    "n_sources": 3,
+    "n_mots": 177,
+    "titre_rss": "Brésil : Flavio Bolsonaro visé par une opération de police contre le blanchiment",
+    "matiere_faits_distincts": 804,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "grippe-phase-epidemique-hexagone-bronchiolite-covid",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-23T08:44:31",
+    "article_type": "breve",
+    "titre": "La grippe en phase épidémique dans tout l'Hexagone sauf la Corse",
+    "n_sources": 3,
+    "n_mots": 182,
+    "titre_rss": "Grippe, Covid-19, bronchiolite : à l'approche des fêtes, restons vigilants et adoptons les gestes barrières",
+    "matiere_faits_distincts": 2026,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 7
+  },
+  {
+    "slug": "barrot-entre-symboliquement-gaza-convoi-aide-humanitaire",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-23T08:47:28",
+    "article_type": "breve",
+    "titre": "Jean-Noël Barrot franchit symboliquement la frontière de Gaza",
+    "n_sources": 3,
+    "n_mots": 178,
+    "titre_rss": "Jean-Noël Barrot : \"La porte de Gaza s'est ouverte aujourd'hui\"",
+    "matiere_faits_distincts": 1820,
+    "matiere_redondance": 0.08,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 2
+  },
+  {
+    "slug": "stellantis-ferme-usine-rennes-fevrier-2027",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-23T08:51:34",
+    "article_type": "breve",
+    "titre": "Stellantis ferme son usine de Rennes un mois de plus en février 2027",
+    "n_sources": 4,
+    "n_mots": 143,
+    "titre_rss": "Pendant que le gouvernement se veut rassurant, Stellantis ferme son usine de Rennes pour un mois de plus",
+    "matiere_faits_distincts": 1065,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "beyrouth-acte-accusation-explosion-port-2020",
+    "statut": "rejete_sensible",
+    "date": "2026-12-23T08:57:32",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire pénale en cours visant des personnes nommément mises en cause (Michel Aoun, ancien Premier ministre, anciens ministres, hauts gradés) dans l'explosion du port de Beyrouth ; les accusés ne sont pas condamnés et bénéficient de la présomption d'innocence.",
+    "article_type": "breve",
+    "titre": "Explosion du port de Beyrouth : l'acte d'accusation de 1 600 pages contre Michel Aoun",
+    "n_sources": 4,
+    "n_mots": 180,
+    "titre_rss": "Explosion au port de Beyrouth: les principaux points de l'acte d'accusation",
+    "matiere_faits_distincts": 1401,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "budgets-2027-adoption-definitive-assemblee-nationale",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-23T09:01:51",
+    "article_type": "breve",
+    "titre": "Les budgets 2027 adoptés après le rejet de quatorze motions de censure",
+    "n_sources": 3,
+    "n_mots": 185,
+    "titre_rss": "Budget 2027: adoption définitive en vue, quatre motions de censure pour une journée décisive à l’Assemblée nationale",
+    "matiere_faits_distincts": 846,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle"
   }
 ]

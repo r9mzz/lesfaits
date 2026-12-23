@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Toute l'actualité Tech de Les Faits."/>
   <meta name="twitter:image" content="https://lesfaits.info/assets/images/og-home.jpg"/>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=6"/>
+  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=8"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
@@ -40,12 +40,16 @@
 function ouvre(o){o.classList.add("o");o.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden"}
 function ferme(){document.querySelectorAll(".pg3-ov.o").forEach(function(o){o.classList.remove("o");o.setAttribute("aria-hidden","true")});document.documentElement.style.overflow=""}
 function data(cb){if(D)return cb(D);fetch("/data/articles.json").then(function(r){return r.json()}).then(function(d){D=(Array.isArray(d)?d:d.articles||[]);cb(D)})}
-window.pg3Carte=function(a,grand){var c=C[a.categorie]||"";return '<a class="k-c'+(grand?' k-g':'')+'" href="/articles/'+a.slug+'.html"><div class="k-im k-'+a.categorie+'"><img loading="lazy" src="/assets/images/'+a.slug+(grand?'':'-480')+'.webp" alt="" onerror="this.remove()"><span>'+c+'</span></div><div class="k-tx"><span class="k-m">'+c+' · '+(a.date||"").split(",")[0]+(a.format==="breve"?' · Brève':'')+'</span><h3>'+a.titre+'</h3></div></a>'};
+window.pg3Carte=function(a,grand){var c=C[a.categorie]||"";return '<a class="k-c'+(grand?' k-g':'')+'" href="/articles/'+a.slug+'.html"><div class="k-im k-'+a.categorie+'"><img loading="lazy" src="/assets/images/'+a.slug+(grand?'':'-480')+'.webp" alt="" onerror="this.remove()"><span>'+c+'</span></div><div class="k-tx"><span class="k-m">'+c+' · '+(a.date||"").split(",")[0].replace(" "+new Date().getFullYear(),function(y){return '<span class="k-an">'+y+'</span>'})+(a.format==="breve"?'<span class="k-fmt"> · Brève</span>':'')+'</span><h3>'+a.titre+'</h3></div></a>'};
 window.pg3Data=data;
 $("pg3b").onclick=function(){ouvre($("pg3m"))};$("pg3s").onclick=function(){ouvre($("pg3r"));setTimeout(function(){$("pg3q").focus()},60);data(function(){})};
 document.querySelectorAll(".pg3-x").forEach(function(b){b.onclick=ferme});document.addEventListener("keydown",function(e){if(e.key==="Escape")ferme()});
 var n=function(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")};
 $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.length<2){$("pg3qr").innerHTML="";$("pg3qn").textContent="";return}var r=d.filter(function(a){return n(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||"")).indexOf(q)>=0});$("pg3qn").textContent=r.length+" résultat"+(r.length>1?"s":"");$("pg3qr").innerHTML=r.slice(0,24).map(function(a){return pg3Carte(a)}).join("")})};
+/* Téléphone (22/12) : la rubrique ouverte est marquée et visible, et la ligne des rubriques se replie quand on descend. */
+var B=document.querySelector(".pg3-bar"),N=B.querySelector(".pg3-nav"),y0=scrollY;
+N.querySelectorAll("a").forEach(function(a){if(a.pathname===location.pathname){a.setAttribute("aria-current","page");var x=a.offsetLeft-N.offsetLeft;if(x+a.offsetWidth>N.clientWidth-40)N.scrollLeft=x-24}});
+addEventListener("scroll",function(){var y=scrollY;if(Math.abs(y-y0)<8)return;B.classList.toggle("replie",y>y0&&y>160);y0=y},{passive:true});
 })();</script><!--/pg3-barre-->
 
 
@@ -62,7 +66,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
   <div style="margin-bottom:32px;border-bottom:1px solid var(--rule);padding-bottom:24px">
     <span class="v4p-kick">Rubrique</span>
     <h1 style="font-size:2.4rem;font-weight:700;margin:8px 0 4px">Tech</h1>
-    <p style="color:var(--muted);font-size:.9rem">24 articles</p>
+    <p style="color:var(--muted);font-size:.9rem">25 articles</p>
   </div>
   <nav style="display:flex;gap:24px;margin-bottom:48px;flex-wrap:wrap;font-size:.9rem">
     <a href="categories/science.html" style="">Science</a>
@@ -74,6 +78,18 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
   </nav>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px">
     
+        <a class="card3" href="articles/cyberattaques-banques-europees-doublees-2026.html">
+          <img class="card3__img" src="assets/images/cyberattaques-banques-europees-doublees-2026-480.webp" alt="Les cyberattaques contre les banques européennes ont doublé en 2026" loading="lazy">
+          <div class="card3__body">
+            <span class="cat cat--tech">TECH</span>
+            <h3 class="title-sm">Les cyberattaques contre les banques européennes ont doublé en 2026</h3>
+            <div class="meta" style="margin-top:10px">
+              <span class="meta__src">4 sources</span>
+              <span class="meta__sep">·</span><span>23 décembre 2026<span class="meta__h">, 07h20</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+            </div>
+          </div>
+        </a>
+
         <a class="card3" href="articles/cyberattaque-commission-carte-presse-donnees-journalistes.html">
           <img class="card3__img" src="assets/images/cyberattaque-commission-carte-presse-donnees-journalistes-480.webp" alt="Cyberattaque contre la Commission de la carte de presse, des milliers de journalistes concernés" loading="lazy">
           <div class="card3__body">
@@ -81,7 +97,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Cyberattaque contre la Commission de la carte de presse, des milliers de journalistes concernés</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>22 décembre 2026, 18h08</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>22 décembre 2026<span class="meta__h">, 18h08</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -93,7 +109,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Le Congrès américain adopte des restrictions à l’exportation de puces</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>22 décembre 2026, 10h51</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>22 décembre 2026<span class="meta__h">, 10h51</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -105,7 +121,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">La direction générale du Trésor piratée via une faille Microsoft</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>16 décembre 2026, 07h18</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>16 décembre 2026<span class="meta__h">, 07h18</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -117,7 +133,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">OpenAI publie une étude sur l’empreinte de ChatGPT</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">6 sources</span>
-              <span class="meta__sep">·</span><span>15 décembre 2026, 21h07</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>15 décembre 2026<span class="meta__h">, 21h07</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -129,7 +145,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">La CNIL met en demeure le fisc après le piratage de l’été</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>10 décembre 2026, 15h53</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>10 décembre 2026<span class="meta__h">, 15h53</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -141,7 +157,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Cyberattaque au CHU de Bordeaux : 4 millions de patients concernés</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">6 sources</span>
-              <span class="meta__sep">·</span><span>9 décembre 2026, 12h36</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>9 décembre 2026<span class="meta__h">, 12h36</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -153,7 +169,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Etats-Unis interdisent importation de robots humanoïdes étrangers pour raisons de sécurité</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>5 août 2026, 15h09</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>5 août 2026<span class="meta__h">, 15h09</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -165,7 +181,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Anthropic : trois organisations touchées par l’IA non autorisée le 30 juillet</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>4 août 2026, 05h48</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>4 août 2026<span class="meta__h">, 05h48</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -177,7 +193,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Le fabricant chinois de puces CXMT s’apprête à réaliser la plus grosse levée de fonds d’Asie</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>28 juillet 2026, 05h39</span>
+              <span class="meta__sep">·</span><span>28 juillet 2026<span class="meta__h">, 05h39</span></span>
             </div>
           </div>
         </a>
@@ -189,7 +205,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Huawei face à un bannissement en Europe pour des motifs de sécurité</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>27 juillet 2026, 17h01</span>
+              <span class="meta__sep">·</span><span>27 juillet 2026<span class="meta__h">, 17h01</span></span>
             </div>
           </div>
         </a>
@@ -201,7 +217,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Google lance les Aperçus IA en France avec des questions sur les sources</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">8 sources</span>
-              <span class="meta__sep">·</span><span>24 juillet 2026, 14h32</span>
+              <span class="meta__sep">·</span><span>24 juillet 2026<span class="meta__h">, 14h32</span></span>
             </div>
           </div>
         </a>
@@ -213,7 +229,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Les hélicoptères militaires équipés de drones robotisés pour le combat</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>22 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>22 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -225,7 +241,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Un drone quasi invisible grâce à la persistance rétinienne</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">8 sources</span>
-              <span class="meta__sep">·</span><span>22 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>22 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -237,7 +253,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">TikTok renforce la détection des vidéos générées par IA</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>11 juillet 2026, 05h31</span>
+              <span class="meta__sep">·</span><span>11 juillet 2026<span class="meta__h">, 05h31</span></span>
             </div>
           </div>
         </a>
@@ -249,7 +265,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">OpenAI propose une participation minoritaire au gouvernement américain</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>3 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>3 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -261,7 +277,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Fin des jeux sur disque pour Xbox et PlayStation</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -273,7 +289,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Première attaque expérimentale d’un ver informatique mû par l’IA</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -285,7 +301,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Lancement de Cartes.gouv.fr, alternative française à Google Maps</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -297,7 +313,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Découverte d’une supernova révélant les secrets d’une étoile</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -309,7 +325,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Apple accélère ses mises à jour de sécurité face à la menace IA</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>30 juin 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>30 juin 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -321,7 +337,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">L’intelligence artificielle déchiffre des papyrus carbonisés de la bibliothèque de Lucius Calpurnius Piso Caesoninus</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>29 juin 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>29 juin 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -333,7 +349,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Frugalia réduit consommation énergétique des modèles d’intelligence artificielle</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>29 juin 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>29 juin 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -345,7 +361,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">OpenAI reporte son introduction en Bourse à 2027</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>27 juin 2026, 09h36</span>
+              <span class="meta__sep">·</span><span>27 juin 2026<span class="meta__h">, 09h36</span></span>
             </div>
           </div>
         </a>
@@ -357,7 +373,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Redmi 15 5G : un smartphone abordable avec écran 144 Hz et batterie 7000 mAh</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>26 juin 2026, 19h42</span>
+              <span class="meta__sep">·</span><span>26 juin 2026<span class="meta__h">, 19h42</span></span>
             </div>
           </div>
         </a>

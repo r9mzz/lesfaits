@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Toute l'actualité Société de Les Faits."/>
   <meta name="twitter:image" content="https://lesfaits.info/assets/images/og-home.jpg"/>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=6"/>
+  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=8"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
@@ -40,12 +40,16 @@
 function ouvre(o){o.classList.add("o");o.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden"}
 function ferme(){document.querySelectorAll(".pg3-ov.o").forEach(function(o){o.classList.remove("o");o.setAttribute("aria-hidden","true")});document.documentElement.style.overflow=""}
 function data(cb){if(D)return cb(D);fetch("/data/articles.json").then(function(r){return r.json()}).then(function(d){D=(Array.isArray(d)?d:d.articles||[]);cb(D)})}
-window.pg3Carte=function(a,grand){var c=C[a.categorie]||"";return '<a class="k-c'+(grand?' k-g':'')+'" href="/articles/'+a.slug+'.html"><div class="k-im k-'+a.categorie+'"><img loading="lazy" src="/assets/images/'+a.slug+(grand?'':'-480')+'.webp" alt="" onerror="this.remove()"><span>'+c+'</span></div><div class="k-tx"><span class="k-m">'+c+' · '+(a.date||"").split(",")[0]+(a.format==="breve"?' · Brève':'')+'</span><h3>'+a.titre+'</h3></div></a>'};
+window.pg3Carte=function(a,grand){var c=C[a.categorie]||"";return '<a class="k-c'+(grand?' k-g':'')+'" href="/articles/'+a.slug+'.html"><div class="k-im k-'+a.categorie+'"><img loading="lazy" src="/assets/images/'+a.slug+(grand?'':'-480')+'.webp" alt="" onerror="this.remove()"><span>'+c+'</span></div><div class="k-tx"><span class="k-m">'+c+' · '+(a.date||"").split(",")[0].replace(" "+new Date().getFullYear(),function(y){return '<span class="k-an">'+y+'</span>'})+(a.format==="breve"?'<span class="k-fmt"> · Brève</span>':'')+'</span><h3>'+a.titre+'</h3></div></a>'};
 window.pg3Data=data;
 $("pg3b").onclick=function(){ouvre($("pg3m"))};$("pg3s").onclick=function(){ouvre($("pg3r"));setTimeout(function(){$("pg3q").focus()},60);data(function(){})};
 document.querySelectorAll(".pg3-x").forEach(function(b){b.onclick=ferme});document.addEventListener("keydown",function(e){if(e.key==="Escape")ferme()});
 var n=function(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")};
 $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.length<2){$("pg3qr").innerHTML="";$("pg3qn").textContent="";return}var r=d.filter(function(a){return n(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||"")).indexOf(q)>=0});$("pg3qn").textContent=r.length+" résultat"+(r.length>1?"s":"");$("pg3qr").innerHTML=r.slice(0,24).map(function(a){return pg3Carte(a)}).join("")})};
+/* Téléphone (22/12) : la rubrique ouverte est marquée et visible, et la ligne des rubriques se replie quand on descend. */
+var B=document.querySelector(".pg3-bar"),N=B.querySelector(".pg3-nav"),y0=scrollY;
+N.querySelectorAll("a").forEach(function(a){if(a.pathname===location.pathname){a.setAttribute("aria-current","page");var x=a.offsetLeft-N.offsetLeft;if(x+a.offsetWidth>N.clientWidth-40)N.scrollLeft=x-24}});
+addEventListener("scroll",function(){var y=scrollY;if(Math.abs(y-y0)<8)return;B.classList.toggle("replie",y>y0&&y>160);y0=y},{passive:true});
 })();</script><!--/pg3-barre-->
 
 
@@ -62,7 +66,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
   <div style="margin-bottom:32px;border-bottom:1px solid var(--rule);padding-bottom:24px">
     <span class="v4p-kick">Rubrique</span>
     <h1 style="font-size:2.4rem;font-weight:700;margin:8px 0 4px">Société</h1>
-    <p style="color:var(--muted);font-size:.9rem">50 articles</p>
+    <p style="color:var(--muted);font-size:.9rem">56 articles</p>
   </div>
   <nav style="display:flex;gap:24px;margin-bottom:48px;flex-wrap:wrap;font-size:.9rem">
     <a href="categories/science.html" style="">Science</a>
@@ -74,6 +78,78 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
   </nav>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px">
     
+        <a class="card3" href="articles/barrot-entre-symboliquement-gaza-convoi-aide-humanitaire.html">
+          <img class="card3__img" src="assets/images/barrot-entre-symboliquement-gaza-convoi-aide-humanitaire-480.webp" alt="Jean-Noël Barrot franchit symboliquement la frontière de Gaza" loading="lazy">
+          <div class="card3__body">
+            <span class="cat cat--societe">SOCIÉTÉ</span>
+            <h3 class="title-sm">Jean-Noël Barrot franchit symboliquement la frontière de Gaza</h3>
+            <div class="meta" style="margin-top:10px">
+              <span class="meta__src">3 sources</span>
+              <span class="meta__sep">·</span><span>23 décembre 2026<span class="meta__h">, 08h44</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card3" href="articles/perou-coulee-boue-23-morts-san-gaban.html">
+          <img class="card3__img" src="assets/images/perou-coulee-boue-23-morts-san-gaban-480.webp" alt="Au Pérou, une coulée de boue fait au moins 23 morts dans les Andes" loading="lazy">
+          <div class="card3__body">
+            <span class="cat cat--societe">SOCIÉTÉ</span>
+            <h3 class="title-sm">Au Pérou, une coulée de boue fait au moins 23 morts dans les Andes</h3>
+            <div class="meta" style="margin-top:10px">
+              <span class="meta__src">3 sources</span>
+              <span class="meta__sep">·</span><span>23 décembre 2026<span class="meta__h">, 07h59</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card3" href="articles/grand-paris-express-ligne-18-report-premier-trimestre-2027.html">
+          <img class="card3__img" src="assets/images/grand-paris-express-ligne-18-report-premier-trimestre-2027-480.webp" alt="Le Grand Paris Express ligne 18 reporté au premier trimestre 2027" loading="lazy">
+          <div class="card3__body">
+            <span class="cat cat--societe">SOCIÉTÉ</span>
+            <h3 class="title-sm">Le Grand Paris Express ligne 18 reporté au premier trimestre 2027</h3>
+            <div class="meta" style="margin-top:10px">
+              <span class="meta__src">4 sources</span>
+              <span class="meta__sep">·</span><span>23 décembre 2026<span class="meta__h">, 07h44</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card3" href="articles/macron-visite-liban-noel-casques-bleus-finul.html">
+          <img class="card3__img" src="assets/images/macron-visite-liban-noel-casques-bleus-finul-480.webp" alt="Macron en visite au Liban pour Noël avec les Casques bleus de la FINUL" loading="lazy">
+          <div class="card3__body">
+            <span class="cat cat--societe">SOCIÉTÉ</span>
+            <h3 class="title-sm">Macron en visite au Liban pour Noël avec les Casques bleus de la FINUL</h3>
+            <div class="meta" style="margin-top:10px">
+              <span class="meta__src">3 sources</span>
+              <span class="meta__sep">·</span><span>23 décembre 2026<span class="meta__h">, 07h18</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card3" href="articles/etats-unis-exercices-militaires-proxite-cuba.html">
+          <img class="card3__img" src="assets/images/etats-unis-exercices-militaires-proxite-cuba-480.webp" alt="Les États-Unis mènent des exercices militaires près de Cuba" loading="lazy">
+          <div class="card3__body">
+            <span class="cat cat--societe">SOCIÉTÉ</span>
+            <h3 class="title-sm">Les États-Unis mènent des exercices militaires près de Cuba</h3>
+            <div class="meta" style="margin-top:10px">
+              <span class="meta__src">6 sources</span>
+              <span class="meta__sep">·</span><span>23 décembre 2026<span class="meta__h">, 07h06</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card3" href="articles/eisenkot-trump-mar-a-lago-premiere-rencontre-iran.html">
+          <img class="card3__img" src="assets/images/eisenkot-trump-mar-a-lago-premiere-rencontre-iran-480.webp" alt="Eisenkot rencontre Trump à Mar-a-Lago, l’Iran au cœur des discussions" loading="lazy">
+          <div class="card3__body">
+            <span class="cat cat--societe">SOCIÉTÉ</span>
+            <h3 class="title-sm">Eisenkot rencontre Trump à Mar-a-Lago, l’Iran au cœur des discussions</h3>
+            <div class="meta" style="margin-top:10px">
+              <span class="meta__src">6 sources</span>
+              <span class="meta__sep">·</span><span>23 décembre 2026<span class="meta__h">, 06h59</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+            </div>
+          </div>
+        </a>
+
         <a class="card3" href="articles/parlement-europeen-nouvelles-regles-services-paiement.html">
           <img class="card3__img" src="assets/images/parlement-europeen-nouvelles-regles-services-paiement-480.webp" alt="Le Parlement européen adopte de nouvelles règles sur les services de paiement" loading="lazy">
           <div class="card3__body">
@@ -81,7 +157,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Le Parlement européen adopte de nouvelles règles sur les services de paiement</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">2 sources</span>
-              <span class="meta__sep">·</span><span>22 décembre 2026, 12h15</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>22 décembre 2026<span class="meta__h">, 12h15</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -93,7 +169,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">240 migrants découverts sur des îles de Krabi, enquête pour traite ouverte</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>22 décembre 2026, 12h01</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>22 décembre 2026<span class="meta__h">, 12h01</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -105,7 +181,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Soldes d’hiver prolongés d’une semaine jusqu’au 9 février par Sébastien Lecornu</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>22 décembre 2026, 11h09</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>22 décembre 2026<span class="meta__h">, 11h09</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -117,7 +193,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Le Conseil de sécurité recommande Catherine Pollard comme Secrétaire générale intérimaire</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>22 décembre 2026, 10h58</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>22 décembre 2026<span class="meta__h">, 10h58</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -129,7 +205,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Quatre accidents mortels de chasse recensés à mi-saison 2026-2027</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>22 décembre 2026, 10h01</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>22 décembre 2026<span class="meta__h">, 10h01</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -141,7 +217,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">La Cour des comptes européenne épingle les contrôles des obligations vertes NextGenerationEU</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>16 décembre 2026, 09h10</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>16 décembre 2026<span class="meta__h">, 09h10</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -153,7 +229,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Lula se porte candidat pour un quatrième mandat au Brésil</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>3 août 2026, 05h55</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>3 août 2026<span class="meta__h">, 05h55</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -165,7 +241,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Baignade en zone non autorisée : amende de 68 euros</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">10 sources</span>
-              <span class="meta__sep">·</span><span>2 août 2026, 17h03</span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
+              <span class="meta__sep">·</span><span>2 août 2026<span class="meta__h">, 17h03</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
             </div>
           </div>
         </a>
@@ -177,7 +253,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">L’île d’Oléron remporte son bras de fer avec Airbnb</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>31 juillet 2026, 15h03</span>
+              <span class="meta__sep">·</span><span>31 juillet 2026<span class="meta__h">, 15h03</span></span>
             </div>
           </div>
         </a>
@@ -189,7 +265,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">15% des salariés signalent des irrégularités, selon Theconversation</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">6 sources</span>
-              <span class="meta__sep">·</span><span>28 juillet 2026, 15h01</span>
+              <span class="meta__sep">·</span><span>28 juillet 2026<span class="meta__h">, 15h01</span></span>
             </div>
           </div>
         </a>
@@ -201,7 +277,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Comores: six médinas historiques inscrites à l’Unesco le 25 juillet</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">6 sources</span>
-              <span class="meta__sep">·</span><span>25 juillet 2026, 17h02</span>
+              <span class="meta__sep">·</span><span>25 juillet 2026<span class="meta__h">, 17h02</span></span>
             </div>
           </div>
         </a>
@@ -213,7 +289,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Découverte d’une intervention dentaire néandertalienne il y a 60 000 ans</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>25 juillet 2026, 17h02</span>
+              <span class="meta__sep">·</span><span>25 juillet 2026<span class="meta__h">, 17h02</span></span>
             </div>
           </div>
         </a>
@@ -225,7 +301,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">CAN Féminine 2026 : les enjeux et les joueuses clés</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">8 sources</span>
-              <span class="meta__sep">·</span><span>25 juillet 2026, 14h13</span>
+              <span class="meta__sep">·</span><span>25 juillet 2026<span class="meta__h">, 14h13</span></span>
             </div>
           </div>
         </a>
@@ -237,7 +313,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Christopher Nolan interprète L’Odyssée</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">6 sources</span>
-              <span class="meta__sep">·</span><span>25 juillet 2026, 14h11</span>
+              <span class="meta__sep">·</span><span>25 juillet 2026<span class="meta__h">, 14h11</span></span>
             </div>
           </div>
         </a>
@@ -249,7 +325,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">L’Assemblée nationale adopte le projet de loi d’urgence agricole</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">8 sources</span>
-              <span class="meta__sep">·</span><span>21 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>21 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -261,7 +337,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Le tarif agent d’EDF, un avantage coûteux selon la Cour des comptes</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">6 sources</span>
-              <span class="meta__sep">·</span><span>19 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>19 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -273,7 +349,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Résultats du baccalauréat 2026 : une légère baisse du taux de réussite</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>12 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>12 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -285,7 +361,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">La loi sur la protection de la nature fête ses 50 ans</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>12 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>12 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -297,7 +373,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Découverte de graffitis à Pompéi révélant la vie quotidienne</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>12 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>12 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -309,7 +385,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Le cheval blanc d’Uffington, un géoglyphe emblématique du Royaume-Uni</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>18 juillet 2026, 16h00</span>
+              <span class="meta__sep">·</span><span>18 juillet 2026<span class="meta__h">, 16h00</span></span>
             </div>
           </div>
         </a>
@@ -321,7 +397,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">La brutalisation de la vie sensible et son lien possible avec le totalitarisme</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>12 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>12 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -333,7 +409,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Revenu minimal des livreurs à vélo revalorisé à 19 euros brut</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">8 sources</span>
-              <span class="meta__sep">·</span><span>11 juillet 2026, 05h31</span>
+              <span class="meta__sep">·</span><span>11 juillet 2026<span class="meta__h">, 05h31</span></span>
             </div>
           </div>
         </a>
@@ -345,7 +421,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Dépendance économique de l’Europe : le plaidoyer de l’économiste Jean Pisani-Ferry</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>11 juillet 2026, 05h31</span>
+              <span class="meta__sep">·</span><span>11 juillet 2026<span class="meta__h">, 05h31</span></span>
             </div>
           </div>
         </a>
@@ -357,7 +433,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Les touristes à Paris et leur look</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>10 juillet 2026, 06h05</span>
+              <span class="meta__sep">·</span><span>10 juillet 2026<span class="meta__h">, 06h05</span></span>
             </div>
           </div>
         </a>
@@ -369,7 +445,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Accident de Jean-Pierre Raffarin à Paris</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>3 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>3 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -381,7 +457,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Découverte d’une exoplanète proche de la Terre avec conditions propices à la vie</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>3 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>3 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -393,7 +469,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Dell 16 nouvelle génération perd 350 euros avec Core Ultra 5</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -405,7 +481,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Le Vatican sanctionne le schisme de la Fraternité Saint-Pie X</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -417,7 +493,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Transport aérien affecté par la crise du détroit d’Ormuz</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -429,7 +505,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Séismes au Venezuela, opérations de sauvetage en cours</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -441,7 +517,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Corruption liée au narcotrafic en France</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -453,7 +529,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Démantèlement du bidonville de Stains en Seine-Saint-Denis</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -465,7 +541,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Révision de la loi de bioéthique en France avec 82 recommandations</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -477,7 +553,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">KNDS reporte son entrée en Bourse en raison de la volatilité du marché</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -489,7 +565,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Méduses échouées sur les plages de Normandie</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>1 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>1 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -501,7 +577,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Canicule en France : Hausse des décès et des morts d’animaux domestiques</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>1 juillet 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>1 juillet 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -513,7 +589,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Droit à l’aide à mourir approuvé pour la troisième fois par les députés</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>1 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>1 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -525,7 +601,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Le dopage dans le sport amateur, un phénomène méconnu</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>1 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>1 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -537,7 +613,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Les yaourts à éviter au supermarché selon les nutritionnistes</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>1 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>1 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -549,7 +625,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Donald Trump gagne 1,2 milliard de dollars grâce aux cryptomonnaies en 2025</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>1 juillet 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>1 juillet 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -561,7 +637,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Withings dégage ses premiers bénéfices après dix-huit ans</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>30 juin 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>30 juin 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -573,7 +649,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Diagnostic préimplantatoire des aneuploïdies en France</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>30 juin 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>30 juin 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -585,7 +661,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">ChapsVision remplace Palantir à la DGSI en France</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>30 juin 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>30 juin 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -597,7 +673,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Violences faites aux enfants en France reste insuffisante</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>30 juin 2026, 07h00</span>
+              <span class="meta__sep">·</span><span>30 juin 2026<span class="meta__h">, 07h00</span></span>
             </div>
           </div>
         </a>
@@ -609,7 +685,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">L’instrumentalisation du rire en politique</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>29 juin 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>29 juin 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -621,7 +697,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">La France face aux canicules meurtrières</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>29 juin 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>29 juin 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -633,7 +709,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">L’ADN révolutionne la résolution des enquêtes criminelles</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>29 juin 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>29 juin 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -645,7 +721,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">La transparence des salaires pour réduire les inégalités femmes-hommes</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>29 juin 2026, 18h00</span>
+              <span class="meta__sep">·</span><span>29 juin 2026<span class="meta__h">, 18h00</span></span>
             </div>
           </div>
         </a>
@@ -657,7 +733,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">La canicule en France, un phénomène de plus en plus fréquent</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>26 juin 2026, 19h42</span>
+              <span class="meta__sep">·</span><span>26 juin 2026<span class="meta__h">, 19h42</span></span>
             </div>
           </div>
         </a>
@@ -669,7 +745,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
             <h3 class="title-sm">Contrôle aérien : la France en crise</h3>
             <div class="meta" style="margin-top:10px">
               <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>25 juin 2026, 21h51</span>
+              <span class="meta__sep">·</span><span>25 juin 2026<span class="meta__h">, 21h51</span></span>
             </div>
           </div>
         </a>
