@@ -110,6 +110,16 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
 - Images : chaque JPEG a ses variantes `.webp` et `-480.webp`.
 - La clé Brevo ne va jamais dans le HTML.
 
+## Interface (demandes de Nahil)
+
+- **Jamais de carré bleu au toucher** : tout élément cliquable garde
+  `-webkit-tap-highlight-color:transparent` (posé dans `src/v4.css`, § 14). Une page
+  ou un composant nouveau charge cette feuille ou reprend la règle, avec un retour
+  discret (`:active`). Le contour `:focus-visible` du clavier, lui, reste.
+- L'accueil est `body.a3.premium`, les autres pages `body.pg3` : un style écrit
+  pour `.pg3` ne s'y applique pas. Tester une barre, une recherche ou un menu sur
+  l'accueil **et** sur une autre page, à 384 × 744.
+
 ## Corriger une brève publiée
 
 Corriger le texte partout (HTML, méta, JSON-LD, `data/articles.json`,

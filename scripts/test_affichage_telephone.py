@@ -32,6 +32,12 @@ accueil = b._style_accueil()
 assert "@media(max-width:640px)" in accueil
 assert "main.page .regle>div{display:contents}" in accueil, "les blocs « 0 mot qui oriente » reperdent la moitié de l'écran"
 
+# Demande de Nahil (22/12) : pas de carré bleu quand on touche un élément.
+assert re.search(r"html,a,button[^{]*\{-webkit-tap-highlight-color:transparent\}", tel)
+# Recherche : l'accueil n'a pas la classe .pg3, la règle ne doit pas en dépendre.
+assert re.search(r"^ \.pg3-ov input\.pg3-q\{[^}]*font:400 17px", tel, re.M), "le champ de recherche redevient géant sur l'accueil"
+assert 'id="pg3q"' in u.BARRE and "recents()" in u.JS
+
 # Une feuille modifiée sans changer ?v= reste en cache chez le lecteur.
 assert int(re.search(r"v4\.css\?v=(\d+)", u.V4).group(1)) >= 7
 

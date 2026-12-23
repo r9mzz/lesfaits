@@ -13,10 +13,13 @@ function ferme(){document.querySelectorAll(".pg3-ov.o").forEach(function(o){o.cl
 function data(cb){if(D)return cb(D);fetch("/data/articles.json").then(function(r){return r.json()}).then(function(d){D=(Array.isArray(d)?d:d.articles||[]);cb(D)})}
 window.pg3Carte=function(a,grand){var c=C[a.categorie]||"";return '<a class="k-c'+(grand?' k-g':'')+'" href="/articles/'+a.slug+'.html"><div class="k-im k-'+a.categorie+'"><img loading="lazy" src="/assets/images/'+a.slug+(grand?'':'-480')+'.webp" alt="" onerror="this.remove()"><span>'+c+'</span></div><div class="k-tx"><span class="k-m">'+c+' · '+(a.date||"").split(",")[0].replace(" "+new Date().getFullYear(),function(y){return '<span class="k-an">'+y+'</span>'})+(a.format==="breve"?'<span class="k-fmt"> · Brève</span>':'')+'</span><h3>'+a.titre+'</h3></div></a>'};
 window.pg3Data=data;
-$("pg3b").onclick=function(){ouvre($("pg3m"))};$("pg3s").onclick=function(){ouvre($("pg3r"));setTimeout(function(){$("pg3q").focus()},60);data(function(){})};
+$("pg3b").onclick=function(){ouvre($("pg3m"))};$("pg3s").onclick=function(){ouvre($("pg3r"));setTimeout(function(){$("pg3q").focus()},60);if(n($("pg3q").value.trim()).length<2)recents()};
+/* Champ vide : les derniers titres, plutôt qu'un écran blanc (22/12). */
+function recents(){data(function(d){if(n($("pg3q").value.trim()).length>1)return;$("pg3qn").textContent="Les plus récents";$("pg3qr").innerHTML=d.slice(0,4).map(function(a){return pg3Carte(a)}).join("")})}
+$("pg3q").onkeydown=function(e){if(e.key==="Enter"&&matchMedia("(pointer:coarse)").matches)this.blur()};
 document.querySelectorAll(".pg3-x").forEach(function(b){b.onclick=ferme});document.addEventListener("keydown",function(e){if(e.key==="Escape")ferme()});
 var n=function(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")};
-$("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.length<2){$("pg3qr").innerHTML="";$("pg3qn").textContent="";return}var r=d.filter(function(a){return n(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||"")).indexOf(q)>=0});$("pg3qn").textContent=r.length+" résultat"+(r.length>1?"s":"");$("pg3qr").innerHTML=r.slice(0,24).map(function(a){return pg3Carte(a)}).join("")})};
+$("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.length<2)return recents();var r=d.filter(function(a){return n(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||"")).indexOf(q)>=0});$("pg3qn").textContent=r.length?r.length+" résultat"+(r.length>1?"s":""):"Aucun article trouvé. Essayez un seul mot.";$("pg3qr").innerHTML=r.slice(0,24).map(function(a){return pg3Carte(a)}).join("")})};
 /* Téléphone (22/12) : la rubrique ouverte est marquée et visible, et la ligne des rubriques se replie quand on descend. */
 var B=document.querySelector(".pg3-bar"),N=B.querySelector(".pg3-nav"),y0=scrollY;
 N.querySelectorAll("a").forEach(function(a){if(a.pathname===location.pathname){a.setAttribute("aria-current","page");var x=a.offsetLeft-N.offsetLeft;if(x+a.offsetWidth>N.clientWidth-40)N.scrollLeft=x-24}});
@@ -30,7 +33,7 @@ BARRE = ('<!--pg3-barre--><div class="pg3-bar"><div class="pg3-in"><a href="/" c
   '<div class="pg3-in pg3-ovc"><nav class="pg3-gros"><a href="/">À la une</a>'+L("archive","Articles")+L("breves","Brèves")+L("methode","Méthode")+L("a-propos","À propos")+L("contact","Contact")+'</nav>'
   '<div class="pg3-cols"><div><p>Rubriques</p>'+"".join(L(h,t) for h,t in RUB[1:])+'</div><div><p>Le journal</p>'+L("corrections","Corrections publiques")+L("favoris","Mes favoris")+'<a href="/#newsletter">Newsletter gratuite</a><a href="/feed.xml">Flux RSS</a>'+L("contact","Signaler une erreur")+L("mentions-legales","Mentions légales")+'</div><div><p>Réseaux</p>'+"".join(S(h,t) for h,t in SOC)+'</div></div></div></div>'
   '<div class="pg3-ov" id="pg3r" aria-hidden="true"><div class="pg3-in pg3-ovh"><a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a><button class="pg3-t pg3-x">Fermer</button></div>'
-  '<div class="pg3-in"><input id="pg3q" class="pg3-q" type="search" placeholder="Rechercher un sujet, un lieu, un nom…" autocomplete="off"><p class="pg3-qn" id="pg3qn"></p><div class="k-grid k-petit" id="pg3qr"></div></div></div>'
+  '<div class="pg3-in"><label class="pg3-qb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pg3q" class="pg3-q" type="search" placeholder="Un sujet, un lieu, un nom…" aria-label="Rechercher" enterkeyhint="search" autocomplete="off"></label><p class="pg3-qn" id="pg3qn"></p><div class="k-grid k-petit" id="pg3qr"></div></div></div>'
   '<script>'+JS+'</script><!--/pg3-barre-->')
 PIED = ('<!--pg3-pied--><footer class="pg3-foot"><div class="pg3-in"><div class="pg3-fb"><a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a><p>Journal français rédigé par IA, vérifié en trois passes. Sans publicité, sans actionnaires, sans cookie de pistage.</p></div>'
   '<div><h4>Rubriques</h4>'+"".join(L(h,t) for h,t in RUB)+'</div>'
@@ -86,7 +89,7 @@ def une(p):
     t = v4(t)
     p.write_text(t, encoding="utf-8")
 
-V4 = '<link rel="stylesheet" href="/src/v4.css?v=8"/>'
+V4 = '<link rel="stylesheet" href="/src/v4.css?v=9"/>'
 def v4(t):
     """Feuille v4 après style.css, et retrait des emoji d'interface (15/12)."""
     t = re.sub(r'<link rel="stylesheet" href="/src/v4\.css[^"]*"/>', '', t)

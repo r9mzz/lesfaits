@@ -453,6 +453,11 @@ body{letter-spacing:0}
    deux défauts communs : le menu et la durée de lecture. */
 /* style.css pose « nav a{opacity:.6} » : le gris du menu tombait sous 3:1. */
 .pg3-nav a{opacity:1}
+/* Android pose un carré bleu sur tout ce qu'on touche. On l'enlève partout ; la
+   réponse au toucher est un léger retrait. Le contour :focus-visible (clavier) reste. */
+html,a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-highlight-color:transparent}
+@media(hover:none){.k-c:active,.card3:active,.premium main.page .carte:active{transform:scale(.985)}.premium main.page .fil a:active{opacity:.6}}
+.pg3-qb{display:block}.pg3-qb svg{display:none}
 .art__reading-time{font-size:inherit!important}
 .art__related-card div[style*="font-size:10px"]{font-size:13px!important}
 @media(max-width:640px){
@@ -480,11 +485,22 @@ body{letter-spacing:0}
  .k-g .k-tx h3{font-size:24px;margin-top:6px}
  .k-c:not(.k-g){display:grid;grid-template-columns:108px minmax(0,1fr);border-radius:20px!important}
  .k-c:not(.k-g) .k-im{aspect-ratio:auto;min-height:112px}
- .k-c:not(.k-g) .k-im span{font-size:14px;letter-spacing:0}
+ .k-c:not(.k-g) .k-im span{font-size:12.5px;letter-spacing:0}
  .k-c:not(.k-g) .k-tx{padding:14px 16px 16px;align-self:center}
  .k-c:not(.k-g) .k-tx h3{font-size:16px;line-height:1.3!important;margin-top:4px}
  .k-m{display:block;font-size:13px!important;line-height:1.4}
- #k-g .k-fmt,.k-an{display:none}
+ .k-fmt,.k-an{display:none}
+
+ /* écran de recherche. Sélecteurs SANS .pg3 : l'accueil (body.a3.premium) ne
+    l'a pas, et son champ restait à 32 px, coupé au bord (22/12). */
+ .pg3-ov{background:var(--v4-bg)!important}
+ .pg3-ovh{position:sticky;top:0;z-index:2;height:56px;background:var(--v4-bg)}
+ .pg3-ovh .pg3-x{height:40px;margin:0;padding:0 16px!important;border-radius:99px!important;background:#fff!important;box-shadow:0 0 0 1px var(--pm-ligne);font-size:14px!important;font-weight:500!important}
+ .pg3-qb{position:relative;margin-top:8px}
+ .pg3-qb svg{display:block;position:absolute;left:18px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--v4-muted);pointer-events:none}
+ .pg3-ov input.pg3-q{display:block;height:52px;padding:0 18px 0 46px!important;font:400 17px var(--v4-sans)!important;letter-spacing:0!important;border:0!important;border-radius:99px!important;background:#fff!important;box-shadow:0 0 0 1px #0000001f!important}
+ .pg3-ov input.pg3-q:focus{box-shadow:0 0 0 1.5px var(--v4-ink)!important}
+ .pg3-ov .pg3-qn{font-size:14px;margin:18px 0 12px}
 
  /* filtres sur une ligne, qui glisse sous le doigt */
  .k-filtres,.pg3 main nav[style*="gap:24px"]{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:8px!important;margin:0 -20px 8px!important;padding:12px 20px}
