@@ -48,6 +48,7 @@ jobs:
           mkdir -p essai-articles
           set -o pipefail
           python scripts/essai_articles.py 2>&1 | tee "essai-articles/journal.log"
+          cp "$RUNNER_TEMP/ancrage-mesure.jsonl" essai-articles/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

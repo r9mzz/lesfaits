@@ -6445,6 +6445,23 @@ def ancrer_article(art: dict, sources_fournies: list,
                 else:
                     reference = tout
                 ok, motif = _phrase_ancree(sans_appels, reference, noms_sources)
+                # Mauvais numéro, phrase juste (23/12). Essai d'article sur Canal+ :
+                # « 34 % d'UGC », « 300 millions par an » étaient dans Le Temps, mais
+                # le rédacteur avait écrit le numéro de La Croix ; huit phrases
+                # vraies jetées, article refusé. On corrige le renvoi, à condition
+                # qu'UNE source de la liste porte la phrase entière, mêmes règles.
+                # Sans effet sur les brèves : 0 phrase numérotée sur 574 mesurées.
+                if appels and not ok:
+                    _juste = next((i for i, r in refs.items() if i not in appels
+                                   and _phrase_ancree(sans_appels, r, noms_sources)[0]), None)
+                    if _juste:
+                        ok, motif = True, ""
+                        _pose = iter([f"[{_juste}]"])
+                        ph = re.sub(r"(\s*)\[\d+\]", lambda m: m.group(1) + s if (
+                            s := next(_pose, "")) else "", ph)
+                        appels = [_juste]
+                        diagnostics.append(f"renvoi corrigé vers la source {_juste} — "
+                                           f"« {sans_appels[:70]}… »")
                 if ANCRAGE_MESURE:
                     # Verdict de la regle CANDIDATE, journalise et jamais appliqué.
                     if appels:
@@ -8856,8 +8873,7 @@ AUDIO_GLOBAL_HTML = f"""<!-- LF_AUDIO_GLOBAL_START v{AUDIO_GLOBAL_VERSION} -->""
         var resumeEl=document.querySelector('.art__resume');
         if(resumeEl)nodes.push(resumeEl);
         document.querySelectorAll('.art__h2').forEach(function(h2){
-          var p=h2.nextElementSibling;
-          if(p&&p.tagName==='P')nodes.push(p);
+          for(var p=h2.nextElementSibling;p&&p.tagName==='P';p=p.nextElementSibling)nodes.push(p);
         });
         if(!nodes.length)return;
         var built=[];

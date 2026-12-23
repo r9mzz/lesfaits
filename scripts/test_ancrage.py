@@ -47,6 +47,23 @@ def test_attribution_a_la_mauvaise_source_retiree():
     assert "anthracoth" not in art["corps"]["faits"] and "globes" in art["corps"]["faits"]
 
 
+def test_mauvais_numero_corrige_quand_une_source_porte_la_phrase():
+    art = _art("Le procès s'ouvrira le 17 juin 2027 [1][1]. La conservation est exceptionnelle [1].")
+    ok, journal = ancrer_article(art, FOURNIES)
+    assert ok and not journal, journal
+    assert "17 juin 2027 [2]." in art["corps"]["faits"], art["corps"]["faits"]
+    assert "exceptionnelle [1]" in art["corps"]["faits"]
+
+
+def test_phrase_a_cheval_sur_deux_sources_toujours_retiree():
+    """Corriger un numéro n'autorise pas à recoller deux sources : 200 gouffres est
+    dans l'une, le 17 juin 2027 dans l'autre, aucune ne porte la phrase."""
+    art = _art("Le procès des 200 gouffres s'ouvrira le 17 juin 2027 [1]. "
+               "La conservation des globes oculaires est exceptionnelle [1].")
+    ancrer_article(art, FOURNIES)
+    assert "procès" not in art["corps"]["faits"] and "globes" in art["corps"]["faits"]
+
+
 def test_phrase_sans_appel_absente_de_toutes_les_sources_retiree():
     art = _art("Des gisements comparables existent à White River aux États-Unis et dans le "
                "bassin de Pékin. Les fossiles couvrent la Grande Coupure il y a 34 millions "
