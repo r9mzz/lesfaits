@@ -8439,7 +8439,14 @@ def _download_hero(
                     continue
                 ir = requests.get(img_url, timeout=5, headers=hdrs)
                 if ir.status_code == 200 and len(ir.content) > 20_000:
-                    result = _save(ir.content, "wikimedia", "Wikimedia Commons")
+                    # Les licences CC exigent l'auteur et la licence, pas seulement
+                    # le nom de la médiathèque.
+                    auteur, licence = (
+                        re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str((meta.get(k) or {}).get("value", "")))).strip()
+                        for k in ("Artist", "LicenseShortName"))
+                    credit = (f"{auteur[:60]} / " if auteur else "") + "Wikimedia Commons" \
+                        + (f" ({licence})" if licence else "")
+                    result = _save(ir.content, "wikimedia", credit)
                     if result:
                         _USED_WIKIMEDIA_URLS.add(img_url)
                         return result
@@ -9244,7 +9251,7 @@ def build_article_html(art: dict, date_pub: str) -> str:
         return (chunk[:idx] + "…") if idx > 60 else chunk[:limit]
     desc_seo = _seo_desc(resume_txt)
 
-    # Image hero
+    # Image hero (le crédit s'affiche sous la photo : src/v4.css, .article__hero::after)
     local_img_path = f"assets/images/{safe_slug}.jpg"
     img_source_type, img_credit = "pillow", "Les Faits"
     if not os.path.exists(local_img_path):
@@ -9256,6 +9263,7 @@ def build_article_html(art: dict, date_pub: str) -> str:
             summary=" ".join(art.get("resume", [])) if isinstance(art.get("resume"), list) else art.get("resume", ""),
             category=cat,
         )
+    img_credit = _esc(re.sub(r"\s+", " ", img_credit).replace("--", "-").strip())
     hero_src = local_img_path if os.path.exists(local_img_path) else ""
     hero_img = (
         f'<!-- Image source: {img_credit} | Type: {img_source_type} -->\n'

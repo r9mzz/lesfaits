@@ -34,7 +34,7 @@ _LIEUX = [
     (r"german\w*|berlin|munich|hamburg", "allem|berlin"), (r"ital\w+|rome|venice|milan", "itali|rome"),
     (r"spain|spanish|madrid|barcelona", "espagn|madrid"), (r"portug\w+|lisbon|porto", "portug"),
     (r"uk|england|english|brit\w+|london|scot\w+", "royaume-uni|britann|angle|londres|écoss"),
-    (r"ireland|irish|dublin", "irland"), (r"swiss|switzerland|geneva|zurich", "suisse|genève"),
+    (r"ireland|irish|dublin", "irland"), (r"luxembourg\w*", "luxemb"), (r"azerbaijan\w*|baku", "azerba|bakou"), (r"swiss|switzerland|geneva|zurich", "suisse|genève"),
     (r"belgi\w+|brussels", "belg|bruxelles|europ"), (r"netherlands|dutch|amsterdam", "pays-bas|néerland"),
     (r"europe\w*|eu", "europ|\\bue\\b"), (r"pol(?:and|ish)|warsaw", "polog|polon"), (r"ukrain\w+|kyiv", "ukrain|kiev"),
     (r"russia\w*|moscow|soviet|vostok|soyuz", "russ|moscou"), (r"serbia\w*|belgrade", "serb|belgrade"),

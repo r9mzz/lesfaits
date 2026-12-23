@@ -89,7 +89,7 @@ def une(p):
     t = v4(t)
     p.write_text(t, encoding="utf-8")
 
-V4 = '<link rel="stylesheet" href="/src/v4.css?v=9"/>'
+V4 = '<link rel="stylesheet" href="/src/v4.css?v=10"/>'
 def v4(t):
     """Feuille v4 après style.css, et retrait des emoji d'interface (15/12)."""
     t = re.sub(r'<link rel="stylesheet" href="/src/v4\.css[^"]*"/>', '', t)

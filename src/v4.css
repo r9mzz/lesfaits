@@ -547,3 +547,15 @@ html,a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-high
  :is(.pg3,.premium) .nl-compact__freq-opt{flex:1 1 auto;min-width:0;justify-content:center;text-align:center;white-space:normal;line-height:1.25;padding:8px 10px!important}
 }
 @media(prefers-reduced-motion:reduce){.pg3-bar{transition:none}}
+
+/* Crédit des photos (23/12) : il n'existait que dans le code de la page, alors que
+   les licences libres demandent qu'il soit lisible, et rien ne disait au lecteur
+   qu'une photo de banque d'images n'est pas une photo de l'événement. */
+.article__hero{overflow:visible!important;box-shadow:none!important}
+.article__hero[data-img-credit]:not([data-img-credit="Les Faits"])::after{
+  content:"Photo d’illustration : " attr(data-img-credit);display:block;padding:8px 28px 0;
+  font:400 12.5px/1.45 var(--v4-sans);color:var(--muted)}
+.article__hero[data-img-source="government"]::after,.article__hero[data-img-source="institutional"]::after{
+  content:"Photo : " attr(data-img-credit)!important}
+@media(max-width:760px){.article__hero[data-img-credit]::after{padding:8px 20px 0!important}}
+@media(max-width:640px){.article__hero[data-img-credit]::after{padding:8px 4px 0!important}}

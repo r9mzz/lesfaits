@@ -38,8 +38,12 @@ assert re.search(r"html,a,button[^{]*\{-webkit-tap-highlight-color:transparent\}
 assert re.search(r"^ \.pg3-ov input\.pg3-q\{[^}]*font:400 17px", tel, re.M), "le champ de recherche redevient géant sur l'accueil"
 assert 'id="pg3q"' in u.BARRE and "recents()" in u.JS
 
+# Crédit photo lisible sous l'image : obligation des licences libres, et le lecteur
+# doit savoir qu'une photo de banque d'images n'est pas une photo de l'événement.
+assert "Photo d’illustration : \" attr(data-img-credit)" in css
+
 # Une feuille modifiée sans changer ?v= reste en cache chez le lecteur.
-assert int(re.search(r"v4\.css\?v=(\d+)", u.V4).group(1)) >= 7
+assert int(re.search(r"v4\.css\?v=(\d+)", u.V4).group(1)) >= 10
 
 # Le site est clair partout : aucune page ne suit le mode sombre du téléphone.
 sombres = [p.name for p in ROOT.glob("*.html")
