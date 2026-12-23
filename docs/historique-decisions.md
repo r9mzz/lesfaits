@@ -99,6 +99,14 @@ nuit, Qwen                32             0            14
   brèves : médiane 35 %, maximum 82 % (62 mots d'affilée). Qwen aussi. Aucune règle
   ne l'interdisait : règle 17 du prompt, et relance quand 15 mots se suivent
   (`phrases_copiees`). Jamais de rejet. À relire : la ligne `[COPIE]` du journal.
+- Remplaçants essayés le 23/12 à 23 h (`essai_verificateur`) : glm-5.3-flash rend une
+  réponse vide (8 000 tokens de réflexion), minimax-m3.1-flash, step-5-preview et
+  inkling-2-small ne répondent pas en 180 s. Aucun utilisable ce soir-là.
+- **Articles longs, essai du 23/12 : 0 admis sur 5 menés à terme.** Banques : 2 sources
+  précises pour 4. Serbie et Canal+ : phrases retirées (avant la correction des
+  numéros de source, jamais rejoués depuis, fournisseur muet). Grippe : doublon.
+  Budget : 18 phrases ancrées sur 19, mais presque tout vient de LCP et aucune source
+  secondaire. Le frein est la presse lisible, pas la rédaction : on reste aux brèves.
 - Perte PARTIELLE d'accents (« emeutes », « prejuge ») : `texte_sans_accents` compte
   aussi les mots impossibles sans accent (1 page sur 251, la bonne).
 
