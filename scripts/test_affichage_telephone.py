@@ -42,8 +42,23 @@ assert 'id="pg3q"' in u.BARRE and "recents()" in u.JS
 # doit savoir qu'une photo de banque d'images n'est pas une photo de l'événement.
 assert "Photo d’illustration : \" attr(data-img-credit)" in css
 
+# Une couleur par rubrique (Nahil, 23/12), toutes de même force et lisibles : une
+# teinte plus vive mettrait sa rubrique en avant.
+def _lum(h):
+    v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    v = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in v]
+    return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+
+
+teintes = dict(re.findall(r"^\.r--(\w+),[^{]*\{--r:(#[0-9A-F]{6})\}", css, re.M))
+assert set(teintes) == {"societe", "science", "economie", "tech", "sante", "environnement"}
+assert len(set(teintes.values())) == 6
+contrastes = [1.05 / (_lum(h) + .05) for h in teintes.values()]
+assert min(contrastes) >= 4.5 and max(contrastes) - min(contrastes) < 1, contrastes
+assert 'class="r--\'+a.categorie+\'"' in u.JS
+
 # Une feuille modifiée sans changer ?v= reste en cache chez le lecteur.
-assert int(re.search(r"v4\.css\?v=(\d+)", u.V4).group(1)) >= 10
+assert int(re.search(r"v4\.css\?v=(\d+)", u.V4).group(1)) >= 11
 
 # Le site est clair partout : aucune page ne suit le mode sombre du téléphone.
 sombres = [p.name for p in ROOT.glob("*.html")

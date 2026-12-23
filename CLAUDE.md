@@ -122,6 +122,7 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
 - L'accueil est `body.a3.premium`, les autres pages `body.pg3` : un style écrit
   pour `.pg3` ne s'y applique pas. Tester une barre, une recherche ou un menu sur
   l'accueil **et** sur une autre page, à 384 × 744.
+- **Une couleur par rubrique** (23/12) : définies une seule fois, à la fin de `src/v4.css` (`--r`), de même luminosité pour qu'aucune rubrique ne ressorte. Ne pas en rendre une plus vive.
 - **Photos** : `scripts/choix_image.py` note la description de chaque photo Pexels face au sujet (autre pays, militaires, inconnus : écartés) ; ne jamais revenir à « la première photo rendue ». Pour changer la photo d'une brève publiée : workflow « Essai images » (`slug=mots anglais | …`), qui propose sans rien publier. Le crédit (`data-img-credit`) s'affiche sous la photo.
 
 ## Corriger une brève publiée

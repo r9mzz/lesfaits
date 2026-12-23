@@ -319,7 +319,6 @@ body{letter-spacing:0}
 .k-grid{gap:36px!important}
 .pg3 main>div[style*="grid-template-columns:repeat(auto-fill"]{gap:36px!important}
 .pg3 main[style*="max-width:1200px"]{max-width:1680px!important;padding:0 clamp(24px,4vw,64px)!important}
-.card3 .cat,.k-m{color:var(--pm-bleu)!important}
 
 /* filtres et rubriques en pilules */
 .k-filtres button,.pg3 main nav[style*="gap:24px"] a,.contact-tab{border-radius:99px!important;background:#fff;border:0!important;box-shadow:0 0 0 1px var(--pm-ligne)}
@@ -559,3 +558,17 @@ html,a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-high
   content:"Photo : " attr(data-img-credit)!important}
 @media(max-width:760px){.article__hero[data-img-credit]::after{padding:8px 20px 0!important}}
 @media(max-width:640px){.article__hero[data-img-credit]::after{padding:8px 4px 0!important}}
+
+/* Une couleur par rubrique (Nahil, 23/12). Six teintes de même luminosité et de
+   force voisine : aucune rubrique ne ressort plus qu'une autre. Contraste d'au
+   moins 4,7 sur tous les fonds du site. Seul endroit où elles sont définies. */
+.r--societe,.cat--societe,.nl-cat--societe{--r:#3B63BE}
+.r--science,.cat--science,.nl-cat--science{--r:#047781}
+.r--economie,.cat--economie,.nl-cat--economie{--r:#995600}
+.r--tech,.cat--tech,.nl-cat--tech{--r:#7B4EAF}
+.r--sante,.cat--sante,.nl-cat--sante{--r:#AC3A58}
+.r--environnement,.cat--environnement,.nl-cat--environnement{--r:#047E39}
+:is(.card3,.art__related-card) .cat[class*="cat--"],.art__cat[class*="cat--"],
+.k-m b,.fil .rub,.meta b[class]{color:var(--r,var(--pm-bleu))!important}
+.k-m{color:var(--v4-muted)!important}.k-m b{font-weight:600}
+[class*="nl-cat--"] input:checked~.nl-cat__dot{background:var(--r)!important}

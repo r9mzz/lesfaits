@@ -128,7 +128,7 @@ def valeurs(maintenant: datetime | None = None) -> dict:
              for c, _ in RUBRIQUES if any(a.get("categorie") == c for a in restants)]
 
     def meta(a, extra=""):
-        return (f'<div class="meta"><b>{e(NOM_RUBRIQUE.get(a.get("categorie"), "Société"))}</b>'
+        return (f'<div class="meta"><b class="r--{e(a.get("categorie") or "societe")}">{e(NOM_RUBRIQUE.get(a.get("categorie"), "Société"))}</b>'
                 f'<span class="pt"></span><span>{e(_minutes(a))}</span>{extra}</div>')
 
     def lien(a):
@@ -148,7 +148,7 @@ def valeurs(maintenant: datetime | None = None) -> dict:
         f'<div>{meta(a)}<h3 class="titre">{e(a["titre"])}</h3></div></a>' for a in pile)
     fil_html = "".join(
         f'<a href="{lien(a)}"><time>{(_date_article(a["date"]) or maintenant):%d/%m}</time>'
-        f'<span class="rub">{e(NOM_RUBRIQUE.get(a.get("categorie"), "Société"))}</span>'
+        f'<span class="rub r--{e(a.get("categorie") or "societe")}">{e(NOM_RUBRIQUE.get(a.get("categorie"), "Société"))}</span>'
         f'<span class="t">{e(a["titre"])}</span><span class="fl">→</span></a>' for a in fil)
     trois_html = "".join(
         f'<a class="carte" href="{lien(a)}"><div class="img"><img src="{_image(a["slug"])}" alt="" loading="lazy"></div>'
