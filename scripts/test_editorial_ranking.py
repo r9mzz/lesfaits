@@ -133,6 +133,16 @@ def test_depression_tropicale_n_est_pas_une_maladie():
         "La dépression touche un adulte sur dix, la psychiatrie manque de médecins") == "sante"
 
 
+def test_un_drame_n_est_pas_un_sujet_de_sante():
+    # 23/12 : l'explosion de Baric classée en Santé (« hôpital », « médecine légale »).
+    import pipeline
+    assert pipeline.detect_category(
+        "Explosion en Serbie : le bilan passe à 20 morts. L'usine d'armement de Baric. Une personne est "
+        "décédée à l'hôpital, trois victimes confirmées par l'Institut de médecine légale.") == "societe"
+    assert pipeline.detect_category(
+        "Explosion des cas de rougeole : trois morts, l'hôpital et les médecins alertent") == "sante"
+
+
 def main():
     test_multisource_event_beats_isolated_magazine()
     test_one_subject_one_representative()
@@ -142,6 +152,7 @@ def main():
     test_cooldown_never_uses_fuzzy_topic_similarity()
     test_category_quotas_are_preserved()
     test_depression_tropicale_n_est_pas_une_maladie()
+    test_un_drame_n_est_pas_un_sujet_de_sante()
     print("OK — editorial_ranking")
 
 

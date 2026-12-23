@@ -399,15 +399,13 @@ jobs:
           PUSHED=0
           for i in 1 2 3 4 5; do
             if git push; then PUSHED=1; break; fi
-            echo "Push rejeté (tentative $i) — rebase et nouvel essai..."
+            echo "Push rejeté (tentative $i) — fusion et nouvel essai..."
             git add -A
             git diff --cached --quiet || git commit --amend --no-edit
             git fetch origin main
-            if ! git rebase origin/main; then
-              git checkout --ours -- data/ index.html archive.html breves.html favoris.html feed.xml sitemap.xml categories/ src/ 2>/dev/null || true
-              git add -A
-              GIT_EDITOR=true git rebase --continue || git rebase --skip || { echo "Rebase impossible, abandon (commit conservé localement)."; git rebase --abort; break; }
-            fi
+            # 23/12 : pas de `git rebase` ici. Ses conflits, réglés à l'aveugle,
+            # perdaient la brève du run et laissaient « <<<<<<< HEAD » dans 176 pages.
+            python scripts/fusion_publication.py || { echo "::error::Fusion impossible."; break; }
             sleep 5
           done
           [ "$PUSHED" = "1" ] || { echo "::error::Push impossible après plusieurs tentatives."; exit 1; }

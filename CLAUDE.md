@@ -109,6 +109,9 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
 - Un domaine absent de `_DOMAINES_PRIMAIRES`/`_DOMAINES_SECONDAIRES` ne compte pas.
 - Images : chaque JPEG a ses variantes `.webp` et `-480.webp`.
 - La clé Brevo ne va jamais dans le HTML.
+- Un commit poussé pendant un run (il dure jusqu'à 3 h) passe par
+  `scripts/fusion_publication.py` : jamais de `git rebase` ni de `checkout --ours`
+  dans `pipeline.yml` (23/12 : une brève perdue, 176 pages avec « <<<<<<< HEAD »).
 
 ## Interface (demandes de Nahil)
 

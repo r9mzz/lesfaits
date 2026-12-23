@@ -746,6 +746,23 @@ def _texte_html(html: str) -> str:
     return re.sub(r"\s+", " ", content).strip()
 
 
+def _html_decode(r) -> str:
+    """HTML de la réponse, dans le bon encodage. Sans charset dans l'en-tête,
+    `requests` suppose de l'ISO-8859-1 : Radio France, Numerama et le Sénat
+    étaient lus « fÃ©vrier » (23/12), et leurs phrases introuvables."""
+    brut = getattr(r, "content", None)
+    entete = (getattr(r, "headers", {}) or {}).get("Content-Type") or ""
+    if not isinstance(brut, bytes) or not brut or "charset" in entete.lower():
+        return r.text or ""
+    m = re.search(rb"charset=[\"']?([\w-]+)", brut[:4096], re.I)
+    for encodage in ([m.group(1).decode("ascii")] if m else []) + ["utf-8"]:
+        try:
+            return brut.decode(encodage)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return r.text or ""
+
+
 def _lire_url(url: str, headers: dict | None = None) -> tuple[str, str]:
     """(texte, issue) — n'enregistre rien. Issue : lue, vide_ou_courte,
     pdf_illisible, http_<code>, delai_depasse, erreur_<Type>."""
@@ -766,13 +783,14 @@ def _lire_url(url: str, headers: dict | None = None) -> tuple[str, str]:
         if "application/pdf" in content_type or url.lower().split("?")[0].endswith(".pdf"):
             _pdf = _extraire_texte_pdf(r.content)[:8000]
             return _pdf, ("lue" if len(_pdf) > 500 else "pdf_illisible")
-        content = _texte_html(r.text)
-        dates_sources.noter(url, r.text)
+        page = _html_decode(r)
+        content = _texte_html(page)
+        dates_sources.noter(url, page)
         issue = _issue_lecture(content)
         if issue != "lue":
             _echantillon(url, issue,
-                         f"statut={r.status_code} · {len(r.text or '')} octets · "
-                         f"titre={_titre_page(r.text)!r} · texte={content[:60]!r}")
+                         f"statut={r.status_code} · {len(page)} octets · "
+                         f"titre={_titre_page(page)!r} · texte={content[:60]!r}")
         return content[:8000], issue
     except Exception as e:  # noqa: BLE001
         return "", f"erreur_{type(e).__name__}"
@@ -2210,6 +2228,15 @@ _DEPRESSION_METEO = re.compile(
     r"d[ée]pressions? (?:tropicales?|subtropicales?|atmosph[ée]riques?|m[ée]t[ée]o\w*|cycloniques?)")
 
 
+# 23/12 : l'explosion d'une usine d'armement serbe (20 morts) est sortie en Santé,
+# à cause de « décédée à l'hôpital » et « Institut de médecine légale ». Un drame
+# avec des victimes va en Société, quel que soit le lieu ou le nombre de blessés.
+_DRAME = re.compile(
+    r"\b(?:explosions?(?! (?:des (?:cas|ventes|prix)|du nombre))|attentats?|fusillades?|tueries?|"
+    r"naufrages?|d[ée]raillements?|effondrements?)\b")
+_VICTIMES = re.compile(r"\b(?:morts?|tu[ée]e?s?|bless[ée]e?s?|victimes)\b")
+
+
 def _scores_categories(text: str) -> dict:
     """Score lexical brut par catégorie : un mot-clé trouvé dans le titre
     (≈120 premiers caractères) pèse 3, dans le corps 1. Les mots-clés à faible
@@ -2226,6 +2253,8 @@ def _scores_categories(text: str) -> dict:
             elif not faible and kw in text_l:
                 s += 1
         scores[cat] = s
+    if _DRAME.search(head) and _VICTIMES.search(head):
+        scores["societe"] = max(scores.values()) + 1
     return scores
 
 
@@ -3496,7 +3525,7 @@ RÈGLES ABSOLUES — toute violation = brève rejetée :
 1. "contexte" et "nuances" DOIVENT être des chaînes VIDES (""). N'écris rien dedans, sous aucun prétexte. Si tu as de la matière historique ou des limites méthodologiques à exposer, c'est que le sujet méritait un article complet — ce n'est pas le format demandé ici, ignore cette matière.
 2. "positions" est TOUJOURS {"verifie": false, ...} avec "acteurs": []. Une brève ne met jamais en scène un débat.
 3. MINIMUM 2 sources distinctes et citables, toutes issues de SOURCES DISPONIBLES — deux au moins, parce qu'un fait rapporté par un seul média, c'est son cadrage que tu reprends. Si tu ne peux pas atteindre 2 sources réelles : réponds uniquement HORS_PERIMETRE. Au-delà de 2, cite toutes celles qui apportent un fait.
-4. Chaque donnée chiffrée doit PROVENIR d'une source listée et être COUVERTE par une attribution — celle de tête suffit (règle 6), il n'est pas demandé d'en remettre une à chaque phrase. Aucun chiffre qui ne figure pas dans les extraits fournis. JAMAIS d'URL dans le corps.
+4. Chaque donnée chiffrée doit PROVENIR d'une source listée et être COUVERTE par une attribution — celle de tête suffit (règle 6), il n'est pas demandé d'en remettre une à chaque phrase. Aucun chiffre qui ne figure pas dans les extraits fournis. JAMAIS d'URL dans le corps. Si les sources donnent des bilans différents du même événement, écris le PLUS RÉCENT, même s'il est moins repris. Un programme annoncé (« rencontrera », « doit rendre hommage ») s'écrit comme prévu, JAMAIS comme accompli.
 5. RÈGLE D'ATTRIBUTION : n'écris "Selon [Institution]" que si le fait attribué figure LITTÉRALEMENT dans l'extrait CONTENU fourni pour cette institution. Ne jamais citer une institution absente de SOURCES DISPONIBLES, même si tu la connais.
 6. ATTRIBUTION GROUPÉE EN TÊTE — règle de forme la plus importante de ce format. Une brève cite 3 à 10 sources en 150 mots : si tu attribues phrase par phrase, le lecteur lit une liste de médias au lieu de lire les faits. Procède donc ainsi, dans cet ordre :
    a) UNE attribution groupée ouvre la section et couvre le fait principal : « Selon Libération, RTBF et 20 Minutes, un incendie s'est déclaré dans un entrepôt classé Seveso, conduisant au confinement de 30 000 habitants. »
@@ -3685,7 +3714,10 @@ def strip_attributions_invalides(art: dict) -> dict:
         result = _ATTRIB_RE.sub(sub, texte)
         # Nettoyage : espaces multiples → espace simple, capitalisation après ponctuation
         result = re.sub(r"  +", " ", result).strip()
-        result = re.sub(r"(?<=\. )([a-zàâéèêëîïôùûçæœ])", lambda m: m.group(1).upper(), result)
+        # Un paragraphe peut commencer par l'attribution retirée (23/12 :
+        # « <p> la catastrophe s'est déroulée… »).
+        result = re.sub(r"\n[ \t]+", "\n", result)
+        result = re.sub(r"(?:(?<=\. )|(?<=\n))([a-zàâéèêëîïôùûçæœ])", lambda m: m.group(1).upper(), result)
         if result:
             result = result[0].upper() + result[1:]
         return result

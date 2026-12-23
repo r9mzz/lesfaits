@@ -181,6 +181,17 @@ def main() -> int:
                   "manuelle, jamais pour faire taire cette alerte.")
             failures += 1
 
+    # 23/12 : 176 articles servis avec « <<<<<<< HEAD » au milieu de la page,
+    # restes d'un conflit git enregistré par le robot. Personne ne l'avait vu.
+    marqueur = re.compile(r"^(?:<{7} |>{7} )", re.M)
+    abimees = [p.name for p in [*ROOT.glob("*.html"), *ROOT.glob("categories/*.html"),
+                                *ROOT.glob("articles/*.html")]
+               if marqueur.search(p.read_text(encoding="utf-8", errors="replace"))]
+    if abimees:
+        print(f"\n[SEO FAIL] Marqueur de conflit git dans {len(abimees)} page(s) : "
+              f"{', '.join(abimees[:5])}")
+        failures += 1
+
     if failures:
         print(f"\n{failures} page(s) en échec — déploiement bloqué.")
         return 1
