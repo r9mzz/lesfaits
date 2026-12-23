@@ -487,6 +487,37 @@ def test_source_origine_ancienne_et_texte_sans_accents():
             "corps": {"faits": "Une baisse des feux saisonniers en Afrique et des émissions inférieures à la moyenne en Amérique du Sud ont plus que compensé des valeurs élevées ailleurs. " * 2}}
     assert not P.texte_sans_accents(avec)
     assert not P.texte_sans_accents({"titre": "Court"})
+    # 23/12 : perte partielle — le pourcentage d'accents restait normal
+    partiel = {"titre": "La garantie emeutes entrera en vigueur le 1er janvier",
+               "resume": ["Un décret publié au Journal officiel crée une garantie contre les dégâts."],
+               "corps": {"faits": "Un prefet pourra saisir la commission, qui se prononcera sous un mois après la demande, déposée par un assureur concerné."}}
+    assert P.texte_sans_accents(partiel)
+    assert not P.texte_sans_accents({"titre": "Les Etats-Unis et l'Elysée", "resume": ["The President said the state of the economy is good."], "corps": {}})
+    import html, re as _re
+    for p in (Path(__file__).resolve().parent.parent / "articles").glob("*.html"):
+        h = p.read_text(encoding="utf-8")
+        m = _re.search(r'<p class="art__resume">.*?<div class="art__share', h, _re.S)
+        if m:
+            t = html.unescape(_re.sub(r"<[^>]+>", " ", m[0].replace("« prejuge »", "")))
+            assert not P._SANS_ACCENT_FAUX & set(_re.findall(r"\b[a-zà-ÿœ]+\b", t)), p
+
+
+def test_phrases_copiees_et_incendie_de_logement():
+    """23/12 : brèves faites à 80 % de phrases de presse ; incendie d'une chambre
+    de bonne rangé en Environnement."""
+    source = ("Une fois saisie par le ministre de l'intérieur, de l'économie, un préfet ou tout "
+              "assureur qui couvre des biens dégradés, la commission doit se prononcer sous un mois.")
+    art = lambda faits: {"titre": "T", "resume": ["Un décret paraît au Journal officiel."],
+                         "corps": {"faits": faits, "contexte": "", "nuances": ""}}
+    assert len(P.phrases_copiees(art(source + " Le texte est court."), [source])) == 1
+    # réécrit, ou cité entre guillemets avec attribution : rien à signaler
+    assert not P.phrases_copiees(art("Un préfet ou un assureur pourra saisir la commission. Elle aura un mois pour répondre."), [source])
+    assert not P.phrases_copiees(art("Le décret précise : « " + source[:-1] + " »."), [source])
+    assert P.phrases_copiees(art(source), []) == [] and P.phrases_copiees(None, [source]) == []
+    f = P.detect_category
+    assert f("Deux morts dans l’incendie d’une chambre de bonne à Paris. Le feu a pris la nuit.") == "societe"
+    assert f("Incendie dans un immeuble de Lyon : trois blessés") == "societe"
+    assert f("Incendie de forêt dans l'Aude : 300 hectares brûlés, un mort") == "environnement"
 
 
 if __name__ == "__main__":

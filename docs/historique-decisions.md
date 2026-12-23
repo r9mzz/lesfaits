@@ -81,6 +81,27 @@ suivre : la ligne `[LUES]` du journal.
 À relire après quelques runs : le champ `couverture` de `verification_log.json`
 face à l'issue, pour savoir si un fait très couvert est mieux publié.
 
+## RECOPIE DE LA PRESSE, ET MODÈLE DE SECOURS — runs du 23/12 au soir
+
+Qwen muet (toutes les sondes expirées) : deux runs entiers sur Nemotron 3.5 super.
+
+```
+                       générées   refus « légal »   admises
+nuit, Qwen                32             0            14
+17 h, secours             28            13             2
+20 h, secours             28            10             1
+```
+- Les refus « légaux » sont inventés : « diffamation_potentielle » sur la dépression
+  Zita, « mineur_identifie » sur un vol de SpaceX. Le banc du 21/12 le disait déjà
+  (1 brève juste sur 9 acceptée). Le bloc 5 n'a pas été assoupli : c'est le modèle
+  de secours qu'il faut changer.
+- **Recopie** : part d'une brève faite de suites de 8 mots d'une source, sur 18
+  brèves : médiane 35 %, maximum 82 % (62 mots d'affilée). Qwen aussi. Aucune règle
+  ne l'interdisait : règle 17 du prompt, et relance quand 15 mots se suivent
+  (`phrases_copiees`). Jamais de rejet. À relire : la ligne `[COPIE]` du journal.
+- Perte PARTIELLE d'accents (« emeutes », « prejuge ») : `texte_sans_accents` compte
+  aussi les mots impossibles sans accent (1 page sur 251, la bonne).
+
 ## QUI VÉRIFIE, ET CE QU'IL VOIT — bancs du 21/12
 
 Banc `essai_verificateur.py` (workflow du même nom) : 9 brèves justes, 12 aux

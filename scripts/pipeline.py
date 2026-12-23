@@ -2234,7 +2234,10 @@ _DEPRESSION_METEO = re.compile(
 # avec des victimes va en Société, quel que soit le lieu ou le nombre de blessés.
 _DRAME = re.compile(
     r"\b(?:explosions?(?! (?:des (?:cas|ventes|prix)|du nombre))|attentats?|fusillades?|tueries?|"
-    r"naufrages?|d[ée]raillements?|effondrements?)\b")
+    r"naufrages?|d[ée]raillements?|effondrements?|"
+    r"incendies? (?:d['’]une? |dans (?:une? |le |la |l['’]))(?:\w+ )?"
+    r"(?:chambre|immeuble|appartement|maison|pavillon|b[âa]timent|r[ée]sidence|h[ôo]tel|"
+    r"h[ôo]pital|[ée]cole|foyer|usine|entrep[ôo]t|bar|discoth[èe]que))\b")
 _VICTIMES = re.compile(r"\b(?:morts?|tu[ée]e?s?|bless[ée]e?s?|victimes)\b")
 
 
@@ -3550,6 +3553,7 @@ RÈGLES ABSOLUES — toute violation = brève rejetée :
     BON : résumé « La baignade en zone non autorisée est désormais passible d'une amende de 68 euros depuis le 2 août. » puis faits « Le montant était de 38 euros auparavant, et l'amende peut être dressée par procès-verbal électronique. »
 15. UNE IDÉE = UNE SEULE APPARITION. Le résumé et 'faits' ne doivent jamais contenir de phrases identiques ou quasi identiques. Relis avant de rendre : si une phrase n'apporte aucune information nouvelle par rapport à ce qui précède, supprime-la.
 16. Titre : 6-15 mots, informatif, factuel, sans vocabulaire putaclic et sans tournure en question.
+17. ÉCRIS AVEC TES PROPRES MOTS. Une brève rapporte les faits d'une source, jamais ses phrases : ne reprends pas plus de 8 mots à la suite d'un extrait, hors noms propres, intitulés officiels et citations entre guillemets. Change la construction, coupe les phrases longues, explique un terme technique en langage courant. Les chiffres, les dates, les noms et le degré de certitude restent EXACTEMENT ceux de la source.
 17. nb_sources EXACT : le nombre de sources DISTINCTES effectivement citées dans le texte final.
 18. AGENTIVITÉ — les actes de COMMUNICATION et de DÉCISION appartiennent aux organisations, jamais aux systèmes qu'elles opèrent. Une entreprise annonce, révèle, publie, reconnaît ; un modèle ou un algorithme ne « révèle » rien. Écrire « Anthropic a révélé que ses modèles avaient accédé à des systèmes », jamais « l'IA d'Anthropic a révélé ». Une action TECHNIQUE décrite par les sources reste attribuable au système (« le modèle a accédé aux systèmes ») : la distinction est entre ce qu'un système FAIT et ce qu'une organisation DIT.
 19. Si les extraits disponibles ne fournissent pas assez de faits précis pour 110 mots sans inventer : réponds uniquement HORS_PERIMETRE. Mieux vaut aucune brève qu'une brève brodée."""
@@ -4734,6 +4738,19 @@ def chapeau_sans_source_lue(art: dict, sources_fournies: list,
 _ACCENTUEES = set("éèêëàâäçùûüîïôöœÉÈÊËÀÂÇÙÛÎÏÔŒ")
 
 
+# Mots courants dont la forme sans accent n'existe ni en français ni en anglais.
+# Minuscules seulement : « Etats-Unis » et « Elysée » restent admis.
+_SANS_ACCENT_FAUX = frozenset(
+    "emeute emeutes prefet prefets economie economique economiques interieur exterieur "
+    "matiere matieres materiel materiels degradation degradations reassurance depasse "
+    "depassent prejuge prejudice etat etats societe societes sante securite deputes "
+    "ministere ministeres regle regles annee annees apres etude etudes francais francaise "
+    "europeen europeenne europeens epidemie epidemies decret decrets fevrier aout decembre "
+    "electricite energie numerique numeriques hopital hopitaux medecin medecins derniere "
+    "dernieres enquete enquetes liees probleme problemes systeme systemes periode periodes "
+    "deja egalement plutot etre ete methode methodes".split())
+
+
 def texte_sans_accents(art: dict) -> bool:
     """Vrai si un texte d'au moins 300 lettres en compte moins de 1 % d'accentuées.
 
@@ -4749,12 +4766,54 @@ def texte_sans_accents(art: dict) -> bool:
         corps = art.get("corps") or {}
         texte = " ".join([str(art.get("titre") or "")] + [str(r or "") for r in res]
                          + [str(corps.get(k) or "") for k in ("faits", "contexte", "nuances")])
+        # 23/12 : perte PARTIELLE (« emeutes », « prefet », « prejuge » pour
+        # préjudice), sous le radar du pourcentage. Deux mots distincts qui
+        # n'existent pas sans accent suffisent : 1 page sur 251, la bonne.
+        if len(_SANS_ACCENT_FAUX & set(re.findall(r"\b[a-zà-ÿœ]+\b", texte))) >= 2:
+            return True
         lettres = [c for c in texte if c.isalpha()]
         if len(lettres) < 300:
             return False
         return sum(c in _ACCENTUEES for c in lettres) / len(lettres) < 0.01
     except Exception:  # noqa: BLE001
         return False
+
+
+COPIE_MOTS_MAX = 15
+
+
+def _mots_nus(texte: str) -> list:
+    t = unicodedata.normalize("NFD", str(texte or "").lower())
+    return re.findall(r"[a-z0-9]+", "".join(c for c in t if not unicodedata.combining(c)))
+
+
+def phrases_copiees(art: dict, textes: list, n: int = COPIE_MOTS_MAX) -> list:
+    """Phrases qui reprennent au moins `n` mots d'affilée d'UNE source, hors
+    citation entre guillemets.
+
+    23/12 : la brève « garantie émeutes » était à 82 % faite de suites de huit
+    mots de La Croix, celle de Huancavelica à 78 % (62 mots d'affilée). Sur 18
+    brèves, médiane 35 % : aucune règle n'interdisait de recopier. Sert à
+    demander une réécriture, jamais à rejeter."""
+    try:
+        grammes = set()
+        for texte in textes or []:
+            mots = _mots_nus(texte)
+            grammes.update(tuple(mots[i:i + n]) for i in range(len(mots) - n + 1))
+        if not grammes:
+            return []
+        copies = []
+        for _section, _para, phrase in _phrases_garde_final(art):
+            hors_citation = re.split(r"«[^»]*»|“[^”]*”|\"[^\"]*\"",
+                                     re.sub(r"\[\d+\]", "", phrase))
+            for morceau in hors_citation:
+                mots = _mots_nus(morceau)
+                if any(tuple(mots[i:i + n]) in grammes for i in range(len(mots) - n + 1)):
+                    copies.append(phrase.strip())
+                    break
+        return copies
+    except Exception:  # noqa: BLE001 — un contrôle de forme ne fait pas tomber un sujet
+        return []
 
 
 def _phrases_garde_final(art: dict) -> list:
@@ -6899,6 +6958,8 @@ def generate(content: str, category_hint: str, extra_sources: list[dict] | None 
              position_feedback: list[str] | None = None,
              temporel_feedback: list[str] | None = None,
              citations_feedback: list[str] | None = None,
+             copie_feedback: list[str] | None = None,
+             accents_feedback: bool = False,
              article_type: str = "actu",
              previous_article: dict | None = None) -> dict:
 
@@ -6927,7 +6988,7 @@ def generate(content: str, category_hint: str, extra_sources: list[dict] | None 
     # Renvoyer les CONTENU complets à chaque relance (jusqu'à 4 appels par
     # article) multipliait le coût par ~4 et épuisait le quota Groq quotidien
     # après 2-3 articles à peine.
-    is_retry = bool(retry_feedback or repetition_feedback or intra_feedback or selon_feedback or expand_feedback or titre_feedback or cliches_feedback or intro_feedback or nuances_feedback or prospectif_feedback or fusion_feedback or temporel_feedback or position_feedback or citations_feedback)
+    is_retry = bool(retry_feedback or repetition_feedback or intra_feedback or selon_feedback or expand_feedback or titre_feedback or cliches_feedback or intro_feedback or nuances_feedback or prospectif_feedback or fusion_feedback or temporel_feedback or position_feedback or citations_feedback or copie_feedback or accents_feedback)
     # La relance "expand" a besoin de matière source (le problème est que
     # l'article n'a pas assez puisé dedans), mais PAS des extraits intégraux :
     # run du 18/07 matin, 2 sujets perdus en « réponse tronquée » parce que le
@@ -7299,6 +7360,22 @@ def generate(content: str, category_hint: str, extra_sources: list[dict] | None 
             "'sources' que tu renvoies, rien d'autre. Corrige le numéro s'il visait "
             "la bonne source à une position différente, ou retire la phrase si le "
             "fait ne provient d'aucune source listée."
+        )
+
+    if copie_feedback:
+        user_msg += (
+            "\n\nCORRECTION OBLIGATOIRE (originalité) — ces phrases recopient une "
+            "source presque mot pour mot : " + " ; ".join(f"« {p} »" for p in copie_feedback[:5])
+            + ". Réécris-les ENTIÈREMENT avec tes propres mots : autre construction, "
+            "autre ordre des idées, phrases plus courtes. Ne change NI les chiffres, NI "
+            "les dates, NI les noms, NI le degré de certitude, et n'ajoute aucun fait."
+        )
+
+    if accents_feedback:
+        user_msg += (
+            "\n\nCORRECTION OBLIGATOIRE (orthographe) — ton texte a perdu ses accents "
+            "(« emeute », « prefet », « economie »). Réécris TOUT le JSON en français "
+            "correct, avec tous les accents (é, è, ê, à, ç…), titres des sources compris."
         )
 
     if temporel_feedback:
@@ -11932,8 +12009,16 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                 "réellement à venir selon les sources, garde le futur et donne la date prévue"]
         if _final_pb:
             print(f"     [GARDE-FINAL] vu avant vérification : {', '.join(sorted(_final_pb))}")
-        if fantomes or citations_pb or repetitions or intra or selon or titre_pb or cliches or intro_pb or nuances_pb or prospectif or fusion_pb or temporel_pb or position_pb:
+        _textes_src = [s.get("snippet") for s in extra] + [
+            _contenu_source_origine(item["url"]) if item.get("url") else ""]
+        copie_pb   = phrases_copiees(art, _textes_src)
+        accents_pb = texte_sans_accents(art)
+        if fantomes or citations_pb or repetitions or intra or selon or titre_pb or cliches or intro_pb or nuances_pb or prospectif or fusion_pb or temporel_pb or position_pb or copie_pb or accents_pb:
             details = []
+            if copie_pb:
+                details.append(f"{len(copie_pb)} phrase(s) recopiée(s) d'une source")
+            if accents_pb:
+                details.append("texte sans accents")
             if fantomes:
                 details.append(f"{len(fantomes)} attribution(s) hors sources")
             if citations_pb:
@@ -12007,10 +12092,15 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                            fusion_feedback=fusion_pb or None,
                            temporel_feedback=temporel_pb or None,
                            position_feedback=position_pb or None,
+                           copie_feedback=copie_pb or None,
+                           accents_feedback=accents_pb,
                            article_type=article_type,
                            previous_article=art)
             if not isinstance(art, dict):
                 art = {}
+            if copie_pb:
+                print(f"     [COPIE] {len(copie_pb)} phrase(s) recopiée(s) avant relance, "
+                      f"{len(phrases_copiees(art, _textes_src))} après (MESURE SEULE)")
             if fantomes:
                 nb_garde_retries += 1
             # Re-vérifier les attributions après TOUTE relance : une relance
