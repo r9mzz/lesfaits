@@ -49,6 +49,7 @@ jobs:
           scripts/test_build_test_premium.py
           scripts/test_affichage_telephone.py
           scripts/test_format_breve.py
+          scripts/test_retour_modele.py
           scripts/test_fusion_publication.py
           scripts/test_encodage_pages.py
           scripts/test_collision_runs.py

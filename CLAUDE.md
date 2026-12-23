@@ -59,7 +59,8 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
 
 `scripts/run_pipeline_v3.py` → `pipeline.py` (12 400 lignes) :
 
-1. Prévol : le modèle répond-il ? (`provider_runtime_guard.py`, bascule sur un secours)
+1. Prévol : le modèle répond-il ? (`provider_runtime_guard.py`, bascule sur un
+   secours ; le modèle habituel reprend entre deux sujets dès qu'il répond, `[MODÈLE]`)
 2. Collecte RSS → sélection → recherche de sources → juge de pertinence.
    **La sélection part du nombre de rédactions qui couvrent le fait**
    (`couverture.py`), sans quota de rubrique ; le barème et le quota ne

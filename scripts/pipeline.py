@@ -11441,6 +11441,16 @@ def _doublon_dun_publie(titre: str, urls: list[str], url_evenement: str = "") ->
     return None
 
 
+def _choisir_modele_du_sujet() -> None:
+    """Applique le modèle du prochain sujet à la rédaction ET à la vérification."""
+    global GROQ_MODEL
+    import verification_legacy
+    from provider_runtime_guard import modele_du_sujet
+    modele = modele_du_sujet()
+    if modele:
+        GROQ_MODEL = verification_legacy.GROQ_MODEL = modele
+
+
 def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, date_pub: str,
                     published_topics: set | None = None,
                     budget_formats: dict | None = None) -> bool:
@@ -13063,6 +13073,7 @@ def run(dry_run=False, text_input=None, nb_max=36):
                       f"sujets restants repartiront dans la prochaine sélection.")
                 break
             _tentatives += 1
+            _choisir_modele_du_sujet()
             try:
                 _now_article = datetime.now()
                 date_pub = f"{_now_article.day} {MOIS[_now_article.month-1]} {_now_article.year}, {_now_article.strftime('%Hh%M')}"

@@ -107,11 +107,51 @@ def assurer_fournisseur(values=None, post=None, dormir=None) -> str:
                 _sonder_une_fois(values, post)
             except RuntimeError:
                 continue
+            values["LLM_MODELE_PRINCIPAL"], values["LLM_MODELE_SECOURS"] = principal, secours
             print(f"[PRÉVOL FOURNISSEUR] /!\\ {principal} indisponible — ce run "
                   f"utilise le modèle de SECOURS {secours}. Cause : {erreur}", flush=True)
             return secours
         values["GROQ_MODEL_OVERRIDE"] = principal
         raise
+
+
+# 23/12 — LE SECOURS TENAIT TOUT LE RUN. Deux runs partis pendant un silence de
+# Qwen ont fini sur Nemotron : 23 brèves refusées pour des motifs « légaux »
+# souvent inventés, contre 0 sur 32 la veille avec Qwen, qui répondait pourtant
+# de nouveau par moments. On resonde donc le principal entre deux sujets.
+_PAUSE_RETOUR_S = 300
+_PROCHAINE_SONDE = [0.0]
+
+
+def modele_du_sujet(values=None, post=None, maintenant=None) -> str:
+    """Modèle du prochain sujet, dans un run parti sur le secours ; "" sinon.
+
+    Appelé ENTRE deux sujets : rédaction et vérification d'une même brève ne
+    changent jamais de modèle. Le principal ne revient que sur une réponse
+    réelle (un 429 ou un 5xx n'en est pas une) ; s'il se tait de nouveau, on
+    repasse au secours au lieu de perdre les sujets restants en attente."""
+    values = os.environ if values is None else values
+    principal = str(values.get("LLM_MODELE_PRINCIPAL", "") or "")
+    secours = str(values.get("LLM_MODELE_SECOURS", "") or "")
+    if not principal or not secours:
+        return ""
+    actuel = values["GROQ_MODEL_OVERRIDE"]
+    instant = time.monotonic() if maintenant is None else maintenant
+    if actuel == secours and instant < _PROCHAINE_SONDE[0]:
+        return actuel
+    try:
+        repond = _sonder_une_fois({**values, "GROQ_MODEL_OVERRIDE": principal}, post)
+    except RuntimeError:
+        repond = False
+    choisi = principal if repond else secours
+    if not repond:
+        _PROCHAINE_SONDE[0] = instant + _PAUSE_RETOUR_S
+    if choisi != actuel:
+        values["GROQ_MODEL_OVERRIDE"] = choisi
+        print(f"[MODÈLE] {principal} " + ("répond de nouveau — il reprend"
+              if repond else f"ne répond plus — retour au secours {secours}")
+              + " à partir du sujet suivant", flush=True)
+    return choisi
 
 
 def assurer_second_lecteur(values=None, post=None) -> str:
@@ -132,23 +172,23 @@ def assurer_second_lecteur(values=None, post=None) -> str:
         return ""
 
 
-def _sonder_une_fois(values=None, post=None) -> None:
+def _sonder_une_fois(values=None, post=None) -> bool:
     """Échoue tôt si toutes les clés ont une panne d'accès permanente.
 
     Ce contrôle est volontairement étroit : 401/402/403/404 seulement. Un 429,
     un 5xx ou une exception réseau peut disparaître quelques secondes plus tard
     et ne doit donc jamais transformer un incident transitoire en panne globale.
     ``post`` est injectable afin que la régression soit 100 % déterministe et
-    ne consomme aucune API.
+    ne consomme aucune API. Rend True seulement si le modèle a répondu.
     """
     values = os.environ if values is None else values
     base_url = str(values.get("LLM_BASE_URL", "") or "").strip()
     if not base_url:
-        return
+        return False
     model = str(values.get("GROQ_MODEL_OVERRIDE", "") or "").strip()
     keys = _provider_keys(values)
     if not model or not keys:
-        return  # validate_provider_env porte le contrat de présence des variables.
+        return False  # validate_provider_env porte le contrat de présence des variables.
 
     if post is None:
         import requests
@@ -187,7 +227,7 @@ def _sonder_une_fois(values=None, post=None) -> None:
         status = int(getattr(response, "status_code", 0) or 0)
         if 200 <= status < 400:
             print(f"[PRÉVOL FOURNISSEUR] accès modèle confirmé : {model}")
-            return
+            return True
         body_txt = str(getattr(response, "text", "") or "")
         # 21/12 — NVIDIA a rendu « 400 DEGRADED function cannot be invoked » sur
         # nemotron-3-ultra du 19/12 au moins jusqu'au 21/12. La sonde est une
@@ -222,6 +262,7 @@ def _sonder_une_fois(values=None, post=None) -> None:
             f"toutes les clés refusées par erreur permanente ({statuses}){suffix}. "
             "Arrêt avant collecte pour éviter de retenter chaque sujet avec une configuration inutilisable."
         )
+    return False
 
 
 def validate_provider_env(env: dict[str, str] | None = None) -> None:

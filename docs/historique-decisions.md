@@ -99,6 +99,11 @@ nuit, Qwen                32             0            14
   brèves : médiane 35 %, maximum 82 % (62 mots d'affilée). Qwen aussi. Aucune règle
   ne l'interdisait : règle 17 du prompt, et relance quand 15 mots se suivent
   (`phrases_copiees`). Jamais de rejet. À relire : la ligne `[COPIE]` du journal.
+- **Retour au modèle habituel en cours de run** (23/12, accord du propriétaire) : le
+  secours tenait jusqu'à la fin du run même si Qwen répondait de nouveau. Entre deux
+  sujets, `modele_du_sujet` le resonde (au plus toutes les 5 min tant qu'il se tait) et
+  repasse au secours s'il retombe. Aucun contrôle touché. Un run parti sur Qwen ne
+  change pas de comportement : s'il tombe en route, ses sujets sont perdus comme avant.
 - Remplaçants essayés le 23/12 à 23 h (`essai_verificateur`) : glm-5.3-flash rend une
   réponse vide (8 000 tokens de réflexion), minimax-m3.1-flash, step-5-preview et
   inkling-2-small ne répondent pas en 180 s. Aucun utilisable ce soir-là.
