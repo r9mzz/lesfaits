@@ -1,0 +1,56 @@
+name: Essai articles
+
+# Réécrit des brèves publiées au format ARTICLE, avec toute la chaîne de
+# contrôle. Ne publie et ne commit rien : tout part en artefact.
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: 'Liste JSON de slugs, ex : ["budgets-2027-…","explosion-serbie-…"]'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        slug: ${{ fromJSON(inputs.slugs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Écrire l'article
+        env:
+          SLUG: ${{ matrix.slug }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+          GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          GROQ_WAIT_MAX_MINUTES: "15"
+          MAX_SHOWCASE_PUBLICATIONS: "0"
+          GROQ_MODEL_OVERRIDE: ${{ vars.GROQ_MODEL_OVERRIDE }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          ANCRAGE_STRICT: "1"
+          PYTHONIOENCODING: utf-8
+          TZ: Europe/Paris
+        run: |
+          mkdir -p essai-articles
+          set -o pipefail
+          python scripts/essai_articles.py 2>&1 | tee "essai-articles/journal.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.slug }}
+          path: essai-articles/
+          retention-days: 7
