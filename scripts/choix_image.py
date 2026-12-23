@@ -19,7 +19,8 @@ _VIDES = {
 _INTRUS = {
     "militaire": (3, r"soldiers?|troops|military|army|armed|rifles?|guns?|weapons?|combat|warships?"),
     "drapeau": (3, r"flags?"),
-    "violence": (3, r"conflict|war|warfare|riots?|destroyed|destruction|ruins?|burned|burnt|debris"),
+    "violence": (3, r"conflict|war|warfare|riots?|destroyed|destruction|ruins?|burned|burnt|debris|"
+                    r"abandoned|derelict|graffiti\S*"),
     # Une plage de vacances sous « canicule : mortalité en hausse » (essai du 23/12).
     "vacances": (3, r"beach\w*|vacations?|holidays?|enjoy\w*|resorts?|paradise|idyllic|turquoise|swimm\w*|"
                     r"adventur\w*|sunbath\w*|smiling|festive|party"),
@@ -78,8 +79,9 @@ def _lieu_etranger(alt: str, req: str, ctx: str) -> bool:
 
 def _marques(titre: str) -> set[str]:
     """SpaceX, OpenAI, ChatGPT : un nom à majuscule interne se reconnaît tel quel
-    dans une description anglaise."""
-    return {m.lower() for m in re.findall(r"\b[A-Z][a-z]+[A-Z]\w*", titre or "")}
+    dans une description anglaise. Cinq lettres au moins : « CoV » (SARS-CoV-2) se
+    retrouvait dans « graffiti-covered » (essai du 23/12)."""
+    return {m.lower() for m in re.findall(r"\b[A-Z][a-z]+[A-Z]\w*", titre or "") if len(m) >= 5}
 
 
 def requete_propre(texte: str) -> str:
@@ -108,7 +110,7 @@ def note(alt: str, requete: str, contexte: str = "") -> int:
     """Points gagnés par la description `alt`. `contexte` : titre et résumé français."""
     alt_l, req_l, ctx = (alt or "").lower(), (requete or "").lower(), (contexte or "").lower()
     points = 2 * len(_racines(alt_l) & _racines(req_l))
-    points += 3 * sum(m in alt_l for m in _marques(contexte) if m not in req_l)
+    points += 3 * sum(bool(re.search(rf"\b{re.escape(m)}\b", alt_l)) for m in _marques(contexte) if m not in req_l)
     etranger = _lieu_etranger(alt_l, req_l, ctx)
     # Lieu absent de la table (« in Baku, Azerbaijan ») : la virgule le trahit.
     if not etranger:

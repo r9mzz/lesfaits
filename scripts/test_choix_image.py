@@ -45,6 +45,9 @@ assert n >= ci.NOTE_MIN, "le siège d'une institution n'est pas un pays étrange
 n, _ = premier("united nations headquarters", "Catherine Pollard, secrétaire générale par intérim de l'ONU",
                "Manhattan's skyline and United Nations Headquarters along East River")
 assert n >= ci.NOTE_MIN
+n, p = premier("hospital corridor winter", "Grippe : la circulation du SARS-CoV-2 reste faible",
+               "Abandoned corridor featuring graffiti-covered walls", "Bright hospital corridor with doors")
+assert p["id"] == 1
 # Rien qui convienne : la note le dit, au lieu de prendre la première venue.
 assert premier("tax office paperwork", "Impôts", "Woman portrait outdoors")[0] < ci.NOTE_PASSABLE
 assert ci.classer([], "x") == []
