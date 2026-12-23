@@ -1,6 +1,6 @@
 """Pose la barre et le pied de page de la une v3 sur toutes les pages du site.
 Idempotent : relançable après chaque rebuild ou génération d'article."""
-import re, sys, pathlib
+import html, json, re, sys, pathlib
 RACINE = pathlib.Path(__file__).resolve().parent.parent if '__file__' in globals() else pathlib.Path('.').resolve()
 LOGO = '<svg class="brand__icon" width="28" height="28" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,\'Times New Roman\',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,\'Times New Roman\',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg>'
 RUB = [("breves","Brèves"),("categories/societe","Société"),("categories/science","Science"),("categories/economie","Économie"),("categories/tech","Tech"),("categories/sante","Santé"),("categories/environnement","Environnement")]
@@ -11,7 +11,7 @@ JS = r"""(function(){var $=function(i){return document.getElementById(i)},C={soc
 function ouvre(o){o.classList.add("o");o.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden"}
 function ferme(){document.querySelectorAll(".pg3-ov.o").forEach(function(o){o.classList.remove("o");o.setAttribute("aria-hidden","true")});document.documentElement.style.overflow=""}
 function data(cb){if(D)return cb(D);fetch("/data/articles.json").then(function(r){return r.json()}).then(function(d){D=(Array.isArray(d)?d:d.articles||[]);cb(D)})}
-window.pg3Carte=function(a,grand){var c=C[a.categorie]||"";return '<a class="k-c'+(grand?' k-g':'')+'" href="/articles/'+a.slug+'.html"><div class="k-im k-'+a.categorie+'"><img loading="lazy" src="/assets/images/'+a.slug+(grand?'':'-480')+'.webp" alt="" onerror="this.remove()"><span>'+c+'</span></div><div class="k-tx"><span class="k-m"><b class="r--'+a.categorie+'">'+c+'</b> · '+(a.date||"").split(",")[0].replace(" "+new Date().getFullYear(),function(y){return '<span class="k-an">'+y+'</span>'})+(a.format==="breve"?'<span class="k-fmt"> · Brève</span>':'')+'</span><h3>'+a.titre+'</h3></div></a>'};
+window.pg3Carte=function(a,grand){var c=C[a.categorie]||"";return '<a class="k-c'+(grand?' k-g':'')+'" href="/articles/'+a.slug+'.html"><div class="k-im k-'+a.categorie+'"><img loading="lazy" src="/assets/images/'+a.slug+(grand?'':'-480')+'.webp" alt="" onerror="this.remove()"><span>'+c+'</span></div><div class="k-tx"><span class="k-m"><b class="r--'+a.categorie+'">'+c+'</b> · '+(a.date||"").split(",")[0].replace(" "+new Date().getFullYear(),function(y){return '<span class="k-an">'+y+'</span>'})+(a.format==="breve"?'<span class="k-fmt"> · Brève</span>':'')+(a.nb_sources?'<span class="k-src">'+a.nb_sources+' sources</span>':'')+'</span><h3>'+a.titre+'</h3></div></a>'};
 window.pg3Data=data;
 $("pg3b").onclick=function(){ouvre($("pg3m"))};$("pg3s").onclick=function(){ouvre($("pg3r"));setTimeout(function(){$("pg3q").focus()},60);if(n($("pg3q").value.trim()).length<2)recents()};
 /* Champ vide : les derniers titres, plutôt qu'un écran blanc (22/12). */
@@ -74,6 +74,7 @@ def traiter(p):
         t = t.replace('<body', '<body class="pg3"', 1)
     t = v4(t)
     t = pages_v4(t)
+    t = breve(t, p.stem)
     if t != o: p.write_text(t, encoding="utf-8")
 
 def une(p):
@@ -89,7 +90,88 @@ def une(p):
     t = v4(t)
     p.write_text(t, encoding="utf-8")
 
-V4 = '<link rel="stylesheet" href="/src/v4.css?v=11"/>'
+# ── Format des brèves (23/12) ─────────────────────────────────────────────
+# Une brève tient en 150 mots mais gardait la mise en page d'un long article.
+# Le texte n'est pas touché : la photo passe en tête, le texte et les faits sont
+# groupés, chaque renvoi porte le nom de sa source, et le bas de page mène à la
+# brève suivante. Tout est ici, donc les brèves déjà publiées en profitent.
+_NOMS_RUB = {h.split("/")[-1]: n for h, n in RUB[1:]}
+_BREVES = {}
+def _breves_illustrees():
+    """Brèves avec photo, de la plus récente à la plus ancienne (lu une fois par racine)."""
+    racine = RACINE_COURANTE[0]
+    if racine not in _BREVES:
+        f = racine / "data/articles.json"
+        d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+        _BREVES[racine] = [a for a in d if a.get("format") == "breve"
+                           and (racine / f"assets/images/{a['slug']}-480.webp").exists()]
+    return _BREVES[racine]
+
+def _suite(slug, n=6):
+    """Les brèves qui suivent celle-ci, puis on reprend au début : la lecture s'enchaîne."""
+    l = _breves_illustrees()
+    i = next((k for k, a in enumerate(l) if a["slug"] == slug), -1)
+    suivantes = [a for a in l[i + 1:] + l[:max(i, 0)] if a["slug"] != slug][:n]
+    if not suivantes:
+        return None
+    e = html.escape
+    cartes = "".join(
+        f'<a class="br-carte" href="/articles/{e(a["slug"])}.html">'
+        f'<img src="/assets/images/{e(a["slug"])}-480.webp" alt="" loading="lazy"/>'
+        f'<span class="br-r r--{e(a.get("categorie") or "societe")}">{e(_NOMS_RUB.get(a.get("categorie"), "Société"))}</span>'
+        f'<span class="br-t">{e(a["titre"])}</span></a>' for a in suivantes)
+    return ('<div class="art__related"><div class="art__related-title">À suivre'
+            '<a href="breves.html" class="art__related-more">Toutes les brèves →</a></div>'
+            f'<div class="br-rail">{cartes}</div></div>')
+
+def _nom_court(nom, n=22):
+    return nom if len(nom) <= n else nom[:n].rsplit(" ", 1)[0].rstrip(" ,-–—(") + "…"
+
+def breve(t, slug):
+    if 'class="art__format"' not in t:
+        return t
+    t = re.sub(r'<!--br--><div class="br-\w+">|</div><!--/br-->', '', t)
+    fig = re.search(r'(?:<!-- Image source:[^>]*-->\s*)?<figure class="article__hero".*?</figure>\s*', t, re.S)
+    if not fig or '<div class="art__share">' not in t or 'class="sources"' not in t:
+        return t
+    t = re.sub(r'(<body[^>]*class="pg3)(?! breve)', r'\1 breve', t, count=1)
+    t = t.replace(fig.group(0), "", 1)
+    t = re.sub(r'<div class="art">\s*', lambda m: '<div class="art">\n' + fig.group(0) + '<!--br--><div class="br-texte">', t, count=1)
+    t = re.sub(r'(<section[^>]*class="sources")', r'</div><!--/br-->\1', t, count=1)
+    # les faits : le titre de section et ses paragraphes, sans la note de correction
+    t = re.sub(r'(<h2 class="art__h2".*?</h2>(?:\s*<p>.*?</p>)+)', r'<!--br--><div class="br-faits">\1</div><!--/br-->', t, count=1, flags=re.S)
+    # « 1 2 3 » → « LCP +2 » : le lecteur voit qui dit quoi sans descendre en bas
+    noms = {n: html.unescape(re.sub(r"<[^>]+>", "", c)).strip()
+            for n, c in re.findall(r'<li id="source-(\d+)"[^>]*>\s*<cite>(.*?)</cite>', t, re.S)}
+    def renvoi(m):
+        s = re.sub(r' data-source="[^"]*"', '', m.group(0))
+        nums = re.findall(r'href="#source-(\d+)"', s)
+        if not nums or nums[0] not in noms:
+            return s
+        autres = len({noms.get(x, x) for x in nums} - {noms[nums[0]]})
+        lib = _nom_court(noms[nums[0]]) + (f" +{autres}" if autres else "")
+        return s.replace("<a ", f'<a data-source="{html.escape(lib)}" ', 1)
+    t = re.sub(r'<sup class="cite-ref">.*?</sup>', renvoi, t, flags=re.S)
+    # un nom se lit après le point, pas coincé avant lui
+    t = re.sub(r'(<sup class="cite-ref">(?:(?!</sup>).)*</sup>)\s*([.,;])', r'\2\1', t, flags=re.S)
+    bloc = _suite(slug)
+    if bloc:
+        t = _remplacer_div(t, '<div class="art__related">', bloc)
+    return t
+
+def _remplacer_div(t, debut, nouveau):
+    """Remplace un <div> entier en comptant les div imbriqués."""
+    i = t.find(debut)
+    if i < 0:
+        return t
+    p = 0
+    for m in re.finditer(r'<div\b|</div>', t[i:]):
+        p += 1 if m.group(0) != "</div>" else -1
+        if p == 0:
+            return t[:i] + nouveau + t[i + m.end():]
+    return t
+
+V4 = '<link rel="stylesheet" href="/src/v4.css?v=12"/>'
 def v4(t):
     """Feuille v4 après style.css, et retrait des emoji d'interface (15/12)."""
     t = re.sub(r'<link rel="stylesheet" href="/src/v4\.css[^"]*"/>', '', t)
@@ -97,6 +179,9 @@ def v4(t):
     if not n:
         t = t.replace('</head>', V4 + '</head>', 1)
     t = t.replace('role="note">🤖 Rédigé par IA', 'role="note">Rédigé par IA')
+    # « Écouter » ne lisait que le premier paragraphe de chaque section (23/12).
+    t = t.replace("var p=h2.nextElementSibling;\n          if(p&&p.tagName==='P')nodes.push(p);",
+                  "for(var p=h2.nextElementSibling;p&&p.tagName==='P';p=p.nextElementSibling)nodes.push(p);")
     return t
 
 

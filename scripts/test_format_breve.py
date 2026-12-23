@@ -1,0 +1,74 @@
+"""Format des brèves (23/12, Nahil : « un format plus moderne, comme c'est court »).
+
+La mise en page change, jamais le texte : unifier_pages.breve() repasse à chaque
+rebuild sur des brèves déjà publiées, donc il doit être stable et ne rien perdre."""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_test_premium as b
+import unifier_pages as u
+
+PAGE = """<body class="pg3">
+<main>
+<div class="art">
+<a class="art__back" href="index.html">← Retour</a>
+<h1 class="art__title">Titre</h1>
+<div class="art__meta"><span class="art__format">Brève</span></div>
+<!-- Image source: Pexels / X | Type: pexels -->
+<figure class="article__hero" data-img-credit="Pexels / X"><img src="a.jpg"/></figure>
+<p class="art__resume">Le chapeau.</p>
+<h2 class="art__h2" data-section="faits">Les faits</h2><p>Un fait<sup class="cite-ref"><a href="#source-1">1</a><a href="#source-2">2</a></sup>. Suite.</p><p>Autre fait.</p>
+<p class="art__correction">Corrigé le 23 décembre.</p>
+<div class="art__share">Partager</div>
+<section aria-label="Sources" class="sources"><ol><li id="source-1"><cite>Ligue &amp; Cie</cite></li><li id="source-2"><cite>AFP</cite></li></ol></section>
+<div class="art__pourquoi"><h3>Pourquoi cet article a été publié</h3></div>
+<div class="art__related"><div>EN BREF</div><div><a>vieux</a></div></div>
+<p class="art__badge">Généré par IA</p>
+</div>
+</main>"""
+
+
+def mots(t):
+    """Le texte lu, hors bloc « À suivre » qui, lui, change exprès."""
+    t = u._remplacer_div(t, '<div class="art__related">', "")
+    t = re.sub(r"<!--.*?-->|<[^>]+>", " ", t)
+    return sorted(re.findall(r"\w+", t))
+
+
+une_fois = u.breve(PAGE, "inconnue")
+assert u.breve(une_fois, "inconnue") == une_fois, "repasser sur une page la change"
+assert mots(une_fois) == mots(PAGE), "du texte a été perdu ou ajouté"
+assert 'data-source="Ligue &amp; Cie +1"' in une_fois, "le renvoi ne nomme plus sa source"
+assert "Un fait.<sup" in une_fois
+assert une_fois.index("<figure") < une_fois.index("<h1") < une_fois.index('class="sources"')
+faits = re.search(r'<div class="br-faits">(.*?)</div><!--/br-->', une_fois, re.S).group(1)
+assert "Autre fait." in faits and "Corrigé" not in faits
+assert une_fois.count("<div") == une_fois.count("</div>")
+# Un article long garde sa mise en page.
+long_ = PAGE.replace('class="art__format"', 'class="autre"')
+assert u.breve(long_, "x") == long_
+
+# Sur les vraies brèves publiées : même texte, et toujours stable.
+publiees = [a for a in json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
+            if a.get("format") == "breve"]
+for a in publiees:
+    t = (ROOT / f"articles/{a['slug']}.html").read_text(encoding="utf-8")
+    n = u.breve(t, a["slug"])
+    assert 'class="br-texte"' in n and "br-carte" in n, a["slug"]
+    assert mots(n) == mots(t) and u.breve(n, a["slug"]) == n, a["slug"]
+    assert f'href="/articles/{a["slug"]}.html"' not in n.split("br-rail")[1].split("art__badge")[0]
+
+# Accueil : chaque carte dit son nombre de sources, et le lien du fil mène à une
+# page qui contient ce que le fil montre (« Articles » exclut les brèves).
+v = b.valeurs()
+for bloc in ("une_meta", "pile", "trois"):
+    assert v[bloc].count('class="verif"') == max(1, v[bloc].count('class="carte')), bloc
+fil = set(re.findall(r'href="/articles/([^"]+)\.html"', v["fil"]))
+que_des_breves = fil <= {a["slug"] for a in publiees}
+assert v["fil_url"] == ("/breves.html" if que_des_breves else "/archive.html")
+assert "nb_sources" in u.JS and "k-src" in u.JS
+print(f"OK test_format_breve ({len(publiees)} brèves)")

@@ -127,9 +127,15 @@ def valeurs(maintenant: datetime | None = None) -> dict:
     trois = [next(a for a in restants if a.get("categorie") == c)
              for c, _ in RUBRIQUES if any(a.get("categorie") == c for a in restants)]
 
-    def meta(a, extra=""):
+    def meta(a):
         return (f'<div class="meta"><b class="r--{e(a.get("categorie") or "societe")}">{e(NOM_RUBRIQUE.get(a.get("categorie"), "Société"))}</b>'
-                f'<span class="pt"></span><span>{e(_minutes(a))}</span>{extra}</div>')
+                f'<span class="pt"></span><span class="fmt">{e(_minutes(a))}</span>{sources(a)}</div>')
+
+    # Le même repère sur toutes les cartes (Nahil, 23/12) : l'afficher sur la une
+    # seule laissait croire que les autres brèves n'avaient pas leurs sources.
+    def sources(a):
+        n = a.get("nb_sources")
+        return f'<span class="verif">{n} sources</span>' if n else ""
 
     def lien(a):
         return f'/articles/{e(a["slug"])}.html'
@@ -154,14 +160,17 @@ def valeurs(maintenant: datetime | None = None) -> dict:
         f'<a class="carte" href="{lien(a)}"><div class="img"><img src="{_image(a["slug"])}" alt="" loading="lazy"></div>'
         f'<div class="txt">{meta(a)}<h3 class="titre">{e(a["titre"])}</h3></div></a>' for a in trois)
     nav = "".join(f'<a href="/categories/{c}.html">{n}</a>' for c, n in RUBRIQUES)
+    # Le lien mène là où se trouve ce que le fil montre : la page « Articles »
+    # exclut les brèves, elle ne contenait donc aucun titre du fil.
+    fil_lien = ("/breves.html", "Toutes les brèves") if all(
+        a.get("format") == "breve" for a in fil) else ("/archive.html", "Tous les articles")
 
     v = dict(
         date_entete=e(jour.capitalize() + f" {maintenant.year}"),
         jour=e(jour), total=len(articles), nav=nav,
-        une_lien=lien(une), une_img=_image(une["slug"]), une_meta=meta(une, (
-            f'<span class="pt"></span><span class="verif">{nb} sources</span>' if nb else "")),
+        une_lien=lien(une), une_img=_image(une["slug"]), une_meta=meta(une),
         une_titre=e(une["titre"]), une_resume=e(_resume(une)),
-        pile=pile_html, fil=fil_html,
+        pile=pile_html, fil=fil_html, fil_url=fil_lien[0], fil_nom=fil_lien[1],
         trois=trois_html,
         pq_titre=e(une["titre"]), pq_lien=lien(une), srcs=srcs, nb=nb, barres=barres,
         verif=e(verif), lettre=e(_lien_lettre()),
@@ -274,7 +283,7 @@ nav.rubriques a{{padding:7px 13px;border-radius:99px;font-size:13.5px;color:var(
 .lettre{{display:grid;justify-items:center;text-align:center;padding:90px 0 70px}}.lettre h2{{font-size:clamp(28px,3.6vw,46px);max-width:14em;line-height:1.12}}.lettre p{{color:var(--mute);margin-top:12px}}.lettre .pilule{{margin-top:26px}}
 footer{{border-top:1px solid var(--ligne);padding:28px 0 40px}}footer .page{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}}footer nav{{display:flex;gap:18px;flex-wrap:wrap}}
 @media(max-width:860px){{.une,.pourquoi,.une .grande{{grid-template-columns:1fr}}.moy{{grid-template-columns:1fr}}.moy>div:last-child{{padding:20px 22px 24px}}.pourquoi{{padding:28px;gap:24px}}.trois{{grid-template-columns:1fr}}.fil a{{grid-template-columns:52px 1fr;gap:4px 12px}}.fil .t{{grid-column:1/-1}}.fil .fl{{display:none}}.barre .date,.barre .droite .pilule:not(.noire){{display:none}}.barre{{grid-template-columns:auto 1fr}}.marque{{justify-self:start}}nav.rubriques{{justify-content:flex-start}}}}
-@media(max-width:640px){{.page{{padding:0 20px}}.ouverture{{padding:20px 0 36px}}.kicker{{flex-direction:column;gap:2px;margin-bottom:14px}}.kicker .sep{{display:none}}.ouverture h1{{text-wrap:balance}}.ouverture p{{margin-top:12px;text-wrap:pretty}}.ouverture .actions{{margin-top:20px}}.pilule{{height:44px;padding:0 18px;font-size:15px}}.une{{gap:12px}}.grande .img{{height:auto}}.grande .txt{{padding:18px 20px 22px}}.grande h2{{font-size:25px;line-height:1.2;margin:10px 0}}.moy{{grid-template-columns:108px minmax(0,1fr);align-items:stretch;border-radius:20px}}.trois .carte{{display:grid;grid-template-columns:108px minmax(0,1fr);border-radius:20px}}.trois{{gap:12px}}.moy .img{{position:relative;aspect-ratio:auto;height:auto;min-height:112px}}.trois .img{{position:relative;aspect-ratio:auto;min-height:112px}}.moy .img img{{position:absolute;inset:0}}.trois .img img{{position:absolute;inset:0}}.moy>div:last-child{{padding:14px 16px 16px;align-self:center}}.trois .txt{{padding:14px 16px 16px;align-self:center}}.moy h3{{font-size:16px;line-height:1.3;margin-top:4px}}.trois h3{{font-size:16px;line-height:1.3;margin-top:4px}}.meta{{gap:4px 8px;font-size:13px}}.verif{{font-size:13px}}.bloc{{margin-top:56px}}.bloc-tete{{margin-bottom:16px}}.bloc-tete .petit{{font-size:14px;padding:12px 0;margin:-12px 0}}.fil{{padding:4px 20px;border-radius:24px}}.fil a{{padding:16px 0}}.fil .rub{{font-size:13px}}.pourquoi{{padding:12px;gap:12px;border-radius:32px}}.pourquoi .intro{{padding:16px 12px 8px}}.regles{{gap:12px}}.regle{{grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;padding:18px;border-radius:20px}}.regle>div{{display:contents}}.regle .num{{font-size:30px}}.regle h3{{margin:0}}.regle p{{grid-column:1/-1}}.regle ul{{grid-column:1/-1;margin-top:0}}}}
+@media(max-width:640px){{.page{{padding:0 20px}}.ouverture{{padding:20px 0 36px}}.kicker{{flex-direction:column;gap:2px;margin-bottom:14px}}.kicker .sep{{display:none}}.ouverture h1{{text-wrap:balance}}.ouverture p{{margin-top:12px;text-wrap:pretty}}.ouverture .actions{{margin-top:20px}}.pilule{{height:44px;padding:0 18px;font-size:15px}}.une{{gap:12px}}.grande .img{{height:auto}}.grande .txt{{padding:18px 20px 22px}}.grande h2{{font-size:25px;line-height:1.2;margin:10px 0}}.moy{{grid-template-columns:108px minmax(0,1fr);align-items:stretch;border-radius:20px}}.trois .carte{{display:grid;grid-template-columns:108px minmax(0,1fr);border-radius:20px}}.trois{{gap:12px}}.moy .img{{position:relative;aspect-ratio:auto;height:auto;min-height:112px}}.trois .img{{position:relative;aspect-ratio:auto;min-height:112px}}.moy .img img{{position:absolute;inset:0}}.trois .img img{{position:absolute;inset:0}}.moy>div:last-child{{padding:14px 16px 16px;align-self:center}}.trois .txt{{padding:14px 16px 16px;align-self:center}}.moy h3{{font-size:16px;line-height:1.3;margin-top:4px}}.trois h3{{font-size:16px;line-height:1.3;margin-top:4px}}.meta{{gap:4px 8px;font-size:13px}}:is(.moy,.trois) .meta :is(.pt,.fmt){{display:none}}.verif{{font-size:13px}}.bloc{{margin-top:56px}}.bloc-tete{{margin-bottom:16px}}.bloc-tete .petit{{font-size:14px;padding:12px 0;margin:-12px 0}}.fil{{padding:4px 20px;border-radius:24px}}.fil a{{padding:16px 0}}.fil .rub{{font-size:13px}}.pourquoi{{padding:12px;gap:12px;border-radius:32px}}.pourquoi .intro{{padding:16px 12px 8px}}.regles{{gap:12px}}.regle{{grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;padding:18px;border-radius:20px}}.regle>div{{display:contents}}.regle .num{{font-size:30px}}.regle h3{{margin:0}}.regle p{{grid-column:1/-1}}.regle ul{{grid-column:1/-1;margin-top:0}}}}
 @media(prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important}}}}
 """
 
@@ -301,7 +310,7 @@ MAIN = """<main class="page">
  </section>
 
  <section class="bloc" aria-labelledby="fil-t">
-  <div class="bloc-tete"><h2 class="titre" id="fil-t">Le fil</h2><a class="petit bleu" href="/archive.html">Tous les articles →</a></div>
+  <div class="bloc-tete"><h2 class="titre" id="fil-t">Le fil</h2><a class="petit bleu" href="{fil_url}">{fil_nom} →</a></div>
   <div class="fil">{fil}</div>
  </section>
 

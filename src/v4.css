@@ -572,3 +572,98 @@ html,a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-high
 .k-m b,.fil .rub,.meta b[class]{color:var(--r,var(--pm-bleu))!important}
 .k-m{color:var(--v4-muted)!important}.k-m b{font-weight:600}
 [class*="nl-cat--"] input:checked~.nl-cat__dot{background:var(--r)!important}
+
+/* ═══ 15. FORMAT DES BRÈVES (23/12/2026, Nahil : « un format plus moderne, comme
+   c'est court »). Une brève se lit d'un coup d'œil : photo, fait, faits détaillés
+   avec le nom de chaque source, puis la suivante. Structure : unifier_pages.breve. */
+.breve .art{position:relative;max-width:1240px;padding:24px 28px 48px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:0}
+.breve .art>*{min-width:0}
+.breve .article__hero{margin:0!important}
+.breve .article__hero[data-img-credit]::after{padding:8px 4px 0!important}
+.breve .art__hero{display:block;width:100%;aspect-ratio:4/3!important;border-radius:28px!important}
+.breve .art__back{position:absolute;z-index:2;top:40px;left:44px;display:grid;place-items:center;place-content:center;width:44px;height:44px;margin:0!important;padding:0!important;border-radius:50%;background:#fffffff2;box-shadow:0 1px 2px #0000001f;font-size:0!important}
+.breve .art__back::before{content:"←";font:500 19px/1 var(--v4-sans);color:var(--v4-ink)}
+.breve .br-texte{display:flex;flex-direction:column;align-items:flex-start}
+.breve .br-texte>*{max-width:100%}
+.breve .art__cat{margin:0!important}
+.breve .art__title{font-size:clamp(30px,3vw,42px)!important;line-height:1.14!important;margin:8px 0 14px!important;text-wrap:pretty}
+.breve .art__meta{margin-bottom:0!important;font-size:14px!important;font-weight:400;color:var(--v4-muted)!important}
+.breve .art__meta>span:first-child{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:#EAF6EE;color:#2F6B45!important;font-size:13px!important;font-weight:500!important}
+.breve .art__meta>span:first-child::before{content:"";width:6px;height:6px;border-radius:50%;background:#3AA363}
+.breve .art__meta>.meta__sep,.breve .art__reading-time,.breve .art__reading-time~*{display:none!important}
+.breve .art__ai-badge{display:block!important;margin:8px 0 0!important;font-size:14px!important;font-weight:400!important;color:var(--v4-muted)!important}
+.breve .art__ai-badge a{text-decoration:underline!important;text-underline-offset:2px;color:inherit!important}
+.breve .art__ai-badge .meta__sep,.breve .art__verify-item{display:none!important}
+/* on lit d'abord ; écouter et partager viennent après les faits */
+.breve .audio-player{order:1;margin:20px 0 0!important}
+.breve .art__resume{margin:20px 0 0!important;font:500 20px/1.5 var(--v4-sans)!important;letter-spacing:-.005em;text-wrap:pretty}
+.breve .art__correction{margin:16px 0 0!important}
+.br-faits{align-self:stretch;margin-top:24px;padding:20px 28px 4px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px var(--pm-ligne)}
+.br-faits .art__h2{margin:0!important;font-size:14px!important;letter-spacing:0!important;color:var(--v4-muted)!important}
+.br-faits p{margin:0;padding:16px 0 20px;font:400 17px/1.65 var(--v4-sans);color:#26272B}
+.br-faits p+p{border-top:1px solid var(--pm-ligne)}
+.br-faits p:first-of-type{padding-top:8px}
+/* renvois : le nom de la source à la place du numéro */
+.breve sup.cite-ref{position:static;font-size:inherit;line-height:inherit;vertical-align:baseline;white-space:nowrap}
+.breve sup.cite-ref a[data-source]{display:inline-block;margin:0 2px 0 4px;padding:5px 9px;line-height:0;vertical-align:1px;border-radius:99px;background:var(--v4-soft);font-size:0!important;text-decoration:none!important;transition:background .2s}
+.breve sup.cite-ref a[data-source]::after{content:attr(data-source);display:block;font:500 12.5px/1 var(--v4-sans);color:var(--pm-bleu)}
+.breve sup.cite-ref a[data-source]:hover{background:#E4E8F3}
+.breve sup.cite-ref a[data-source]~a{display:none}
+.breve .art__share{order:2;align-self:stretch;margin:20px 0 0!important;padding:0!important;border:0!important;flex-wrap:wrap}
+.breve .art__share-label{display:none}
+/* sources : une ligne = un lien, toute la surface répond */
+.breve .sources{margin-top:32px!important}
+.breve .sources h3{margin-bottom:12px!important;font-size:20px!important}
+.breve .sources ol{margin:0;padding:4px 24px!important;border-radius:28px;background:#fff;box-shadow:0 0 0 1px var(--pm-ligne)}
+.breve .sources li{padding:16px 0!important;font:400 14.5px/1.5 var(--v4-sans)!important;color:var(--v4-muted)!important;scroll-margin:140px}
+.breve .sources li:first-child{border-top:0}
+.breve .sources li::before{display:none}
+.breve .sources li cite{color:var(--v4-ink);font-weight:600}
+.breve .sources li em{font-style:normal}
+.breve .sources li a{color:var(--pm-bleu)!important}
+.breve .sources li a::after{content:"";position:absolute;inset:0}
+.breve .sources li:target{margin:0 -16px!important;padding:16px!important;border-radius:16px}
+.breve .art__pourquoi{margin:56px 0 0!important}
+/* à suivre : les brèves suivantes, sur une ligne qui suit le doigt */
+/* le même repère « N sources » que sur l'accueil, dans les listes */
+.k-src{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 9px;border-radius:99px;background:#EAF6EE;color:#2F6B45;font-size:12px;font-weight:500;line-height:1.4;white-space:nowrap}
+.k-src::before{content:"";width:6px;height:6px;border-radius:50%;background:#3AA363}
+.breve .art__related{margin-top:56px!important;padding-top:0;border-top:0}
+.br-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);gap:24px;margin:16px -28px 0;padding:4px 28px 28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 28px;scrollbar-width:none}
+.br-rail::-webkit-scrollbar{display:none}
+.br-carte{display:flex;flex-direction:column;overflow:hidden;scroll-snap-align:start;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--pm-ligne);text-decoration:none;color:var(--v4-ink);transition:transform .4s var(--pm-doux)}
+.br-carte img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.br-r{padding:16px 20px 0;font-size:13px;font-weight:600;color:var(--r)}
+.br-t{padding:4px 20px 20px;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.008em}
+.breve .art__badge{margin-top:32px!important;padding:0!important;border:0!important;font-size:13px!important;color:var(--v4-muted)!important}
+.breve .contest-btn{justify-self:start;display:inline-flex;align-items:center;min-height:44px;margin-top:12px!important;padding:0 18px!important;border:0!important;border-radius:99px!important;background:#fff!important;box-shadow:0 0 0 1px var(--pm-ligne);font-size:14px!important;font-weight:500;color:var(--v4-ink)!important}
+@media(hover:hover){.br-carte:hover{transform:translateY(-3px)}}
+@media(hover:none){.br-carte:active,.breve sup.cite-ref a:active,.breve .art__back:active{transform:scale(.97)}.breve .sources li:active{opacity:.6}}
+@media(min-width:900px){
+ .breve .art{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;column-gap:56px;padding-top:40px}
+ .breve .art__back{top:56px}
+ .breve .article__hero{grid-area:1/1}
+ .breve .br-texte{grid-area:1/2/3/3}
+ .breve .sources{grid-area:2/1}
+ .breve .art>:is(.art__pourquoi,.art__related,.art__badge,.contest-btn){grid-column:1/-1}
+}
+@media(max-width:640px){
+ .k-c:not(.k-g) .k-src{margin:4px 0 0}
+ .breve .art{padding:8px 20px 32px}
+ .breve .article__hero{margin:0 -8px!important}
+ .breve .art__hero{aspect-ratio:16/10!important;border-radius:24px!important}
+ .breve .article__hero[data-img-credit]::after{padding:8px 8px 0!important}
+ .breve .art__back{top:20px;left:24px;margin:0!important}
+ .breve .art__cat{margin-top:16px!important}
+ .breve .art__title{font-size:27px!important;line-height:1.18!important;margin:4px 0 12px!important}
+ .breve .art__resume{font-size:18px!important}
+ .br-faits{align-self:stretch;margin:24px -8px 0;padding:16px 20px 4px;border-radius:24px;max-width:none!important}
+ .breve .art__share{flex-wrap:nowrap;margin:16px -20px 0!important;padding:2px 20px!important;max-width:none!important;overflow-x:auto;scrollbar-width:none}
+ .breve .art__share::-webkit-scrollbar{display:none}
+ .breve .art__share>*{flex:none}
+ .breve .sources ol{margin:0 -8px;padding:4px 20px!important;border-radius:24px}
+ .breve .art__pourquoi{margin:40px -8px 0!important;padding:24px 20px!important;border-radius:24px!important}
+ .breve .art__related{margin-top:40px!important}
+ .br-rail{grid-auto-columns:min(264px,76vw);gap:12px;margin:12px -20px 0;padding:4px 20px 20px;scroll-padding:0 20px}
+}
+@media(prefers-reduced-motion:reduce){.br-carte{transition:none}}

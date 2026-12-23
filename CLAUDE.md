@@ -90,6 +90,7 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
 
 ## Pièges qui ont déjà coûté cher
 
+- Pour juger si l'on peut refaire des **articles longs** : workflow « Essai articles » (liste de slugs de brèves), qui passe toute la chaîne sans rien publier. Lire les textes avant de toucher à `BREVES_UNIQUEMENT`.
 - **Compter les publications dans `articles/`**, jamais dans le journal du run.
 - Le code dupliqué se corrige des deux côtés (génération et vérification ont chacune
   leur appel, leurs clés, leur modèle).
@@ -123,6 +124,8 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
   pour `.pg3` ne s'y applique pas. Tester une barre, une recherche ou un menu sur
   l'accueil **et** sur une autre page, à 384 × 744.
 - **Une couleur par rubrique** (23/12) : définies une seule fois, à la fin de `src/v4.css` (`--r`), de même luminosité pour qu'aucune rubrique ne ressorte. Ne pas en rendre une plus vive.
+- **Format des brèves** (23/12) : la mise en page est posée par `unifier_pages.breve()` et `src/v4.css` § 15, donc aussi sur les brèves déjà publiées. Elle ne change aucun mot du texte (`test_format_breve.py`). Le renvoi `[n]` devient le nom de la source, « À suivre » enchaîne sur les brèves suivantes.
+- **« N sources »** s'affiche sur toutes les cartes, jamais sur la une seule : son absence se lisait comme un manque de sources.
 - **Photos** : `scripts/choix_image.py` note la description de chaque photo Pexels face au sujet (autre pays, militaires, inconnus : écartés) ; ne jamais revenir à « la première photo rendue ». Pour changer la photo d'une brève publiée : workflow « Essai images » (`slug=mots anglais | …`), qui propose sans rien publier. Le crédit (`data-img-credit`) s'affiche sous la photo.
 
 ## Corriger une brève publiée
