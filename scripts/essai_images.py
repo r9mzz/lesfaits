@@ -3,7 +3,8 @@
 
 Lancé par le workflow « Essai images » (la clé Pexels n'existe que là). Écrit
 dans `essai-images/` : une planche ancienne/nouvelles, les photos et un JSON.
-    SLUGS="slug-a slug-b" ou SLUGS="derniers:40"
+    SLUGS="slug-a slug-b", SLUGS="derniers:40", ou, pour imposer les mots-clés :
+    SLUGS="slug-a=beirut lebanon coast | slug-b=factory building"
 """
 import io
 import json
@@ -32,8 +33,8 @@ def chercher(q: str) -> list:
 
 def traiter(a: dict) -> dict:
     resume = " ".join(a["resume"]) if isinstance(a.get("resume"), list) else a.get("resume", "")
-    q = ci.requete_propre(os.environ.get("MOTS") or a.get("image_keyword", ""))
-    photos = chercher(q)
+    qs = ci.requetes(a.get("mots") or a.get("image_keyword", ""), a["titre"])
+    q, photos = qs[0], [p for x in qs for p in chercher(x)]
     rangs = ci.classer(photos, q, f"{a['titre']} {resume}")
     return {"slug": a["slug"], "titre": a["titre"], "requete": q, "trouvees": len(photos),
             "premiere": {"alt": photos[0].get("alt"), "note": ci.note(photos[0].get("alt", ""), q, a["titre"] + resume)}
@@ -52,15 +53,18 @@ def vignette(url: str):
 def main() -> None:
     SORTIE.mkdir(exist_ok=True)
     articles = json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
-    voulus = os.environ.get("SLUGS", "derniers:10").split()
-    if voulus[0].startswith("derniers:"):
-        choisis = articles[:int(voulus[0].split(":")[1])]
+    demande = os.environ.get("SLUGS", "derniers:10")
+    if demande.startswith("derniers:"):
+        choisis = articles[:int(demande.split(":")[1])]
+    elif "=" in demande:
+        mots = {k.strip(): v.strip() for k, v in (x.split("=", 1) for x in demande.split("|") if "=" in x)}
+        choisis = [{**a, "mots": mots[a["slug"]]} for a in articles if a["slug"] in mots]
     else:
-        choisis = [a for a in articles if a["slug"] in voulus]
+        choisis = [a for a in articles if a["slug"] in demande.split()]
     with ThreadPoolExecutor(4) as ex:
         res = list(ex.map(traiter, choisis))
     (SORTIE / "essai.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    grand = len(choisis) <= 5  # peu de brèves : on garde aussi les photos pleine taille
+    grand = len(choisis) <= 16  # peu de brèves : on garde aussi les photos pleine taille
     n = 5
     planche = Image.new("RGB", (n * 250, len(res) * 190), "white")
     d = ImageDraw.Draw(planche)
@@ -79,7 +83,7 @@ def main() -> None:
             planche.paste(im, (k * 250, i * 190 + 14))
             d.text((k * 250, i * 190), r["slug"][:38] if k == 0 else f"note {r['choix'][k - 1]['note']}", fill="black")
         if grand:
-            for c in r["choix"]:
+            for c in r["choix"][:4]:
                 (SORTIE / f"{r['slug']}--{c['id']}.jpg").write_bytes(requests.get(c["url"], timeout=20).content)
     planche.save(SORTIE / "planche.jpg", quality=82)
     print(f"{len(res)} brève(s), {sum(bool(r['choix']) and r['choix'][0]['note'] >= ci.NOTE_MIN for r in res)} "

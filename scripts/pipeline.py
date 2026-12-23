@@ -29,6 +29,7 @@ from modele_fournisseur import modele_redaction
 from json_robuste import _echapper_controles_json
 from verification import verifier_article
 from html import escape as _esc
+import choix_image
 import couverture
 import sources_connues
 import dates_sources
@@ -8049,25 +8050,27 @@ def _est_du_francais(kw: str) -> bool:
     return any(m in _VIDES_FR for m in kw.split())
 
 
+# Fallback par CATÉGORIE en anglais : envoyer un titre français brut à
+# Pexels (moteur anglophone) renvoie des images génériques hors-sujet —
+# une plage de bord de mer sur un article pompiers, p.ex. (constat 19/07,
+# l'extraction LLM échouait sous rate limit et retombait sur le titre FR).
+# Mieux vaut une image neutre mais cohérente avec la rubrique.
+_FALLBACK_CATEGORIE = {
+    "sante": "hospital medical laboratory",
+    "science": "science laboratory research",
+    "economie": "office business finance city",
+    "tech": "technology computer data center",
+    "environnement": "nature landscape environment",
+    "societe": "french town hall building",
+}
+
+
 def extract_visual_keywords(title: str, summary: str, category: str) -> str:
     """
     Utilise Groq (llama-3.3-70b) pour extraire 3 mots-clés visuels en anglais.
     Retourne une chaîne de mots séparés par des espaces, ex: "heat wave france summer"
     Fallback sur le titre nettoyé si Groq indisponible.
     """
-    # Fallback par CATÉGORIE en anglais : envoyer un titre français brut à
-    # Pexels (moteur anglophone) renvoie des images génériques hors-sujet —
-    # une plage de bord de mer sur un article pompiers, p.ex. (constat 19/07,
-    # l'extraction LLM échouait sous rate limit et retombait sur le titre FR).
-    # Mieux vaut une image neutre mais cohérente avec la rubrique.
-    _FALLBACK_CATEGORIE = {
-        "sante": "hospital medical laboratory",
-        "science": "science laboratory research",
-        "economie": "office business finance city",
-        "tech": "technology computer data center",
-        "environnement": "nature landscape environment",
-        "societe": "city street people france",
-    }
     fallback_kw = _FALLBACK_CATEGORIE.get((category or "").lower(), "france city landscape")
 
     key = GROQ_ALL_KEYS[0][0] if GROQ_ALL_KEYS else ""
@@ -8091,7 +8094,10 @@ def extract_visual_keywords(title: str, summary: str, category: str) -> str:
         }]
         result = _groq_call(key, messages, max_tokens=30)
         # Nettoyer la réponse (parfois entre guillemets ou avec ponctuation)
-        clean = re.sub(r'[^\w\s]', '', result).strip().lower()
+        # « UN » (l'ONU) était lu comme l'article français « un » : le repli
+        # « city street people france » a illustré Macron au Liban par des
+        # passants parisiens (23/12).
+        clean = choix_image.requete_propre(result)
         # BUG CORRIGÉ (05/08) : ce commentaire décrivait un contrôle du
         # français qui N'EXISTAIT PAS — le code ne testait que `if clean`
         # (réponse non vide). Le LLM répond parfois en français malgré la
@@ -8124,6 +8130,20 @@ _USED_PEXELS_IDS: set[int] = set()
 _USED_WIKIMEDIA_URLS: set[str] = set()
 # Hash MD5 de toutes les images existantes — comparaison par contenu, cross-run
 _USED_IMAGE_HASHES: set[str] = set()
+# Empreintes visuelles : le MD5 ne reconnaît pas une photo que nous avons
+# recompressée en l'enregistrant ; la même photo a servi quatre fois (23/12).
+_USED_EMPREINTES: set[int] = set()
+
+
+def _empreinte_image(source) -> int | None:
+    """Empreinte d'un chemin ou d'octets ; None si illisible."""
+    try:
+        import io as _io
+        from PIL import Image
+        with Image.open(_io.BytesIO(source) if isinstance(source, bytes) else source) as im:
+            return choix_image.empreinte(im)
+    except Exception:
+        return None
 
 
 def _img_hash(data: bytes) -> str:
@@ -8142,7 +8162,13 @@ def _init_used_images():
             _USED_IMAGE_HASHES.add(hashlib.md5(f.read_bytes()).hexdigest())
         except Exception:
             pass
-    print(f"  [images] {len(_USED_IMAGE_HASHES)} hashes chargés (anti-doublon)")
+    for f in img_dir.glob("*.jpg"):
+        petite = f.with_name(f.stem + "-480.webp")
+        e = _empreinte_image(petite if petite.exists() else f)
+        if e is not None:
+            _USED_EMPREINTES.add(e)
+    print(f"  [images] {len(_USED_IMAGE_HASHES)} hashes et {len(_USED_EMPREINTES)} "
+          f"empreintes chargés (anti-doublon)")
 
 
 def _optimize_image_file(path, max_width: int = 1200, quality: int = 82) -> None:
@@ -8228,9 +8254,11 @@ def _download_hero(
        ni de vrais patients — c'est la source par défaut depuis juillet 2026 :
        Wikimedia en premier servait des gravures du XVIIIe et des photos
        médicales de patients réels identifiables)
+       La photo retenue est celle dont la description montre le sujet
+       (`choix_image`), jamais la première venue
     2. Wikimedia Commons (fallback, filtré : jamais pour la catégorie santé,
        jamais d'œuvres d'art/scans de musée)
-    3. og-default.jpg
+    3. Photo neutre de la rubrique, puis og-default.jpg
 
     Retourne (source_type, credit) ex: ("pexels", "Pexels / John Doe")
     """
@@ -8268,16 +8296,19 @@ def _download_hero(
             return True
         return False
 
-    def _save(data: bytes, source_type: str, credit: str) -> tuple[str, str] | None:
+    def _save(data: bytes, source_type: str, credit: str, detail: str = "") -> tuple[str, str] | None:
         h = _img_hash(data)
-        if h in _USED_IMAGE_HASHES:
+        e = _empreinte_image(data)
+        if h in _USED_IMAGE_HASHES or (e is not None and choix_image.deja_vue(e, _USED_EMPREINTES)):
             print(f"  [SKIP-DUP] {slug} → image identique déjà utilisée ({source_type})")
             return None
         with open(dest, "wb") as _f:
             _f.write(data)
         _optimize_image_file(dest)
         _USED_IMAGE_HASHES.add(h)
-        print(f"  [OK] {slug} → {credit} ({source_type})")
+        if e is not None:
+            _USED_EMPREINTES.add(e)
+        print(f"  [OK] {slug} → {credit} ({source_type}){detail}")
         return source_type, credit
 
     # ── 0. Sources de l'article ──────────────────────────────────────────────
@@ -8301,36 +8332,70 @@ def _download_hero(
             host = urlparse(url).hostname or url
             return stype, host
 
-    # Mots-clés visuels en anglais via IA
-    vis_kw = extract_visual_keywords(title or keyword, summary, category)
-
     # ── 1. Pexels — source PRINCIPALE (photos pro, jamais d'archives) ────────
-    if PEXELS_KEY:
+    # La PREMIÈRE photo rendue était prise sans regarder ce qu'elle montre.
+    # Pexels décrit chaque photo : `choix_image` compare cette description au
+    # sujet et écarte pays étrangers, drapeaux, militaires et inconnus.
+    contexte = f"{title} {summary}"
+
+    def _pexels(requete: str) -> list:
+        if not PEXELS_KEY:
+            return []
         try:
             r = requests.get(
                 "https://api.pexels.com/v1/search",
-                params={"query": vis_kw, "orientation": "landscape",
-                        "per_page": 10, "size": "large"},
+                params={"query": requete, "orientation": "landscape",
+                        "per_page": 30, "size": "large"},
                 headers={"Authorization": PEXELS_KEY},
-                timeout=5,
+                timeout=8,
             )
             if r.status_code == 200:
-                for photo in r.json().get("photos", []):
-                    photo_id = photo.get("id", 0)
-                    if photo_id in _USED_PEXELS_IDS:
-                        continue
-                    img_url = photo.get("src", {}).get("large2x", "")
-                    if not img_url:
-                        continue
-                    ir = requests.get(img_url, timeout=5, headers=hdrs)
-                    if ir.status_code == 200 and len(ir.content) > 20_000:
-                        photographer = photo.get("photographer", "Pexels")
-                        result = _save(ir.content, "pexels", f"Pexels / {photographer}")
-                        if result:
-                            _USED_PEXELS_IDS.add(photo_id)
-                            return result
-        except Exception:
-            pass
+                return r.json().get("photos", [])
+            print(f"  [IMG] Pexels HTTP {r.status_code} pour « {requete} »")
+        except Exception as e:
+            print(f"  [IMG] Pexels injoignable : {type(e).__name__}")
+        return []
+
+    def _prendre(classees: list, seuil: int, requete: str) -> tuple[str, str] | None:
+        for points, photo in classees:
+            if points < seuil:
+                return None
+            photo_id = photo.get("id", 0)
+            img_url = (photo.get("src") or {}).get("large2x", "")
+            if photo_id in _USED_PEXELS_IDS or not img_url:
+                continue
+            try:
+                ir = requests.get(img_url, timeout=8, headers=hdrs)
+            except Exception:
+                continue
+            if ir.status_code == 200 and len(ir.content) > 20_000:
+                result = _save(ir.content, "pexels",
+                               f"Pexels / {photo.get('photographer', 'Pexels')}",
+                               f" — note {points}, « {requete} » : {(photo.get('alt') or '')[:90]}")
+                if result:
+                    _USED_PEXELS_IDS.add(photo_id)
+                    return result
+        return None
+
+    generique = _FALLBACK_CATEGORIE.get((category or "").lower(), "france city landscape")
+    # a) les mots du rédacteur, b) ceux d'un second appel s'ils ne donnent rien.
+    recherche = choix_image.requete_propre(keyword)
+    classees = choix_image.classer(
+        [p for q in choix_image.requetes(keyword, title) for p in _pexels(q)], recherche, contexte)
+    result = _prendre(classees, choix_image.NOTE_MIN, recherche)
+    if result:
+        return result
+    vis_kw = extract_visual_keywords(title or keyword, summary, category)
+    if vis_kw != generique:
+        secondes = choix_image.classer(_pexels(vis_kw), vis_kw, contexte)
+        result = _prendre(secondes, choix_image.NOTE_MIN, vis_kw)
+        if result:
+            return result
+        classees = sorted([*classees, *secondes], key=lambda x: -x[0])
+    result = _prendre(classees, choix_image.NOTE_PASSABLE, f"{recherche} / {vis_kw}")
+    if result:
+        return result
+    print(f"  [IMG] {slug} : aucune photo ne montre le sujet (« {recherche} » / « {vis_kw} »)")
 
     # ── 2. Wikimedia Commons — fallback filtré ───────────────────────────────
     # JAMAIS pour la santé : Commons contient des photos de patients réels
@@ -8339,14 +8404,14 @@ def _download_hero(
         try:
             params = urllib.parse.urlencode({
                 "action": "query", "format": "json", "generator": "search",
-                "gsrnamespace": "6", "gsrsearch": vis_kw, "gsrlimit": "20",
+                "gsrnamespace": "6", "gsrsearch": recherche, "gsrlimit": "20",
                 "prop": "imageinfo",
                 "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "1200"
             })
             r = requests.get(f"https://commons.wikimedia.org/w/api.php?{params}", timeout=5, headers=hdrs)
             pages = sorted(
                 r.json().get("query", {}).get("pages", {}).values(),
-                key=lambda p: -(p.get("imageinfo", [{}])[0].get("width", 0))
+                key=lambda p: p.get("index", 99)  # pertinence, et non largeur du fichier
             )
             for page in pages:
                 ii = page.get("imageinfo", [{}])[0]
@@ -8367,6 +8432,9 @@ def _download_hero(
                 ).lower()
                 if any(t in meta_txt for t in _ART_META):
                     continue
+                decrit = f"{page.get('title', '')} {(meta.get('ImageDescription') or {}).get('value', '')}"
+                if choix_image.note(re.sub(r"<[^>]+>|[_.]", " ", decrit), recherche, contexte) < choix_image.NOTE_MIN:
+                    continue
                 if img_url in _USED_WIKIMEDIA_URLS:
                     continue
                 ir = requests.get(img_url, timeout=5, headers=hdrs)
@@ -8378,7 +8446,13 @@ def _download_hero(
         except Exception:
             pass
 
-    # ── 3. Fallback ultime : og-default.jpg ──────────────────────────────────
+    # ── 3. Photo neutre de la rubrique, plutôt qu'une photo d'un autre sujet ─
+    result = _prendre(choix_image.classer(_pexels(generique), generique, contexte),
+                      choix_image.NOTE_PASSABLE, generique)
+    if result:
+        return result
+
+    # ── 4. Fallback ultime : og-default.jpg ──────────────────────────────────
     print(f"  [FALLBACK] {slug} → og-default.jpg")
     default_src = ROOT / "assets" / "images" / "og-default.jpg"
     if default_src.exists():

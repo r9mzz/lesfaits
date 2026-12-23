@@ -6,13 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       slugs:
-        description: "Slugs séparés par des espaces, ou derniers:40"
+        description: "derniers:40, ou des slugs, ou slug=mots anglais | slug=mots anglais"
         required: true
         default: "derniers:10"
-      mots:
-        description: "Mots-clés anglais imposés (facultatif, pour une seule brève)"
-        required: false
-        default: ""
 
 permissions:
   contents: read
@@ -31,7 +27,6 @@ jobs:
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           SLUGS: ${{ inputs.slugs }}
-          MOTS: ${{ inputs.mots }}
       - uses: actions/upload-artifact@v4
         with:
           name: essai-images

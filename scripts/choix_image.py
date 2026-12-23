@@ -19,31 +19,67 @@ _VIDES = {
 _INTRUS = {
     "militaire": (3, r"soldiers?|troops|military|army|armed|rifles?|guns?|weapons?|combat|warships?"),
     "drapeau": (3, r"flags?"),
+    "violence": (3, r"conflict|war|warfare|riots?|destroyed|destruction|ruins?|burned|burnt|debris"),
+    # Une plage de vacances sous « canicule : mortalité en hausse » (essai du 23/12).
+    "vacances": (3, r"beach\w*|vacations?|holidays?|enjoy\w*|resorts?|paradise|idyllic|turquoise|swimm\w*|"
+                    r"adventur\w*|sunbath\w*|smiling|festive|party"),
     "personne": (2, r"man|men|woman|women|people|person|girl|boy|child|children|couple|portrait|"
                     r"businessm[ae]n|businesswom[ae]n|crowd|friends|tourists?|protest\w*|worker|workers"),
     "fiction": (3, r"toys?|figurines?|miniature|lego|illustration|render\w*|3d|cartoon"),
 }
-# Lieu nommé par la photo → racine française cherchée dans la brève.
-_LIEUX = {
-    "france": "franc|paris|français", "french": "franc|français", "paris": "paris|île-de-france",
-    "germany": "allem", "german": "allem", "berlin": "berlin|allem", "italy": "itali", "rome": "rome|itali",
-    "spain": "espagn", "portugal": "portug", "london": "londres|royaume-uni|britann", "uk": "royaume-uni|britann",
-    "england": "angle|royaume-uni|britann", "scotland": "écoss", "ireland": "irland", "europe": "europ",
-    "switzerland": "suisse", "belgium": "belg", "brussels": "bruxelles|europ", "netherlands": "pays-bas|néerland",
-    "poland": "polog|polon", "ukraine": "ukrain", "kyiv": "ukrain|kiev", "russia": "russ", "moscow": "russ|moscou",
-    "serbia": "serb", "greece": "grèce|grec", "turkey": "turqu|turc", "istanbul": "turqu|istanbul",
-    "usa": "états-unis|améric", "united states": "états-unis|améric", "american": "états-unis|améric",
-    "washington": "washington|états-unis|améric", "new york": "new york", "california": "califor",
-    "texas": "texas", "florida": "florid", "canada": "canad", "mexico": "mexi", "brazil": "brés",
-    "peru": "pérou|péruv", "colombia": "colomb", "argentina": "argentin", "chile": "chili", "cuba": "cub",
-    "china": "chin", "beijing": "chin|pékin", "japan": "japon", "tokyo": "japon|tokyo", "korea": "corée|coréen",
-    "india": "inde|indien", "thailand": "thaï", "vietnam": "vietnam|viêt", "indonesia": "indonés",
-    "bangladesh": "bangladesh|bangladais", "singapore": "singapour", "hong kong": "hong kong",
-    "australia": "austral", "israel": "israél|israël", "jerusalem": "jérusalem|israél|israël",
-    "gaza": "gaza", "lebanon": "liban", "beirut": "liban|beyrouth", "iran": "iran", "iraq": "irak|irak",
-    "syria": "syri", "egypt": "égypt", "dubai": "duba|émirat", "morocco": "maroc", "algeria": "algér",
-    "tunisia": "tunis", "senegal": "sénégal", "nigeria": "nigéri", "kenya": "kenya", "south africa": "afrique du sud",
-}
+# Lieu nommé par la photo (anglais) → racines françaises cherchées dans la brève.
+_INCONNU = r"\b(?:in|of|near|at) ((?:[A-ZÀ-Ý][\wÀ-ÿ'-]+,? ?)+)"  # « in Baku, Azerbaijan »
+_FRANCE = (r"france|french|paris|marseille|lyon|normandy|brittany|bordeaux|nice", r"\bfranç|\bfrance|paris")
+_LIEUX = [
+    (r"german\w*|berlin|munich|hamburg", "allem|berlin"), (r"ital\w+|rome|venice|milan", "itali|rome"),
+    (r"spain|spanish|madrid|barcelona", "espagn|madrid"), (r"portug\w+|lisbon|porto", "portug"),
+    (r"uk|england|english|brit\w+|london|scot\w+", "royaume-uni|britann|angle|londres|écoss"),
+    (r"ireland|irish|dublin", "irland"), (r"swiss|switzerland|geneva|zurich", "suisse|genève"),
+    (r"belgi\w+|brussels", "belg|bruxelles|europ"), (r"netherlands|dutch|amsterdam", "pays-bas|néerland"),
+    (r"europe\w*|eu", "europ|\\bue\\b"), (r"pol(?:and|ish)|warsaw", "polog|polon"), (r"ukrain\w+|kyiv", "ukrain|kiev"),
+    (r"russia\w*|moscow|soviet|vostok|soyuz", "russ|moscou"), (r"serbia\w*|belgrade", "serb|belgrade"),
+    (r"croatia\w*|zagreb|hırvatistan", "croat"), (r"hungar\w+|budapest", "hongr|budapest"), (r"greece|greek|athens", "grèce|grec"),
+    (r"turk\w+|istanbul|ankara", "turqu|turc|istanbul"), (r"sweden|swedish|norw\w+|denmark|danish|finland|iceland\w*",
+     "suède|suédois|norv|danemark|danois|finland|island"), (r"austria\w*|vienna|czech|prague|romania\w*", "autrich|vienne|tchè|prague|rouman"),
+    (r"usa|us|united states|america\w*|washington|new york|manhattan|california\w*|texas|florida|chicago|los angeles|hawaii",
+     "états-unis|améric|washington|new york|califor|texas|florid|trump"), (r"canad\w+|toronto|quebec", "canad|québec"),
+    (r"mexic\w+", "mexi"), (r"brazil\w*|rio de janeiro|são paulo", "brés"), (r"peru\w*|cusco|lima", "pérou|péruv"),
+    (r"bolivia\w*|la paz", "boliv"), (r"colombia\w*", "colomb"), (r"argentin\w+", "argentin"), (r"chile\w*", "chili"),
+    (r"cuba\w*|havana", "cub"), (r"haiti\w*|congo\w*|monusco|goma", "haït|congo"),
+    (r"chin(?:a|ese)|beijing|shanghai|taiwan\w*", "chin|pékin|taïwan"), (r"japan\w*|tokyo", "japon|tokyo"), (r"korea\w*|seoul", "corée|coréen"),
+    (r"india\w*|delhi|mumbai", "\\binde|indien"), (r"pakistan\w*|karachi|swat valley", "pakist"), (r"thai\w*|phuket|bangkok", "thaï"),
+    (r"vietnam\w*", "viet|viêt"), (r"indonesia\w*|bali", "indonés"), (r"bangladesh\w*", "bangladesh|bangladais"),
+    (r"singapore", "singapour"), (r"hong kong", "hong kong"), (r"australia\w*|sydney", "austral"),
+    (r"israel\w*|jerusalem|tel aviv", "israél|israël|jérusalem"), (r"gaza|palestin\w+", "gaza|palestin"),
+    (r"leban\w+|beirut", "liban|beyrouth"), (r"iran\w*|tehran", "iran|téhéran"), (r"iraq\w*|syria\w*", "irak|syri"),
+    (r"egypt\w*|cairo", "égypt"), (r"dubai|emirates|saudi\w*|qatar\w*", "duba|émirat|saoud|qatar"),
+    (r"morocc\w+|algeria\w*|tunisia\w*", "maroc|algér|tunis"), (r"senegal\w*|dakar", "sénégal|dakar"),
+    (r"nigeria\w*|kenya\w*|south africa\w*|cape town", "nigéri|kenya|afrique du sud"),
+]
+
+
+def _lieu_etranger(alt: str, req: str, ctx: str) -> bool:
+    """La photo nomme-t-elle un pays dont la brève ne parle pas ?"""
+    # Les sièges d'institutions sont « à New York » ou « à Strasbourg » sans que
+    # la brève parle des États-Unis ou de la France.
+    if any(i in alt and i in req for i in ("united nations", "european parliament", "european commission")):
+        return False
+    for lieu, racines in _LIEUX:
+        if (re.search(rf"\b(?:{lieu})\b", alt) and not re.search(rf"\b(?:{lieu})\b", req)
+                and not re.search(racines, ctx)):
+            return True
+    # La France ne détonne que si la brève se passe ailleurs, et nulle part ici.
+    lieu, racines = _FRANCE
+    if re.search(rf"\b(?:{lieu})\b", alt) and not re.search(rf"\b(?:{lieu})\b", req):
+        ailleurs = any(re.search(rac, ctx) for _, rac in _LIEUX)
+        return ailleurs and not re.search(racines, ctx)
+    return False
+
+
+def _marques(titre: str) -> set[str]:
+    """SpaceX, OpenAI, ChatGPT : un nom à majuscule interne se reconnaît tel quel
+    dans une description anglaise."""
+    return {m.lower() for m in re.findall(r"\b[A-Z][a-z]+[A-Z]\w*", titre or "")}
 
 
 def requete_propre(texte: str) -> str:
@@ -53,6 +89,13 @@ def requete_propre(texte: str) -> str:
     t = re.sub(r"\bun\b", "united nations", t)
     garde = [m for m in t.split() if m not in {"content", "keywords", "keyword", "s"}]
     return " ".join(garde[:7])
+
+
+def requetes(mots: str, titre: str = "") -> list[str]:
+    """Recherches à lancer : les mots du rédacteur, et la marque du titre s'il y en a une."""
+    q = requete_propre(mots)
+    marques = sorted(m for m in _marques(titre) if m not in q)
+    return [q] + ([f"{' '.join(marques[:2])} {' '.join(q.split()[:2])}"] if marques else [])
 
 
 def _racines(texte: str) -> set[str]:
@@ -65,15 +108,22 @@ def note(alt: str, requete: str, contexte: str = "") -> int:
     """Points gagnés par la description `alt`. `contexte` : titre et résumé français."""
     alt_l, req_l, ctx = (alt or "").lower(), (requete or "").lower(), (contexte or "").lower()
     points = 2 * len(_racines(alt_l) & _racines(req_l))
-    for malus, motif in _INTRUS.values():
+    points += 3 * sum(m in alt_l for m in _marques(contexte) if m not in req_l)
+    etranger = _lieu_etranger(alt_l, req_l, ctx)
+    # Lieu absent de la table (« in Baku, Azerbaijan ») : la virgule le trahit.
+    if not etranger:
+        for lieu in re.findall(_INCONNU, alt or ""):
+            mots = [m.lower() for m in re.findall(r"[\wÀ-ÿ'-]+", lieu)]
+            if "," in lieu.strip(" ,") and not any(m[:4] in ctx or m in req_l for m in mots) \
+                    and not any(re.search(rf"\b(?:{x})\b", lieu.lower()) for x, _ in [*_LIEUX, _FRANCE]):
+                etranger = True
+    for nom, (malus, motif) in _INTRUS.items():
         if re.search(rf"\b(?:{motif})\b", alt_l) and not re.search(rf"\b(?:{motif})\b", req_l):
+            # Le drapeau du pays dont on parle est à sa place.
+            if nom == "drapeau" and not etranger and re.search(r"french|france|european|united nations", alt_l):
+                continue
             points -= malus
-    for lieu, racines in _LIEUX.items():
-        if (re.search(rf"\b{lieu}\b", alt_l) and not re.search(rf"\b{lieu}\b", req_l)
-                and not re.search(racines, ctx)):
-            points -= 3
-            break
-    return points
+    return points - (4 if etranger else 0)
 
 
 # Deux mots du sujet dans la description, sans intrus. En dessous, la photo ne
@@ -81,9 +131,14 @@ def note(alt: str, requete: str, contexte: str = "") -> int:
 NOTE_MIN = 4
 
 
+# Un seul mot, sans intrus : acceptable quand aucune recherche ne fait mieux.
+NOTE_PASSABLE = 2
+
+
 def classer(photos: list, requete: str, contexte: str = "") -> list[tuple[int, dict]]:
     """Photos de la meilleure à la moins bonne ; à égalité, l'ordre de la banque."""
-    notes = [(note(p.get("alt", ""), requete, contexte), p) for p in photos]
+    uniques = {p.get("id", i): p for i, p in reversed(list(enumerate(photos)))}
+    notes = [(note(p.get("alt", ""), requete, contexte), p) for p in reversed(list(uniques.values()))]
     return sorted(notes, key=lambda x: -x[0])
 
 
@@ -95,5 +150,7 @@ def empreinte(img) -> int:
                for r in range(16) for c in range(16))
 
 
-def deja_vue(e: int, connues, ecart: int = 14) -> bool:
+def deja_vue(e: int, connues, ecart: int = 36) -> bool:
+    """Mesuré le 23/12 sur les 271 images du site : 30 au plus entre une photo et
+    sa copie recompressée, 60 au moins entre deux photos différentes."""
     return any(bin(e ^ k).count("1") <= ecart for k in connues)

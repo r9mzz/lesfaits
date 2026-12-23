@@ -1,0 +1,61 @@
+# -*- coding: utf-8 -*-
+"""La photo choisie montre le sujet (23/12 : passants parisiens pour Macron au
+Liban, soldats pour une usine serbe, tours de la City pour le fonds chaleur)."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import choix_image as ci  # noqa: E402
+
+
+def premier(requete, contexte, *alts):
+    return ci.classer([{"id": i, "alt": a} for i, a in enumerate(alts)], requete, contexte)[0]
+
+
+# « un » est l'ONU, et l'habillage JSON de la réponse ne part pas dans la recherche.
+assert ci.requete_propre("content UN peacekeepers Lebanon") == "united nations peacekeepers lebanon"
+assert ci.requetes("rocket launch tower", "SpaceX réussit un double rattrapage")[1] == "spacex rocket launch"
+assert len(ci.requetes("factory building", "Explosion en Serbie")) == 1
+
+n, p = premier("explosive factory building", "Explosion en Serbie : 20 morts",
+               "Soldiers standing by a wall during an explosion", "Industrial factory building with chimneys")
+assert p["id"] == 1 and n >= ci.NOTE_MIN
+n, p = premier("united nations peacekeeper helmet", "Macron en visite au Liban",
+               "Two people crossing a street in Paris, France", "United Nations blue helmet on a table")
+assert p["id"] == 1 and n >= ci.NOTE_MIN
+n, p = premier("rocket launch tower", "SpaceX réussit un double rattrapage de Starship",
+               "Vostok rocket stands poised on launch pad", "SpaceX rocket on its launch pad")
+assert p["id"] == 1
+n, p = premier("assembly building paris", "Les budgets 2027 adoptés par le Parlement",
+               "Aerial view of Paris' historic Opera building",
+               "French National Assembly building in Paris with waving flag")
+assert p["id"] == 1, "le drapeau français est à sa place sur l'Assemblée"
+n, p = premier("government building dakar", "Le FMI approuve un prêt pour le Sénégal",
+               "Contemporary Mexican government building", "Street and church in Dakar, Senegal")
+assert p["id"] == 1
+n, _ = premier("heat wave france", "Mortalité en hausse de 29 % pendant la canicule",
+               "Visitors enjoy a sunny day at Cabourg Beach in Normandy, France, with calm waves")
+assert n < ci.NOTE_MIN, "pas de plage de vacances pour des morts"
+n, _ = premier("government building dakar", "Le FMI approuve un prêt pour le Sénégal",
+               "Detail of a historic government building in Baku, Azerbaijan, under a cloudy sky.")
+assert n < ci.NOTE_MIN, "un pays absent de la table reste un autre pays"
+n, _ = premier("european parliament building", "L'Union européenne taxe le vapotage",
+               "European Parliament building in Strasbourg, France")
+assert n >= ci.NOTE_MIN, "le siège d'une institution n'est pas un pays étranger"
+n, _ = premier("united nations headquarters", "Catherine Pollard, secrétaire générale par intérim de l'ONU",
+               "Manhattan's skyline and United Nations Headquarters along East River")
+assert n >= ci.NOTE_MIN
+# Rien qui convienne : la note le dit, au lieu de prendre la première venue.
+assert premier("tax office paperwork", "Impôts", "Woman portrait outdoors")[0] < ci.NOTE_PASSABLE
+assert ci.classer([], "x") == []
+
+from PIL import Image, ImageDraw  # noqa: E402
+import io  # noqa: E402
+
+im = Image.linear_gradient("L").resize((1200, 800)).convert("RGB")
+ImageDraw.Draw(im).ellipse((300, 200, 800, 700), fill="white")
+tampon = io.BytesIO()
+im.resize((800, 533)).save(tampon, "JPEG", quality=60)
+assert ci.deja_vue(ci.empreinte(Image.open(tampon)), {ci.empreinte(im)}), "même photo recompressée"
+assert not ci.deja_vue(ci.empreinte(im.rotate(90)), {ci.empreinte(im)})
+print("OK test_choix_image")
