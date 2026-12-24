@@ -9176,7 +9176,7 @@ CSP_META = (
     'script-src \'self\' \'unsafe-inline\' https://cloud.umami.is; '
     'style-src \'self\' \'unsafe-inline\'; '
     'img-src \'self\' data: https:; '
-    'connect-src \'self\' https://cloud.umami.is https://api.web3forms.com https://e6ad0381.sibforms.com; '
+    'connect-src \'self\' https://cloud.umami.is https://gateway.umami.is https://api.web3forms.com https://e6ad0381.sibforms.com; '
     'base-uri \'self\'; '
     'form-action \'self\'; '
     'frame-ancestors \'none\';"/>'

@@ -299,11 +299,25 @@ def pages_v4(t):
     corps = _STYLE_ATTR.sub(rempl, m.group(0))
     return t[:m.start()] + corps + t[m.end():]
 
+# Le script d'Umami vient de cloud.umami.is mais envoie les visites à
+# gateway.umami.is : la CSP les bloquait toutes (autorisé par Nahil le 24/12).
+UMAMI_ENVOI = "https://gateway.umami.is"
+def compteur(t):
+    """Ajoute l'adresse d'envoi d'Umami à `connect-src`, et rien d'autre."""
+    def ouvrir(meta):
+        return re.sub(r'connect-src [^;"]*', lambda d: d[0] if UMAMI_ENVOI in d[0] else d[0].replace(
+            "https://cloud.umami.is", "https://cloud.umami.is " + UMAMI_ENVOI, 1), meta[0], count=1)
+    return re.sub(r'<meta[^>]*Content-Security-Policy[^>]*>', ouvrir, t, count=1)
+
 RACINE_COURANTE=[RACINE]
 def main(racine=RACINE):
     RACINE_COURANTE[0]=racine
     fichiers = [f for f in list(racine.glob("*.html"))+list(racine.glob("categories/*.html"))+list(racine.glob("articles/*.html"))]
     for f in fichiers:
+        avant = f.read_text(encoding="utf-8")
+        apres = compteur(avant)
+        if apres != avant:
+            f.write_text(apres, encoding="utf-8")
         if f.name == "index.html" and f.parent == racine:
             une(f); continue  # la une garde sa barre, mais prend le menu plein écran
         if 'http-equiv="refresh"' in f.read_text(encoding="utf-8")[:3000]: continue
