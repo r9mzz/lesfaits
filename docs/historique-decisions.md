@@ -99,6 +99,16 @@ nuit, Qwen                32             0            14
   brèves : médiane 35 %, maximum 82 % (62 mots d'affilée). Qwen aussi. Aucune règle
   ne l'interdisait : règle 17 du prompt, et relance quand 15 mots se suivent
   (`phrases_copiees`). Jamais de rejet. À relire : la ligne `[COPIE]` du journal.
+- **Redites : même jour + texte proche** (`doublon_texte.py`, 24/12). Run du matin sur
+  Qwen : 10 brèves, dont 2 déjà publiées la veille avec d'autres sources (grippe,
+  Starship). Rejeu de 5 513 paires à 7 jours ou moins : ressemblance 0,70 et 0,51 pour
+  ces deux-là, mais 0,50 pour « SpaceX tente » / « SpaceX réussit », une vraie suite.
+  Le texte seul ne sépare donc pas ; avec le même jour dans le chapeau, 2 paires
+  bloquées, les 2 doublons. Limite : 70 chapeaux sur 204 donnent un jour, une redite
+  sans date passe encore.
+- **Chapeau vieux de 15 jours ou plus** (24/12) : le flux parlait de Noël à Taybeh, la
+  brève racontait le 2 décembre. Une réécriture autour du fait du jour, puis refus.
+  9 brèves publiées sur 204 (4 %) auraient été concernées. Les mois seuls sont exclus.
 - **Retour au modèle habituel en cours de run** (23/12, accord du propriétaire) : le
   secours tenait jusqu'à la fin du run même si Qwen répondait de nouveau. Entre deux
   sujets, `modele_du_sujet` le resonde (au plus toutes les 5 min tant qu'il se tait) et
