@@ -2164,6 +2164,7 @@ CATEGORIES_MAP = {
         "commerce", "export", "industrie", "usine", "immobilier", "consommation",
         "pouvoir d'achat", "récession", "actionnaire", "fusion-acquisition",
         "faillite", "milliard", "chiffre d'affaires",
+        "droits de douane", "douanier", "douanière",
     ],
     "environnement": [
         "climat", "réchauffement", "canicule", "sécheresse", "inondation",
@@ -3561,7 +3562,9 @@ RÈGLES ABSOLUES — toute violation = brève rejetée :
 17. ÉCRIS AVEC TES PROPRES MOTS. Une brève rapporte les faits d'une source, jamais ses phrases : ne reprends pas plus de 8 mots à la suite d'un extrait, hors noms propres, intitulés officiels et citations entre guillemets. Change la construction, coupe les phrases longues, explique un terme technique en langage courant. Les chiffres, les dates, les noms et le degré de certitude restent EXACTEMENT ceux de la source.
 17. nb_sources EXACT : le nombre de sources DISTINCTES effectivement citées dans le texte final.
 18. AGENTIVITÉ — les actes de COMMUNICATION et de DÉCISION appartiennent aux organisations, jamais aux systèmes qu'elles opèrent. Une entreprise annonce, révèle, publie, reconnaît ; un modèle ou un algorithme ne « révèle » rien. Écrire « Anthropic a révélé que ses modèles avaient accédé à des systèmes », jamais « l'IA d'Anthropic a révélé ». Une action TECHNIQUE décrite par les sources reste attribuable au système (« le modèle a accédé aux systèmes ») : la distinction est entre ce qu'un système FAIT et ce qu'une organisation DIT.
-19. Si les extraits disponibles ne fournissent pas assez de faits précis pour 110 mots sans inventer : réponds uniquement HORS_PERIMETRE. Mieux vaut aucune brève qu'une brève brodée."""
+19. CITATIONS : entre « », uniquement des mots recopiés à l'identique d'un extrait, jamais une phrase arrangée ou traduite ; sinon, écris-le sans guillemets.
+20. DATE : le résumé dit toujours QUAND le fait a eu lieu (le jour ou la date donnés par les sources).
+21. Si les extraits disponibles ne fournissent pas assez de faits précis pour 110 mots sans inventer : réponds uniquement HORS_PERIMETRE. Mieux vaut aucune brève qu'une brève brodée."""
 
 # ──────────────────────────────────────────────────────────────────────────────
 # PROMPTS DOSSIER (portrait neutre ou exploration scientifique hypothétique)
@@ -6493,11 +6496,20 @@ def ancrer_article(art: dict, sources_fournies: list,
     _mesure_phrases: list[dict] = []
     _dates_relevees: list[str] = []
 
+    import controles_texte as _ct
+    _sources_normees = [_ct.norme(r) for r in par_url.values() if len(r) >= 200]
+    _sources_normees += [_ct.norme(s.get("title")) for s in sources_fournies or []
+                         if _sources_normees and isinstance(s, dict)]
+
     def _filtrer(texte: str, lieu: str) -> str:
         nonlocal mots_total, mots_retires
         garder = []
         for ligne in str(texte or "").split("\n"):
-            phrases = [p for p in re.split(r"(?<=[.!?»])\s+(?=[«\"A-ZÀ-ÖØ-Ý0-9])", ligne) if p.strip()]
+            # 24/12 : « a « exhorté vivement » Washington à… » était coupée après le
+            # guillemet ; une moitié pouvait être retirée et l'autre publiée seule.
+            phrases = [p for p in re.split(
+                r"(?:(?<=[.!?])|(?<=[.!?]»)|(?<=[.!?][\s\u00a0\u202f]»))\s+"
+                r"(?=[«\"A-ZÀ-ÖØ-Ý0-9])", ligne) if p.strip()]
             gardees = []
             for ph in phrases:
                 n_mots = len(ph.split())
@@ -6569,6 +6581,19 @@ def ancrer_article(art: dict, sources_fournies: list,
                         sans_appels, _sources_chiffres, _hotes_cites)
                     if not _ok_n:
                         ok, motif = False, _motif_n
+                # 24/12 : 3 citations sur 49 n'étaient pas les mots de la source.
+                # Rendue au discours indirect si la phrase le permet, sinon retirée.
+                for _q in _ct.citations_inexactes(ph, _sources_normees) if ok else []:
+                    _indirect = _ct.sans_guillemets(ph, _q)
+                    if _indirect is None:
+                        ok, motif = False, "citation absente des sources"
+                        break
+                    ph = _indirect
+                    diagnostics.append(f"citation inexacte, guillemets retirés — « {_q[:70]} »")
+                if ok:
+                    _faux = _ct.jours_faux(sans_appels, datetime.now().date())
+                    if _faux:
+                        ok, motif = False, f"jour et date incompatibles : {_faux[0]}"
                 if ok:
                     gardees.append(ph)
                 else:
@@ -6587,6 +6612,9 @@ def ancrer_article(art: dict, sources_fournies: list,
         art["resume"] = [x for x in (_filtrer(r, "chapeau") for r in resume) if x.strip()]
     elif isinstance(resume, str) and resume:
         art["resume"] = _filtrer(resume, "chapeau")
+    for _q in _ct.citations_inexactes(str(art.get("titre") or ""), _sources_normees):
+        art["titre"] = _ct.sans_guillemets(art["titre"], _q) or art["titre"]
+        diagnostics.append(f"citation inexacte dans le titre — « {_q[:70]} »")
 
     part = (mots_retires / mots_total) if mots_total else 0.0
     for d in diagnostics:
@@ -6962,6 +6990,7 @@ def generate(content: str, category_hint: str, extra_sources: list[dict] | None 
              fusion_feedback: list[str] | None = None,
              position_feedback: list[str] | None = None,
              temporel_feedback: list[str] | None = None,
+             precision_feedback: list[str] | None = None,
              citations_feedback: list[str] | None = None,
              copie_feedback: list[str] | None = None,
              accents_feedback: bool = False,
@@ -6993,7 +7022,7 @@ def generate(content: str, category_hint: str, extra_sources: list[dict] | None 
     # Renvoyer les CONTENU complets à chaque relance (jusqu'à 4 appels par
     # article) multipliait le coût par ~4 et épuisait le quota Groq quotidien
     # après 2-3 articles à peine.
-    is_retry = bool(retry_feedback or repetition_feedback or intra_feedback or selon_feedback or expand_feedback or titre_feedback or cliches_feedback or intro_feedback or nuances_feedback or prospectif_feedback or fusion_feedback or temporel_feedback or position_feedback or citations_feedback or copie_feedback or accents_feedback)
+    is_retry = bool(retry_feedback or repetition_feedback or intra_feedback or selon_feedback or expand_feedback or titre_feedback or cliches_feedback or intro_feedback or nuances_feedback or prospectif_feedback or fusion_feedback or temporel_feedback or position_feedback or citations_feedback or copie_feedback or accents_feedback or precision_feedback)
     # La relance "expand" a besoin de matière source (le problème est que
     # l'article n'a pas assez puisé dedans), mais PAS des extraits intégraux :
     # run du 18/07 matin, 2 sujets perdus en « réponse tronquée » parce que le
@@ -7365,6 +7394,11 @@ def generate(content: str, category_hint: str, extra_sources: list[dict] | None 
             "'sources' que tu renvoies, rien d'autre. Corrige le numéro s'il visait "
             "la bonne source à une position différente, ou retire la phrase si le "
             "fait ne provient d'aucune source listée."
+        )
+
+    if precision_feedback:
+        user_msg += (
+            "\n\nCORRECTION OBLIGATOIRE (précision) — " + " ; ".join(precision_feedback[:6]) + "."
         )
 
     if copie_feedback:
@@ -12069,10 +12103,29 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
             print(f"     [GARDE-FINAL] vu avant vérification : {', '.join(sorted(_final_pb))}")
         _textes_src = [s.get("snippet") for s in extra] + [
             _contenu_source_origine(item["url"]) if item.get("url") else ""]
+        import controles_texte as _ct
+        _texte_art = " ".join([str(art.get("titre") or ""), _chapeau(art),
+                               str((art.get("corps") or {}).get("faits") or "")])
+        precision_pb = [
+            f"la citation « {q} » n'est pas mot pour mot dans les sources : recopie les mots "
+            "exacts, ou reformule sans guillemets"
+            for q in _ct.citations_inexactes(
+                _texte_art, [_ct.norme(t) for t in _textes_src if len(str(t or "")) >= 200])]
+        precision_pb += [f"« {j} » : ce jour de la semaine ne correspond pas à cette date"
+                         for j in _ct.jours_faux(_texte_art, datetime.now().date())]
+        if _ct.sans_repere_de_temps(_chapeau(art)):
+            precision_pb.append(
+                "le chapeau ne dit pas QUAND le fait a eu lieu : ajoute le jour ou la date que "
+                "donnent les sources ; si aucune ne le donne, n'en invente pas")
+        if precision_pb:
+            print(f"     [PRÉCISION] {len(precision_pb)} défaut(s) : "
+                  + " ; ".join(p[:70] for p in precision_pb[:3]))
         copie_pb   = phrases_copiees(art, _textes_src)
         accents_pb = texte_sans_accents(art)
-        if fantomes or citations_pb or repetitions or intra or selon or titre_pb or cliches or intro_pb or nuances_pb or prospectif or fusion_pb or temporel_pb or position_pb or copie_pb or accents_pb:
+        if fantomes or citations_pb or repetitions or intra or selon or titre_pb or cliches or intro_pb or nuances_pb or prospectif or fusion_pb or temporel_pb or position_pb or copie_pb or accents_pb or precision_pb:
             details = []
+            if precision_pb:
+                details.append(f"{len(precision_pb)} imprécision(s) (citation, date)")
             if copie_pb:
                 details.append(f"{len(copie_pb)} phrase(s) recopiée(s) d'une source")
             if accents_pb:
@@ -12151,6 +12204,7 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                            temporel_feedback=temporel_pb or None,
                            position_feedback=position_pb or None,
                            copie_feedback=copie_pb or None,
+                           precision_feedback=precision_pb or None,
                            accents_feedback=accents_pb,
                            article_type=article_type,
                            previous_article=art)
@@ -12802,6 +12856,14 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
 
         _scores_cat = _scores_categories(_texte_cat)
         _best_cat   = max(_CAT_PRIORITE, key=lambda c: _scores_cat[c])
+        # 24/12 : « Chine et États-Unis prolongent leur trêve douanière » partait en
+        # Tech pour deux mots de la fin. Le titre et le chapeau disent le sujet :
+        # quand ils désignent nettement une rubrique, le corps ne la change plus.
+        _scores_tete = _scores_categories(" ".join((art.get("titre", ""), _resume_cat)))
+        _tete = max(_CAT_PRIORITE, key=lambda c: _scores_tete[c])
+        if (_scores_tete[_tete] >= SCORE_CATEGORIE_MIN
+                and sum(v == _scores_tete[_tete] for v in _scores_tete.values()) == 1):
+            _best_cat, _scores_cat = _tete, _scores_tete
         if _scores_cat[_best_cat] < SCORE_CATEGORIE_MIN:
             _best_cat = "societe"
         if _best_cat != cat:

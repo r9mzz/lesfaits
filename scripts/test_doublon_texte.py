@@ -48,6 +48,8 @@ def test_jours_du_chapeau():
     assert D.jours_du_chapeau("le 1er décembre", j) == {date(2026, 12, 1)}
     assert D.jours_du_chapeau("le 28 décembre", date(2027, 1, 2)) == {date(2026, 12, 28)}
     assert D.jours_du_chapeau("en novembre 2026", j) == set()
+    assert D.jours_du_chapeau("jusqu’au 10 janvier", j) == {date(2027, 1, 10)}
+    assert D.chapeau_vieux("Les soldes commencent le 6 janvier.", j) is None
 
 
 def test_fait_ancien():

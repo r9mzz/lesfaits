@@ -51,6 +51,7 @@ jobs:
           scripts/test_format_breve.py
           scripts/test_retour_modele.py
           scripts/test_doublon_texte.py
+          scripts/test_controles_texte.py
           scripts/test_fusion_publication.py
           scripts/test_encodage_pages.py
           scripts/test_collision_runs.py

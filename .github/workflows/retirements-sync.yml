@@ -56,7 +56,12 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PYTHONIOENCODING: utf-8
           TZ: Europe/Paris
-        run: python scripts/run_pipeline.py --rebuild
+        run: |
+          python scripts/run_pipeline.py --rebuild
+          # Le rebuild date tout du jour : sans ces deux lignes, chaque retrait
+          # cassait les tests de feed.xml et de sitemap.xml (24/12).
+          python scripts/normalize_sitemap_lastmod.py
+          python scripts/normalize_feed_pubdates.py
 
       - name: Conserver la source corrigée
         run: |

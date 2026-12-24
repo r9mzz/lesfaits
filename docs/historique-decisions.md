@@ -99,6 +99,30 @@ nuit, Qwen                32             0            14
   brèves : médiane 35 %, maximum 82 % (62 mots d'affilée). Qwen aussi. Aucune règle
   ne l'interdisait : règle 17 du prompt, et relance quand 15 mots se suivent
   (`phrases_copiees`). Jamais de rejet. À relire : la ligne `[COPIE]` du journal.
+- **Relecture du run du 24/12, cinq contrôles** (`controles_texte.py`,
+  `editorial_quality.fait_attendu_puis_accompli`). Mesures sur les textes et les
+  sources de cinq runs :
+  - *Citations* : 46 sur 49 mot pour mot, 3 déformées, rien ne les arrêtait. Réécriture
+    demandée ; ensuite, guillemets retirés si la phrase tient au discours indirect,
+    sinon phrase retirée.
+  - *Jour et date* : « vendredi 26 décembre » (un samedi), 1 brève ; 0 sur les pages
+    en ligne. Phrase retirée si elle reste fausse.
+  - *Chapeau sans repère de temps* : 9 textes de run. Réécriture demandée, sans rejet.
+  - *Chronologie* : l'ancienne règle (un futur et un passé composé dans le même
+    passage) touchait 10 textes, tous justes, et 13 pages saines ; elle a jeté deux
+    brèves exactes le 24/12 (trêve commerciale, manœuvres près de Cuba). Elle ne fait
+    plus que demander une réécriture. Seul refuse le défaut d'origine : « devait
+    s'écraser mercredi. Elle a percuté la Lune ».
+  - *Rubrique* : quand le titre et le chapeau désignent nettement une rubrique, le
+    corps ne la change plus (trêve douanière classée en Tech). 0 changement franc sur
+    les 90 dernières brèves.
+  - *Écarté* : vérifier qu'une date voisine avec le même fait dans la source. L'erreur
+    sur Bruno Le Maire (18 au lieu de 22 décembre) ne se distingue pas des 177 dates
+    mesurées, car les sources écrivent « mardi » et la brève « 22 décembre ».
+  - `retirements-sync.yml` reconstruisait le site sans remettre les vraies dates dans
+    `feed.xml` et `sitemap.xml` : tests rouges après chaque retrait.
+  - Erreur de la veille corrigée : « le 10 janvier » lu fin décembre valait janvier
+    dernier et aurait refusé une brève à venir comme « fait ancien ».
 - **Redites : même jour + texte proche** (`doublon_texte.py`, 24/12). Run du matin sur
   Qwen : 10 brèves, dont 2 déjà publiées la veille avec d'autres sources (grippe,
   Starship). Rejeu de 5 513 paires à 7 jours ou moins : ressemblance 0,70 et 0,51 pour

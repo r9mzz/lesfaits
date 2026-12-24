@@ -17,6 +17,7 @@ import re
 import subprocess
 import unicodedata
 from dataclasses import dataclass, field
+from datetime import date
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Iterable
@@ -182,6 +183,37 @@ def timeline_conflict(text: str) -> bool:
     return False
 
 
+_ATTENDU_RE = re.compile(
+    r"\bdevai(?:t|ent)\s+(?:\w+\s+){0,2}?(?:s['’]\s?)?\w+(?:er|ir|re)\b", re.I)
+_ECHEANCE_RE = re.compile(r"\bprochain|\bà venir\b|\bd['’]ici\b|\bdemain\b|\bjusqu", re.I)
+
+
+def fait_attendu_puis_accompli(text: str, jour: date | None = None) -> bool:
+    """« La fusée devait s'écraser mercredi. Elle a percuté la Lune » : le même
+    acteur, attendu puis accompli, sans articulation.
+
+    24/12 : `timeline_conflict` refusait au garde final tout passage où un futur
+    côtoie un passé composé. Rejouée : 10 textes de run touchés sur cinq runs, 10
+    justes (« devait expirer le 10 janvier », « déployés dans les prochains
+    jours »), et 13 pages publiées saines. Elle reste une demande de réécriture ;
+    seul ce défaut-ci refuse une brève."""
+    from doublon_texte import jours_du_chapeau
+    jour = jour or date.today()
+    for paragraph in re.split(r"\n+", text or ""):
+        phrases = _sentences(paragraph)
+        for avant, apres in zip(phrases, phrases[1:]):
+            if not _ATTENDU_RE.search(avant) or not _PAST_RE.search(apres):
+                continue
+            if _TRANSITION_RE.search(avant + " " + apres) or _ECHEANCE_RE.search(avant):
+                continue
+            if any(d > jour for d in jours_du_chapeau(avant, jour)):
+                continue
+            sujet = {m.lower() for m in re.findall(r"\w{5,}", " ".join(apres.split()[:4]))}
+            if re.match(r"(?:Il|Elle)s?\b", apres) or any(m in avant.lower() for m in sujet):
+                return True
+    return False
+
+
 def repeated_statement(text: str) -> bool:
     sentences = [_norm(s) for s in _sentences(text) if len(significant_tokens(s)) >= 5]
     seen: set[str] = set()
@@ -224,8 +256,15 @@ def quality_issues(article: ArticleRecord) -> tuple[list[str], list[str]]:
     hard: list[str] = []
     warnings: list[str] = []
     main_text = " ".join(x for x in (article.lead, article.facts) if x)
-    if timeline_conflict(main_text):
+    publie = None
+    try:
+        publie = date.fromisoformat(str(article.date_iso or "")[:10])
+    except ValueError:
+        pass
+    if fait_attendu_puis_accompli(main_text, publie):
         hard.append("chronologie contradictoire (futur et événement accompli sans transition)")
+    elif timeline_conflict(main_text):
+        warnings.append("futur et passé dans le même passage")
     if repeated_statement(article.body):
         hard.append("information répétée mot pour mot ou quasi mot pour mot")
     filler_count = len(_FILLER_RE.findall(article.body))

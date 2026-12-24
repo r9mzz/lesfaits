@@ -40,8 +40,12 @@ def jours_du_chapeau(chapeau: str, publie: date) -> set:
     for j, mois, an in _DATE_RE.findall(chapeau or ""):
         try:
             d = date(int(an or publie.year), MOIS[mois.lower()], int(j))
+            # Sans année : jusqu'à 60 jours devant, c'est à venir (« le 10 janvier »
+            # lu le 24 décembre) ; au-delà, c'est l'année d'avant.
             if not an and (d - publie).days > 60:
                 d = d.replace(year=publie.year - 1)
+            elif not an and (publie - d).days > 305:
+                d = d.replace(year=publie.year + 1)
             jours.add(d)
         except ValueError:
             continue

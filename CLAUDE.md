@@ -66,7 +66,9 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
    (`couverture.py`), sans quota de rubrique ; le barème et le quota ne
    remplissent que les places restantes. `RSS_SIGNAL` : flux de mesure seule.
 3. Rédaction → garde-fous déterministes → **ancrage** (`ancrer_article` : chaque
-   phrase chiffrée est comparée au texte des sources)
+   phrase chiffrée est comparée au texte des sources ; citations mot pour mot et
+   jour de semaine, `controles_texte.py`) → redite d'une brève publiée
+   (`doublon_texte.py` : même jour ET texte proche)
 4. Fact-check et correction (`verification.py` enveloppe `verification_legacy.py`),
    sur le **même texte de sources que le rédacteur**, phrase par phrase ; un second
    lecteur d'une autre famille ne donne que la date du fait → ancrage rejoué
@@ -97,6 +99,8 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
   leur appel, leurs clés, leur modèle).
 - Un contrôle placé avant `verifier_article` est annulé par la correction, qui
   réécrit texte et sources : le rejouer après.
+- Un contrôle qui refuse se juge sur les textes qu'il a refusés : « chronologie
+  contradictoire » en jetait 10 sur 10 à tort (24/12).
 - Un test verrouille une **propriété**, pas une valeur ni un libellé.
 - Un test unitaire ne voit pas un site d'appel : `pyflakes` est bloquant.
 - `--rebuild` ne régénère pas le HTML des articles publiés : il faut un script de

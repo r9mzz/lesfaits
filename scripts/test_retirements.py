@@ -126,6 +126,14 @@ class RetirementTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 apply_retirements(root)
 
+    def test_le_robot_remet_les_vraies_dates(self):
+        """24/12 : son rebuild datait tout du jour dans feed.xml et sitemap.xml."""
+        robot = (Path(__file__).resolve().parent.parent / ".github" / "workflows"
+                 / "retirements-sync.yml").read_text(encoding="utf-8")
+        for script in ("normalize_sitemap_lastmod.py", "normalize_feed_pubdates.py"):
+            self.assertLess(robot.index("--rebuild"), robot.index(f"python scripts/{script}"))
+            self.assertLess(robot.index(f"python scripts/{script}"), robot.index("git commit"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
