@@ -2241,11 +2241,16 @@ _DRAME = re.compile(
 _VICTIMES = re.compile(r"\b(?:morts?|tu[ée]e?s?|bless[ée]e?s?|victimes)\b")
 
 
+# 24/12 : Amine Kessaci quitte Les Écologistes, classé en Environnement. La
+# majuscule distingue le parti des « militants écologistes ».
+_PARTI_ECOLOGISTE = re.compile(r"\b[ÉE]cologistes\b|\bEurope [ÉE]cologie\b|\bEELV\b")
+
+
 def _scores_categories(text: str) -> dict:
     """Score lexical brut par catégorie : un mot-clé trouvé dans le titre
     (≈120 premiers caractères) pèse 3, dans le corps 1. Les mots-clés à faible
     pouvoir discriminant (_MOTS_FAIBLES) ne comptent que dans le titre, pour 2."""
-    text_l = _DEPRESSION_METEO.sub("cyclone", text.lower())
+    text_l = _DEPRESSION_METEO.sub("cyclone", _PARTI_ECOLOGISTE.sub("parti", text).lower())
     head   = text_l[:120]
     scores = {}
     for cat, kws in CATEGORIES_MAP.items():
@@ -11407,6 +11412,34 @@ def _publies_recents() -> list:
     return out
 
 
+def _chapeau(art: dict) -> str:
+    r = art.get("resume") or ""
+    return " ".join(map(str, r)) if isinstance(r, list) else str(r)
+
+
+def _redite_dune_publiee(art: dict, aujourd_hui=None) -> tuple | None:
+    """(titre publié, ressemblance) si le texte écrit redit une brève récente :
+    même jour dans le chapeau ET texte proche (voir `doublon_texte`). Relit le
+    corpus à chaque appel (une demi-seconde) : les brèves du run y sont déjà.
+    Ne lève jamais."""
+    try:
+        import doublon_texte as _dt
+        fiches = []
+        for meta in load_index():
+            chemin = ROOT / "articles" / f"{meta.get('slug', '')}.html"
+            if chemin.is_file():
+                f = _dt.fiche_page(chemin.read_text(encoding="utf-8", errors="replace"), meta)
+                if f:
+                    fiches.append(f)
+        nouvelle = _dt.fiche(str(art.get("titre") or ""), _chapeau(art),
+                             str((art.get("corps") or {}).get("faits") or ""),
+                             aujourd_hui or datetime.now().date())
+        return _dt.doublon(nouvelle, fiches)
+    except Exception as exc:  # noqa: BLE001
+        print(f"     [REDITE] comparaison impossible ({type(exc).__name__}) — aucun blocage")
+        return None
+
+
 def _url_precise(u: str) -> bool:
     """Adresse d'un document précis, pas d'une page d'accueil ou de rubrique."""
     from urllib.parse import urlparse
@@ -11974,6 +12007,11 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
             print(f"     [REJET] SOURCE NON LUE — aucune source citée lue en entier ne raconte le "
                   f"fait du chapeau (meilleure couverture : {_non_lue}) : bâti sur un titre")
             return False
+        _redite = _redite_dune_publiee(art) if isinstance(art, dict) else None
+        if _redite:
+            print(f"     [REJET] DÉJÀ PUBLIÉ — même jour et texte proche ({_redite[1]}) de "
+                  f"« {_redite[0][:70]} »")
+            return False
         if _toutes_vieilles:
             print(f"     [REJET] ÉVÉNEMENT ANCIEN — toutes les sources citées ont plus de "
                   f"{EVENEMENT_AGE_MAX_J} jours (la plus récente : {_toutes_vieilles}) : pas une actualité")
@@ -12017,6 +12055,16 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                 "accompli sans transition : « " + " » / « ".join(_final_pb["chronologie"])
                 + " ». Si l'événement a déjà eu lieu, écris-le au passé ; s'il est "
                 "réellement à venir selon les sources, garde le futur et donne la date prévue"]
+        from doublon_texte import chapeau_vieux as _chapeau_vieux
+        _vieux_jour = _chapeau_vieux(_chapeau(art), datetime.now().date())
+        if _vieux_jour:
+            temporel_pb = [
+                f"le chapeau raconte un fait du {_vieux_jour:%d/%m/%Y}, trop ancien pour être "
+                f"l'information du jour, qui est : « {str(item.get('title') or '')[:200]} ». "
+                "Réécris le titre, le chapeau et « Les faits » autour de ce que les sources les "
+                "plus récentes rapportent, avec sa date ; le fait ancien ne reste qu'en rappel daté"
+            ] + list(temporel_pb or [])
+            print(f"     [FAIT ANCIEN] chapeau daté du {_vieux_jour:%d/%m} — réécriture demandée")
         if _final_pb:
             print(f"     [GARDE-FINAL] vu avant vérification : {', '.join(sorted(_final_pb))}")
         _textes_src = [s.get("snippet") for s in extra] + [
@@ -12108,6 +12156,10 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                            previous_article=art)
             if not isinstance(art, dict):
                 art = {}
+            if _vieux_jour and _chapeau_vieux(_chapeau(art), datetime.now().date()):
+                print("     [REJET] ÉVÉNEMENT ANCIEN — le chapeau raconte toujours un fait de "
+                      "plus de deux semaines après réécriture")
+                return False
             if copie_pb:
                 print(f"     [COPIE] {len(copie_pb)} phrase(s) recopiée(s) avant relance, "
                       f"{len(phrases_copiees(art, _textes_src))} après (MESURE SEULE)")

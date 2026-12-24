@@ -9,7 +9,8 @@ page = b.construire()
 n = len([a for a in json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8")) if a.get("slug") and a.get("titre")])
 assert 'name="robots" content="noindex' in page
 assert f"{n} articles sourcés" in page, "le compteur doit venir de articles.json"
-for faux in ("203 articles", "Maison-Blanche", "Washington Post", "Maquette", "votre@adresse"):
+# « 203 articles » est l'exemple de la maquette… et le vrai compte du 24/12.
+for faux in (*(["203 articles"] if n != 203 else []), "Maison-Blanche", "Washington Post", "Maquette", "votre@adresse"):
     assert faux not in page, f"texte d'exemple de la maquette resté : {faux}"
 assert "<script" not in page, "aucun script"
 assert not re.search(r'(?:src|href)="https?://(?!e6ad0381\.sibforms\.com)', page), "aucune ressource tierce hors lettre"

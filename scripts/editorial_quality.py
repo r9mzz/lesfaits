@@ -122,7 +122,9 @@ def _canonical_url(url: str) -> str:
     try:
         p = urlsplit(url)
         host = p.netloc.lower().removeprefix("www.")
-        path = re.sub(r"/+$", "", p.path)
+        # 24/12 : Santé publique France sert la même page avec et sans /index.php ;
+        # la brève grippe est repassée le lendemain, sa source « jamais citée ».
+        path = re.sub(r"/+$", "", re.sub(r"^/index\.php(?=/)", "", p.path))
         return urlunsplit((p.scheme.lower() or "https", host, path, "", ""))
     except Exception:
         return url.split("#", 1)[0].split("?", 1)[0].rstrip("/")
