@@ -105576,5 +105576,866 @@
     "n_sources_pertinentes": 4,
     "couverture": 1,
     "nature_contenu": "decision_officielle"
+  },
+  {
+    "slug": "etats-unis-chine-prolongation-treve-douaniere-juillet",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-24T07:12:51",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "L'annonce a été faite mercredi sur le réseau social X par Scott Bessent.",
+          "passage": "a annoncé mercredi sur le réseau social X le secrétaire américain au Trésor, Scott Bessent",
+          "ecart": ""
+        },
+        {
+          "phrase": "La précédente prolongation datait du 23 septembre et devait expirer le 10 janvier.",
+          "passage": "Les précédente prolongation remonte au 23 septembre dernier et devait aller jusqu'au 10 janvier.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'accord initial remontait à octobre 2025, lorsque les deux premières puissances économiques mondiales s'étaient entendues pour suspendre un ensemble de surtaxes issues d'une guerre commerciale brève mais intense débutée en avril 2025.",
+          "passage": "Les deux premières puissances économiques mondiales s'étaient entendues en octobre 2025 pour suspendre un certain nombre de surtaxes découlant d'une brève guerre commerciale débutée en avril de la même année.",
+          "ecart": "L'article ajoute « intense » (qualificatif absent de la source RTS qui dit simplement « brève ») et remplace « un certain nombre » par « un ensemble » — différence de forme, pas de fond."
+        },
+        {
+          "phrase": "Durant cette période, Pékin et Washington avaient échangé les droits de douane coup pour coup, portant les taux réciproques au-delà de 100 %.",
+          "passage": "Pékin et Washington s'étaient alors rendu coup pour coup [...] Les droits de douane réciproques avaient alors dépassé les 100%.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Bessent a justifié ce report par la nécessité d'éviter des « interruptions évitables à l'économie » tout en reconstruisant les industries critiques américaines.",
+          "passage": "Cette prolongation vise à «éviter des interruptions évitables à l'économie, alors que nous cherchons à rebâtir nos industries critiques», a affirmé Scott Bessent dans son message.",
+          "ecart": "La citation partielle est exacte mais la reformulation autour en modifie légèrement le sens : la source dit « nous cherchons à rebâtir NOS industries critiques » (les États-Unis), l'article dit « les industries critiques américaines » — équivalent."
+        },
+        {
+          "phrase": "Par ailleurs, la Chambre des représentants a adopté jeudi un texte interdisant les importations de voitures chinoises ainsi qu'une loi visant à bloquer l'exportation vers la Chine de semi-conducteurs et de machines destinées à leur fabrication.",
+          "passage": "Jeudi, la Chambre des représentants américaine a également adopté un texte interdisant les importations de voitures chinoises, ainsi qu'une loi visant à empêcher l'exportation vers la Chine de semi-conducteurs et machines permettant leur fabrication",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le ministère chinois du Commerce a « exhorté vivement » Washington à mettre fin à ces pratiques, en menaçant de contre-mesures.",
+          "passage": "La Chine «exhorte vivement» les Etats-Unis «à mettre immédiatement fin à leurs pratiques erronées», a indiqué mardi dans un communiqué le porte-parole du ministère chinois du Commerce, en menaçant de lancer des «contre-mesures»",
+          "ecart": "L'article attribue l'exhortation au ministère lui-même alors que la source précise qu'elle émane du porte-parole du ministère. L'article omet aussi « immédiatement » et « erronées » dans la citation partielle, ce qui est acceptable pour une citation tronquée."
+        }
+      ],
+      "date_evenement": "2026-12-23",
+      "date_evenement_extrait": "a annoncé mercredi sur le réseau social X le secrétaire américain au Trésor, Scott Bessent",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Le Temps, RTS et France 24, l'annonce a été faite mercredi sur le réseau social X par Scott Bessent.",
+          "explication": "Les trois sources (Le Temps, RTS, France 24) reprennent le même texte de dépêche AFP — le texte de Le Temps et celui de RTS sont quasi identiques mot pour mot, et France 24 reprend la même dépêche. Ce sont trois reprises d'une seule dépêche AFP, pas trois sources indépendantes ; la source primaire est la déclaration de Scott Bessent sur X, relayée par l'AFP."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 3",
+          "explication": "Le champ indique 3 sources distinctes, mais les trois médias (Le Temps, RTS, France 24) reprennent la même dépêche AFP avec un texte quasi identique — il s'agit en réalité d'une source primaire (la dépêche AFP / la déclaration de Bessent) relayée trois fois, ce qui ne constitue pas 3 sources indépendantes."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "L'accord initial remontait à octobre 2025, lorsque les deux premières puissances économiques mondiales s'étaient entendues pour suspendre un ensemble de surtaxes issues d'une guerre commerciale brève mais intense débutée en avril 2025.",
+          "explication": "La phrase reprend très étroitement la structure et le vocabulaire de la source RTS : « Les deux premières puissances économiques mondiales s'étaient entendues en octobre 2025 pour suspendre un certain nombre de surtaxes découlant d'une brève guerre commerciale débutée en avril de la même année » — la reformulation est minimale (synonymes et réordonnancement léger)."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Durant cette période, Pékin et Washington avaient échangé les droits de douane coup pour coup, portant les taux réciproques au-delà de 100 %.",
+          "explication": "Reprise très proche de la source RTS : « Pékin et Washington s'étaient alors rendu coup pour coup [...] Les droits de douane réciproques avaient alors dépassé les 100% » — la structure et le vocabulaire sont quasi identiques sans guillemets."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Par ailleurs, la Chambre des représentants a adopté jeudi un texte interdisant les importations de voitures chinoises ainsi qu'une loi visant à bloquer l'exportation vers la Chine de semi-conducteurs et de machines destinées à leur fabrication.",
+          "explication": "La phrase reprend la structure et l'essentiel du vocabulaire des sources [1] et [2] : « la Chambre des représentants américaine a également adopté un texte interdisant les importations de voitures chinoises, ainsi qu'une loi visant à empêcher l'exportation vers la Chine de semi-conducteurs et machines permettant leur fabrication » — seuls quelques mots changent (bloquer/empêcher, destinées à/permettant)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "États-Unis et Chine prolongent leur trêve douanière jusqu'au 10 juillet",
+    "n_sources": 3,
+    "n_mots": 195,
+    "titre_rss": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
+    "matiere_faits_distincts": 881,
+    "matiere_redondance": 0.28,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 12,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "spacex-recupere-deux-etages-fusee-starship",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-24T07:17:12",
+    "article_type": "breve",
+    "titre": "SpaceX récupère avec succès les deux étages de sa fusée Starship",
+    "n_sources": 3,
+    "n_mots": 148,
+    "titre_rss": "SpaceX se rapproche des fusées entièrement réutilisables",
+    "matiere_faits_distincts": 2245,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 2
+  },
+  {
+    "slug": "tempete-hivernale-perturbe-transports-pic-aerien-usa",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-24T07:20:16",
+    "article_type": "breve",
+    "titre": "Près de 50 000 vols programmés aux États-Unis malgré une tempête hivernale",
+    "n_sources": 5,
+    "n_mots": 195,
+    "titre_rss": "USA: la mauvaise météo perturbe les transports mercredi, jour le plus chargé dans le ciel",
+    "matiere_faits_distincts": 2016,
+    "matiere_redondance": 0.21,
+    "matiere_donnees_chiffrees": 9,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "amine-kessaci-quitte-ecologistes-rallie-glucksmann",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-24T07:23:31",
+    "article_type": "breve",
+    "titre": "Amine Kessaci quitte Les Écologistes et rallie Raphaël Glucksmann",
+    "n_sources": 4,
+    "n_mots": 171,
+    "titre_rss": "À ses côtés à Marseille, Amine Kessaci annonce son ralliement à la candidature de Raphaël Glucksmann",
+    "matiere_faits_distincts": 2662,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "depression-tropicale-zita-tuamotu-vigilance-rouge-evacuations",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-24T07:30:11",
+    "problemes_initiaux": 6,
+    "tentatives": 1,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "les atolls de Mataiva, Tikehau, Rangiroa et Makatea, qui comptent ensemble moins de 4 000 habitants, ont été placés au niveau d'alerte maximal pour le vent, la pluie et le risque de submersion",
+          "passage": "des atolls placés par Météo-France au niveau d'alerte maximal pour le vent, la pluie et le risque de « vagues-submersion » [2] ; Ces quatre îles, situées entre 230 et 360 km au nord-est de Papeete et à plus de 15 000 km de Paris, comptent ensemble moins de 4 000 habitants [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les rapatriements ont été effectués lundi par vols commerciaux ou affrétés par le haut-commissariat",
+          "passage": "Les rapatriements depuis ces atolls ont eu lieu lundi sur des vols commerciaux ou affrétés par le haut-commissariat de la République en Polynésie française [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Météo France prévoyait des vents moyens de 90 à 100 km/h, avec des rafales à 150 km/h et des creux de 6 à 9 mètres lors du passage de Zita sur la zone",
+          "passage": "Météo France prévoyait une nette dégradation… Zita devrait générer des vents moyens de 90 à 100 km/h, avec des rafales pouvant atteindre 150 km/h, ainsi qu'une mer grosse avec des creux de 6 à 9 mètres [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Toute circulation maritime et terrestre est interdite sur les quatre îles",
+          "passage": "Sur les quatre îles concernées, toute circulation maritime ou terrestre est interdite, selon les autorités [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le haut-commissariat a activé le plan de secours « Cyclone », et les plans communaux de sauvegarde ont été déclenchés dans les Tuamotu Nord-Ouest, les Tuamotu Centre et les îles du Vent",
+          "passage": "le haut-commissariat a activé le plan d'organisation des secours (Orsec) « Cyclone »… Les plans communaux de sauvegarde sont également activés dans les Tuamotu Nord-Ouest, les Tuamotu Centre et les îles du Vent [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le dispositif européen Copernicus a été mobilisé pour évaluer les dégâts après le passage de la dépression",
+          "passage": "Le dispositif européen d'imagerie satellitaire et d'analyse Copernicus a aussi été activé pour fournir un état des lieux le plus rapidement possible une fois la dépression passée [1]",
+          "ecart": "L'article dit « évaluer les dégâts » alors que la source dit « fournir un état des lieux » — formulation plus précise mais sens globalement compatible"
+        },
+        {
+          "phrase": "Sur Rangiroa, environ 500 personnes sur 2 900 habitants ont rejoint les abris de survie, selon le maire local",
+          "passage": "On a environ 500 personnes sur 2 900 habitants (pour l'atoll de Rangiroa) qui ont rejoint les abris de survie… a déclaré Tahuhu Maraeura, le maire de Rangiroa [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "La dépression tropicale Zita a frappé le nord-ouest de l'archipel des Tuamotu",
+          "passage": "Après avoir frappé ce mercredi 23 décembre 2026 le nord-ouest de l'archipel des Tuamotu [source non citée Libération]",
+          "ecart": "Confirmé par source non autorisée mais cohérent avec les sources autorisées"
+        }
+      ],
+      "date_evenement": "2026-12-23",
+      "date_evenement_extrait": "Après avoir frappé ce mercredi 23 décembre 2026 le nord-ouest de l'archipel des Tuamotu",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le dispositif européen Copernicus a été mobilisé pour évaluer les dégâts après le passage de la dépression.",
+          "explication": "La source [1] dit que Copernicus a été activé pour « fournir un état des lieux le plus rapidement possible une fois la dépression passée », ce qui ne se limite pas à « évaluer les dégâts » — un état des lieux peut inclure des cartographies, des superficies, des infrastructures, pas uniquement des dégâts."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Météo France prévoyait des vents moyens de 90 à 100 km/h, avec des rafales à 150 km/h et des creux de 6 à 9 mètres lors du passage de Zita sur la zone.",
+          "explication": "La source [1] indique que Météo France prévoyait « des creux de 4 à 6 mètres » pour la mer très forte à grosse ET « des creux de 6 à 9 mètres » pour la mer grosse lors du passage. L'article fusionne les deux en ne citant que « 6 à 9 mètres », omettant la fourchette inférieure de 4 à 6 mètres associée à la phase d'approche. Selon la source, les deux fourchettes coexistent dans le bulletin : 4-6 m pour la mer très forte à grosse et 6-9 m pour la mer grosse au passage. L'article ne mentionne que la seconde, ce qui est partiel mais non erroné si c'est bien celle du passage. Relecture : la source dit « Zita devrait générer des vents moyens de 90 à 100 km/h, avec des rafales pouvant atteindre 150 km/h, ainsi qu'une mer grosse avec des creux de 6 à 9 mètres » lors de son passage — c'est bien la fourchette 6-9 m qui correspond au passage. Pas d'écart réel sur ce point."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La dépression tropicale Zita a frappé le nord-ouest de l'archipel des Tuamotu, en Polynésie française, où quatre atolls sont placés en vigilance rouge et environ 350 personnes ont été évacuées vers Tahiti.",
+          "explication": "Le résumé utilise le présent « sont placés en vigilance rouge » alors que les sources [1] et [2] datent l'événement du 23 décembre et que la source non citée (Libération) confirme que la tempête a « frappé ce mercredi 23 décembre ». Au 24 décembre (date de publication), la vigilance rouge est un état antérieur qui a probablement évolué. Cependant, les sources autorisées ne confirment pas explicitement que la vigilance a été levée, donc ce point reste incertain — rétracté."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Sur Rangiroa, environ 500 personnes sur 2 900 habitants ont rejoint les abris de survie, selon le maire local.",
+          "explication": "La source [1] attribue cette déclaration à Tahuhu Maraeura, le maire de Rangiroa. L'article dit « selon le maire local » sans le nommer. Ce n'est pas une erreur de chiffre mais une imprécision d'attribution — le fait et le chiffre sont corrects. Pas de problème sur ce point."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 4",
+          "explication": "Le champ nb_sources indique 4 et le tableau sources en contient bien 4, mais le champ qualite_sources indique 0 primaire + 3 secondaire + 1 tertiaire = 4, ce qui est cohérent en nombre. En revanche, La Croix [1] est classée tertiaire alors que c'est un média journalistique national — ce classement est discutable mais ne constitue pas une incohérence de comptage. Pas de problème de comptage stricto sensu."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "La dépression tropicale Zita a frappé le nord-ouest de l'archipel des Tuamotu",
+          "explication": "Le titre et le résumé affirment que Zita « a frappé » les quatre atolls. Or les sources [1] et [2] décrivent une dépression qui « doit se rapprocher » (source [2]) ou « se prépare au passage » (source [1]) au moment de leur publication du 23 décembre. La source non citée (Libération) utilise bien « après avoir frappé », mais cette source n'est pas dans la liste autorisée. Les sources autorisées ne confirment pas explicitement que le passage a eu lieu — elles décrivent une approche imminente. Le titre et le résumé tranchent un fait (le passage effectif) que les sources autorisées ne confirment qu'indirectement."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "La dépression tropicale Zita frappe quatre atolls des Tuamotu en vigilance rouge",
+    "n_sources": 4,
+    "n_mots": 200,
+    "titre_rss": "Polynésie : vigilance rouge aux Tuamotu à l’approche de la dépression Zita",
+    "matiere_faits_distincts": 1082,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "serbie-dejan-soskic-candidat-premier-ministre",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-24T07:36:51",
+    "problemes_initiaux": 5,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Dejan Soskic, 59 ans, a été choisi à l'issue d'un vote organisé dans les facultés universitaires.",
+          "passage": "[2] L'ancien gouverneur de la banque centrale serbe Dejan Soskic, 59 ans, a été désigné mercredi 23 décembre comme candidat au poste de Premier ministre par le mouvement étudiant, vainqueur des législatives d'octobre, au terme d'un processus démocratique inédit. [1] il a été choisi à l'issue d'un vote organisé dans les facultés.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Professeur à la faculté d'économie de l'université de Belgrade, il a dirigé la banque centrale serbe de 2010 à 2012, avant de démissionner en dénonçant des tentatives de compromettre son indépendance.",
+          "passage": "[1] ce professeur à la faculté d'économie de l'université de Belgrade a enseigné pendant des années dans des universités en Serbie, aux États-Unis, en Autriche et en Italie. Il a dirigé la banque centrale serbe de 2010 à 2012, démissionnant prématurément en dénonçant des tentatives de compromettre son indépendance.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Député depuis le 17 novembre, il revient désormais au président par intérim Aleksandar Cupic de le désigner officiellement, après consultation des groupes politiques au Parlement.",
+          "passage": "[1] Député depuis le 17 novembre, il a été choisi à l'issue d'un vote organisé dans les facultés. Il revient désormais au président par intérim Aleksandar Cupic de désigner officiellement M. Soskic comme Premier ministre, après des consultations avec les groupes politiques représentés au Parlement.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Une fois nommé, Dejan Soskic devra soumettre sa proposition de gouvernement au Parlement avant la mi-février.",
+          "passage": "[1] Une fois officiellement nommé, M. Soskic devra soumettre sa proposition de gouvernement au Parlement avant la mi-février.",
+          "ecart": ""
+        },
+        {
+          "phrase": "RFI indique qu'il a annoncé vouloir former un gouvernement début janvier.",
+          "passage": "[2] Il a annoncé vouloir former un gouvernement début janvier.",
+          "ecart": ""
+        },
+        {
+          "phrase": "des services de renseignement occidentaux attribuent l'explosion meurtrière du 12 décembre dans une usine d'armement près de Belgrade, qui a fait 20 morts et plus de 1 800 blessés, à des drones ayant agi sur ordre de la Russie.",
+          "passage": "[1] Les services de renseignement occidentaux qui attribuent l'explosion à des drones ayant agi sur ordre de la Russie. [1] La déflagration a dévasté la localité de Baric, faisant 20 morts et plus de 1800 blessés. [3] Les explosions du 12 décembre à l'usine d'explosifs Prva Iskra.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Moscou dément toute implication.",
+          "passage": "[1] Moscou dément toute implication.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-23",
+      "date_evenement_extrait": "[2] a été désigné mercredi 23 décembre comme candidat au poste de Premier ministre par le mouvement étudiant",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "des services de renseignement occidentaux attribuent l'explosion meurtrière du 12 décembre dans une usine d'armement près de Belgrade, qui a fait 20 morts et plus de 1 800 blessés, à des drones ayant agi sur ordre de la Russie.",
+          "explication": "La source [3] précise que ces conclusions « n'étaient encore que préliminaires » et qu'elles reposent sur des sources anonymes (« un responsable d'un gouvernement occidental et une deuxième personne proche du dossier »). L'article présente ces conclusions préliminaires comme un fait établi, en oignant le caractère provisoire et la nature anonyme du renseignement."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Député depuis le 17 novembre, il revient désormais au président par intérim Aleksandar Cupic de le désigner officiellement, après consultation des groupes politiques au Parlement.",
+          "explication": "Reprend mot pour mot la structure et le vocabulaire de la source [1] : « Député depuis le 17 novembre, il a été choisi à l'issue d'un vote organisé dans les facultés. Il revient désormais au président par intérim Aleksandar Cupic de désigner officiellement M. Soskic comme Premier ministre, après des consultations avec les groupes politiques représentés au Parlement. » Seuls quelques mots sont changés (ajout de « le », suppression de « représentés »), ce qui ne constitue pas une reformulation."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Professeur à la faculté d'économie de l'université de Belgrade, il a dirigé la banque centrale serbe de 2010 à 2012, avant de démissionner en dénonçant des tentatives de compromettre son indépendance.",
+          "explication": "Reprend la quasi-totalité de la formulation de la source [1] : « ce professeur à la faculté d'économie de l'université de Belgrade… Il a dirigé la banque centrale serbe de 2010 à 2012, démissionnant prématurément en dénonçant des tentatives de compromettre son indépendance. » La reformulation est minimale (passage de « démissionnant » à « avant de démissionner »)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Une fois nommé, Dejan Soskic devra soumettre sa proposition de gouvernement au Parlement avant la mi-février.",
+          "explication": "Reprend la structure et l'essentiel du vocabulaire de la source [1] : « Une fois officiellement nommé, M. Soskic devra soumettre sa proposition de gouvernement au Parlement avant la mi-février. » Seule la suppression de « officiellement » et le remplacement de « M. Soskic » par « Dejan Soskic » distinguent cette phrase de la source."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon la RTBF, RFI et Le Devoir",
+          "explication": "Les sources [1] (RTBF) et [3] (Le Devoir) sont toutes deux des dépêches AFP (le titre de [3] est « Un acte de sabotage russe serait à l'origine d'explosions en Serbie », typique d'une dépêche AFP ; la source non citée TV5Monde confirme : « Par AFP Par Ognjen ZORIC, Blaise GAUQUELIN © 2026 AFP »). Le contenu de [1] sur la désignation de Soskic et le contexte de l'explosion reprend mot pour mot le texte de l'AFP. Compter ces deux médias comme des sources indépendantes gonfle artificiellement le nombre de sources distinctes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La Serbie désigne Dejan Soskic comme candidat au poste de Premier ministre",
+    "n_sources": 3,
+    "n_mots": 189,
+    "titre_rss": "Serbie : la transition politique avance sur fond de soupçons de sabotage russe",
+    "matiere_faits_distincts": 1948,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "etats-unis-exercices-militaires-proximite-cuba",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-24T07:41:42",
+    "problemes_initiaux": 7,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Les États-Unis ont lancé le 22 décembre des exercices militaires maritimes et amphibies à proximité de la base navale de Guantánamo, à Cuba, selon le commandement américain Southcom.",
+          "passage": "Les États-Unis mènent des exercices militaires près de Cuba, a annoncé mardi 22 décembre un commandement militaire américain [TV5 Monde]. Les forces américaines « mènent une série d'exercices d'entraînement maritime et amphibie dans les Caraïbes, y compris à proximité de la base navale américaine de Guantanamo, à Cuba. » [TV5 Monde]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon RTS, TV5 Monde, France 24 et Le Monde, le commandement américain pour l'Amérique latine et les Caraïbes (Southcom) a confirmé le début de ces manœuvres via un communiqué publié sur le réseau social X.",
+          "passage": "Dans un communiqué publié sur son compte X le mardi 22 décembre, le commandement américain pour l'Amérique latine et les Caraïbes (Southcom) justifie son action. [TV5 Monde]",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'opération vise à renforcer la capacité des forces américaines à mener des opérations maritimes et amphibies face aux menaces dans l'hémisphère, mentionnant notamment le narcoterrorisme.",
+          "passage": "Ces activités visent à « renforcer la capacité des forces américaines à mener diverses opérations maritimes et amphibies face à l'ensemble des menaces dans l'hémisphère, y compris les narco-terroristes » [TV5 Monde]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Des centaines de marines et de membres des forces spéciales doivent être déployés dans les prochains jours pour un exercice d'environ un mois, indique L'Express, qui cite une enquête du New York Times.",
+          "passage": "Des centaines de marines et de membres des forces spéciales doivent y être déployés dans les prochains jours pour un exercice militaire d'environ un mois. [L'Express] Selon une enquête du New York Times, parue le 22 décembre [L'Express]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Pentagone a par ailleurs multiplié les vols de surveillance à proximité de l'île.",
+          "passage": "le Pentagone a renforcé sa présence autour de sa base de Guantánamo et multiplié les vols de surveillance à proximité de l'île, indique le quotidien américain [L'Express]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le président cubain Miguel Díaz-Canel a dénoncé le 19 décembre toute agression militaire américaine comme un crime contre l'humanité, promettant l'enfer sur terre à tout agresseur.",
+          "passage": "Le 19 décembre, le président cubain Miguel Díaz-Canel a promis « l'enfer sur terre » à tout agresseur éventuel. « Il n'existe aucun motif militaire, sécuritaire ou de quelque nature que ce soit qui justifie une agression militaire américaine contre Cuba », a souligné Miguel Díaz-Canel, ajoutant qu'une telle action constituerait « un crime contre l'humanité ». [TV5 Monde]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le sénateur démocrate Jack Reed a qualifié lundi une éventuelle attaque contre Cuba d'invitation au désastre.",
+          "passage": "Le démocrate Jack Reed, futur chef de la commission des forces armées au Sénat, a estimé lundi sur la BBC qu'une attaque contre Cuba serait une « invitation au désastre ». [RTS]",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-22",
+      "date_evenement_extrait": "Les États-Unis mènent des exercices militaires près de Cuba, a annoncé mardi 22 décembre un commandement militaire américain [TV5 Monde]",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "jugement_de_valeur",
+          "phrase_exacte": "Les États-Unis mènent des exercices militaires sans précédent près de Cuba",
+          "explication": "Le titre affirme que les exercices sont « sans précédent », mais aucune source ne qualifie ces manœuvres d'inédites ; au contraire, RTS et TV5 Monde indiquent que les spéculations sur une intervention ne sont « pas nouvelles » et que la pression américaine s'est intensifiée depuis début 2026. Le titre reprend le vocabulaire du titre de RTS (« Dans une nouvelle escalade ») qui dit « nouvelle escalade », pas « sans précédent »."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le sénateur démocrate Jack Reed a qualifié lundi une éventuelle attaque contre Cuba d'invitation au désastre.",
+          "explication": "La section « positions » est entièrement vide (aucun acteur, aucune position), alors que l'article mentionne des prises de position de Miguel Díaz-Canel et de Jack Reed. Le champ positions vide est trompeur : il simule un équilibre inexistant."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Des centaines de marines et de membres des forces spéciales doivent être déployés dans les prochains jours pour un exercice d'environ un mois, indique L'Express, qui cite une enquête du New York Times.",
+          "explication": "La phrase reprend mot pour mot la structure et le vocabulaire de L'Express : « Des centaines de marines et de membres des forces spéciales doivent y être déployés dans les prochains jours pour un exercice militaire d'environ un mois » — seule la mention « militaire » a été supprimée, le reste est une copie quasi littérale sans guillemets."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "L'opération vise à renforcer la capacité des forces américaines à mener des opérations maritimes et amphibies face aux menaces dans l'hémisphère, mentionnant notamment le narcoterrorisme.",
+          "explication": "La phrase reprend très étroitement le communiqué de Southcom tel que rapporté par TV5 Monde : « renforcer la capacité des forces américaines à mener diverses opérations maritimes et amphibies face à l'ensemble des menaces dans l'hémisphère, y compris les narco-terroristes ». La reformulation est minimale (suppression de « diverses » et « l'ensemble des », passage de « y compris » à « mentionnant notamment ») et ne justifie pas l'absence de guillemets."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Le Pentagone a par ailleurs multiplié les vols de surveillance à proximité de l'île.",
+          "explication": "Reprise quasi littérale de L'Express : « le Pentagone a […] multiplié les vols de surveillance à proximité de l'île » — même structure, même vocabulaire, sans guillemets."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon RTS, TV5 Monde, France 24 et Le Monde, le commandement américain pour l'Amérique latine et les Caraïbes (Southcom) a confirmé le début de ces manœuvres via un communiqué publié sur le réseau social X.",
+          "explication": "Les quatre médias (RTS, TV5 Monde, France 24, Le Monde) rapportent le même communiqué de Southcom publié sur X le 22 décembre. Ils ne sont pas quatre sources indépendantes mais quatre reprises d'une même source primaire (le communiqué). Le comptage en « 4 secondaires » dans qualite_sources est donc trompeur : il s'agit en réalité d'une seule source primaire relayée par quatre médias."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 5 et qualite_sources indique 0 primaire, 4 secondaires, 1 tertiaire. Or la source primaire (le communiqué Southcom) est la source réelle de l'information principale mais n'est pas comptée comme telle ; les 4 « secondaires » ne sont en réalité que des reprises du même communiqué. De plus, le New York Times est cité dans le texte comme source de L'Express mais n'apparaît pas dans le tableau sources ni dans le comptage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les États-Unis mènent des exercices militaires sans précédent près de Cuba",
+    "n_sources": 5,
+    "n_mots": 178,
+    "titre_rss": "Avec leurs manœuvres militaires, les États-Unis accentuent la pression sur Cuba",
+    "matiere_faits_distincts": 1700,
+    "matiere_redondance": 0.12,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "espagne-boycott-eurovision-2027-protestation-israel",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-24T07:46:49",
+    "article_type": "breve",
+    "titre": "L'Espagne boycotte l'Eurovision 2027 en protestation contre la participation d'Israël",
+    "n_sources": 6,
+    "n_mots": 175,
+    "titre_rss": "L'Espagne rejoint l'Irlande et les Pays-Bas dans le boycott de l'Eurovision 2027 protestant contre la participation d'Israël au concours",
+    "matiere_faits_distincts": 604,
+    "matiere_redondance": 0.07,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "virements-bancaires-suspendus-noel-nouvel-an-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-24T07:57:36",
+    "problemes_initiaux": 5,
+    "tentatives": 3,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "les systèmes de règlement exploités par la Banque centrale européenne sont fermés durant ces six jours",
+          "passage": "Tous les week-ends, ainsi que certains jours fériés, les systèmes de règlement des paiements exploités par la Banque centrale européenne sont fermés. À l'occasion des fêtes de fin d'année, ils seront ainsi fermés du vendredi 25 au dimanche 27 décembre 2026 inclus, puis du vendredi 1er au dimanche 3 janvier 2027 inclus. En conséquence, durant ces 6 jours, les virements standards que vous effectuerez sur des comptes situés dans une autre banque que la vôtre ne seront pas traités",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les transferts ne seront effectifs qu'à partir du lundi 28 décembre pour la première période et du lundi 4 janvier 2027 pour la seconde.",
+          "passage": "les transferts d'argent ne seront effectifs qu'à partir du lundi 28 décembre (pour la première fermeture) ou du lundi 4 janvier 2027 (pour la seconde).",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les virements internes, c'est-à-dire ceux effectués entre deux comptes de la même banque, ainsi que les virements instantanés, restent opérationnels pendant ces périodes de fermeture.",
+          "passage": "Les virements internes (lorsque la personne qui effectue le virement et celle qui le reçoit ont leur compte dans la même banque) fonctionnent durant les périodes de fermeture des systèmes de règlement des paiements. De même, les services de virement instantané demeurent opérationnels durant ces périodes",
+          "ecart": ""
+        },
+        {
+          "phrase": "Depuis le janvier 2025, les virements instantanés sont gratuits dans toutes les banques françaises.",
+          "passage": "Depuis le 9 janvier 2025, les virements instantanés sont gratuits dans toutes les banques françaises.",
+          "ecart": "L'article dit « le janvier 2025 » (faute de frappe, « le » au lieu de « janvier ») et omet le jour 9, mais le mois et l'année sont corrects."
+        },
+        {
+          "phrase": "Libération signale que certains établissements suspendent également leurs services de paiement instantané.",
+          "passage": "Certains établissements suspendront également leurs services de paiement instantané.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Pour 2027, le calendrier du Comité français d'organisation et de normalisation bancaires prévoit en outre la fermeture des systèmes les vendredis 1er janvier, 26 mars et le lundi 29 mars.",
+          "passage": "En 2027, selon le calendrier rendu public par le Comité français d'organisation et de normalisation bancaires, les virements interbancaires standards ne seront pas traités, en plus des week-ends, les jours fériés suivants : le vendredi 1er janvier (jour de l'An) ; le vendredi 26 mars (Vendredi saint) ; le lundi 29 mars (lundi de Pâques).",
+          "ecart": "La source dit « les virements interbancaires standards ne seront pas traités » pour ces jours fériés ; l'article dit « la fermeture des systèmes » ce qui est un raccourci mais le sens est équivalent."
+        }
+      ],
+      "date_evenement": "2026-12-04",
+      "date_evenement_extrait": "Publié le 04 décembre 2026 - Service Public / Direction de l'information légale et administrative (Premier ministre)",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Depuis le janvier 2025, les virements instantanés sont gratuits dans toutes les banques françaises.",
+          "explication": "La source [1] indique « Depuis le 9 janvier 2025 » ; l'article omet le jour (9) et contient une faute (« le janvier » au lieu de « janvier »), ce qui rend la date approximative là où la source est précise."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Pour 2027, le calendrier du Comité français d'organisation et de normalisation bancaires prévoit en outre la fermeture des systèmes les vendredis 1er janvier, 26 mars et le lundi 29 mars.",
+          "explication": "Cette phrase n'est attribuée à aucune source numérotée [n] du tableau. Le fait est bien confirmé par la source [1] (Service-public.fr), mais l'absence de renvoi [n] empêche la vérification automatique du lien fait-source."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Les virements internes, c'est-à-dire ceux effectués entre deux comptes de la même banque, ainsi que les virements instantanés, restent opérationnels pendant ces périodes de fermeture.",
+          "explication": "Cette phrase n'est pas attribuée à une source numérotée [n]. Le fait est confirmé par la source [1] mais le renvoi manque."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Les transferts ne seront effectifs qu'à partir du lundi 28 décembre pour la première période et du lundi 4 janvier 2027 pour la seconde.",
+          "explication": "Cette phrase n'est pas attribuée à une source numérotée [n]. Le fait est confirmé par la source [1] mais le renvoi manque."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Depuis le janvier 2025, les virements instantanés sont gratuits dans toutes les banques françaises.",
+          "explication": "Cette phrase n'est pas attribuée à une source numérotée [n]. Le fait est confirmé par la source [1] mais le renvoi manque."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Virements bancaires classiques interrompus du 25 décembre au 3 janvier 2027",
+    "n_sources": 4,
+    "n_mots": 169,
+    "titre_rss": "Noël et Nouvel An : anticiper ses virements pour éviter les mauvaises surprises",
+    "matiere_faits_distincts": 647,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 20
+  },
+  {
+    "slug": "denzel-enfant-place-morbihan-heberge-tante",
+    "statut": "rejete_sensible",
+    "date": "2026-12-24T08:02:55",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire en cours visant des personnes nommées (père, avocat Me Gilles Régnier) et impliquant un mineur (Denzel, 9 ans) dans le cadre d'allégations de violences physiques et d'agression sexuelle, non définitivement jugée.",
+    "article_type": "breve",
+    "titre": "Denzel, l'enfant placé du Morbihan, confié à sa tante ce jeudi",
+    "n_sources": 3,
+    "n_mots": 192,
+    "titre_rss": "Tensions dans le Morbihan : Denzel, l’enfant placé de la communauté des gens du voyage, sera hébergé chez sa tante à partir de jeudi",
+    "matiere_faits_distincts": 2140,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "trois-cas-mers-sans-source-identifiee-urumqi-chine",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-24T08:07:47",
+    "article_type": "breve",
+    "titre": "Trois cas de MERS sans source identifiée détectés à Urumqi en Chine",
+    "n_sources": 3,
+    "n_mots": 177,
+    "titre_rss": "Des cas mystérieux de MERS en Chine : \"Il est important de trouver la source de ce coronavirus\"",
+    "matiere_faits_distincts": 1862,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 6
+  },
+  {
+    "slug": "grippe-phase-epidemique-hexagone-vaccination-hiver",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-24T08:10:32",
+    "article_type": "breve",
+    "titre": "La grippe en phase épidémique dans tout l'Hexagone sauf la Corse",
+    "n_sources": 2,
+    "n_mots": 165,
+    "titre_rss": "Grippe, Covid-19, bronchiolite : à l'approche des fêtes, restons vigilants et adoptons les gestes barrières",
+    "matiere_faits_distincts": 2811,
+    "matiere_redondance": 0.23,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 8
+  },
+  {
+    "slug": "frappes-pakistanaises-victimes-civiles-afghanistan-paktika",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-24T08:18:27",
+    "article_type": "breve",
+    "titre": "Frappes pakistanaises dans la province de Paktika : au moins huit morts signalés",
+    "n_sources": 3,
+    "n_mots": 193,
+    "titre_rss": "L'Afghanistan dénonce 12 civils tués dans des frappes pakistanaises, Islamabad parle de 19 militants",
+    "matiere_faits_distincts": 1394,
+    "matiere_redondance": 0.29,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "spacex-reconnait-limitation-starlink-ukraine-drones",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-24T08:23:38",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "phrases": [
+          {
+            "phrase": "SpaceX a confirmé mercredi avoir imposé des restrictions de vitesse à Starlink en Ukraine depuis octobre, après avoir découvert que des terminaux commerciaux étaient utilisés pour des drones militaires.",
+            "passage": "[2] Elon Musk's SpaceX has confirmed it imposed speed limits on its internet satellite service Starlink in Ukraine in October, saying the country had violated the terms of its contract with the US government.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon La Libre Belgique, la BBC et Le Figaro, SpaceX a reconnu avoir imposé en octobre une limite de vitesse aux terminaux Starlink en Ukraine, au motif que l'armée ukrainienne utilisait massivement des équipements commerciaux pour des opérations de drones, en violation des conditions contractuelles.",
+            "passage": "[2] SpaceX has confirmed it imposed speed limits on its internet satellite service Starlink in Ukraine in October, saying the country had violated the terms of its contract with the US government. [1] SpaceX dit ensuite avoir 'rapidement et volontairement' levé la limite de vitesse pour ces lignes militaires 'afin de protéger les civils ukrainiens'. [2] SpaceX said it stopped limiting Ukraine's Starlink usage after it became clear that some of the drone activity was aimed at protecting territory that remained under Ukrainian control.",
+            "ecart": "L'article dit 'l'armée ukrainienne utilisait massivement des équipements commerciaux' alors que la source [1] dit 'l'utilisation non-autorisée massive de ces lignes pour des drones en Ukraine était surtout réalisée par des terminaux commerciaux' et que la source [2] dit 'Ukraine had engaged in extensive unauthorised drone activity'. Le fait que ce soit 'l'armée' qui utilisait ces terminaux n'est pas dit dans les extraits — les sources parlent de terminaux commerciaux utilisés pour des drones, sans attribuer cette utilisation spécifiquement à l'armée ukrainienne."
+          },
+          {
+            "phrase": "L'entreprise explique avoir d'abord fixé ce plafond à 130 km/h, puis l'avoir relevé après avoir constaté que certaines de ces activités visaient la protection de territoires restés sous contrôle de Kiev.",
+            "passage": "[1] Kiev se plaignait d'une coupure au-delà de 160 km/h, SpaceX évoque mercredi une limite établie à 130 km/h. SpaceX dit ensuite avoir 'rapidement et volontairement' - sans dire quand exactement - levé la limite de vitesse pour ces lignes militaires 'afin de protéger les civils ukrainiens'. [2] SpaceX said it stopped limiting Ukraine's Starlink usage after it became clear that some of the drone activity was aimed at protecting territory that remained under Ukrainian control.",
+            "ecart": "L'article dit 'l'avoir relevé' alors que la source [2] dit 'stopped limiting' et la source [1] dit 'levé la limite'. 'Relevé' (augmenté) et 'levé/supprimé' ne sont pas synonymes : la source dit que SpaceX a supprimé la limite, pas qu'elle l'a simplement relevée."
+          },
+          {
+            "phrase": "Les restrictions demeurent en revanche en vigueur dans les territoires ukrainiens contrôlés par la Russie, afin d'empêcher toute opération offensive de drones via le réseau.",
+            "passage": "[1] L'entreprise d'Elon Musk précise néanmoins que ces restrictions demeurent en place dans les territoires ukrainiens contrôlés par la Russie 'pour éviter des opérations offensives de drones via le réseau Starlink'. [2] It continues to impose a limit in Russian-controlled parts of Ukraine to try to 'prevent the use of the Starlink network for offensive drone operations'.",
+            "ecart": ""
+          },
+          {
+            "phrase": "SpaceX a indiqué avoir brièvement informé les deux chambres du Congrès américain de manière bipartisane.",
+            "passage": "[2] SpaceX said on Wednesday that it had 'fully briefed members of Congress in both chambers and relevant Committees on a bipartisan basis on this matter'.",
+            "ecart": "L'article dit 'brièvement informé' alors que la source dit 'fully briefed'. 'Brièvement' (bref/court) et 'fully' (complètement) sont opposés."
+          },
+          {
+            "phrase": "Le chargé d'affaires de l'ambassade d'Ukraine à Washington, Denys Sienik, a déclaré à la BBC que son pays avait saisi à plusieurs reprises SpaceX et l'armée américaine pour obtenir des clarifications, tout en affirmant que les restrictions avaient coïncidé avec une escalade des frappes aériennes russes.",
+            "passage": "[2] The Chargé d'Affaires at the Ukrainian Embassy in Washington, Denys Sienik, told the BBC... Ukraine said it had asked SpaceX and the US military for clarity on the issue. 'While it is for the US Air Force Programme Office to assess and comment on compliance with the contract between the US Air Force and SpaceX, Ukraine has approached both parties on multiple occasions with a proposal to discuss the matter and seek clarification,' Sienik said. 'Unfortunately, the introduction of these restrictions coincided with a significant escalation of Russian aerial attacks against Ukraine,' Sienik said.",
+            "ecart": ""
+          }
+        ],
+        "date_evenement": "2026-12-23",
+        "date_evenement_extrait": "[2] Musk's SpaceX says it restricted Starlink in Ukraine over drone use 7 hours ago"
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'entreprise explique avoir d'abord fixé ce plafond à 130 km/h, puis l'avoir relevé après avoir constaté que certaines de ces activités visaient la protection de territoires restés sous contrôle de Kiev.",
+          "explication": "La source [2] dit que SpaceX a 'stopped limiting' (supprimé la restriction) et la source [1] dit 'levé la limite'. L'article écrit 'relevé' (augmenté le plafond) ce qui est différent de 'supprimé/levé'. La source [1] précise même que SpaceX a 'levé la limite de vitesse pour ces lignes militaires' — il s'agit d'une levée, pas d'un relèvement."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "SpaceX a indiqué avoir brièvement informé les deux chambres du Congrès américain de manière bipartisane.",
+          "explication": "La source [2] dit que SpaceX a 'fully briefed members of Congress in both chambers and relevant Committees on a bipartisan basis'. L'article écrit 'brièvement informé' (de manière brève/courte) alors que la source dit 'fully briefed' (informé complètement). Le mot 'brièvement' est un contresens de 'briefed' — c'est un faux ami anglicism."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "au motif que l'armée ukrainienne utilisait massivement des équipements commerciaux pour des opérations de drones",
+          "explication": "Les sources ne disent pas que c'est 'l'armée ukrainienne' qui utilisait ces terminaux commerciaux. La source [1] dit 'l'utilisation non-autorisée massive de ces lignes pour des drones en Ukraine était surtout réalisée par des terminaux commerciaux' et la source [2] dit 'Ukraine had engaged in extensive unauthorised drone activity'. Aucune source n'attribue cette utilisation à l'armée spécifiquement — elle parle d'Ukraine de manière générale ou de terminaux commerciaux."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "SpaceX reconnaît avoir limité Starlink en Ukraine pour freiner les drones",
+    "n_sources": 3,
+    "n_mots": 193,
+    "titre_rss": "Guerre en Ukraine : SpaceX reconnaît avoir limité l’accès à Starlink mais assouplit ses restrictions",
+    "matiere_faits_distincts": 1646,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cisjordanie-armee-demante-six-avant-postes-colons",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-24T08:29:58",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-02",
+        "date_evenement_extrait": "ce mercredi 2 décembre six avant-postes en réaction aux attaques de colons qui ont visé des lieux de culte chrétiens, mais aussi des villages environnants",
+        "phrases": [
+          {
+            "phrase": "six avant-postes de colons ont été rasés par l'armée israélienne le 2 décembre, en réponse à des attaques attribuées à des colons ciblant des églises chrétiennes ainsi que des villages voisins",
+            "passage": "L'armée israélienne annonce avoir démoli ce mercredi 2 décembre six avant-postes en réaction aux attaques de colons qui ont visé des lieux de culte chrétiens, mais aussi des villages environnants",
+            "ecart": "L'article dit « en réponse à des attaques attribuées à des colons » alors que la source [1] dit directement « en réaction aux attaques de colons » — le conditionnel/attributif est superflu mais ne change pas le sens fondamental ; « rasés » vs « démolis » est un synonyme acceptable ; « villages voisins » vs « villages environnants » est un synonyme acceptable."
+          },
+          {
+            "phrase": "Dans la nuit du 30 novembre au 1er décembre, des assaillants ont incendié l'église Saint-Georges de Taybeh, village entièrement chrétien de Cisjordanie occupée, et le véhicule d'un prêtre, puis tenté de mettre le feu à un autre lieu de culte catholique, selon Le Monde.",
+            "passage": "Mardi, des assaillants ont incendié une église et le véhicule d'un prêtre, tenté de mettre le feu à un autre lieu de culte catholique et vandalisé un monastère dans le territoire",
+            "ecart": "La source [2] dit « une église » sans nommer « Saint-Georges » ni « Taybeh » dans l'extrait fourni. Le nom de l'église et le village sont confirmés par les sources non citées (RFI, Le Temps) mais pas par l'extrait de la source [2] à laquelle l'article attribue ce fait. L'extrait de [2] ne mentionne pas non plus la date « nuit du 30 novembre au 1er décembre »."
+          },
+          {
+            "phrase": "Un monastère a également été vandalisé lors de ces mêmes attaques, d'après France 24.",
+            "passage": "Mardi, des assaillants ont incendié une église et le véhicule d'un prêtre, tenté de mettre le feu à un autre lieu de culte catholique et vandalisé un monastère dans le territoire",
+            "ecart": "L'extrait de [2] (Le Monde) mentionne le monastère vandalisé, pas l'extrait de [3] (France 24). L'article attribue ce fait à France 24 alors que c'est Le Monde qui le mentionne dans l'extrait fourni. L'extrait de France 24 ne mentionne pas de monastère."
+          },
+          {
+            "phrase": "Le pape Léon XIV a dénoncé des attaques à caractère raciste et antichrétien contre des lieux de culte chrétiens en Cisjordanie, selon Le Figaro et Le Monde.",
+            "passage": "Le pape Léon XIV a dénoncé mercredi des attaques «racistes et antichrétiennes» contre des lieux de culte chrétiens en Cisjordanie occupée, attribuées à des colons israéliens.",
+            "ecart": "La source [4] (Le Figaro) dit « en Cisjordanie occupée » ; l'article omet « occupée ». La source [2] (Le Monde) titre aussi « Cisjordanie occupée ». L'omission du terme « occupée » est un choix éditoral, pas une erreur factuelle au sens strict."
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Un monastère a également été vandalisé lors de ces mêmes attaques, d'après France 24.",
+          "explication": "L'extrait de la source [3] (France 24) ne mentionne pas de monastère vandalisé ; c'est l'extrait de la source [2] (Le Monde) qui indique « vandalisé un monastère dans le territoire ». L'attribution à France 24 n'est pas confirmée par son extrait."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Dans la nuit du 30 novembre au 1er décembre, des assaillants ont incendié l'église Saint-Georges de Taybeh, village entièrement chrétien de Cisjordanie occupée, et le véhicule d'un prêtre, puis tenté de mettre le feu à un autre lieu de culte catholique, selon Le Monde.",
+          "explication": "L'extrait de la source [2] (Le Monde) mentionne « une église » sans préciser « Saint-Georges » ni « Taybeh », et ne donne pas la date « nuit du 30 novembre au 1er décembre ». Ces détails précis (nom de l'église, nom du village, date exacte) ne figurent pas dans l'extrait de la source citée pour cette phrase."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "L'armée israélienne démantèle six avant-postes de colons en Cisjordanie",
+    "n_sources": 4,
+    "n_mots": 154,
+    "titre_rss": "Cisjordanie occupée: à Taybeh, les chrétiens dans la peur d'une nouvelle attaque de colons",
+    "matiere_faits_distincts": 1597,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
