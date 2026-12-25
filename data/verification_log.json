@@ -106437,5 +106437,1219 @@
     "n_sources_pertinentes": 6,
     "couverture": 3,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "trump-prochaines-semaines-decision-intervention-cuba",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-25T11:05:19",
+    "article_type": "breve",
+    "titre": "Trump se donne quelques semaines pour trancher sur Cuba",
+    "n_sources": 3,
+    "n_mots": 205,
+    "titre_rss": "Trump décidera dans les \"prochaines semaines\" d'une éventuelle intervention militaire contre Cuba",
+    "matiere_faits_distincts": 1277,
+    "matiere_redondance": 0.37,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 13,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "astronautes-sortie-urgente-reparation-refroidissement-iss",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T11:12:45",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Les astronautes Anil Menon et Joshua Kutryk ont effectué le 24 décembre une sortie extravéhiculaire pour réparer en urgence un système de refroidissement défectueux de la Station spatiale internationale.",
+          "passage": "[1] « Ce jeudi, deux astronautes à bord de la Station spatiale internationale (ISS) ont effectué une sortie dans l'espace pour tenter de réparer en urgence un système de refroidissement défectueux. » [3] « Une sortie extravéhiculaire de maintenance à la dernière minute, le 24 décembre, pour réparer une panne compromettant en partie le système de refroidissement. »",
+          "ecart": "Le résumé dit « pour réparer » alors que la source [1] dit « pour tenter de réparer » et que la source [2] indique que le blocage d'un dispositif de fixation a empêché d'avancer comme espéré. La nuance d'échec partiel est perdue."
+        },
+        {
+          "phrase": "Selon Europe 1, Le Monde, RFI et La Tribune, la sortie a été programmée en urgence par la Nasa après une panne du circuit de refroidissement de la station.",
+          "passage": "[4] « La Nasa a donc décidé de programmer deux à trois sorties extravéhiculaires pour en assurer la réparation. » [1] « l'arrêt inattendu » de l'un d'entre eux lundi, selon la Nasa.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'un des astronautes a plaisanté en déclarant que ce qu'il voulait pour Noël, c'était un nouveau module de pompe.",
+          "passage": "[2] « Tout ce qu'on veut pour Noël, c'est un nouveau module de pompe », a plaisanté l'un de leurs collègues avant la sortie des astronautes dans le vide spatial, jeudi.",
+          "ecart": "La source [2] dit « l'un de leurs collègues » (un troisième astronaute à bord), pas « l'un des astronautes » (impliquant l'un des deux sortis). L'attribution du propos est inexacte."
+        },
+        {
+          "phrase": "La Nasa avait programmé plusieurs sorties en scaphandre pour tenter la réparation.",
+          "passage": "[4] « La Nasa a donc décidé de programmer deux à trois sorties extravéhiculaires pour en assurer la réparation. »",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les membres d'équipage présents à bord étaient en sécurité et la station continuait de fonctionner de manière stable, a indiqué la Nasa.",
+          "passage": "[1] « L'agence spatiale américaine a souligné que les sept membres d'équipage présents à bord de l'ISS étaient en sécurité et que la station continue de fonctionner de manière stable. »",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-24",
+      "date_evenement_extrait": "[3] Une sortie extravéhiculaire de maintenance à la dernière minute, le 24 décembre, pour réparer une panne compromettant en partie le système de refroidissement.",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'un des astronautes a plaisanté en déclarant que ce qu'il voulait pour Noël, c'était un nouveau module de pompe.",
+          "explication": "La source [2] attribue cette plaisanterie à « l'un de leurs collègues », c'est-à-dire un troisième astronaute présent à bord, et non à l'un des deux astronautes ayant effectué la sortie. L'article attribue le propos à un astronaute (impliquant l'un des deux sortis), ce qui est inexact."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Les astronautes Anil Menon et Joshua Kutryk ont effectué le 24 décembre une sortie extravéhiculaire pour réparer en urgence un système de refroidissement défectueux de la Station spatiale internationale.",
+          "explication": "La source [1] dit « pour tenter de réparer » et la source [2] précise que « le blocage d'un dispositif de fixation a empêché d'avancer comme espéré ». L'article tranche que la sortie a bien eu lieu « pour réparer », omettant l'échec partiel de la mission signalé par les sources."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "Deux astronautes de l'ISS sortent en urgence réparer un système de refroidissement",
+    "n_sources": 4,
+    "n_mots": 112,
+    "titre_rss": "Une sortie spatiale menée en urgence la veille de Noël pour effectuer des réparations sur l'ISS",
+    "matiere_faits_distincts": 1203,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 9,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "pape-leon-xiv-paix-noel-messe-reveillon-rome",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T11:21:13",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Le Figaro, RTS, France Info, BFM TV et Radio-Canada, le pape Léon XIV, premier pape américain, a exhorté les fidèles à faire croître cette paix au-delà des frontières.",
+          "passage": "[1] « Que cette paix de Noël croisse et se répande aujourd'hui dans le monde entier », a déclaré le pape dans son homélie lors de la messe de la veille de Noël à la basilique Saint-Pierre de Rome. [2] « le chef spirituel des 1,4 milliard de catholiques » ; « le pape américain sera au balcon de Saint-Pierre »",
+          "ecart": "Les sources disent que le pape a déclaré que la paix croisse et se répande ; elles ne disent pas qu'il a exhorté les fidèles à le faire. « Premier pape américain » est confirmé par [2] (« le pape américain »)."
+        },
+        {
+          "phrase": "Le cardinal Pierbattista Pizzaballa, patriarche latin de Jérusalem, a célébré la messe de minuit à l'église Sainte-Catherine, à Bethléem, en présence d'une foule qu'il a qualifiée de « peu nombreux, mais courageux ».",
+          "passage": "[2] « Le patriarche latin de Jérusalem, le cardinal Pierbattista Pizzaballa, célèbre la messe de minuit à l'église Sainte-Catherine » ; « Saluant les pèlerins présents \"peu nombreux, mais courageux\" »",
+          "ecart": ""
+        },
+        {
+          "phrase": "Il a évoqué les habitants de Gaza qui « manquent de nourriture et de soins » tout en préservant une dignité intacte.",
+          "passage": "[5] « Ses habitants manquent de nourriture et de soins, mais ils préservent une dignité intacte, a déclaré le cardinal Pierbattista Pizzaballa »",
+          "ecart": ""
+        },
+        {
+          "phrase": "Quelque 600 policiers et membres des forces de sécurité palestiniennes ont été déployés dans la ville.",
+          "passage": "[2] « Quelque 600 policiers et autres membres des forces de sécurité palestiniennes ont été déployés dans la ville, selon la police. »",
+          "ecart": ""
+        },
+        {
+          "phrase": "Après deux Noëls sans festivités en 2023 et 2024, l'affluence a repris en 2025 et progresse cette année, sans atteindre le niveau d'avant-guerre.",
+          "passage": "[2] « Après deux noëls sans festivités en 2023 et 2024 et une reprise en 2025, la foule est cette année plus nombreuse, sans toutefois renouer avec l'affluence d'avant-guerre. »",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le pape doit délivrer la bénédiction « Urbi et Orbi » vendredi à midi depuis le balcon de la basilique.",
+          "passage": "[2] « A midi, le pape américain sera au balcon de Saint-Pierre pour son message \"Urbi et Orbi\" » ; [3] « Il doit délivrer sa traditionnelle bénédiction de Noël vendredi à midi. »",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-24",
+      "date_evenement_extrait": "[1] « a déclaré le pape dans son homélie lors de la messe de la veille de Noël à la basilique Saint-Pierre de Rome » ; [4] « ce jeudi 24 décembre lors de la messe du réveillon de Noël »",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "a exhorté les fidèles à faire croître cette paix au-delà des frontières",
+          "explication": "Les sources [1] et [2] rapportent une déclaration du pape lui-même (« Que cette paix de Noël croisse et se répande aujourd'hui dans le monde entier, a déclaré le pape »), pas une exhortation adressée aux fidèles pour qu'ils agissent. L'article transforme un souhait exprimé en appel à l'action."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Le Figaro, RTS, France Info, BFM TV et Radio-Canada",
+          "explication": "Les cinq sources reprennent la même dépêche AFP (Radio-Canada, TV5 Monde et RTS citent explicitement l'AFP ; les titres de Le Figaro, France Info et BFM TV sont quasi identiques et couvrent le même événement avec les mêmes faits). Elles ne constituent qu'une seule source primaire relayée cinq fois, ce qui fausse le nombre de sources indépendantes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le pape Léon XIV appelle à la paix de Noël depuis Rome",
+    "n_sources": 5,
+    "n_mots": 174,
+    "titre_rss": "Le pape espère que \"la paix de Noël\" se répandra sur toute la terre",
+    "matiere_faits_distincts": 1984,
+    "matiere_redondance": 0.13,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "bhv-fermeture-definitive-27-decembre-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T11:26:37",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Aucune offre de reprise n'a satisfait les conditions requises, entraînant la fermeture définitive des magasins BHV Marais et BHV Parly 2.",
+          "passage": "faute d'offre de reprise en mesure de remplir toutes les conditions nécessaires à sa survie",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon La Croix, ICI et Le Figaro, aucune des offres de reprise examinées lors d'une audience le 18 décembre par le tribunal des activités économiques de Paris n'a satisfait les conditions requises.",
+          "passage": "Les éventuelles offres de reprise devaient être examinées lors d'une audience le 18 décembre. Aucune n'a finalement satisfait les conditions requises.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le président du BHV, Karl-Stephane Cottendin, a parlé d'« un immense gâchis ».",
+          "passage": "Karl-Stephane Cottendin, président du BHV, avait fait état d'« un immense gâchis »",
+          "ecart": ""
+        },
+        {
+          "phrase": "La procédure de redressement avait été ouverte début novembre et la fermeture était initialement prévue au 11 janvier, jour de la décision du tribunal.",
+          "passage": "Placée en cessation de paiements, la société avait été mise en redressement judiciaire début novembre par le tribunal des activités économiques de Paris. Le magasin devait initialement rester ouvert jusqu'au 11 janvier, date à laquelle la décision du tribunal sera rendue.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Société des Grands Magasins (SGM) de Frédéric Merlin avait racheté l'enseigne aux Galeries Lafayette en 2023, avant de revendre à perte la SEGM BHV en juin 2026.",
+          "passage": "Le grand magasin avait été racheté aux Galeries Lafayette en 2023 par la Société des Grands Magasins (SGM) de Frédéric Merlin. Ce dernier a revendu à perte en juin 2026 la SEGM BHV",
+          "ecart": ""
+        },
+        {
+          "phrase": "Un différend avec Brookfield, propriétaire des murs, a contribué au manque de trésorerie.",
+          "passage": "ce plan s'est heurté à un manque de trésorerie, dû selon la direction à un différend avec Brookfield, le propriétaire des murs. Le fonds canadien conteste néanmoins devoir de l'argent au BHV et reproche à l'enseigne de ne pas avoir mis ses locaux en conformité.",
+          "ecart": "L'article présente la cause du différend comme un fait établi, alors que la source précise que c'est l'affirmation de la direction et que Brookfield conteste cette version."
+        },
+        {
+          "phrase": "La Fédération française du prêt-à-porter féminin et 29 entreprises ont porté plainte pour abus de confiance, reprochant 2,9 millions d'euros d'impayés aux exploitants.",
+          "passage": "La Fédération française du prêt-à-porter féminin et 29 entreprises des secteurs de la mode, de la décoration et de la beauté ont ainsi porté plainte pour « abus de confiance » contre les exploitants des magasins BHV, leur reprochant 2,9 millions d'euros d'impayés.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-24",
+      "date_evenement_extrait": "fermeront définitivement leurs portes dimanche à 19 h 00, a indiqué jeudi 24 décembre la direction du magasin",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Un différend avec Brookfield, propriétaire des murs, a contribué au manque de trésorerie.",
+          "explication": "La source [1] précise que le différend est la cause invoquée par la direction (« dû selon la direction à un différend avec Brookfield ») et que Brookfield conteste cette version (« Le fonds canadien conteste néanmoins devoir de l'argent au BHV et reproche à l'enseigne de ne pas avoir mis ses locaux en conformité »). L'article présente une cause contestée comme un fait établi, sans mentionner l'attribution à la direction ni la contestation de Brookfield."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Un différend avec Brookfield, propriétaire des murs, a contribué au manque de trésorerie.",
+          "explication": "Brookfield est mis en cause dans un différend financier mais sa position (contestation de la direction du BHV et reproche de non-conformité des locaux) n'est pas rapportée, alors qu'elle figure dans les sources [1] et [2]."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, ICI et Le Figaro",
+          "explication": "Les trois sources (La Croix, ICI/AFP, Le Figaro) reprennent le même communiqué de la direction du BHV diffusé par l'AFP ; elles ne constituent pas trois sources indépendantes mais une seule dépêche relayée trois fois. Le champ nb_sources = 3 surestime le nombre de sources réellement distinctes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le BHV Marais et le BHV Parly 2 ferment définitivement le 27 décembre",
+    "n_sources": 3,
+    "n_mots": 154,
+    "titre_rss": "BHV : le grand magasin parisien fermera définitivement ses portes le 27 décembre au soir",
+    "matiere_faits_distincts": 1652,
+    "matiere_redondance": 0.28,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "etats-unis-intemperies-hivernales-noel-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T11:34:11",
+    "problemes_initiaux": 4,
+    "tentatives": 2,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "controle": {
+        "phrases": [
+          {
+            "phrase": "Plus de 50 000 coupures étaient concentrées dans le seul État de New York.",
+            "passage": "près de 254 000 foyers et entreprises étaient privés d'électricité jeudi en début d'après-midi, dont plus de 50 000 dans le seul État de New York",
+            "ecart": "La source dit « foyers et entreprises » privés d'électricité ; l'article dit « coupures », ce qui est un raccourci acceptable mais légèrement différent (coupure ≠ foyer privé d'électricité)."
+          },
+          {
+            "phrase": "Dans le nord du Wisconsin, le service météorologique national a relevé plus de 30 centimètres de neige en 24 heures à plusieurs endroits, avec un pic proche de 60 centimètres à Brule.",
+            "passage": "le NWS a fait état de plus de 30 cm de neige tombés en 24 heures à plusieurs endroits, avec une pointe à près de 60 à Brule",
+            "ecart": ""
+          },
+          {
+            "phrase": "L'aéroport de Chicago O'Hare était le plus touché, devant LaGuardia à New York et Dallas-Fort Worth.",
+            "passage": "L'aéroport le plus touché était celui de Chicago O'Hare, devant Dallas-Fort Worth, où des opérations de dégivrage étaient nécessaires, et LaGuardia à New York.",
+            "ecart": "La source [1] place Dallas-Fort Worth en 2e position et LaGuardia en 3e ; l'article inverse l'ordre (LaGuardia devant Dallas-Fort Worth). La source [2] donne l'ordre Chicago O'Hare, LaGuardia, Dallas-Fort Worth. Les deux sources ne s'accordent pas sur l'ordre 2-3 ; l'article suit la source [2] sans le signaler."
+          },
+          {
+            "phrase": "Les vols ont été suspendus quelques heures jeudi matin aux aéroports new-yorkais LaGuardia et JFK en raison de bourrasques.",
+            "passage": "Les vols ont été suspendus pour quelques heures jeudi matin aux aéroports new-yorkais LaGuardia et JFK, à cause de fortes bourrasques",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le pont Verrazzano-Narrows, à New York, a également été temporairement fermé à la circulation.",
+            "passage": "Le pont Verrazzano-Narrows, à l'embouchure atlantique de la baie de New York, a été temporairement fermé à la circulation à cause du vent.",
+            "ecart": ""
+          }
+        ],
+        "date_evenement": "2026-12-25",
+        "date_evenement_extrait": "Publié le 25 décembre 2026 à 09:39"
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'aéroport de Chicago O'Hare était le plus touché, devant LaGuardia à New York et Dallas-Fort Worth.",
+          "explication": "La source [1] (Le Temps) donne l'ordre « Chicago O'Hare, devant Dallas-Fort Worth […] et LaGuardia à New York », plaçant Dallas-Fort Worth en 2e position et LaGuardia en 3e. La source [2] (RTS) donne l'ordre inverse (LaGuardia devant Dallas-Fort Worth). L'article suit la source [2] sans signaler la divergence avec la source [1], ce qui crée une incohérence entre sources non résolue."
+        },
+        {
+          "bloc": 2,
+          "section": "resume",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Le Temps, RTS et Le Monde, près de 254 000 foyers américains étaient privés d'électricité le 25 décembre",
+          "explication": "Les trois sources (Le Temps, RTS, Le Monde) reprennent le même dépêche AFP et citent la même source primaire (Electric Choice) pour le chiffre de 254 000 foyers. Elles ne comptent pas comme trois sources indépendantes mais comme trois reprises d'une même dépêche ; la source primaire réelle est Electric Choice, non listée dans les sources autorisées."
+        },
+        {
+          "bloc": 2,
+          "section": "resume",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "Selon Le Temps, RTS et Le Monde, près de 254 000 foyers américains étaient privés d'électricité le 25 décembre",
+          "explication": "nb_sources = 3, mais les trois médias reprennent la même dépêche AFP avec les mêmes données (Electric Choice, FlightAware, NWS). Le nombre réel de sources indépendantes est 1 (l'AFP), pas 3."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "près de 254 000 foyers américains étaient privés d'électricité le 25 décembre",
+          "explication": "Les sources [1] et [2] disent « foyers et entreprises » privés d'électricité, pas uniquement « foyers américains ». L'article restreint la catégorie sans justification."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Des intempéries hivernales perturbent les transports aux États-Unis à la veille de Noël",
+    "n_sources": 3,
+    "n_mots": 133,
+    "titre_rss": "Neige, blizzard et fortes pluies, les Américains incités à se terrer pour Noël",
+    "matiere_faits_distincts": 978,
+    "matiere_redondance": 0.25,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "serie-harry-potter-hbo-boycott-jk-rowling",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T11:38:44",
+    "problemes_initiaux": 10,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "La série télévisée adaptée de Harry Potter est diffusée à partir du 25 décembre sur HBO",
+          "passage": "la série « Harry Potter », diffusée à partir du 25 décembre sur HBO [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "la série de HBO, remake des aventures du sorcier à lunettes, est sur le point de sortir",
+          "passage": "la série de HBO « Harry Potter », remake des aventures du sorcier à lunettes, est sur le point de sortir [4]",
+          "ecart": "L'article reprend mot pour mot la formulation de Le Point [4] qui dit 'sur le point de sortir', alors que le résumé et Mediapart [1] confirment la diffusion à partir du 25 décembre — la série sort le jour même (25/12)."
+        },
+        {
+          "phrase": "alors que des fans de la saga appellent à la boycott",
+          "passage": "les fans de Harry Potter appellent au boycott de la série HBO [4]",
+          "ecart": "Faute grammaticale : 'la boycott' au lieu de 'le boycott'."
+        },
+        {
+          "phrase": "K.\nRowling mène une croisade contre les droits des personnes trans, à la fois via des publications sur les réseaux sociaux et par ses soutiens financiers.",
+          "passage": "J. K. Rowling, en croisade contre les droits des personnes trans, tant via des tweets acharnés que par ses soutiens financiers [2]",
+          "ecart": "Le nom est tronqué ('K.\\nRowling' au lieu de 'J. K. Rowling'), 'tweets' est généralisé en 'publications sur les réseaux sociaux', et la phrase est présentée comme un fait de la rédaction sans attribution directe."
+        },
+        {
+          "phrase": "certains choisissant de séparer l'autrice de l'œuvre, d'autres se détachant progressivement de l'univers, indique Le Temps",
+          "passage": "Il y a ceux qui restent volontairement aveugles et décident de séparer l'autrice de l'œuvre [2] ; s'est petit à petit détachée de l'univers de la saga [2]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Monde note également que le choix d'un acteur noir pour interpréter un personnage classique alimente les discussions autour de la production.",
+          "passage": "le choix d'un acteur noir pour interpréter le ... [3]",
+          "ecart": "L'extrait est tronqué ('le ...') ; le nom du personnage n'est pas donné dans l'extrait, l'article dit 'un personnage classique' ce qui est cohérent avec la troncature."
+        }
+      ],
+      "date_evenement": "2026-12-25",
+      "date_evenement_extrait": "diffusée à partir du 25 décembre sur HBO [1]",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "la série de HBO, remake des aventures du sorcier à lunettes, est sur le point de sortir",
+          "explication": "Reprise mot pour mot de l'extrait de Le Point [4] : « la série de HBO « Harry Potter », remake des aventures du sorcier à lunettes, est sur le point de sortir » — même structure, même vocabulaire, sans guillemets ni reformulation."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "mène une croisade contre les droits des personnes trans, à la fois via des publications sur les réseaux sociaux et par ses soutiens financiers",
+          "explication": "Reprise quasi mot pour mot de Le Temps [2] : « en croisade contre les droits des personnes trans, tant via des tweets acharnés que par ses soutiens financiers » — la structure et l'essentiel du vocabulaire sont identiques, seul 'tweets acharnés' est remplacé par 'publications sur les réseaux sociaux'."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "annonce_perimee",
+          "phrase_exacte": "est sur le point de sortir",
+          "explication": "Le résumé indique que la série « est diffusée à partir du 25 décembre » et la date du jour est le 25/12/2026 ; la série sort aujourd'hui. Dire « sur le point de sortir » dans les faits alors que le résumé dit qu'elle est diffusée crée une contradiction interne et utilise un statut temporel périmé repris de Le Point [4] publié avant la sortie."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "est sur le point de sortir",
+          "explication": "Le résumé dit « est diffusée à partir du 25 décembre » (fait accompli au 25/12) tandis que les faits disent « est sur le point de sortir » (futur proche) — les deux sections décrivent le même événement avec des statuts temporels contradictoires."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "K.\nRowling mène une croisade contre les droits des personnes trans, à la fois via des publications sur les réseaux sociaux et par ses soutiens financiers.",
+          "explication": "Cette phrase est une paraphrase de Le Temps [2] mais est présentée comme un constat de la rédaction sans aucune attribution, alors que le cadrage « croisade » est le vocabulaire du média source. De plus, le nom est tronqué de manière incohérente ('K.\\nRowling' au lieu de 'J. K. Rowling'), ce qui semble être un artefact de mise en forme."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "en raison des positions de J.",
+          "explication": "Le nom est tronqué en 'J.' sans suite — le résumé s'arrête au prénom sans mentionner 'K. Rowling', ce qui rend la phrase inachevée et le nom incomplet."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "K.\nRowling mène une croisade contre les droits des personnes trans",
+          "explication": "J. K. Rowling est mise en cause (accusation de croisade antitrans) sans que l'article ne rapporte sa réponse ou n'indique qu'elle n'était pas disponible."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "accusation_presentee_comme_fait",
+          "phrase_exacte": "K.\nRowling mène une croisade contre les droits des personnes trans, à la fois via des publications sur les réseaux sociaux et par ses soutiens financiers.",
+          "explication": "Le terme « croisade » est le cadrage éditorial de Le Temps [2], repris ici comme un fait établi par la rédaction sans attribution — c'est une qualification journalistique, pas un constat neutre."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "cadrage_emprunte",
+          "phrase_exacte": "mène une croisade contre les droits des personnes trans",
+          "explication": "Le mot « croisade » est le cadrage éditorial de Le Temps [2] (« en croisade contre les droits des personnes trans »), repris sans guillemets ni attribution comme si c'était le constat neutre de la rédaction."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "appellent à la boycott",
+          "explication": "Faute grammaticale : « la boycott » au lieu de « le boycott ». Bien que ce ne soit pas un chiffre, c'est une erreur factuelle de langue qui altère le sens et doit être corrigée."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La série Harry Potter de HBO sort malgré un appel au boycott",
+    "n_sources": 4,
+    "n_mots": 137,
+    "titre_rss": "Alors que sort la nouvelle série «Harry Potter», la transphobie de J. K. Rowling de plus en plus exposée",
+    "matiere_faits_distincts": 1211,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "presidentielle-2027-dates-avancees-11-25-avril",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-25T11:42:36",
+    "article_type": "breve",
+    "titre": "Présidentielle 2027 : les deux tours avancés aux 11 et 25 avril",
+    "n_sources": 4,
+    "n_mots": 159,
+    "titre_rss": "Présidentielle 2027: les dates de l'élection avancées aux 11 et 25 avril, annonce l'Élysée",
+    "matiere_faits_distincts": 1827,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 2
+  },
+  {
+    "slug": "cyberattaque-site-paiement-amendes-suspendu",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T11:49:39",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-24",
+        "date_evenement_extrait": "Une suspicion de cyberattaque a été relayée jeudi 24 décembre sur les réseaux sociaux [1] ; Le ministère de l'Intérieur a suspendu le paiement en ligne le 24 décembre [5]",
+        "phrases": [
+          {
+            "phrase": "Le site amendes.gouv.fr a été suspendu le 24 décembre à titre conservatoire, après la revendication par un pirate d'un vol de données portant sur 2,7 millions de références d'amendes.",
+            "passage": "« à titre conservatoire », le site « a été suspendu » [1] ; « 2,7 millions de références d'amendes distinctes » [2] ; « Le ministère de l'Intérieur a suspendu le paiement en ligne le 24 décembre » [5]",
+            "ecart": ""
+          },
+          {
+            "phrase": "le ministère de l'Intérieur a annoncé la fermeture du portail en raison d'une suspicion de cyberattaque visant l'Antai",
+            "passage": "Le paiement en ligne des contraventions est suspendu par précaution, jeudi, en raison d'une suspicion de cyberattaque visant l'Antai [4]",
+            "ecart": ""
+          },
+          {
+            "phrase": "Un pirate a affirmé sur un forum cybercriminel avoir récupéré une base contenant des numéros d'amende, des dates d'infraction et des numéros de carte bancaire partiels dans plus de 1,1 million de dossiers",
+            "passage": "FrenchBreaches, qui a examiné l'archive, dit y avoir trouvé des numéros de carte partiels dans plus de 1,1 million de dossiers [5] ; la base de données récupérée par le pirate comportait « 2,7 millions de références d'amendes distinctes, des informations bancaires partielles » [2]",
+            "ecart": "L'article fusionne en une seule base les données de 2,7M de références [2] et les 1,1M de dossiers avec numéros de carte partiels [5], qui sont deux chiffres distincts issus de deux analyses différentes. Le chiffre 1,1M est rattaché à l'ensemble de la base alors que la source [5] le limite aux dossiers contenant des numéros de carte partiels."
+          },
+          {
+            "phrase": "Le ministère a toutefois affirmé qu'aucune donnée personnelle n'est concernée et que les fichiers sont hébergés chez un prestataire, non sur le site de l'Antai.",
+            "passage": "« aucune donnée personnelle n'est concernée » et que les données en ligne sont abritées par un prestataire de l'ANTAI [2] ; « les données concernées sont abritées par le prestataire de l'Antai pour les démarches de télépaiement et non sur le site de l'Antai même » [1]",
+            "ecart": ""
+          },
+          {
+            "phrase": "Une enquête du parquet de Paris a été ouverte et une plainte déposée.",
+            "passage": "Une enquête a été ouverte par le parquet de Paris [2] ; Un dépôt de plainte sera « effectué », a prévenu Beauvau [1] ; Une plainte sera déposée [2]",
+            "ecart": "Les sources [1] et [2] disent que la plainte SERA déposée (futur). L'article écrit « a été déposée » (passé composé, fait accompli)."
+          },
+          {
+            "phrase": "Moins d'une vingtaine de comptes de messagerie sur 15 000 ont été touchés sur le système Hesperis utilisé par les agents administratifs, a précisé le ministère.",
+            "passage": "« moins d'une vingtaine sur un total de 15.000 comptes », a précisé Beauvau [2] ; système d'information de gestion des téléphones mobiles professionnels (Hesperis) [1]",
+            "ecart": ""
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Un pirate a affirmé sur un forum cybercriminel avoir récupéré une base contenant des numéros d'amende, des dates d'infraction et des numéros de carte bancaire partiels dans plus de 1,1 million de dossiers, selon l'analyse du site spécialisé FrenchBreaches relayée par Les Numériques.",
+          "explication": "La source [5] indique que les numéros de carte partiels ont été trouvés « dans plus de 1,1 million de dossiers », ce qui est un sous-ensemble des 2,7 millions de références d'amendes mentionnées dans [2]. L'article fusionne les deux en une seule base contenant « des numéros d'amende, des dates d'infraction ET des numéros de carte bancaire partiels dans plus de 1,1 million de dossiers », ce qui sous-entend à tort que l'ensemble des données (numéros d'amende, dates, cartes) ne concerne que 1,1 million de dossiers, alors que la base complète en compte 2,7 millions et que seuls 1,1 million contiendraient des numéros de carte partiels."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Une enquête du parquet de Paris a été ouverte et une plainte déposée.",
+          "explication": "Les sources [1] et [2] indiquent que la plainte « sera déposée » (futur) : « Un dépôt de plainte sera effectué, a prévenu Beauvau » [1] et « Une plainte sera déposée » [2]. L'article utilise le passé composé « a été déposée », présentant comme accompli un fait qui n'est qu'annoncé."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Le site amendes.gouv.fr suspendu le 24 décembre après une suspicion de cyberattaque",
+    "n_sources": 5,
+    "n_mots": 176,
+    "titre_rss": "Cyberattaque : le système de paiement des amendes inaccessible",
+    "matiere_faits_distincts": 1437,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "macron-iran-actions-hostiles-entretien-telephonique",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T11:53:55",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Europe 1, La Croix, Le Parisien, RFI, Le Monde et France 24, l'échange porte sur des cyberattaques que Paris a attribuées à une unité cyber relevant des Gardiens de la Révolution.",
+          "passage": "Mais la France avait attribué à une unité cyber relevant des Gardiens de la Révolution, la puissante force armée iranienne, la responsabilité de la cyberattaque... [1] / Mais la France avait attribué à une unité cyber relevant des Gardiens de la Révolution, la puissante force armée iranienne, la responsabilité de la cyberattaque ayant ciblé... [2]",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Croix précise que cette attaque, survenue dans la nuit du 11 au 12 octobre, avait ciblé les contrôleurs de réfrigération d'environ 700 sites de la grande distribution en France, provoquant une quinzaine de départs de feu et d'importantes pertes de marchandise.",
+          "passage": "la cyberattaque ayant ciblé, dans la nuit du 11 au 12 octobre, des contrôleurs de réfrigération de supermarchés d'environ 700 sites de la grande distribution en France. L'attaque, qui avait augmenté la température, avait provoqué une quinzaine de départs de feu et d'importantes pertes de marchandise. [2]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Massoud Pezeshkian a rejeté « fermement les allégations » françaises, les qualifiant de « dénuées de tout fondement », selon le communiqué de la présidence iranienne rapporté par La Croix.",
+          "passage": "Massoud Pezeshkian a dit avoir rejeté « fermement les allégations » des autorités françaises, les qualifiant de « dénuées de tout fondement ». [2] / Selon le compte rendu de l'entretien fourni par la présidence iranienne [2]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le président français a évoqué la situation dans le détroit d'Ormuz et assuré son interlocuteur de son attachement à la poursuite des négociations pour une solution durable au Moyen-Orient.",
+          "passage": "ajoutant avoir également évoqué la situation dans le détroit d'Ormuz [1] / Emmanuel Macron a également dit jeudi avoir assuré Massoud Pezeshkian de son « attachement à la poursuite des négociations » pour trouver « une solution durable à la crise au Moyen-Orient » [2]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Jean-Noël Barrot avait appelé l'UE à durcir sa position envers Téhéran à la suite des cyberattaques survenues à l'automne.",
+          "passage": "Jean-Noël Barrot avait par ailleurs plaidé en faveur de nouvelles sanctions de l'UE contre Téhéran après les cyberattaques de l'automne. [2]",
+          "ecart": "L'article dit « durcir sa position » alors que la source dit « plaidé en faveur de nouvelles sanctions » — la source est plus précise sur la nature de la demande."
+        },
+        {
+          "phrase": "Au cours d'un entretien téléphonique le 24 décembre, Emmanuel Macron a sommé Massoud Pezeshkian d'interrompre les « actions hostiles » imputées à l'Iran, dont Téhéran rejette « fermement » les accusations.",
+          "passage": "Emmanuel Macron a demandé jeudi 24 décembre au président iranien Massoud Pezeshkian de faire « cesser » les « actions hostiles » contre la France [2] / Massoud Pezeshkian a dit avoir rejeté « fermement les allégations » [2]",
+          "ecart": "Le résumé dit « a sommé » et « d'interrompre » alors que les sources disent « a demandé de faire cesser » — « sommer » est plus fort que « demander »."
+        }
+      ],
+      "date_evenement": "2026-12-24",
+      "date_evenement_extrait": "Emmanuel Macron a demandé jeudi 24 décembre au président iranien Massoud Pezeshkian de faire « cesser » les « actions hostiles » contre la France [2]",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "jugement_de_valeur",
+          "phrase_exacte": "Jean-Noël Barrot avait appelé l'UE à durcir sa position envers Téhéran à la suite des cyberattaques survenues à l'automne.",
+          "explication": "La source [2] dit que Jean-Noël Barrot « avait plaidé en faveur de nouvelles sanctions de l'UE contre Téhéran » — l'article remplace une demande précise (nouvelles sanctions) par une formulation plus vague et plus douce (« durcir sa position »), ce qui altère la nature exacte de la déclaration rapportée."
+        },
+        {
+          "bloc": 4,
+          "section": "resume",
+          "type": "jugement_de_valeur",
+          "phrase_exacte": "Emmanuel Macron a sommé Massoud Pezeshkian d'interrompre les « actions hostiles » imputées à l'Iran",
+          "explication": "Les sources disent « a demandé de faire cesser » ; « a sommé » est plus fort et traduit une intensification non présente dans les extraits."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Europe 1, La Croix, Le Parisien, RFI, Le Monde et France 24",
+          "explication": "Les six médias reprennent le même événement (post X de Macron du 24 décembre) avec des titres quasi identiques ; ils ne sont pas six sources indépendantes mais des reprises d'une même déclaration publique, ce qui gonfle artificiellement le nombre de sources."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Macron exige la fin des actions hostiles de l'Iran lors d'un appel avec Téhéran",
+    "n_sources": 6,
+    "n_mots": 175,
+    "titre_rss": "Emmanuel Macron presse le président iranien de faire cesser les \"actions hostiles\" contre la France",
+    "matiere_faits_distincts": 1443,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "venezuela-double-seisme-34800-morts-etude-anova",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T12:00:00",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "titre": {
+          "phrase": "Le double séisme du Venezuela aurait fait 34 800 morts selon Anova",
+          "passage": "Le consultant privé Anova estime à 34 800 le nombre de morts dans ce double tremblement de terre [1]",
+          "ecart": ""
+        },
+        "resume": {
+          "phrase": "Le consultant privé Anova a estimé le 24 décembre à 34 800 le nombre de décès liés au double séisme du 24 juin dans l'état de La Guaira, au Venezuela, un bilan cinq fois supérieur aux chiffres officiels.",
+          "passage": "Agence France-Presse 24 décembre 2026 à 19h55 [2] ; cinq fois plus que le bilan officiel des autorités, qui fait état de 6 500 décès [1]",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon Radio France, Mediapart, RFI, 20 Minutes, France Info et Sud Ouest, le cabinet Anova a publié une estimation probabiliste portant le bilan mortel du double séisme de magnitude 7,2 et 7,5 à 34 800 décès, contre 6 500 recensés par les autorités.",
+          "passage": "Le double séisme, de magnitude 7,2 et 7,5, s'est produit le 24 juin dernier dans l'état côtier de la Guaira [1] ; Le bilan officiel fait pour l'instant état de 6 500 décès [5]",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Le rapport souligne l'absence de registre public capable de recenser les victimes par secteur et bâtiment, rendant toute comparaison directe avec l'inventaire des constructions effondrées impossible.",
+          "passage": "\"Il n'existe aucun registre, public ou non, qui recense les victimes par secteur, paroisse et bâtiment et qui puisse être comparé à l'inventaire des bâtiments effondrés\", souligne le rapport d'Anova [1]",
+          "ecart": "L'article omet 'paroisse' et 'public ou non' mais ne change pas le sens fondamental."
+        },
+        "faits_3": {
+          "phrase": "Anova a procédé à 5 000 simulations du séisme pour établir ses résultats les plus probables, indique Sud Ouest.",
+          "passage": "Le consultant privé Anova a simulé 5 000 fois le séisme afin d'établir les résultats les plus probables [6]",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "RFI rapporte que le consultant chiffre également à 20 400 le nombre de blessés.",
+          "passage": "Le bilan du consultant privé Anova estime également à 20 400 le nombre de blessés [3]",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "Des dizaines de milliers de personnes sont toujours portées disparues.",
+          "passage": "On estime que des dizaines de milliers de personnes sont toujours portées disparues [1]",
+          "ecart": "La source dit 'On estime que' (attribution vague) ; l'article tranche sans cette précaution."
+        }
+      },
+      "date_evenement": "2026-12-24",
+      "date_evenement_extrait": "Agence France-Presse 24 décembre 2026 à 19h55",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Radio France, Mediapart, RFI, 20 Minutes, France Info et Sud Ouest, le cabinet Anova a publié une estimation probabiliste portant le bilan mortel du double séisme de magnitude 7,2 et 7,5 à 34 800 décès, contre 6 500 recensés par les autorités.",
+          "explication": "Les six médias (Radio France, Mediapart, RFI, 20 Minutes, France Info, Sud Ouest) reprennent tous la même dépêche AFP sur l'étude d'Anova (le titre de Mediapart indique explicitement 'consultant à AFP') ; ils ne constituent qu'une seule source primaire (l'étude Anova relayée par l'AFP), pas six sources indépendantes. Le compteur de 6 sources secondaires est trompeur."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Des dizaines de milliers de personnes sont toujours portées disparues.",
+          "explication": "La source [1] (Radio France) écrit 'On estime que des dizaines de milliers de personnes sont toujours portées disparues' ; l'attribution 'On estime que' a été supprimée, transformant une estimation en fait établi."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le double séisme du Venezuela aurait fait 34 800 morts selon Anova",
+    "n_sources": 6,
+    "n_mots": 152,
+    "titre_rss": "Venezuela : une étude estime à 34 800 le nombre de morts dans le double séisme du 24 juin",
+    "matiere_faits_distincts": 551,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "bethlehem-noel-celebrations-cisjordanie-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T12:05:25",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-24",
+        "date_evenement_extrait": "ce jeudi 24 décembre 2026, pour célébrer la veille de Noël dans la ville où les chrétiens croient que Jésus-Christ est né il y a plus de 2 000 ans",
+        "phrases": [
+          {
+            "phrase": "la place de la Mangeoire s'est animée à la veille de Noël au rythme de cornemuses et de tambours portés par des scouts chrétiens palestiniens",
+            "passage": "Au son des cornemuses et des tambours, des fanfares de scouts chrétiens palestiniens ont traversé la place en direction de l'église de la Nativité pour accueillir le patriarche latin.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Un sapin décoré de rouge et d'or trônait sur la place",
+            "passage": "ornée d'un sapin aux décorations rouges et dorées",
+            "ecart": ""
+          },
+          {
+            "phrase": "devant l'église de la Nativité où le patriarche latin de Jérusalem, le cardinal Pierbattista Pizzaballa, a présidé la messe de minuit",
+            "passage": "Le cardinal Pierbattista Pizzaballa préside l'office de la veille de Noël en l'église Sainte-Catherine.",
+            "ecart": "L'article place la messe de minuit dans l'église de la Nativité ; la source [4] (Radio France) indique que le cardinal Pizzaballa a préside l'office de la veille de Noël en l'église Sainte-Catherine. L'église de la Nativité est mentionnée comme destination des fanfares [3] mais pas comme lieu de la messe de minuit du cardinal."
+          },
+          {
+            "phrase": "La police palestinienne a déployé quelque 600 agents pour protéger les fidèles et encadrer l'accès à l'église.",
+            "passage": "la police palestinienne a annoncé le déploiement de 600 agents et membres du personnel à travers la ville afin de protéger les fidèles, faciliter l'accès à l'église de la Nativité et encadrer l'arrivée du cardinal Pierbattista Pizzaballa.",
+            "ecart": ""
+          },
+          {
+            "phrase": "les célébrations avaient été interrompues en 2023 et 2024 en raison de la guerre dans la bande de Gaza",
+            "passage": "Après deux Noëls sans festivités en 2023 et 2024 en raison de la guerre dans la bande de Gaza",
+            "ecart": ""
+          },
+          {
+            "phrase": "l'affluence hôtelière reste à environ 60 % par rapport à l'avant-guerre, contre zéro l'an dernier",
+            "passage": "Avant 2023, nous affichions complet le soir du réveillon. Ce soir, nous sommes à environ 60 %. Mais l'année dernière, c'était zéro",
+            "ecart": ""
+          },
+          {
+            "phrase": "La majorité des visiteurs sont des Palestiniens de Cisjordanie, d'Israël, ou des familles arabes israéliennes venues de Nazareth et Haïfa.",
+            "passage": "essentiellement des Palestiniens de Cisjordanie ou d'Israël [source 1] ; beaucoup de familles arabes israéliennes venues de Nazareth et de Haïfa [source 2]",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les touristes étrangers, notamment italiens et japonais, restent marginaux.",
+            "passage": "Si des touristes chrétiens étrangers ont fait le déplacement, d'Italie et du Japon [source 2] ; les touristes étrangers étant moins nombreux que par le passé [source 1]",
+            "ecart": ""
+          },
+          {
+            "phrase": "Début décembre, trois églises ou sites chrétiens avaient été profanés par des colons en Cisjordanie.",
+            "passage": "Début décembre, des colons ont profané trois églises ou autres sites chrétiens, suscitant une indignation internationale jusqu'aux États-Unis.",
+            "ecart": ""
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "devant l'église de la Nativité où le patriarche latin de Jérusalem, le cardinal Pierbattista Pizzaballa, a présidé la messe de minuit",
+          "explication": "La source [4] (Radio France) indique que le cardinal Pizzaballa a préside l'office de la veille de Noël en l'église Sainte-Catherine, et non dans l'église de la Nativité. L'article place la messe de minuit dans un lieu différent de celui que la source attribue au cardinal."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Bethléem celebrate Noël avec 600 agents de sécurité déployés",
+    "n_sources": 4,
+    "n_mots": 201,
+    "titre_rss": "Des célébrations de Noël plus festives à Bethléem",
+    "matiere_faits_distincts": 2827,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "trump-sans-veto-loi-exportations-puces",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-25T12:12:27",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite",
+      "article_sans_date"
+    ],
+    "titre": "Trump annonce ne pas vetter la loi sur les exportations de puces américaines",
+    "n_sources": 4,
+    "n_mots": 125,
+    "titre_rss": "Donald Trump ne mettra pas son veto à la loi restreignant les exportations de puces informatiques",
+    "matiere_faits_distincts": 2016,
+    "matiere_redondance": 0.16,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "kinshasa-rdc-115-morts-inondations-pluies-diluviennes",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-25T12:18:34",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Au moins 115 morts à Kinshasa après des pluies diluviennes",
+    "n_sources": 4,
+    "n_mots": 164,
+    "titre_rss": "RD-Congo : au moins 115 morts après des pluies diluviennes à Kinshasa",
+    "matiere_faits_distincts": 1703,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "houthis-sommet-al-arous-taez-yemen",
+    "statut": "rejete_qualite",
+    "date": "2026-12-25T12:21:02",
+    "angle_insuffisant": true,
+    "raison": "Le test opérationnel exige une phrase contenant à la fois un événement daté ET une donnée chiffrée ou nommée qui lui est propre. Aucune phrase des faits ne remplit ce double critère : la chute du sommet est datée (« mercredi soir ») mais aucun chiffre ne lui est rattaché dans la même phrase ; les chiffres (100+ morts, 1 million piégés, 400 000 réfugiés) sont dans des phrases distinctes rattachées à d'autres événements (bilans de combats, déclaration Guterres, données OIM). L'article juxtapose des faits connexes sans jamais lier explicitement l'un à l'autre dans une même phrase, ce qui donne l'impression d'un fil de faits plutôt que d'un angle précis.",
+    "article_type": "breve",
+    "titre": "Les Houthis s'emparent d'un sommet stratégique surplombant Taëz",
+    "n_sources": 3,
+    "n_mots": 171,
+    "titre_rss": "Yémen: les Houthis s'emparent d'un sommet surplombant la ville clé de Taëz",
+    "matiere_faits_distincts": 938,
+    "matiere_redondance": 0.27,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "avions-bruyants-interdits-charles-de-gaulle-2033",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-25T12:24:13",
+    "article_type": "breve",
+    "titre": "Les avions les plus bruyants interdits à Roissy d'ici 2033",
+    "n_sources": 6,
+    "n_mots": 145,
+    "titre_rss": "Aéroport Charles-de-Gaulle : les avions les plus bruyants progressivement interdits d’ici 2033",
+    "matiere_faits_distincts": 1237,
+    "matiere_redondance": 0.15,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "decision_officielle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "sainte-soline-arrete-prefectoral-remplissage-megabassine",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T12:37:08",
+    "problemes_initiaux": 0,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Europe 1, Le Parisien, Le Figaro et Le Monde, l'arrêté préfectoral interdépartemental a été pris par les préfectures des Deux-Sèvres, de la Charente-Maritime et de la Vienne.",
+          "passage": "[1] « Cet arrêté préfectoral interdépartemental, publié mardi, autorise les agriculteurs exploitant la retenue à déroger à la protection de plusieurs espèces d'oiseaux protégées » ; [2] « Les préfectures des Deux-Sèvres, de la Charente-Maritime et de la Vienne ont autorisé, par un arrêté publié mardi »",
+          "ecart": ""
+        },
+        {
+          "phrase": "La retenue d'eau peut à nouveau être alimentée.",
+          "passage": "[1] « La retenue d'eau de Sainte-Soline pourrait bientôt être remplie. » ; [fournie non citée Le Figaro vidéo] « La préfecture des Deux-Sèvres a ouvert la voie ce 22 décembre au remplissage »",
+          "ecart": "L'article affirme que la retenue 'peut à nouveau être alimentée' (fait acquis), alors que la source [1] dit 'pourrait bientôt être remplie' (potentiel/futur). La vidéo Le Figaro (non listée dans les sources) dit 'a ouvert la voie', ce qui est plus nuancé qu'un fait accompli."
+        },
+        {
+          "phrase": "Les exploitants obtiennent une dérogation portant sur la protection de plusieurs espèces d'oiseaux, dont l'outarde canepetière.",
+          "passage": "[1] « autorise les agriculteurs exploitant la retenue à déroger à la protection de plusieurs espèces d'oiseaux protégées, dont l'outarde canepetière »",
+          "ecart": ""
+        },
+        {
+          "phrase": "En contrepartie, des mesures d'évitement et de compensation sont imposées, avec notamment l'aménagement de prairies.",
+          "passage": "[1] « en échange de mesures ",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les opposants au projet, qui avaient manifesté à nouveau le 29 novembre 2026 à Sainte-Néomaye, dénoncent un « passage en force » et refusent de « baisser pavillon ».",
+          "passage": "[4] « Lors d'une manifestation contre la mise en service de la ",
+          "ecart": ""
+        },
+        {
+          "phrase": "En séance à l'Assemblée nationale en octobre 2026, la ministre de la transition écologique Monique Barbut avait indiqué que cette autorisation ne validait pas le projet dans son ensemble et portait uniquement sur la protection de l'outarde canepetière.",
+          "passage": "[5] « Mme Monique Barbut, ministre de la transition écologique… l'autorisation concernant Sainte-Soline que nous avons signée ne permet pas de valider le projet ; elle porte simplement sur la biodiversité… notre avis porte uniquement sur la protection de l'outarde canepetière »",
+          "ecart": "L'article dit 'ne validait pas le projet dans son ensemble' alors que la source dit 'ne permet pas de valider le projet' — sens globalement identique, écart mineur de formulation."
+        }
+      ],
+      "date_evenement": "2026-12-22",
+      "date_evenement_extrait": "[3] « Un arrêté préfectoral publié mardi 22 décembre accorde aux exploitants de la "
+    },
+    "article_type": "breve",
+    "titre": "Sainte-Soline : trois préfectures autorisent le remplissage de la mégabassine le 22 décembre",
+    "n_sources": 5,
+    "n_mots": 160,
+    "titre_rss": "Sainte-Soline : la préfecture autorise le remplissage de la mégabassine contre des mesures de « compensation »",
+    "matiere_faits_distincts": 844,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4
+  },
+  {
+    "slug": "clint-eastwood-mort-96-ans-carmel-californie",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-25T12:47:18",
+    "article_type": "breve",
+    "titre": "Clint Eastwood est mort à 96 ans dans son ranch californien",
+    "n_sources": 3,
+    "n_mots": 139,
+    "titre_rss": "Plus de 60 ans de carrière, plus de 100 films... Clint Eastwood, la mort d'un géant",
+    "matiere_faits_distincts": 1475,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 14,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 3
+  },
+  {
+    "slug": "trump-farm-bill-appellations-europeennes-protegees",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T12:52:33",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "La loi agricole « Farm bill », promulguée par Donald Trump le 24 décembre",
+          "passage": "La nouvelle \" Farm bill \", promulguée par Donald Trump mercredi [1]",
+          "ecart": "La date exacte « 24 décembre » n'est pas dans l'extrait [1] qui dit « mercredi » ; la source [2] est datée du 24 décembre mais son extrait ne mentionne pas la date de promulgation. La coïncidence est plausible mais non confirmée par les extraits."
+        },
+        {
+          "phrase": "inclut une clause permettant aux producteurs américains d'exporter des fromages sous des appellations européennes protégées comme le camembert ou le parmesan",
+          "passage": "Elle comprend une clause pour pousser le gouvernement américain à lutter contre les barrières à l'exportation concernant les indications géographiques protégées [1]",
+          "ecart": "La clause pousse le gouvernement US à LUTTER CONTRE les barrières, ce qui pourrait indirectement permettre ces exportations, mais la formulation de l'article est une simplification du mécanisme réel."
+        },
+        {
+          "phrase": "la « Farm bill » prévoit quelque 1 374 milliards de dollars de dépenses fédérales sur dix ans, avec des subventions considérables pour les agriculteurs américains",
+          "passage": "prévoit quelque 1.374 milliards de dollars de dépenses fédérales sur 10 ans et apporte ainsi des subventions considérables aux agriculteurs américains [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "La clause contestée vise à pousser le gouvernement américain à lutter contre ce que Washington qualifie de barrières à l'exportation concernant les indications géographiques protégées",
+          "passage": "Elle comprend une clause pour pousser le gouvernement américain à lutter contre les barrières à l'exportation concernant les indications géographiques protégées [1]",
+          "ecart": "L'ajout de « ce que Washington qualifie de » est une reformulation acceptable ; le reste correspond."
+        },
+        {
+          "phrase": "Stéphane Layani, patron du marché de Rungis, a déclaré que les producteurs américains pourraient exporter sous le nom de camembert, de coulommiers, mais aussi de parmesan, feta ou pancetta",
+          "passage": "\" Les producteurs américains pourront exporter sous le nom de camembert, de coulommiers, mais aussi pour l'Italie, de parmesan, feta ou pancetta \", a déclaré jeudi Stéphane Layani, patron du marché de Rungis [1]",
+          "ecart": "L'article omet la précision « pour l'Italie » qui restreint la liste parmesan/feta/pancetta à l'Italie. Le conditionnel « pourraient » remplace le futur « pourront » de la citation, atténuant légèrement."
+        },
+        {
+          "phrase": "Francesco Lollobrigida, ministre italien de l'Agriculture, a adressé un courrier au commissaire européen Christophe Hansen pour demander des mesures concrètes face à cette évolution",
+          "passage": "Le ministre italien de l'Agriculture, Francesco Lollobrigida, avait écrit au commissaire européen à l'Agriculture, Christophe Hansen, pour l'exhorter \" à mettre en œuvre des mesures concrètes [1]",
+          "ecart": "L'article omet que Hansen est spécifiquement le commissaire européen à l'Agriculture."
+        },
+        {
+          "phrase": "Yohann Barbe, président de la Fédération française des producteurs de lait, a accusé les États-Unis de « voler » la France « aux mille fromages », selon Sud Ouest et France 24",
+          "passage": "Le président de la Fédération française des producteurs de lait, Yohann Barbe, a accusé vendredi les États-Unis de « voler » la France « aux mille fromages » [4] ; Le président de la Fédération française des producteurs de lait a accusé vendredi les États-Unis de \"voler\" la France \"aux mille fromages\" [5]",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'USDEC, organisation représentant les exportateurs laitiers américains, a au contraire défendu ce texte, estimant qu'il protège le droit de ses membres à employer des noms alimentaires usuels sur les marchés étrangers",
+          "passage": "Le Conseil des exportateurs américains de produits laitiers (USDEC), a au contraire salué début décembre cette loi qui \" inclut des protections pour les droits des producteurs américains d'utiliser des noms communs de nourriture sur les marchés à l'exportation \" [1]",
+          "ecart": "L'article dit « défendu ce texte » alors que la source dit « salué » ; « noms alimentaires usuels » reformule « noms communs de nourriture »."
+        }
+      ],
+      "date_evenement": "2026-12-24",
+      "date_evenement_extrait": "",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Stéphane Layani, patron du marché de Rungis, a déclaré que les producteurs américains pourraient exporter sous le nom de camembert, de coulommiers, mais aussi de parmesan, feta ou pancetta.",
+          "explication": "La source [1] restreint la liste « parmesan, feta ou pancetta » à l'Italie (« mais aussi pour l'Italie, de parmesan, feta ou pancetta »), ce qui exclut implicitement la France pour ces produits. L'article présente ces appellations comme applicables sans distinction de pays, élargissant ainsi la portée de la déclaration."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "La clause contestée vise à pousser le gouvernement américain à lutter contre ce que Washington qualifie de barrières à l'exportation concernant les indications géographiques protégées.",
+          "explication": "La structure et le vocabulaire de la source [1] sont repris quasi intégralement (« comprend une clause pour pousser le gouvernement américain à lutter contre les barrières à l'exportation concernant les indications géographiques protégées ») sans guillemets ni reformulation substantielle."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon RTBF, Sud Ouest et 20 Minutes, la « Farm bill » prévoit quelque 1 374 milliards de dollars de dépenses fédérales sur dix ans",
+          "explication": "Les sources [1] (RTBF), [2] (20 Minutes) et [3] (Sud Ouest) reprennent toutes les mêmes faits de base sur la Farm bill (promulgation, montant, clause sur les IG) sans apporter d'information distincte ; elles comptent comme trois sources indépendantes dans le compteur (nb_sources = 5, qualite_sources secondaires = 4) alors qu'elles dérivent substantiellement du même ensemble de faits."
+        },
+        {
+          "bloc": 2,
+          "section": "positions",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 5 et qualite_sources indique 4 secondaires, mais la source [4] (Sud Ouest, article du 25/12) et la source [5] (France 24, du 25/12) rapportent toutes deux la même déclaration de Yohann Barbe accusant les États-Unis de « voler » la France « aux mille fromages » — ce sont deux reprises d'un même fait, comptées comme deux sources secondaires distinctes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite",
+      "article_sans_date"
+    ],
+    "titre": "Farm bill : Trump promulgue une loi agricole de 1 374 milliards de dollars ciblant les AOP européennes",
+    "n_sources": 5,
+    "n_mots": 201,
+    "titre_rss": "Etats-Unis : Trump fait adopter une loi menaçant les appellations européennes protégées",
+    "matiere_faits_distincts": 1008,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "senat-gratuite-parkings-hopitaux-adoption",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T13:03:56",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le Sénat a adopté le 17 décembre la proposition de loi",
+          "passage": "Ce jeudi 17 décembre, le Sénat a voté en faveur de la proposition de loi sur la gratuité des parkings des hôpitaux",
+          "ecart": ""
+        },
+        {
+          "phrase": "instaurant la gratuité des parkings hospitaliers pour les patients en soins prolongés et leurs accompagnants",
+          "passage": "La gratuité concerne aussi les titulaires d'une carte de stationnement pour personnes handicapées ou aux personnes qui les accompagnent",
+          "ecart": "Le résumé omet les titulaires d'une carte de stationnement handicapés, pourtant inclus dans la gratuité selon la source [3] et le corps de l'article lui-même."
+        },
+        {
+          "phrase": "après un premier vote à l'Assemblée nationale en janvier",
+          "passage": "après avoir été remaniée… Adoptée en janvier à l'Assemblée nationale",
+          "ecart": ""
+        },
+        {
+          "phrase": "le texte initié par le député socialiste Stéphane Hablot a été remanié lors de son examen au Sénat",
+          "passage": "Stéphane Hablot, député PS de Meurthe-et-Moselle, à l'origine de ce texte… le texte initié par le député socialiste de Meurthe-et-Moselle Stéphane Hablot a été adopté ce 17 décembre au Sénat",
+          "ecart": ""
+        },
+        {
+          "phrase": "La gratuité, prévue initialement pour tous les usagers, ne concerne plus que les patients hospitalisés à temps complet, ceux soumis à des soins répétés et les titulaires d'une carte de stationnement pour personnes handicapées, ainsi que leurs accompagnants.",
+          "passage": "La gratuité ne concerce plus tous les usagers comme prévu initialement… Cette catégorie comprend les patients hospitalisés à temps complet, ceux qui nécessitent des soins répétés… La gratuité concerne aussi les titulaires d'une carte de stationnement pour personnes handicapées ou aux personnes qui les accompagnent",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les deux heures gratuites proposées dans la version de l'Assemblée nationale ont été supprimées.",
+          "passage": "l'idée des deux premières heures de stationnement gratuites ou à une heure a été retirée… deux heures gratuites pour les visiteurs",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le plafond journalier de stationnement pour les autres usagers est relevé de 15 à 20 euros par jour.",
+          "passage": "Le plafonnement journalier passe de 15 à 20 euros, dans la copie du palais du Luxembourg.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Chaque établissement public de santé devra désormais définir ses propres conditions de tarification après avis de la commission des usagers.",
+          "passage": "il appartiendra à chaque établissement public de santé de définir, après avis de la commission des usagers, les conditions de gratuité ou de tarification adoptée",
+          "ecart": "L'article ne mentionne que la « tarification » alors que la source [3] mentionne les conditions de « gratuité ou de tarification »."
+        },
+        {
+          "phrase": "Une seconde lecture au Parlement est nécessaire, la procédure accélérée n'ayant pas été engagée.",
+          "passage": "Une deuxième lecture sera nécessaire, car la procédure accélérée n'a pas été engagée.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-17",
+      "date_evenement_extrait": "Ce jeudi 17 décembre, le Sénat a voté en faveur de la proposition de loi sur la gratuité des parkings des hôpitaux",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Le Sénat a adopté le 17 décembre la proposition de loi instaurant la gratuité des parkings hospitaliers pour les patients en soins prolongés et leurs accompagnants, après un premier vote à l'Assemblée nationale en janvier.",
+          "explication": "Le résumé ne mentionne que « les patients en soins prolongés et leurs accompagnants », omettant les titulaires d'une carte de stationnement pour personnes handicapées pourtant inclus dans la gratuité selon la source [3] (« La gratuité concerne aussi les titulaires d'une carte de stationnement pour personnes handicapées ou aux personnes qui les accompagnent ») et mentionnés dans le corps de l'article lui-même (« les titulaires d'une carte de stationnement pour personnes handicapées, ainsi que leurs accompagnants »)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Chaque établissement public de santé devra désormais définir ses propres conditions de tarification après avis de la commission des usagers.",
+          "explication": "La source [3] indique que chaque établissement définira « les conditions de gratuité ou de tarification adoptée » ; l'article ne mentionne que la « tarification », omettant la dimension « gratuité » que la source inclut explicitement dans le pouvoir de chaque établissement."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Sénat adopte la gratuité des parkings hospitaliers pour certains patients",
+    "n_sources": 3,
+    "n_mots": 164,
+    "titre_rss": "Gratuité des parkings hospitaliers : comment la proposition de loi a évolué au Sénat",
+    "matiere_faits_distincts": 2002,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 8
   }
 ]
