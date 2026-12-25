@@ -15,3 +15,6 @@ tweepy~=4.16.0
 # tel quel sur le runner GitHub Actions.
 pypdf~=5.1.0
 openai>=1.0
+# pyspellchecker (25/12) : lexique français du titre (« ne pas vetter la loi »).
+# Pur Python, sans dépendance ; absent, le contrôle se tait.
+pyspellchecker~=0.9.0

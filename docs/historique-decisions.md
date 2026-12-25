@@ -123,6 +123,26 @@ nuit, Qwen                32             0            14
     `feed.xml` et `sitemap.xml` : tests rouges après chaque retrait.
   - Erreur de la veille corrigée : « le 10 janvier » lu fin décembre valait janvier
     dernier et aurait refusé une brève à venir comme « fait ancien ».
+- **Relecture des runs du 25/12 : 22 brèves relues, 19 corrigées, cinq causes traitées**
+  (`controles_texte.py`, `dates_sources.py`, `chapeau_de_secours`) :
+  - *Dates comptées comme des chiffres* : « le 24 décembre » faisait retirer le chapeau
+    quand la presse écrit « jeudi » ; le chapeau de secours, interdit de date, le
+    remplaçait. Quatre brèves sans date, dont une titrant « 115 morts » sans bilan. Une
+    date se prouve maintenant par écrit, ou par le jour de la semaine dans un article paru
+    0 à 6 jours après ; les autres nombres restent contrôlés comme avant. Rejeu de
+    1 301 phrases (six runs), ancien et nouveau code : 11 rendues, 0 perdue ; 10 justes,
+    la onzième (« la nuit du 21 au 24 décembre », deux nuits fondues) a donné la règle
+    `nuits_impossibles`.
+  - *Chapeau de secours* : reçoit la date prouvée et le chiffre du titre ; refusé si la
+    brève ne dit pas quand, ou si le chiffre du titre n'est nulle part dans le texte.
+  - *Phrase coupée après une initiale* (« J. K. Rowling ») : `couper_phrases`, seul
+    découpage du projet, sauf « vitamine D. », « hépatite B. ».
+  - *Mots inventés dans un titre* (« vetter », « celebrate ») : absents du lexique
+    français ET des sources. Lexique seul : 42 mots justes accusés sur 232 titres.
+    Réécriture demandée, puis refus.
+  - *Rubriques* : « refusée » contenait « fusée ». Mots-clés cherchés en début de mot, une
+    frappe avec victimes va en Société, un mot faible du titre ne tranche plus.
+    3 changements sur 232 brèves, les 3 erreurs relevées.
 - **Redites : même jour + texte proche** (`doublon_texte.py`, 24/12). Run du matin sur
   Qwen : 10 brèves, dont 2 déjà publiées la veille avec d'autres sources (grippe,
   Starship). Rejeu de 5 513 paires à 7 jours ou moins : ressemblance 0,70 et 0,51 pour

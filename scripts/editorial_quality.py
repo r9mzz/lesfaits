@@ -25,6 +25,8 @@ from urllib.parse import urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup
 
+from controles_texte import couper_phrases
+
 ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = ROOT / "articles"
 INDEX_PATH = ROOT / "data" / "articles.json"
@@ -171,7 +173,7 @@ def same_event(a: ArticleRecord, b: ArticleRecord) -> bool:
 
 
 def _sentences(text: str) -> list[str]:
-    return [s.strip() for s in re.split(r"(?<=[.!?…])\s+", text or "") if s.strip()]
+    return [s.strip() for s in couper_phrases(text, re.compile(r"(?<=[.!?…])\s+")) if s.strip()]
 
 
 def timeline_conflict(text: str) -> bool:
@@ -431,7 +433,7 @@ def annotate_attributions(text: str, sources: list[Source]) -> str:
         return text
     source_map = {_norm(s.name): i + 1 for i, s in enumerate(sources) if s.name}
     out: list[str] = []
-    for sentence in re.split(r"(?<=[.!?…])(?=\s|$)", text or ""):
+    for sentence in couper_phrases(text, re.compile(r"(?<=[.!?…])(?=\s|$)")):
         leading = sentence[:len(sentence) - len(sentence.lstrip())]
         core = sentence.strip()
         match = pattern.match(core)

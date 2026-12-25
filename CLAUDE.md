@@ -101,6 +101,8 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
   réécrit texte et sources : le rejouer après.
 - Un contrôle qui refuse se juge sur les textes qu'il a refusés : « chronologie
   contradictoire » en jetait 10 sur 10 à tort (24/12).
+- Une phrase se découpe avec `controles_texte.couper_phrases`, jamais avec un `re.split`
+  sur le point (« J. K. Rowling »). Une date se prouve avec `dates_sources`, pas comme un chiffre.
 - Un test verrouille une **propriété**, pas une valeur ni un libellé.
 - Un test unitaire ne voit pas un site d'appel : `scripts/verifier_noms.py` est bloquant
   et `test_generer_article.py` fait passer une brève dans toute la chaîne. Toute branche

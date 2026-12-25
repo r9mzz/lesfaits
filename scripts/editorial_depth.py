@@ -26,6 +26,7 @@ from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
+from controles_texte import couper_phrases
 from editorial_quality import ArticleRecord, Source, parse_article, significant_tokens
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -79,7 +80,7 @@ def _novelty(section: str, previous: str) -> float:
 def _max_sentence_similarity(section: str, previous: str) -> float:
     def sentences(text: str) -> list[str]:
         return [
-            _norm(s) for s in re.split(r"(?<=[.!?…])\s+", text or "")
+            _norm(s) for s in couper_phrases(text, re.compile(r"(?<=[.!?…])\s+"))
             if _word_count(s) >= 8
         ]
 

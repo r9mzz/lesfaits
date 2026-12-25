@@ -14,6 +14,8 @@ import unicodedata
 from difflib import SequenceMatcher
 from urllib.parse import urlsplit, urlunsplit
 
+from controles_texte import couper_phrases
+
 # ── RECALIBRAGE DU 21/08 — même erreur que la grille brève, même correctif ───
 # Ces seuils rejetaient 140 articles publiés sur 140. Mesuré, pas supposé : le
 # `total` de la vitrine est faits+contexte+nuances, CHAPEAU EXCLU (Boohoo,
@@ -339,7 +341,7 @@ def _valid_heading(heading: str, section: str) -> bool:
 def _max_cross_similarity(section: str, previous: str) -> float:
     def sentences(text: str) -> list[str]:
         return [
-            _norm(sentence) for sentence in re.split(r"(?<=[.!?…])\s+", str(text or ""))
+            _norm(sentence) for sentence in couper_phrases(text, re.compile(r"(?<=[.!?…])\s+"))
             if _word_count(sentence) >= 10
         ]
 

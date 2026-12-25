@@ -13,6 +13,8 @@ import re
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 
+from controles_texte import nuits_impossibles
+
 # Une page de presse plus vieille n'est pas une source de l'événement du jour.
 # Sources de presse citées par les brèves de décembre et datées par leur
 # adresse : 37 ont 30 jours ou moins, 1 a 38 jours, 2 ont plus de 200 jours.
@@ -161,3 +163,81 @@ def dater(art: dict, fournies: list, lire_date, effacer: bool = False,
             journal.append(f"{s.get('date')} retirée, rien ne l'établit — {cle(s['url'])[:70]}")
             s["date"] = ""
     return journal
+
+
+# ── Une date écrite en clair quand la source dit « jeudi » (25/12) ───────────
+# L'ancrage exige que tout nombre d'une phrase soit dans une source. « Le 24
+# décembre 2026, Donald Trump a annoncé… » tombait donc quand la presse écrit
+# « jeudi », et le chapeau de secours, sans aucune date, était publié à la place :
+# quatre brèves le 25/12 sans que le lecteur sache quand. Une date se prouve
+# autrement qu'un chiffre : par le jour de la semaine et le jour de parution.
+# Rejoué sur 1 301 phrases de six runs : 34 retirées pour un nombre, 8 rendues,
+# les 8 avec la bonne date.
+_JOURS = "lundi mardi mercredi jeudi vendredi samedi dimanche".split()
+_J = r"\d{1,2}(?:er)?"
+_DATES_ECRITES = re.compile(
+    rf"\b(?:(?:{'|'.join(_JOURS)})\s+)?({_J}(?:(?:\s*,\s*|\s+(?:au|et|ou|à)\s+(?:le\s+)?)"
+    rf"(?:(?:{'|'.join(_JOURS)})\s+)?{_J})*)\s+({'|'.join(_MOIS)})(?:\s+(20\d\d))?\b", re.I)
+
+
+def _plus_proche(j: int, m: int, repere: date):
+    c = [x for a in (repere.year - 1, repere.year, repere.year + 1) if (x := _d(a, m, j))]
+    return min(c, key=lambda x: abs((x - repere).days)) if c else None
+
+
+def textes_dates(sources: list, jour: date | None = None) -> list:
+    """[(texte en minuscules, date de parution ou None)] pour `date_prouvee`."""
+    return [(" ".join(str(s.get("snippet") or "").lower().split()), connue(s, jour))
+            for s in sources or [] if isinstance(s, dict) and s.get("snippet")]
+
+
+def date_prouvee(d: date, textes: list) -> bool:
+    """Une source porte-t-elle cette date ? Écrite en entier ; écrite sans année
+    par une source dont on connaît la parution ; ou désignée par son jour dans un
+    texte paru le jour même ou dans les six jours suivants. Une date à venir doit
+    être écrite : « jeudi » pourrait être celui d'avant."""
+    ecrite = re.compile(rf"(?<!\d){'(?:1er|1)' if d.day == 1 else d.day}\s+{_MOIS[d.month - 1]}"
+                        r"(?:\s+(20\d\d))?(?!\d)")
+    nomme = re.compile(rf"\b{_JOURS[d.weekday()]}\b(?!\s+(?:prochain|dernier))")
+    for texte, parution in textes:
+        for m in ecrite.finditer(texte):
+            if int(m[1]) == d.year if m[1] else (
+                    parution and _plus_proche(d.day, d.month, parution) == d):
+                return True
+        if parution and 0 <= (parution - d).days <= 6 and nomme.search(texte):
+            return True
+    return False
+
+
+def dates_prouvees(phrase: str, textes: list, jour: date) -> list:
+    """Dates écrites dans la phrase et portées par une source, telles qu'écrites."""
+    vues = []
+    sans_dates_prouvees(phrase, textes, jour, vues)
+    return vues
+
+
+def sans_dates_prouvees(phrase: str, textes: list, jour: date, vues: list | None = None) -> str:
+    """La phrase sans les dates qu'une source porte, pour contrôler le reste.
+    Une date que rien ne porte reste : ses nombres seront exigés comme avant."""
+    if nuits_impossibles(phrase):
+        return str(phrase or "")
+
+    def _remplace(m):
+        mois = _MOIS.index(m[2].lower()) + 1
+        reste = False
+
+        def _un(x):
+            nonlocal reste
+            j = int(re.match(r"\d+", x[0])[0])
+            d = _d(m[3], mois, j) if m[3] else _plus_proche(j, mois, jour)
+            if d and date_prouvee(d, textes):
+                return ""
+            reste = True
+            return x[0]
+        jours = re.sub(_J, _un, m[1])
+        if reste:
+            return f"{jours} {m[2]} {m[3] or ''}"
+        if vues is not None:
+            vues.append(m[0])
+        return " "
+    return _DATES_ECRITES.sub(_remplace, str(phrase or ""))

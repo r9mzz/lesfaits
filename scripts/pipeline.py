@@ -33,6 +33,7 @@ import choix_image
 import couverture
 import sources_connues
 import dates_sources
+from controles_texte import couper_phrases as _couper_phrases
 
 def _esc_json(s: str) -> str:
     """Échappement sûr pour insertion dans un bloc <script type=application/ld+json>."""
@@ -2247,10 +2248,20 @@ _VICTIMES = re.compile(r"\b(?:morts?|tu[ée]e?s?|bless[ée]e?s?|victimes)\b")
 _PARTI_ECOLOGISTE = re.compile(r"\b[ÉE]cologistes\b|\bEurope [ÉE]cologie\b|\bEELV\b")
 
 
-def _scores_categories(text: str) -> dict:
+# 25/12 : une frappe de drone sur le CICR à Kyiv, six morts, est sortie en Tech.
+_FRAPPE = re.compile(r"\bdrones? \w+ (?:frappe|touche|vise|tue)|\bfrappes\b|"
+                     r"\bmissiles?\b|\bbombardements?\b")
+# 25/12 : « refusée » contient « fusée », et Harry Potter est sorti en Science.
+# Un mot-clé se cherche donc au début d'un mot (la fin reste libre : pluriels).
+_MOTS_CLES_RE = {kw: re.compile((r"(?<![a-zà-öø-ÿœ])" if kw[0] != " " else "") + re.escape(kw))
+                 for kws in CATEGORIES_MAP.values() for kw in kws}
+
+
+def _scores_categories(text: str, faibles: bool = True) -> dict:
     """Score lexical brut par catégorie : un mot-clé trouvé dans le titre
     (≈120 premiers caractères) pèse 3, dans le corps 1. Les mots-clés à faible
-    pouvoir discriminant (_MOTS_FAIBLES) ne comptent que dans le titre, pour 2."""
+    pouvoir discriminant (_MOTS_FAIBLES) ne comptent que dans le titre, pour 2,
+    et pour rien si `faibles` est faux."""
     text_l = _DEPRESSION_METEO.sub("cyclone", _PARTI_ECOLOGISTE.sub("parti", text).lower())
     head   = text_l[:120]
     scores = {}
@@ -2258,12 +2269,12 @@ def _scores_categories(text: str) -> dict:
         s = 0
         for kw in kws:
             faible = kw in _MOTS_FAIBLES
-            if kw in head:
-                s += 2 if faible else 3
-            elif not faible and kw in text_l:
+            if _MOTS_CLES_RE[kw].search(head):
+                s += 3 if not faible else 2 if faibles else 0
+            elif not faible and _MOTS_CLES_RE[kw].search(text_l):
                 s += 1
         scores[cat] = s
-    if _DRAME.search(head) and _VICTIMES.search(head):
+    if (_DRAME.search(head) or _FRAPPE.search(head)) and _VICTIMES.search(head):
         scores["societe"] = max(scores.values()) + 1
     return scores
 
@@ -3945,7 +3956,7 @@ def resume_repete_corps(art: dict) -> list[str]:
     if isinstance(resume, str):
         resume = [resume]
     faits = (art.get("corps", {}) or {}).get("faits", "") or ""
-    faits_phrases = [p.strip() for p in re.split(r"(?<=[.!?])\s+", faits) if len(p.strip()) > 20][:6]
+    faits_phrases = [p.strip() for p in _couper_phrases(faits) if len(p.strip()) > 20][:6]
 
     violations = []
     for r in resume:
@@ -3964,7 +3975,7 @@ def resume_repete_corps(art: dict) -> list[str]:
     # niveau phrase, toutes entrées du résumé confondues.
     phrases_resume = []
     for r in resume:
-        for ph in re.split(r"(?<=[.!?])\s+", (r or "").strip()):
+        for ph in _couper_phrases((r or "").strip()):
             ph = ph.strip()
             if len(ph) > 40:
                 phrases_resume.append(ph)
@@ -3995,7 +4006,7 @@ def faits_repetitifs(art: dict) -> list[str]:
     corps = art.get("corps", {}) or {}
     for section in ("faits", "contexte", "nuances"):
         texte = corps.get(section, "") or ""
-        phrases = [p.strip() for p in re.split(r"(?<=[.!?])\s+", texte) if len(p.strip()) > 40]
+        phrases = [p.strip() for p in _couper_phrases(texte) if len(p.strip()) > 40]
         # Corps de phrase sans le préfixe d'attribution
         noyaux = [(_ATTRIB_PREFIX_RE.sub("", p), p) for p in phrases]
         for i in range(len(noyaux)):
@@ -4019,7 +4030,7 @@ def faits_repetitifs(art: dict) -> list[str]:
         texte = corps.get(section, "") or ""
         phrases_par_section[section] = [
             _ATTRIB_PREFIX_RE.sub("", p.strip())
-            for p in re.split(r"(?<=[.!?])\s+", texte) if len(p.strip()) > 40
+            for p in _couper_phrases(texte) if len(p.strip()) > 40
         ]
     paires = [("faits", "contexte"), ("faits", "nuances"), ("contexte", "nuances")]
     for sec_a, sec_b in paires:
@@ -4148,7 +4159,7 @@ def _reduire_en_breve(art: dict) -> None:
     elif len(resume) == 1:
         # Une seule entrée mais plusieurs phrases dedans : même défaut, autre
         # forme. On coupe à la fin de la première.
-        phrases = re.split(r"(?<=[.!?])\s+", str(resume[0]).strip())
+        phrases = _couper_phrases(str(resume[0]).strip())
         if len(phrases) > 1:
             art["resume"] = [phrases[0]]
 
@@ -4207,7 +4218,7 @@ def _supprimer_phrases_identiques(art: dict) -> int:
         resume = [resume]
     vues = set()
     for r in resume:
-        for p in re.split(r"(?<=[.!?])\s+", str(r or "")):
+        for p in _couper_phrases(str(r or "")):
             if len(p.strip()) > 40:
                 vues.add(_cle(p))
 
@@ -4215,7 +4226,7 @@ def _supprimer_phrases_identiques(art: dict) -> int:
     for section in ("faits", "contexte", "nuances"):
         texte = corps.get(section, "") or ""
         conservees = []
-        for p in re.split(r"(?<=[.!?])\s+", texte):
+        for p in _couper_phrases(texte):
             p = p.strip()
             if not p:
                 continue
@@ -4257,7 +4268,7 @@ def _supprimer_phrases_dupliquees(art: dict) -> int:
         resume = [resume]
     gardees = []  # (noyau, ngrams) des phrases conservées
     for r in resume:
-        for p in re.split(r"(?<=[.!?])\s+", str(r or "")):
+        for p in _couper_phrases(str(r or "")):
             if len(p.strip()) > 40:
                 noyau = _ATTRIB_PREFIX_RE.sub("", p.strip())
                 gardees.append((noyau, _ngrams5(noyau)))
@@ -4296,7 +4307,7 @@ def _supprimer_phrases_dupliquees(art: dict) -> int:
     _plancher_atteint = False
     for section in ("faits", "contexte", "nuances"):
         texte = corps.get(section, "") or ""
-        phrases = [p.strip() for p in re.split(r"(?<=[.!?])\s+", texte) if p.strip()]
+        phrases = [p.strip() for p in _couper_phrases(texte) if p.strip()]
         conservees = []
         for p in phrases:
             if len(p) <= 40:
@@ -4347,7 +4358,7 @@ def attributions_trop_repetitives(art: dict) -> list[str]:
     total = 0
     for texte in textes:
         total += len(re.findall(r"\b(?:Selon|D['’]après)\s", texte, re.IGNORECASE))
-        phrases = [p for p in re.split(r"(?<=[.!?])\s+", texte) if p.strip()]
+        phrases = [p for p in _couper_phrases(texte) if p.strip()]
         consecutives = 0
         for ph in phrases:
             if _ATTRIB_DEBUT_RE.match(ph):
@@ -4988,7 +4999,7 @@ def sources_non_fusionnees(art: dict) -> list[str]:
     feedback = []
     for section in ("faits", "contexte", "nuances"):
         texte = str(corps.get(section, "") or "")
-        phrases = [p for p in re.split(r"(?<=[.!?])\s+", texte) if p.strip()]
+        phrases = [p for p in _couper_phrases(texte) if p.strip()]
         serie_noms: dict[str, str] = {}
         serie_len = 0
         for ph in phrases:
@@ -5250,7 +5261,7 @@ def nuances_vagues(art: dict) -> list[str]:
     texte = str(corps.get("nuances", "") or "")
     if not texte:
         return []
-    phrases = re.split(r"(?<=[.!?])\s+", texte)
+    phrases = _couper_phrases(texte)
     trouvees = []
     for i, phrase in enumerate(phrases):
         m = _NUANCE_VAGUE_RE.search(phrase)
@@ -5871,8 +5882,8 @@ def _mise_en_forme_vitrine(art: dict) -> list[str]:
         paragraphes = [x for x in re.split(r"[\r\n]+", texte) if x.strip()]
         if len(paragraphes) >= minimum:
             continue
-        phrases = [x for x in re.split(r"(?<=[.!?»])\s+(?=[«\"A-ZÀ-ÖØ-Ý0-9])",
-                                        " ".join(p.strip() for p in paragraphes)) if x.strip()]
+        phrases = [x for x in _couper_phrases(" ".join(p.strip() for p in paragraphes), re.compile(
+            r"(?<=[.!?»])\s+(?=[«\"A-ZÀ-ÖØ-Ý0-9])")) if x.strip()]
         if len(phrases) < minimum:
             continue
         taille = len(phrases) / minimum
@@ -6500,6 +6511,13 @@ def ancrer_article(art: dict, sources_fournies: list,
     _sources_normees = [_ct.norme(r) for r in par_url.values() if len(r) >= 200]
     _sources_normees += [_ct.norme(s.get("title")) for s in sources_fournies or []
                          if _sources_normees and isinstance(s, dict)]
+    # 25/12 : « le 24 décembre » n'est pas un chiffre comme un autre. Quand une
+    # source parue le 25 dit « jeudi », la date est prouvée (voir `dates_sources`) ;
+    # les autres nombres de la phrase restent contrôlés comme avant.
+    _aujourdhui = datetime.now().date()
+    _textes_dates = dates_sources.textes_dates(
+        list(sources_fournies or []) + ([{"url": url_origine, "snippet": _org}] if _org else []),
+        _aujourdhui)
 
     def _filtrer(texte: str, lieu: str) -> str:
         nonlocal mots_total, mots_retires
@@ -6507,9 +6525,9 @@ def ancrer_article(art: dict, sources_fournies: list,
         for ligne in str(texte or "").split("\n"):
             # 24/12 : « a « exhorté vivement » Washington à… » était coupée après le
             # guillemet ; une moitié pouvait être retirée et l'autre publiée seule.
-            phrases = [p for p in re.split(
+            phrases = [p for p in _couper_phrases(ligne, re.compile(
                 r"(?:(?<=[.!?])|(?<=[.!?]»)|(?<=[.!?][\s\u00a0\u202f]»))\s+"
-                r"(?=[«\"A-ZÀ-ÖØ-Ý0-9])", ligne) if p.strip()]
+                r"(?=[«\"A-ZÀ-ÖØ-Ý0-9])")) if p.strip()]
             gardees = []
             for ph in phrases:
                 n_mots = len(ph.split())
@@ -6520,7 +6538,8 @@ def ancrer_article(art: dict, sources_fournies: list,
                     reference = " ".join(refs.get(a, "") for a in appels)
                 else:
                     reference = tout
-                ok, motif = _phrase_ancree(sans_appels, reference, noms_sources)
+                controlee = dates_sources.sans_dates_prouvees(sans_appels, _textes_dates, _aujourdhui)
+                ok, motif = _phrase_ancree(controlee, reference, noms_sources)
                 # Mauvais numéro, phrase juste (23/12). Essai d'article sur Canal+ :
                 # « 34 % d'UGC », « 300 millions par an » étaient dans Le Temps, mais
                 # le rédacteur avait écrit le numéro de La Croix ; huit phrases
@@ -6529,7 +6548,7 @@ def ancrer_article(art: dict, sources_fournies: list,
                 # Sans effet sur les brèves : 0 phrase numérotée sur 574 mesurées.
                 if appels and not ok:
                     _juste = next((i for i, r in refs.items() if i not in appels
-                                   and _phrase_ancree(sans_appels, r, noms_sources)[0]), None)
+                                   and _phrase_ancree(controlee, r, noms_sources)[0]), None)
                     if _juste:
                         ok, motif = True, ""
                         _pose = iter([f"[{_juste}]"])
@@ -6578,7 +6597,7 @@ def ancrer_article(art: dict, sources_fournies: list,
                 # refusait — c'est pourquoi le test est dans `if ok`.
                 if ok and ANCRAGE_CHIFFRES_PAR_SOURCE and not appels:
                     _ok_n, _motif_n = _chiffres_dune_seule_source(
-                        sans_appels, _sources_chiffres, _hotes_cites)
+                        controlee, _sources_chiffres, _hotes_cites)
                     if not _ok_n:
                         ok, motif = False, _motif_n
                 # 24/12 : 3 citations sur 49 n'étaient pas les mots de la source.
@@ -6664,9 +6683,11 @@ def ancrer_article(art: dict, sources_fournies: list,
 _PROMPT_CHAPEAU = (
     "Tu reçois le titre et les faits déjà vérifiés d'une brève de presse. Écris "
     "son chapeau : UNE phrase de 12 à 30 mots qui dit le fait principal. "
-    "N'utilise QUE ce qui est écrit dans les faits, avec leurs mots. AUCUN "
-    "chiffre, AUCUNE date, aucun commentaire, aucune cause ni conséquence "
-    "ajoutée, aucun renvoi entre crochets. Réponds par la phrase seule.")
+    "N'utilise QUE ce qui est écrit dans le titre et les faits, avec leurs mots. "
+    "Si une DATE est donnée, reprends-la telle quelle ; si un CHIFFRE est donné, "
+    "reprends-le tel quel. AUCUN autre chiffre, AUCUNE autre date, aucun "
+    "commentaire, aucune cause ni conséquence ajoutée, aucun renvoi entre "
+    "crochets. Réponds par la phrase seule.")
 
 
 # Part des mots du titre et du chapeau qu'un éditeur doit porter pour compter
@@ -6703,8 +6724,8 @@ def editeurs_de_l_evenement(art: dict, sources_fournies: list,
 
 
 def chapeau_de_secours(art: dict, sources_fournies: list, contenu_origine: str = "",
-                       url_origine: str = "", appel=None) -> str:
-    """Réécrit UNE fois le chapeau que l'ancrage vient de retirer, sinon "".
+                       url_origine: str = "", appel=None, retire: str = "") -> str:
+    """Réécrit le chapeau (`retire`) que l'ancrage vient de retirer, sinon "".
 
     22/12 : explosion en Serbie, grand âge, budget 2027. Trois sujets du jour
     ont perdu leur seule phrase de chapeau à l'ancrage, sont quand même passés
@@ -6712,13 +6733,48 @@ def chapeau_de_secours(art: dict, sources_fournies: list, contenu_origine: str =
 
     Aucun contrôle n'est assoupli : la nouvelle phrase part des phrases
     restées après l'ancrage, repasse le MÊME ancrage, puis la vérification.
-    Ne lève jamais : en cas d'échec la brève est refusée, comme avant."""
+    Ne lève jamais : en cas d'échec la brève est refusée, comme avant.
+
+    25/12 : la consigne interdisait toute date et tout chiffre. Quatre brèves sont
+    sorties sans dire quand, et une titrait « 115 morts » sans aucun bilan dans le
+    texte. On redonne la date que les sources portent et le chiffre du titre ; à
+    défaut un second essai sans le chiffre. Un chapeau qui laisse la brève sans
+    date, ou son titre sans appui, est refusé."""
+    import controles_texte as _ct
     faits = str((art.get("corps") or {}).get("faits") or "").strip()
     if not faits:
         return ""
+    jour = datetime.now().date()
+    textes = dates_sources.textes_dates(
+        list(sources_fournies or [])
+        + ([{"url": url_origine, "snippet": contenu_origine}] if contenu_origine else []), jour)
+    dates = (dates_sources.dates_prouvees(retire, textes, jour)
+             or dates_sources.dates_prouvees(faits, textes, jour))
+    chiffres = _ct.chiffres_du_titre_absents(art.get("titre"), faits)
+    for avec in ([True, False] if chiffres else [False]):
+        phrase = _un_chapeau(art, faits, dates[:1], chiffres if avec else [], sources_fournies,
+                             contenu_origine, url_origine, appel)
+        if not phrase:
+            continue
+        if dates and _ct.sans_repere_de_temps(f"{phrase} {faits}"):
+            print("     [CHAPEAU] réécriture refusée : la brève ne dirait pas quand")
+            continue
+        manquants = _ct.chiffres_du_titre_absents(art.get("titre"), f"{phrase} {faits}")
+        if manquants:
+            print(f"     [CHAPEAU] réécriture refusée : {', '.join(manquants)} n'est que dans le titre")
+            continue
+        return phrase
+    return ""
+
+
+def _un_chapeau(art: dict, faits: str, dates: list, chiffres: list, sources_fournies: list,
+                contenu_origine: str, url_origine: str, appel) -> str:
+    """Un essai de `chapeau_de_secours`, repassé à l'ancrage ; "" s'il échoue."""
     messages = [{"role": "system", "content": _PROMPT_CHAPEAU},
-                {"role": "user", "content": f"TITRE : {art.get('titre') or ''}\n\nFAITS :\n"
-                 + re.sub(r"\s*\[\d+\]", "", faits)}]
+                {"role": "user", "content": f"TITRE : {art.get('titre') or ''}\n"
+                 + (f"DATE : {dates[0]}\n" if dates else "")
+                 + (f"CHIFFRE : {', '.join(chiffres)}\n" if chiffres else "")
+                 + "\nFAITS :\n" + re.sub(r"\s*\[\d+\]", "", faits)}]
     try:
         if appel is None:
             r = _client(GROQ_ALL_KEYS[0][0]).chat.completions.create(
@@ -6735,7 +6791,7 @@ def chapeau_de_secours(art: dict, sources_fournies: list, contenu_origine: str =
         return ""
     phrase = " ".join(texte.split()).strip(" \"«»")
     if (not 8 <= len(phrase.split()) <= 40 or not phrase.endswith(".")
-            or re.search(r"[.!?]\s+[A-ZÀ-Ý]", phrase)):
+            or len(_couper_phrases(phrase)) > 1):
         return ""
     essai = {"titre": art.get("titre"), "resume": [phrase], "corps": {},
              "sources": art.get("sources") or []}
@@ -12124,10 +12180,19 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                 _texte_art, [_ct.norme(t) for t in _textes_src if len(str(t or "")) >= 200])]
         precision_pb += [f"« {j} » : ce jour de la semaine ne correspond pas à cette date"
                          for j in _ct.jours_faux(_texte_art, datetime.now().date())]
+        precision_pb += [f"« {n} » : une nuit va d'un jour au lendemain ; donne la bonne nuit, ou "
+                         "chacune des nuits séparément" for n in _ct.nuits_impossibles(_texte_art)]
         if _ct.sans_repere_de_temps(_chapeau(art)):
             precision_pb.append(
                 "le chapeau ne dit pas QUAND le fait a eu lieu : ajoute le jour ou la date que "
                 "donnent les sources ; si aucune ne le donne, n'en invente pas")
+        _inventes = _ct.mots_inventes(art.get("titre"), _textes_src)
+        precision_pb += [f"« {m} », dans le titre, n'est pas un mot français : réécris le titre"
+                         for m in _inventes]
+        precision_pb += [f"le titre donne « {n} », que ni le chapeau ni « Les faits » ne reprennent : "
+                         "écris ce chiffre et ce qu'il compte dans le chapeau"
+                         for n in _ct.chiffres_du_titre_absents(
+                             art.get("titre"), _texte_art[len(str(art.get("titre") or "")):])]
         if precision_pb:
             print(f"     [PRÉCISION] {len(precision_pb)} défaut(s) : "
                   + " ; ".join(p[:70] for p in precision_pb[:3]))
@@ -12224,6 +12289,11 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
             if _vieux_jour and _chapeau_vieux(_chapeau(art), datetime.now().date()):
                 print("     [REJET] ÉVÉNEMENT ANCIEN — le chapeau raconte toujours un fait de "
                       "plus de deux semaines après réécriture")
+                return False
+            _inventes = _inventes and _ct.mots_inventes(art.get("titre"), _textes_src)
+            if _inventes:
+                print(f"     [REJET TITRE] mot inconnu du français après réécriture : "
+                      f"{', '.join(_inventes)}")
                 return False
             if copie_pb:
                 print(f"     [COPIE] {len(copie_pb)} phrase(s) recopiée(s) avant relance, "
@@ -12468,6 +12538,7 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         # (`showcase_quality`) n'est PAS modifiée : seul le rédacteur reçoit une
         # chance de corriger ce qu'elle refuse. Désactivé hors fournisseur gratuit.
         if ANCRAGE_STRICT and isinstance(art, dict):
+            _avant_ancrage = _chapeau(art)
             _ok_a, _journal_a = ancrer_article(art, extra, contenu_origine=content,
                                                url_origine=item.get("url") or "")
             for _ligne_a in _journal_a:
@@ -12478,7 +12549,8 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                 return False
             if article_type == "breve" and not art.get("resume"):
                 _secours = chapeau_de_secours(art, extra, contenu_origine=content,
-                                              url_origine=item.get("url") or "")
+                                              url_origine=item.get("url") or "",
+                                              retire=_avant_ancrage)
                 if not _secours:
                     print("     [REJET ANCRAGE] chapeau retiré et réécriture non "
                           "étayée — vérification évitée")
@@ -12870,7 +12942,10 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
         # 24/12 : « Chine et États-Unis prolongent leur trêve douanière » partait en
         # Tech pour deux mots de la fin. Le titre et le chapeau disent le sujet :
         # quand ils désignent nettement une rubrique, le corps ne la change plus.
-        _scores_tete = _scores_categories(" ".join((art.get("titre", ""), _resume_cat)))
+        # 25/12 : « après accord avec le laboratoire » suffisait à classer un
+        # traitement du cancer en Science ; un mot faible ne désigne rien nettement.
+        _scores_tete = _scores_categories(" ".join((art.get("titre", ""), _resume_cat)),
+                                          faibles=False)
         _tete = max(_CAT_PRIORITE, key=lambda c: _scores_tete[c])
         if (_scores_tete[_tete] >= SCORE_CATEGORIE_MIN
                 and sum(v == _scores_tete[_tete] for v in _scores_tete.values()) == 1):

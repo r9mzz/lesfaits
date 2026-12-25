@@ -2,7 +2,9 @@
 
 - citation : ce qui est entre « » doit se lire tel quel dans une source reçue ;
 - jour et date : « vendredi 26 décembre » quand le 26 est un samedi ;
-- chapeau sans aucun repère de temps : le lecteur ne sait pas quand.
+- chapeau sans aucun repère de temps : le lecteur ne sait pas quand ;
+- phrases : « J. K. Rowling » n'en termine pas une (25/12) ;
+- titre : mot inventé (« vetter »), chiffre que le texte ne donne pas (25/12).
 
 Aucun appel réseau, aucun modèle.
 """
@@ -75,3 +77,86 @@ def jours_faux(texte: str, publie: date) -> list:
 
 def sans_repere_de_temps(chapeau: str) -> bool:
     return bool((chapeau or "").strip()) and not _REPERE_RE.search(chapeau)
+
+
+# 25/12 : « les positions de J. » / « K. Rowling, comme étant… » publié en deux
+# morceaux. Un découpage qui coupe après une initiale laisse l'ancrage en retirer
+# une moitié et publier l'autre.
+_FIN_PHRASE_RE = re.compile(r"(?<=[.!?])\s+")
+_ABREGE_RE = re.compile(
+    r"(?:^|(?<=[\s(«\"'’\-.]))(?:[A-ZÀ-ÖØ-Ý]|MM|Mme|Mlle|Dr|Pr|Me|St|Ste|Mgr|Jr)\.$")
+# « hépatite B. », « vitamine D. », « plan B. » : là, la lettre finit la phrase.
+_LETTRE_FINALE_RE = re.compile(
+    r"\b(?:vitamines?|h[ée]patites?|grippes?|groupes?|plans?|types?|cat[ée]gories?|classes?|"
+    r"s[ée]ries?|zones?|ligues?|annexes?|lettres?|halls?|terminal|terminaux|b[âa]timents?|"
+    r"lignes?|niveaux?|notes?|poules?|point)\s+[A-Z]\.$", re.I)
+
+
+def couper_phrases(texte: str, motif=_FIN_PHRASE_RE) -> list:
+    """`motif.split(texte)`, sans couper après une initiale ni une civilité."""
+    texte = str(texte or "")
+    morceaux, debut = [], 0
+    for m in motif.finditer(texte):
+        avant = texte[debut:m.start()][-40:]
+        if _ABREGE_RE.search(avant) and not _LETTRE_FINALE_RE.search(avant):
+            continue
+        morceaux.append(texte[debut:m.start()])
+        debut = m.end()
+    return morceaux + [texte[debut:]]
+
+
+def nuits_impossibles(texte: str) -> list:
+    """« la nuit du 21 au 24 décembre » (Kinshasa, 25/12) : deux nuits fondues en une,
+    chaque date étant pourtant dans les sources. Une nuit va d'un jour au suivant."""
+    fautes = []
+    for m in re.finditer(r"nuit du (?:\w+ )?(\d{1,2}|1er)(?: \w+)? au (?:\w+ )?(\d{1,2}|1er)\b",
+                         str(texte or ""), re.I):
+        a, b = (int(re.match(r"\d+", x)[0]) for x in m.groups())
+        if not (b == a + 1 or (b == 1 and a >= 28)):
+            fautes.append(m[0])
+    return fautes
+
+
+_LEXIQUE = None
+
+
+def _lexique():
+    """Mots français de pyspellchecker ; vide si le paquet manque : le contrôle
+    se tait alors, il ne bloque rien."""
+    global _LEXIQUE
+    if _LEXIQUE is None:
+        try:
+            from spellchecker import SpellChecker
+            _LEXIQUE = SpellChecker(language="fr", distance=1).word_frequency.dictionary
+        except Exception as e:  # noqa: BLE001
+            print(f"     [LEXIQUE] indisponible ({type(e).__name__}), titres non contrôlés")
+            _LEXIQUE = {}
+    return _LEXIQUE
+
+
+def mots_inventes(titre: str, sources: list) -> list:
+    """Mots du titre absents du lexique français ET de toutes les sources :
+    « ne pas vetter la loi », « Bethléem celebrate Noël ». Le lexique seul ne
+    suffit pas : « drone » et « mégabassine » n'y sont pas. Mesuré le 25/12 sur
+    232 titres : 47 mots hors lexique, dont ces deux-là que nulle source n'écrit."""
+    lexique = _lexique()
+    if not lexique or not any(sources):
+        return []
+    lus = set()
+    for s in sources:
+        lus.update(re.findall(r"[a-zà-öø-ÿœæ]+", str(s or "").lower()))
+    return [m for m in re.findall(r"(?<![\w.\-])[a-zà-öø-ÿœæ]{4,}(?![\w\-'’]|\.\w)", str(titre or ""))
+            if m not in lexique and m not in lus and m.replace("œ", "oe") not in lexique]
+
+
+def _nombres(texte: str) -> set:
+    t = re.sub(r"(?<=\d)[\s\u00a0\u202f.](?=\d{3}\b)", "", str(texte or ""))
+    return {n.replace(",", ".") for n in re.findall(r"(?<![\w\-/.])\d+(?:[.,]\d+)?(?![\w\-/])", t)}
+
+
+def chiffres_du_titre_absents(titre: str, texte: str) -> list:
+    """« Au moins 115 morts à Kinshasa », et le texte ne donne aucun bilan (25/12).
+    Les années et les nombres d'un chiffre, souvent écrits en lettres, ne comptent pas."""
+    titre = re.sub(r"\b\d{1,2}(?:er)?\s+(?:" + "|".join(MOIS) + r")\b", " ", str(titre or ""), flags=re.I)
+    return sorted(n for n in _nombres(titre) - _nombres(texte)
+                  if len(n) > 1 and not re.fullmatch(r"(?:19|20)\d\d", n))
