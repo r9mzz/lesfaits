@@ -170,11 +170,7 @@ jobs:
         if: steps.garde.outputs.passer != 'true'
         run: |
           pip install --quiet pyflakes
-          if python -m pyflakes scripts/*.py | grep -i "undefined name"; then
-            echo "::error::Nom indéfini détecté — le run échouerait à l'exécution."
-            exit 1
-          fi
-          echo "Aucun nom indéfini."
+          python scripts/verifier_noms.py
 
       - name: Prévol qualité vitrine
         if: steps.garde.outputs.passer != 'true'
@@ -418,4 +414,20 @@ jobs:
           if [ "$NB_NEW" -gt 0 ] && [ "$HEURE" -ge 6 ] && [ "$HEURE" -lt 21 ]; then
             gh workflow run deploy.yml --ref main \
               || echo "::warning::Déploiement immédiat refusé — le créneau suivant publiera."
+          fi
+
+      # ── PANNE DE PROGRAMME : ne jamais finir en vert ──────────────────────
+      # Les 24 et 25/12, trois runs ont fini en vert avec 61 sujets morts de la
+      # même erreur de code et zéro brève. Placée après la sauvegarde : ce qui a
+      # été produit est enregistré, puis le run est marqué en échec.
+      - name: Alerter si des sujets ont planté
+        if: always() && steps.garde.outputs.passer != 'true'
+        run: |
+          LOG="${RUNNER_TEMP}/lesfaits-pipeline.log"
+          [ -f "$LOG" ] || exit 0
+          N=$(grep -cE "\[ERREUR\] [A-Za-z]*(Error|Exception):" "$LOG" || true)
+          echo "Sujets morts d'une erreur de programme : ${N}"
+          if [ "$N" -ge 3 ]; then
+            echo "::error::${N} sujets morts d'une erreur de programme : $(grep -m1 -F '[ERREUR]' "$LOG")"
+            exit 1
           fi

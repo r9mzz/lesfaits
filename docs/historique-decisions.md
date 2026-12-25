@@ -3265,3 +3265,15 @@ milliers de « liens cassés » qui fonctionnent parfaitement.
 - Les fichiers générés (articles/, index.html, feed.xml, data/*.json…) sont
   commités par le bot à chaque run : en cas de conflit sur ces fichiers, prendre
   la version de main puis relancer `--rebuild`.
+
+
+## 25/12/2026 — trois runs sans une brève : une erreur de code, pas un refus
+
+Runs 51620272375 (24/12, 17 h), 51645362177 (19 h 37) et 51735334988 (25/12, 6 h 54) : 0 brève, conclusion verte. 18, 22 et 21 sujets rédigés puis morts de la même `UnboundLocalError` : la fonction `_chapeau`, ajoutée le 24/12, portait le nom d'une variable affectée plus bas dans `generer_article`. En Python, le nom devient alors local à toute la fonction, donc vide à la première lecture.
+
+Pourquoi rien ne l'a vu :
+- pyflakes la signalait (« referenced before assignment »), mais le filtre ne gardait que « undefined name ». Remplacé par `scripts/verifier_noms.py`, qui lit aussi la source préparée du runtime ;
+- aucun des 105 tests n'exécutait `generer_article`. `test_generer_article.py` y fait passer trois brèves avec un faux modèle ; il échoue sur le code du 24/12 ;
+- un run dont tous les sujets plantent finissait en vert. Il s'arrête maintenant au troisième sujet mort de la même erreur (`[PANNE PROGRAMME]`), et le run finit en échec dès trois sujets plantés.
+
+Vu dans ces mêmes journaux : la redite par le texte a écarté 7 brouillons, tous de vraies redites de brèves en ligne (tempête américaine, rencontre Eisenkot-Trump ×3, Starlink, succession à l'ONU ×2).

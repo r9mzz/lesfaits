@@ -11518,6 +11518,17 @@ def _choisir_modele_du_sujet() -> None:
         GROQ_MODEL = verification_legacy.GROQ_MODEL = modele
 
 
+# Erreurs de PROGRAMME rencontrées par `generer_article` : ni un refus éditorial, ni une
+# panne du fournisseur. Le 24/12, 61 sujets de suite sont morts de la même, run en vert.
+_PLANTAGES: list[str] = []
+PLANTAGES_MAX = 3
+
+
+def _panne_programme() -> str:
+    """L'erreur qui a tué au moins PLANTAGES_MAX sujets, sinon ""."""
+    return next((e for e, n in Counter(_PLANTAGES).items() if n >= PLANTAGES_MAX), "")
+
+
 def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, date_pub: str,
                     published_topics: set | None = None,
                     budget_formats: dict | None = None) -> bool:
@@ -12466,14 +12477,14 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
                       "trop de texte non étayé pour publier")
                 return False
             if article_type == "breve" and not art.get("resume"):
-                _chapeau = chapeau_de_secours(art, extra, contenu_origine=content,
+                _secours = chapeau_de_secours(art, extra, contenu_origine=content,
                                               url_origine=item.get("url") or "")
-                if not _chapeau:
+                if not _secours:
                     print("     [REJET ANCRAGE] chapeau retiré et réécriture non "
                           "étayée — vérification évitée")
                     return False
-                art["resume"] = [_chapeau]
-                print(f"     [CHAPEAU] réécrit depuis les faits étayés — « {_chapeau[:110]} »")
+                art["resume"] = [_secours]
+                print(f"     [CHAPEAU] réécrit depuis les faits étayés — « {_secours[:110]} »")
             if article_type == "breve":
                 _editeurs = editeurs_de_l_evenement(art, extra, contenu_origine=content,
                                                     url_origine=item.get("url") or "")
@@ -12958,6 +12969,8 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
             tb_str = _tb2.format_exc()
             print(f"     [ERREUR] {type(e).__name__}: {err}")
             print(tb_str)
+            if isinstance(e, (NameError, TypeError, AttributeError, LookupError, ImportError)):
+                _PLANTAGES.append(f"{type(e).__name__}: {err[:120]}")
     return False
 
 
@@ -13202,6 +13215,10 @@ def run(dry_run=False, text_input=None, nb_max=36):
                       f"minuit) : les tokens brûlés hier après-midi pèsent encore "
                       f"ce matin. Les sujets restants seront retentés au prochain "
                       f"créneau.")
+                break
+            if _panne_programme() and not new_pub:
+                print(f"  [PANNE PROGRAMME] {PLANTAGES_MAX} sujets morts de la même erreur de "
+                      f"code, aucune brève : arrêt du run — {_panne_programme()}")
                 break
             time.sleep(1)
 

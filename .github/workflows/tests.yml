@@ -24,6 +24,10 @@ jobs:
           cache: pip
       - name: Installer les dépendances
         run: pip install -r requirements.txt pytest
+      - name: Noms indéfinis ou lus trop tôt
+        run: |
+          pip install --quiet pyflakes
+          python scripts/verifier_noms.py
       - name: Compiler tous les scripts (détecte les erreurs de syntaxe)
         run: python -m py_compile scripts/*.py
       - name: Tests avec fixtures pytest
@@ -53,6 +57,7 @@ jobs:
           scripts/test_doublon_texte.py
           scripts/test_controles_texte.py
           scripts/test_compteur_visites.py
+          scripts/test_generer_article.py
           scripts/test_fusion_publication.py
           scripts/test_encodage_pages.py
           scripts/test_collision_runs.py

@@ -102,7 +102,10 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
 - Un contrôle qui refuse se juge sur les textes qu'il a refusés : « chronologie
   contradictoire » en jetait 10 sur 10 à tort (24/12).
 - Un test verrouille une **propriété**, pas une valeur ni un libellé.
-- Un test unitaire ne voit pas un site d'appel : `pyflakes` est bloquant.
+- Un test unitaire ne voit pas un site d'appel : `scripts/verifier_noms.py` est bloquant
+  et `test_generer_article.py` fait passer une brève dans toute la chaîne. Toute branche
+  ajoutée à `generer_article` s'y essaie avant de pousser (24/12 : 61 sujets morts d'un
+  nom de fonction repris comme variable, trois runs verts sans une brève).
 - `--rebuild` ne régénère pas le HTML des articles publiés : il faut un script de
   reprise. En local, il retire newsletter et lecteur audio : **ne committer que les
   sources, jamais les pages générées**.
@@ -141,7 +144,7 @@ une ligne dans `corrections.html`. Jamais de correction silencieuse.
 
 ## Avant de pousser
 
-    python -m pyflakes scripts/*.py | grep "undefined name"    # doit être vide
+    python scripts/verifier_noms.py        # 0 nom indéfini ou lu trop tôt
     python scripts/check_seo.py
     # puis les tests listés dans .github/workflows/tests.yml (20 s en parallèle)
     # jamais `scripts/test_*.py` par motif : test_pipeline_reel.py n'est pas un test
