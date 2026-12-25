@@ -107883,5 +107883,371 @@
     "n_sources_pertinentes": 4,
     "couverture": 3,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "finlande-missile-russe-kh101-abattu-espace-aerien",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T19:45:43",
+    "problemes_initiaux": 4,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le 25 décembre, le président finlandais Alexander Stubb a annoncé que l'engin abattu le 23 décembre dans le centre du pays était très probablement un missile de croisière russe Kh-101 chargé d'explosifs.",
+          "passage": "\"L'objet qui a violé notre espace aérien le mercredi 23 décembre était très probablement un missile de croisière russe Kh-101 et contenait des explosifs\", a annoncé Alexander Stubb.",
+          "ecart": ""
+        },
+        {
+          "phrase": "l'engin avait pénétré dans l'espace aérien finlandais en provenance de Russie et été pris en chasse pendant 35 minutes par deux avions F/A-18 Hornet avant d'être abattu à 10h55 heure suisse, à une vingtaine de kilomètres au nord-est de Pihtipudas.",
+          "passage": "ce missile avait pénétré dans l'espace aérien finlandais en provenance de Russie et avait été pris en chasse pendant 35 minutes par des avions F/A-18 Hornet avant d'être abattu à 10h55 (heure suisse) dans le centre du pays, à une vingtaine de kilomètres au nord-est de la municipalité de Pihtipudas.",
+          "ecart": "L'article dit « deux avions », la source dit « des avions » sans préciser le nombre exact."
+        },
+        {
+          "phrase": "L'interception a eu lieu en partie parce que le missile volait à proximité d'un dépôt de munitions, selon L'Express.",
+          "passage": "le missile a été abattu en partie parce qu'il volait à proximité d'un dépôt de munitions.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La ministre des Affaires étrangères Elina Valtonen a convoqué l'ambassadeur russe pour obtenir des explications.",
+          "passage": "La ministre finlandaise des Affaires étrangères, Elina Valtonen, a déclaré sur X avoir convoqué l'ambassadeur russe vendredi",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Kremlin a décliné toute commentaire en attendant la fin de l'enquête.",
+          "passage": "le porte-parole du Kremlin, Dmitri Peskov, a dit qu'il ne ferait pas de commentaires \"jusqu'à ce qu'une enquête appropriée soit menée\".",
+          "ecart": "La source attribue la déclaration au porte-parole Peskov, pas au Kremlin de manière générale ; nuance mineure."
+        },
+        {
+          "phrase": "La présidente de la Commission européenne Ursula von der Leyen, le secrétaire général de l'OTAN Mark Rutte et la diplomatie française ont exprimé leur solidarité avec Helsinki.",
+          "passage": "la présidente de la Commission européenne Ursula von der Leyen a dénoncé comme \"inacceptable\" cet incident... Et Mark Rutte, au nom de l'Otan, a dit, toujours sur X, sa \"solidarité totale\" avec la Finlande... Paris, par la voix d'un porte-parole du ministre des Affaires étrangères, a dit condamner \"avec la plus grande fermeté la violation de l'espace aérien finlandais intervenue le 23 décembre et exprime sa pleine solidarité avec\" ce pays.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-25",
+      "date_evenement_extrait": "Publié le 25 décembre 2026 - 13:44 UTC+1",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "l'engin avait pénétré dans l'espace aérien finlandais en provenance de Russie et été pris en chasse pendant 35 minutes par deux avions F/A-18 Hornet",
+          "explication": "La source [1] dit « des avions F/A-18 Hornet » sans préciser le nombre ; l'article ajoute « deux » qui n'apparaît dans aucun extrait fourni."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le 25 décembre, le président finlandais Alexander Stubb a annoncé que l'engin abattu le 23 décembre dans le centre du pays était très probablement un missile de croisière russe Kh-101 chargé d'explosifs.",
+          "explication": "Le résumé omet la précision essentielle apportée par Stubb dans toutes les sources : « rien ne laissait penser à ce stade qu'il s'agissait d'un acte délibéré visant le pays nordique », ce qui nuance fortement la présentation de l'incident comme une agression."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon RTS, TV5 Monde, Euronews et L'Express",
+          "explication": "Les sources RTS [1], TV5 Monde [4] et Euronews [5] reproduisent la même dépêche AFP (mentions explicites « Par AFP » dans [4] et contenu quasi identique dans [1] et [4]) ; elles ne constituent qu'une seule source primaire relayée trois fois, ce qui gonfle artificiellement le nombre de sources indépendantes."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 6 et qualite_sources indique 4 secondaires + 2 tertiaires, mais les sources [1], [4] et [5] sont des reprises de la même dépêche AFP et ne devraient pas être comptées comme des sources secondaires indépendantes distinctes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La Finlande identifie l'engin abattu comme un missile de croisière russe",
+    "n_sources": 6,
+    "n_mots": 159,
+    "titre_rss": "Finlande: l'engin abattu mercredi était «probablement» un missile russe transportant des explosifs",
+    "matiere_faits_distincts": 1790,
+    "matiere_redondance": 0.28,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 19,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0
+  },
+  {
+    "slug": "pape-leon-xiv-benediction-noel-gaza-soudan-ukraine",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T19:51:01",
+    "problemes_initiaux": 0,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "phrases": [
+          {
+            "phrase": "Le pape Léon XIV a appelé à mettre fin aux « ténèbres de l'humanité » lors de sa bénédiction Urbi et Orbi du 25 décembre sur la place Saint-Pierre au Vatican, priant pour les victimes civiles à Gaza, au Soudan et en Ukraine.",
+            "passage": "[1] « appelant à mettre fin aux "
+          }
+        ]
+      }
+    },
+    "article_type": "breve",
+    "titre": "Le pape Léon XIV prie pour Gaza, le Soudan et l'Ukraine à Noël",
+    "n_sources": 4,
+    "n_mots": 162,
+    "titre_rss": "Le Pape Léon XIV appelle à la \"fin des ténèbres\" à Gaza, au Soudan et en Ukraine",
+    "matiere_faits_distincts": 1992,
+    "matiere_redondance": 0.32,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 12
+  },
+  {
+    "slug": "fleuve-paraguay-niveau-record-asuncion-inondations-paraguay",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-25T20:01:20",
+    "article_type": "breve",
+    "titre": "Le fleuve Paraguay atteint un niveau record à Asuncion, 28 morts au total",
+    "n_sources": 5,
+    "n_mots": 177,
+    "titre_rss": "Niveau record du fleuve Paraguay à Asuncion, le bilan humain des pluies s'alourdit",
+    "matiere_faits_distincts": 1839,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "bhv-marais-parly-2-fermeture-definitive-27-decembre",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T20:07:32",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "phrases": [
+          {
+            "phrase": "la direction du BHV a rendu cette décision publique jeudi 24 décembre",
+            "passage": "[1] « a indiqué jeudi 24 décembre la direction du magasin » ; [2] « Cette décision rendue publique jeudi 24 décembre »",
+            "ecart": ""
+          },
+          {
+            "phrase": "l'enseigne s'apprête à être placée en liquidation judiciaire",
+            "passage": "[1] « le BHV s'apprête à être placé en liquidation judiciaire » ; [2] « l'enseigne s'apprête à être placée en liquidation judiciaire »",
+            "ecart": ""
+          },
+          {
+            "phrase": "Placé en cessation de paiements, le BHV avait été mis en redressement judiciaire début novembre par le tribunal des activités économiques de Paris.",
+            "passage": "[1] « Placée en cessation de paiements, la société avait été mise en redressement judiciaire début novembre par le tribunal des activités économiques de Paris. »",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les offres de reprise devaient être examinées lors d'une audience le 18 décembre, mais aucune n'a satisfait les conditions requises.",
+            "passage": "[1] « Les éventuelles offres de reprise devaient être examinées lors d'une audience le 18 décembre. Aucune n'a finalement satisfait les conditions requises. »",
+            "ecart": ""
+          },
+          {
+            "phrase": "Karl-Stephane Cottendin, président du BHV, a décrit la situation comme « un immense gâchis ».",
+            "passage": "[1] « Karl-Stephane Cottendin, président du BHV, avait fait état d'« un immense gâchis » »",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les magasins devaient initialement rester ouverts jusqu'au 11 janvier, date à laquelle la décision du tribunal était attendue.",
+            "passage": "[1] « Le magasin devait initialement rester ouvert jusqu'au 11 janvier, date à laquelle la décision du tribunal sera rendue. »",
+            "ecart": ""
+          },
+          {
+            "phrase": "Un collectif réunissant la Fédération française du prêt-à-porter féminin et 29 sociétés des secteurs de la mode, de la décoration et de la beauté a déposé plainte pour abus de confiance à l'encontre des exploitants, qui leur doivent 2,9 millions d'euros.",
+            "passage": "[1] « La Fédération française du prêt-à-porter féminin et 29 entreprises des secteurs de la mode, de la décoration et de la beauté ont ainsi porté plainte pour « abus de confiance » contre les exploitants des magasins BHV, leur reprochant 2,9 millions d'euros d'impayés. »",
+            "ecart": "L'article dit « qui leur doivent 2,9 millions d'euros » (fait établi) alors que la source dit « leur reprochant 2,9 millions d'euros d'impayés » (réclamation non établie judiciairement) ; l'article omet « d'impayés » et transforme une reproche en dette avérée."
+          }
+        ],
+        "date_evenement": "2026-12-24",
+        "date_evenement_extrait": "[1] « a indiqué jeudi 24 décembre la direction du magasin »"
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Un collectif réunissant la Fédération française du prêt-à-porter féminin et 29 sociétés des secteurs de la mode, de la décoration et de la beauté a déposé plainte pour abus de confiance à l'encontre des exploitants, qui leur doivent 2,9 millions d'euros.",
+          "explication": "La source [1] dit « leur reprochant 2,9 millions d'euros d'impayés » (réclamation non établie), l'article écrit « qui leur doivent 2,9 millions d'euros » (dette avérée) et omet le mot « impayés », transformant un grief de plaignants en fait établi."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Un collectif réunissant la Fédération française du prêt-à-porter féminin et 29 sociétés des secteurs de la mode, de la décoration et de la beauté a déposé plainte pour abus de confiance à l'encontre des exploitants, qui leur doivent 2,9 millions d'euros.",
+          "explication": "Les exploitants du BHV (et notamment le propriétaire des murs Brookfield, mentionné dans la source [1] comme contestant les reproches) sont mis en cause pour abus de confiance et impayés sans que l'article ne rapporte leur réponse ni n'indique qu'elle n'était pas disponible."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, Libération, Le Monde, France Info et TF1 Info",
+          "explication": "Les cinq médias reprennent le même communiqué ou la même annonce de la direction du BHV ; ils ne sont pas des sources indépendantes mais des reprises d'une source unique, ce qui gonfle artificiellement le nombre de sources."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ qualite_sources indique 4 secondaires et 1 tertiaire (total 5), mais les cinq médias reprennent la même annonce sans apport distinctif ; les compter comme 4 secondaires indépendants + 1 tertiaire est trompeur."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le BHV Marais et le BHV Parly 2 ferment définitivement le 27 décembre",
+    "n_sources": 5,
+    "n_mots": 176,
+    "titre_rss": "BHV : le grand magasin parisien fermera définitivement ses portes le 27 décembre au soir",
+    "matiere_faits_distincts": 811,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "iss-panne-refroidissement-reparation-bloquee-sortie-spatiale",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-25T20:09:59",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "Réparation urgente du refroidissement de l'ISS bloquée par une pompe grippée",
+    "n_sources": 3,
+    "n_mots": 165,
+    "titre_rss": "Panne sur l'ISS : une réparation urgente donne du fil à retordre aux astronautes",
+    "matiere_faits_distincts": 981,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "revente-cadeaux-noel-plateformes-en-ligne-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-25T20:19:08",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "les plateformes de revente en ligne enregistrent un afflux massif d'annonces dès le 25 décembre",
+          "passage": "les plateformes de revente en ligne voient affluer les cadeaux de Noël dont les Français souhaitent se débarrasser [2] / Dès le 25 décembre, la plateforme Leboncoin observe une hausse du nombre d'annonces chaque année [1]",
+          "ecart": "L'article ajoute « massif » (jugement de valeur) là où les sources disent simplement « affluer » ou « hausse »."
+        },
+        {
+          "phrase": "avec plus d'un million de dépôts recensés chaque année sur Leboncoin dans les catégories jouets, livres et électronique",
+          "passage": "Livres, jeux, jouets, électronique : chaque année, plus d'un million de nouvelles annonces sont postées sur la plateforme de vente Leboncoin juste après Noël [1]",
+          "ecart": "La source dit « jeux, jouets » ; l'article omet « jeux » et ne retient que « jouets », ce qui est une catégorie plus étroite."
+        },
+        {
+          "phrase": "Entre le 25 décembre 2025 et le 4 janvier 2026, la plateforme a comptabilisé 1,12 million de nouvelles annonces, dont 232 000 le jour de Noël et plus de 400 000 le lendemain, soit une hausse de 75 %.",
+          "passage": "Entre le 25 décembre 2025 et le 4 janvier 2026, 1,12 million de nouvelles annonces ont été déposées sur Leboncoin dans les catégories livres, jeux et jouets, et électronique, dont 232.000 le 25 décembre 2025, puis plus de 400.000 le lendemain, soit 75 % de plus [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le pic a été atteint le 3 janvier.",
+          "passage": "Les dépôts d'annonces ont atteint leur pic le 3 janvier, avec trois quarts d'annonces en plus qu'au réveillon [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "eBay observait de son côté près de 330 000 nouvelles annonces au petit matin du 25 décembre",
+          "passage": "Vendredi à 7 heures, eBay observait déjà près de 330.000 nouvelles annonces en ligne [2]",
+          "ecart": "La source dit « Vendredi à 7 heures » (25 décembre 2026) ; l'article précise « au petit matin du 25 décembre », ce qui est cohérent."
+        },
+        {
+          "phrase": "Une étude Ifop publiée ce vendredi indique que la pratique concerne plus d'un Français sur dix, et un sur trois chez les 25-34 ans et les familles avec enfants.",
+          "passage": "Plus d'un Français sur dix a déjà mis en vente ou revendu un cadeau reçu à Noël, selon l'étude Ifop. La proportion atteint même un Français sur trois chez les 25–34 ans et dans les foyers avec enfants [1]",
+          "ecart": "La source dit « a déjà mis en vente ou revendu un cadeau reçu à Noël » (comportement passé) ; l'article dit « la pratique concerne » (état actuel général), ce qui est un léger glissement sémantique mais acceptable."
+        },
+        {
+          "phrase": "Les jouets Lego, les consoles, les iPhone et les livres figurent parmi les articles les plus remis en vente.",
+          "passage": "Lego, jeux pour Switch, iPhone et livres \"Hunger Games\" [1] / des jouets comme les Lego ou les Playmobil, des jeux pour Switch ou PS5, des iPhone, des jeux de société, des figurines Tonies et des livres populaires comme Hunger Games [1]",
+          "ecart": "La source dit « jeux pour Switch » (et PS5), l'article dit « consoles » qui est plus large mais acceptable comme généralisation. En revanche, la source mentionne aussi Playmobil, jeux de société, figurines Tonies — l'article omet ces éléments mais ce n'est pas une erreur."
+        },
+        {
+          "phrase": "Le prix moyen des jeux et jouets a baissé de 40 % entre le 25 décembre et le 4 janvier, passant de 57 à 34 euros.",
+          "passage": "le prix moyen a baissé de 40% entre le 25 décembre 2025 et le 4 janvier 2026 (passant de 57 à 34 euros) [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "une pratique motivée par la baisse du pouvoir d'achat",
+          "passage": "une pratique de plus en plus banalisée, qui répond aussi à des préoccupations de pouvoir d'achat [2] / les motivations sont davantage à trouver du côté du pouvoir d'achat en berne [3]",
+          "ecart": "La source [2] dit « répond aussi à des préoccupations de pouvoir d'achat » (parmi d'autres motivations possibles) ; l'article et le résumé tranchent en disant « motivée par la baisse du pouvoir d'achat » comme cause principale, ce qui va plus loin que la source."
+        }
+      ],
+      "date_evenement": "2026-12-25",
+      "date_evenement_extrait": "Publié le vendredi 25 décembre 2026 à 0h00",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "jugement_de_valeur",
+          "phrase_exacte": "les plateformes de revente en ligne enregistrent un afflux massif d'annonces dès le 25 décembre",
+          "explication": "L'adjectif « massif » est un jugement de valeur non présent dans les sources : la source [1] dit « une hausse du nombre d'annonces » et la source [2] dit « voient affluer », sans qualifier l'ampleur de « massif »."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "une pratique motivée par la baisse du pouvoir d'achat",
+          "explication": "La source [2] dit que la pratique « répond aussi à des préoccupations de pouvoir d'achat » (une motivation parmi d'autres), et la source [3] dit que les motivations sont « davantage à trouver du côté du pouvoir d'achat en berne » — l'article tranche en présentant la baisse du pouvoir d'achat comme LA motivation principale, alors que les sources indiquent une motivation parmi d'autres ou une prédominance relative."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "dans les catégories jouets, livres et électronique",
+          "explication": "La source [1] indique « Livres, jeux, jouets, électronique » (quatre catégories) ; l'article omet « jeux » et ne retient que « jouets, livres et électronique », ce qui sous-entend une classification différente de celle de la source."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La revente de cadeaux de Noël s'envole sur les plateformes en ligne",
+    "n_sources": 3,
+    "n_mots": 212,
+    "titre_rss": "Cadeaux de Noël : la revente démarre, sur fond de pouvoir d’achat en berne",
+    "matiere_faits_distincts": 1003,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 8,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0
   }
 ]
