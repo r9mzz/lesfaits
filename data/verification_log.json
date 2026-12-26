@@ -108249,5 +108249,826 @@
     "couverture": 4,
     "nature_contenu": "actualite_factuelle",
     "age_evenement_j": 0
+  },
+  {
+    "slug": "treve-noel-ukraine-russie-fin-prolongation-refus",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T06:54:14",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "La trêve de Noël de 48 heures conclue entre l'Ukraine et la Russie a pris fin le 25 décembre, sans prolongation malgré les appels de Kiev et de ses partenaires européens.",
+          "passage": "La trêve de Noël de 48 heures entre l'Ukraine et la Russie touche à sa fin vendredi, sur fond de violations signalées par les deux camps et de refus de Moscou de répondre aux appels à sa prolongation. [2] / Le cessez-le-feu de 48 heures entre l'Ukraine et la Russie a pris fin ce vendredi 25 décembre à 21h01 (TU) [3] / Mais Moscou a de nouveau refusé vendredi de prolonger la trêve, malgré les appels de Kiev et de ses partenaires européens. [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Au fil de ces deux jours, les fronts se sont largely tus, même si des violations ont été dénoncées par les deux camps.",
+          "passage": "Pendant 48 heures, aucune frappe massive n'a été signalée et les deux camps ont fait état d'un arrêt des combats dans la plupart des zones du front [1] / La trêve a globalement tenu, les deux camps s'accusent toutefois mutuellement de violation [4]",
+          "ecart": "Le mot « largely » est un anglicisme non traduit ; la source dit « dans la plupart des zones du front », pas « largely »."
+        },
+        {
+          "phrase": "Le ministère russe de la Défense a affirmé que les forces ukrainiennes avaient rompu le cessez-le-feu à 3 556 reprises.",
+          "passage": "Le ministère russe de la Défense a accusé vendredi l'Ukraine d'avoir violé à 3.556 reprises cette pause temporaire dans les combats. [2] / Selon le ministère russe de la Défense, les forces ukrainiennes ont rompu le cessez-le-feu à 3556 reprises au cours de ces 48 heures. [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Côté ukrainien, les autorités de la région de Donetsk ont fait état de deux morts et de plusieurs blessés dans des frappes russes, notamment à Sloviansk, visée par quatre drones explosifs.",
+          "passage": "Côté ukrainien, les autorités de la région orientale de Donetsk [...] ont fait état de deux morts et de plusieurs blessés dans des frappes russes. Plusieurs localités ont notamment été prises pour cible par des drones explosifs, notamment à Sloviansk [...] où \"des frappes menées par quatre drones FPV ont fait un mort et un blessé\" [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Deux autres trèves sont annoncées pour le Nouvel An et le Noël orthodoxe, célébré le 7 janvier.",
+          "passage": "Deux autres courtes pauses dans les combats sont prévues pour le Nouvel an et pour le Noël orthodoxe, célébré le 7 janvier. [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le porte-parole du Kremlin Dmitri Peskov a indiqué que ces trois périodes restaient les seules convenues.",
+          "passage": "\"Trois cessez-le-feu ont été convenus avec le président Trump: pour Noël occidental, le Nouvel An et Noël orthodoxe. Pour l'instant, ce sont les trois périodes convenues\", a déclaré le porte-parole du Kremlin, Dmitri Peskov. [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'alerte a été donnée à Kiev par des missiles balistiques, provoquant des détonations peu après l'expiration du cessez-le-feu, rapportent RFI et RTS.",
+          "passage": "Des explosions ont été entendues à Kiev après une alerte aux missiles russes. Le maire de la ville a confirmé une « attaque aux missiles balistiques » dans la nuit de vendredi à samedi. [3] / Des explosions ont résonné vendredi soir à Kiev, un peu plus d'une heure après la fin de la trêve de Noël [1]",
+          "ecart": "L'article dit « L'alerte a été donnée à Kiev par des missiles balistiques » alors que les sources disent l'inverse : l'alerte aux missiles a été donnée d'abord, puis des explosions ont été entendues après une alerte. La formulation de l'article inverse cause et conséquence."
+        }
+      ],
+      "date_evenement": "2026-12-25",
+      "date_evenement_extrait": "Le cessez-le-feu de 48 heures entre l'Ukraine et la Russie a pris fin ce vendredi 25 décembre à 21h01 (TU)",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'alerte a été donnée à Kiev par des missiles balistiques, provoquant des détonations peu après l'expiration du cessez-le-feu, rapportent RFI et RTS.",
+          "explication": "La source [1] dit « Des explosions ont résonné vendredi soir à Kiev [...] à la suite d'une alerte aux missiles russes » et la source [3] dit « des explosions ont été entendues à Kiev après une alerte aux missiles russes ». L'article inverse la relation causale : ce ne sont pas les missiles qui « donnent l'alerte », c'est l'alerte qui précède les explosions. La formulation « L'alerte a été donnée à Kiev par des missiles balistiques » est une reformulation trompeuse de la chronologie source (alerte → explosions)."
+        },
+        {
+          "bloc": 4,
+          "section": "faits",
+          "type": "jugement_de_valeur",
+          "phrase_exacte": "Au fil de ces deux jours, les fronts se sont largely tus, même si des violations ont été dénoncées par les deux camps.",
+          "explication": "Le mot « largely » est un anglicisme non traduit qui constitue une erreur rédactionnelle ; la source dit « dans la plupart des zones du front », ce qui devrait être traduit en français."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La trêve de Noël entre l'Ukraine et la Russie s'achève sans prolongation",
+    "n_sources": 4,
+    "n_mots": 160,
+    "titre_rss": "Ukraine et Russie dénoncent des violations à l’approche de la fin de la trêve de Noël",
+    "matiere_faits_distincts": 1029,
+    "matiere_redondance": 0.07,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 17,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "rdc-kinshasa-inondations-115-morts-pluies-diluviennes",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T06:57:59",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Au moins 115 personnes sont mortes et 12 portées disparues après des pluies diluviennes qui ont frappé Kinshasa, capitale de la République démocratique du Congo, depuis le lundi 21 décembre 2026.",
+          "passage": "[1] Au moins 115 personnes sont mortes et 12 portées disparues après les pluies diluviennes qui ont frappé ces derniers jours Kinshasa, capitale de la République démocratique du Congo",
+          "ecart": "La date exacte « lundi 21 décembre 2026 » n'apparaît pas dans les extraits des 4 sources autorisées ; elle est confirmée par une source non autorisée (FranceInfo)."
+        },
+        {
+          "phrase": "Selon Mediapart, BBC, Le Temps et RTS, les précipitations ont causé des débordements de rivières, des glissements de terrain et l'effondrement de bâtiments dans l'ouest de la ville.",
+          "passage": "[3] Des précipitations y causent régulièrement des inondations et des glissements de terrain meurtriers pendant la saison des pluies… [3] Ces pluies ont frappé «essentiellement l'ouest de la ville»… et ont causé des «débordements de rivières» et des «écroulements» de bâtiments",
+          "ecart": "Attribution collective correcte ; les faits sont confirmés dans les extraits [2], [3], [4]."
+        },
+        {
+          "phrase": "Le gouverneur de la province, Daniel Bumba, a détaillé deux vagues de pluies : 34 morts dans la nuit du 21 au 22 décembre, puis 81 dans la nuit du 23 au 24.",
+          "passage": "[3] Des pluies diluviennes ont frappé la ville dans la nuit de lundi à mardi, faisant 34 morts, puis dans la nuit de mercredi à jeudi, faisant 81 morts, a déclaré le gouverneur de la province de Kinshasa, Daniel Bumba",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le porte-parole du gouvernement, Patrick Muyaya, a annoncé des mesures de relogement pour les sinistrés et le lancement de travaux d'infrastructures urgents.",
+          "passage": "[3] Patrick Muyaya… annonçant des mesures pour reloger les personnes sinistrées et «lancer des travaux d'infrastructures urgents»",
+          "ecart": ""
+        },
+        {
+          "phrase": "Des voitures, des écoles et des centres de santé ont été engloutis dans le quartier Mama Yemo, dans la commune de Ngaliema, où l'eau a atteint le niveau des toitures.",
+          "passage": "[3] Dans le quartier Mama Yemo, situé dans la commune de Ngaliema, l'eau est montée jusqu'aux toitures des bâtiments, engloutissant voitures, écoles et centres de santé",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le ministère de la Santé a alerté sur le risque d'épidémie de choléra.",
+          "passage": "[2] Un rapport du ministère de la Santé cité par Reuters avertissait qu'une action urgente était nécessaire pour prévenir une épidémie de choléra.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Kinshasa, qui compte entre 17 et 19 millions d'habitants selon les sources, est régulièrement touchée par des inondations durant la saison des pluies, s'étendant d'octobre à mai.",
+          "passage": "[2] Kinshasa, qui compte près de 19 millions d'habitants… [3] mégapole d'environ 17 millions d'habitants… [3] la saison des pluies, qui s'étale généralement d'octobre à mai",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-25",
+      "date_evenement_extrait": "[1] 25 décembre 2026 à 12h23",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Mediapart, BBC, Le Temps et RTS, les précipitations ont causé des débordements de rivières, des glissements de terrain et l'effondrement de bâtiments dans l'ouest de la ville.",
+          "explication": "Mediapart, Le Temps et RTS citent tous l'AFP comme source primaire (Mediapart : « Agence France-Presse » ; Le Temps : « LT Le Temps avec l'AFP » ; RTS : « rad avec ats » reprenant le même dépêche). Ces trois médias ne sont pas des sources secondaires indépendantes mais des reprises d'une même dépêche AFP. Le compteur de sources indépendantes est donc surestimé : il n'y a qu'une source primaire (AFP) et une source réellement distincte (BBC)."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 4",
+          "explication": "Le champ indique 4 sources secondaires indépendantes, mais Mediapart, Le Temps et RTS reprennent le même dépêche AFP ; le nombre réel de sources indépendantes est 2 (AFP + BBC)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Au moins 115 morts après des pluies diluviennes à Kinshasa",
+    "n_sources": 4,
+    "n_mots": 184,
+    "titre_rss": "Au moins 115 morts suite à des pluies et inondations en RD Congo",
+    "matiere_faits_distincts": 2801,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 12,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "chine-exhorte-etats-unis-cesser-menaces-cuba",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T07:06:25",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "La Chine a appelé le 25 décembre les États-Unis à cesser immédiatement leurs menaces de recours à la force contre Cuba, après les déclarations de Donald Trump sur une éventuelle intervention militaire.",
+          "passage": "La Chine réagit ce vendredi. Elle exhorte les Etats-Unis à mettre fin à leurs menaces d'intervention militaire. [1] / La Chine a exhorté vendredi les États-Unis à mettre fin «immédiatement» à leurs menaces d'intervention militaire contre Cuba [2]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon RTBF, Le Temps et TV5 Monde, le porte-parole du ministère chinois des Affaires étrangères Guo Jiakun a exigé que Washington mette fin à toute forme de blocus et de sanctions à l'encontre de l'île.",
+          "passage": "« Les États-Unis doivent entendre les appels de la communauté internationale et immédiatement cesser leurs menaces de recours à la force contre Cuba, ainsi qu'à toute forme de blocus et de sanctions à son encontre », a indiqué lors d'un point presse régulier Guo Jiakun, un porte-parole du ministère chinois des Affaires étrangères. [1]",
+          "ecart": "L'article dit « a exigé » alors que les sources disent « a indiqué » et « a exhorté ». La citation source est un appel (« Les États-Unis doivent entendre les appels »), pas une exigence. Différence de registre sémantique entre exhorter/indiquer et exiger."
+        },
+        {
+          "phrase": "Ces déclarations font suite aux propos de Donald Trump, qui a affirmé jeudi 24 décembre déciderait « au cours des prochaines semaines » de la nécessité ou non d'une opération armée contre La Havane, lors d'un entretien téléphonique à NBC News.",
+          "passage": "\"On ne sait pas, mais au cours des prochaines semaines on déterminera cela\", a déclaré le président américain dans un entretien par téléphone à NBC News à la veille de Noël. [1] / Donald Trump a affirmé jeudi qu'il déciderait \"au cours des prochaines semaines\" d'une éventuelle intervention militaire des États-Unis contre Cuba [3]",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'armée américaine a de son côté annoncé mener des exercices d'entraînement maritime et amphibie dans les Caraïbes, à proximité de la base navale de Guantanamo.",
+          "passage": "Les forces américaines \" mènent une série d'exercices d'entraînement maritime et amphibie dans les Caraïbes, y compris à proximité de la base navale américaine de Guantanamo à Cuba \", avait indiqué le commandement américain pour les Caraïbes et l'Amérique latine (Southcom) dans un communiqué. [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le secrétaire général de l'ONU Antonio Guterres a exprimé sa « profonde préoccupation face à la rhétorique de plus en plus violente » autour de Cuba.",
+          "passage": "Le secrétaire général de l'ONU Antonio Guterres a exprimé mercredi sa \" profonde préoccupation face à la rhétorique de plus en plus violente \" autour de Cuba. [1]",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-25",
+      "date_evenement_extrait": "La Chine a exhorté vendredi les États-Unis à mettre fin «immédiatement» à leurs menaces d'intervention militaire contre Cuba [2] — publié le 25 décembre 2026",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "le porte-parole du ministère chinois des Affaires étrangères Guo Jiakun a exigé que Washington mette fin à toute forme de blocus et de sanctions à l'encontre de l'île.",
+          "explication": "Les sources [1] et [2] utilisent « a indiqué » et « exhorte » ; la citation exacte est un appel (« Les États-Unis doivent entendre les appels de la communauté internationale »). « A exigé » durcit le registre par rapport aux sources qui parlent d'exhortation, pas d'exigence."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon RTBF, Le Temps et TV5 Monde",
+          "explication": "Les trois sources (RTBF, Le Temps/AFP, TV5 Monde/AFP) reprennent largement les mêmes dépêches AFP et les mêmes déclarations publiques (point de presse chinois, entretien NBC News). Le Temps est explicitement « avec l'AFP » et TV5 Monde est signé AFP/Robin Legrand. Elles ne constituent pas trois sources indépendantes mais des reprises d'un même fil d'information, ce qui gonfle artificiellement le nombre de sources."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La Chine exhorte les États-Unis à cesser leurs menaces contre Cuba",
+    "n_sources": 3,
+    "n_mots": 156,
+    "titre_rss": "La Chine appelle les Etats-Unis à \"cesser leurs menaces de recours à la force\" contre Cuba",
+    "matiere_faits_distincts": 1892,
+    "matiere_redondance": 0.19,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "intemperies-noel-etats-unis-perturbations-aeriennes",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T07:10:02",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "plus de 1 038 vols étaient retardés et 306 annulés à 9h30 le jour de Noël",
+          "passage": "Vendredi, jour de Noël, on comptait déjà plus de 1.038 retards et 306 annulations à 9h30 (14h30 GMT).",
+          "ecart": ""
+        },
+        {
+          "phrase": "La veille, plus de 7 400 retards et 749 annulations avaient été recensés dans tout le pays",
+          "passage": "Jeudi, plus de 7.400 vols ont été retardés dans tout le pays et 749 ont été annulés",
+          "ecart": ""
+        },
+        {
+          "phrase": "après environ 11 000 retards et près de 500 annulations mercredi",
+          "passage": "après 11.000 retards et près de 500 annulations mercredi",
+          "ecart": "L'article ajoute 'environ' devant 11 000 alors que la source [2] dit simplement '11.000 retards' sans approximatif."
+        },
+        {
+          "phrase": "L'aéroport le plus touché était Chicago O'Hare, suivi de Dallas-Fort Worth et de LaGuardia",
+          "passage": "L'aéroport le plus touché était celui de Chicago O'Hare, devant Dallas-Fort Worth, où des opérations de dégivrage étaient nécessaires, et LaGuardia à New York.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les vols ont été suspendus plusieurs heures aux aéroports new-yorkais LaGuardia et JFK en raison de fortes bourrasques",
+          "passage": "Les vols ont été suspendus pour quelques heures jeudi matin aux aéroports new-yorkais LaGuardia et JFK, à cause de fortes bourrasques",
+          "ecart": "La source dit 'quelques heures jeudi matin' ; l'article dit 'plusieurs heures' et omet 'jeudi matin', ce qui crée une ambiguïté chronologique dans un paragraphe qui mêle Noël et la veille."
+        },
+        {
+          "phrase": "plus de 30 centimètres de neige sont tombés en 24 heures, avec un pic à près de 60 centimètres à Brule",
+          "passage": "le NWS a fait état de plus de 30 cm de neige tombés en 24 heures à plusieurs endroits, avec une pointe à près de 60 à Brule",
+          "ecart": ""
+        },
+        {
+          "phrase": "Près de 254 000 foyers et entreprises étaient privés d'électricité jeudi dans l'après-midi",
+          "passage": "près de 254 000 foyers et entreprises étaient privés d'électricité jeudi en début d'après-midi",
+          "ecart": "La source [3] dit 'en début d'après-midi' ; l'article dit 'dans l'après-midi', ce qui élargit la fenêtre horaire."
+        },
+        {
+          "phrase": "La police du Minnesota a signalé un accident mortel et 290 sorties de route depuis le début des intempéries",
+          "passage": "La police de l'État du Minnesota, dans le nord du pays, a rapporté un accident mortel et 290 sorties de route depuis le début des intempéries, mardi.",
+          "ecart": "La source [2] précise 'mardi' comme date du bilan ; l'article omet cette date, rendant le bilan daté du 24 décembre potentiellement désuet au moment de publication (25-26 décembre)."
+        }
+      ],
+      "date_evenement": "2026-12-25",
+      "date_evenement_extrait": "Vendredi, jour de Noël, on comptait déjà plus de 1.038 retards et 306 annulations à 9h30 (14h30 GMT).",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "Les vols ont été suspendus plusieurs heures aux aéroports new-yorkais LaGuardia et JFK en raison de fortes bourrasques.",
+          "explication": "La source [2] précise 'jeudi matin' (24 décembre) ; l'article omet cette indication temporelle dans un paragraphe qui mêle des faits du 24 et du 25 décembre, créant une ambiguïté sur le jour de la suspension."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Près de 254 000 foyers et entreprises étaient privés d'électricité jeudi dans l'après-midi, dont plus de 50 000 dans le seul État de New York.",
+          "explication": "La source [3] dit 'en début d'après-midi' ; l'article écrit 'dans l'après-midi', élargissant la fenêtre horaire sans justification."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "La police du Minnesota a signalé un accident mortel et 290 sorties de route depuis le début des intempéries.",
+          "explication": "La source [2] date ce bilan de 'mardi' (23 décembre) ; l'article omet cette date, laissant croire à un chiffre actuel alors qu'il est daté de deux jours plus tôt au moment de la publication."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Intempéries et 305 000 vols : Noël sous tension aux États-Unis",
+    "n_sources": 3,
+    "n_mots": 187,
+    "titre_rss": "Aux Etats-Unis, neige, vent et pluies torrentielles perturbent les transports et les fêtes de fin d’année",
+    "matiere_faits_distincts": 1519,
+    "matiere_redondance": 0.24,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "aop-producteurs-lait-farm-bill-trump-surtaxe",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T07:14:12",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Yohann Barbe, président de la Fédération française des producteurs de lait, a appelé vendredi la Commission européenne à surtaxer les produits américains en réaction à la Farm Bill promulguée par Donald Trump, qui protège au moins 53 dénominations alimentaires européennes aux États-Unis.",
+          "passage": "Le président de la Fédération française des producteurs de lait a accusé vendredi les États-Unis de « voler » la France « aux mille fromages » avec une nouvelle loi menaçant les appellations européennes protégées, et enjoint la Commission européenne à riposter en surtaxant les produits américains. [1] / La nouvelle « Farm Bill », un vaste plan d'aide aux agriculteurs promulgué mercredi par Donald Trump, vise à défendre l'utilisation par les producteurs américains d'au moins 53 dénominations alimentaires [1]",
+          "ecart": "Le résumé dit que la Farm Bill « protège au moins 53 dénominations alimentaires européennes aux États-Unis » alors que la source dit qu'elle « vise à défendre l'utilisation par les producteurs américains d'au moins 53 dénominations alimentaires » — ce sont des dénominations géographiques européennes que les producteurs AMÉRICAINS veulent utiliser, non des AOP protégées par la loi américaine. La formulation du résumé est ambiguë et pourrait laisser croire que la Farm Bill protège ces appellations POUR l'Europe."
+        },
+        {
+          "phrase": "Selon Europe 1, Mediapart et France Info, Yohann Barbe, également vice-président du syndicat FNSEA, a formulé cet appel sur RMC.",
+          "passage": "a déclaré sur la radio RMC Yohann Barbe, également vice-président du syndicat FNSEA [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "La loi, baptisée « Farm, Food, and National Security Act of 2026 », a été signée mercredi par le président américain.",
+          "passage": "Le \"Farm, Food, and National Security Act of 2026\" prévoit notamment de promouvoir à l'international des produits alimentaires américains [4] / promulgué mercredi par Donald Trump [1]",
+          "ecart": "La source [1] dit « promulgué » et la source [4] dit « a promulgué » ; l'article dit « signée ». Promulguer et signer sont des étapes distinctes dans le processus législatif américain (le président signe le texte puis le promulgue, ou les deux simultanément). La différence est minime et dans le contexte américain la signature et la promulgation coïncident souvent, ce n'est pas un problème significatif."
+        },
+        {
+          "phrase": "Son article 3202 classe les appellations visées parmi les « termes prioritaires » que le gouvernement américain est chargé de défendre sur les marchés étrangers, indique Euronews.",
+          "passage": "L'article 3202 du texte classe explicitement de nombreuses dénominations de produits alimentaires et de boissons parmi les \"Priority Terms\" (\"termes prioritaires\"). Le gouvernement américain est ainsi appelé à défendre leur utilisation sur les marchés étrangers. [4]",
+          "ecart": ""
+        },
+        {
+          "phrase": "La liste inclut le camembert, le brie et le parmesan côté français, mais aussi le Prosciutto, le Gorgonzola et le Pecorino côté italien, le Schwarzwälder Schinken et la Kölsch côté allemand, ainsi que le chorizo côté espagnol.",
+          "passage": "le camembert, le brie, le parmesan [1] / La liste des appellations visées par le texte inclut notamment le Prosciutto, le Gorgonzola et le Pecorino [4] / le Schwarzwälder Schinken (jambon de la Forêt-Noire) et la Bratwurst, elle recense de nombreuses spécialités de bières allemandes. Parmi elles figurent la Kölsch [4] / Le chorizo [4]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le ministre italien de l'Agriculture, Francesco Lollobrigida, avait déjà demandé en novembre à la Commission européenne de s'opposer à cette démarche.",
+          "passage": "En novembre déjà, le ministre italien de l'Agriculture, Francesco Lollobrigida, avait demandé à la Commission européenne de s'opposer aux tentatives visant à faire passer des appellations d'origine protégées pour des noms génériques de produits. [4]",
+          "ecart": "La source dit « de s'opposer aux tentatives visant à faire passer des appellations d'origine protégées pour des noms génériques de produits » ; l'article dit « de s'opposer à cette démarche » — la simplification est acceptable dans une brève."
+        },
+        {
+          "phrase": "Antonio Tajani, ministre italien des Affaires étrangères, a annoncé coopérer avec Maroš Šefčovič, commissaire européen au Commerce, afin de faire reconnaître les indications géographiques européennes sur les marchés internationaux.",
+          "passage": "le ministre des Affaires étrangères, Antonio Tajani, a indiqué travailler avec le commissaire européen au Commerce, Maroš Šefčovič, afin de garantir la protection des indications géographiques européennes sur les marchés internationaux. [4]",
+          "ecart": "La source dit « garantir la protection » ; l'article dit « faire reconnaître ». Ces deux formulations sont sensiblement différentes : « garantir la protection » suppose une protection déjà existante qu'on préserve, tandis que « faire reconnaître » implique une reconnaissance à obtenir. Écart mineur mais réel."
+        }
+      ],
+      "date_evenement": "2026-12-25",
+      "date_evenement_extrait": "Le président de la Fédération française des producteurs de lait a accusé vendredi les États-Unis de « voler » la France « aux mille fromages » [1]",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "qui protège au moins 53 dénominations alimentaires européennes aux États-Unis",
+          "explication": "La source [1] dit que la Farm Bill « vise à défendre l'utilisation par les producteurs américains d'au moins 53 dénominations alimentaires » — il s'agit de dénominations géographiques européennes que les producteurs américains veulent utiliser, et non de 53 AOP protégées par la loi américaine. Le verbe « protège » inverse le sens : la Farm Bill ne protège pas ces appellations pour l'Europe, elle permet aux producteurs américains de les utiliser."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "afin de faire reconnaître les indications géographiques européennes sur les marchés internationaux",
+          "explication": "La source [4] dit que Tajani a indiqué travailler avec Šefčovič « afin de garantir la protection des indications géographiques européennes sur les marchés internationaux ». « Garantir la protection » (préserver un acquis) et « faire reconnaître » (obtenir une reconnaissance nouvelle) ne sont pas synonymes : la source [4] décrit une démarche défensive, l'article la transforme en démarche offensive."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Europe 1, Mediapart et France Info, Yohann Barbe, également vice-président du syndicat FNSEA, a formulé cet appel sur RMC.",
+          "explication": "Les extraits de Mediapart [2] et France Info [3] reproduisent la même dépêche AFP (le texte de [2] mentionne explicitement « Agence France-Presse » et le titre de [3] reprend mot pour mot celui d'Europe 1 [1]). Les sources [1], [2] et [3] sont trois reprises d'une même dépêche AFP et ne constituent pas trois sources indépendantes. Le compteur de sources indépendantes est donc surévalué."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 4, mais les sources [1], [2] et [3] sont des reprises de la même dépêche AFP (le texte de [2] l'indique explicitement). Les sources réellement indépendantes sont 2 : la dépêche AFP (relayée par [1], [2], [3]) et Euronews [4]."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les producteurs français de lait dénoncent la Farm Bill américaine sur les AOP",
+    "n_sources": 4,
+    "n_mots": 194,
+    "titre_rss": "Trump contre « la France aux mille fromages »… Face aux AOP menacées, un appel à surtaxer les produits américains",
+    "matiere_faits_distincts": 1706,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "wembanyama-41-points-spurs-battent-knicks-christmas",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T07:18:02",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Victor Wembanyama a inscrit 41 points, dont dix dans la dernière minute, pour offrir aux San Antonio Spurs une victoire 93-91 sur le parquet des Knicks de New York, ce vendredi 25 décembre, lors de la traditionnelle rencontre de Noël de la NBA.",
+          "passage": "Le pivot français Victor Wembanyama, auteur de 41 points dont dix dans la dernière minute, a porté les San Antonio Spurs vers un succès de gala sur le parquet du champion NBA, les New York Knicks (93-91), vendredi.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon Europe 1, La Libre Belgique et AFP, les Spurs, champions en titre défaits par les Knicks en finale NBA il y a six mois sur le score de 4-1, ont pris leur revanche face à l'équipe new-yorkaise.",
+          "passage": "La franchise texane, qui affiche le meilleur bilan de la ligue (27 victoires pour 6 défaites), prend ainsi sa revanche face à l'équipe qui l'avait battue en juin en finale (4-1).",
+          "ecart": "L'article attribue l'expression « champions en titre » aux Spurs, alors que les sources désignent les Knicks comme champions en titre (défendeurs du titre). Les Spurs ont été battus 4-1 en finale, ils ne sont pas champions."
+        },
+        {
+          "phrase": "San Antonio avait pris jusqu'à 16 points d'avance (51-35) au bout de vingt-deux minutes avant qu'un réveil new-yorkais ne porte l'égalisation à 79-79 à trois minutes de la fin.",
+          "passage": "Les Texans ont compté jusqu'à 16 points d'avance (51-35, 22e) avant le réveil des Knicks qui ont égalisé à 79-79 à trois minutes de la fin",
+          "ecart": ""
+        },
+        {
+          "phrase": "Dans la phase finale, le joueur français a contribué à 12 des 14 derniers points de San Antonio, notamment par un tir à quatre points ayant valu à Karl-Anthony Towns sa sixième faute personnelle.",
+          "passage": "il a marqué 12 des 14 derniers points de son équipe, dont une action à quatre points (3 points et lancer franc) qui a scellé l'écart (84-80) et provoqué la sortie de Karl-Anthony Towns pour une sixième faute.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Devin Vassell a ajouté 15 points pour San Antonio, tandis que Jalen Brunson a totalisé 32 unités de son côté.",
+          "passage": "Devin Vassell a complété l'addition avec 15 unités à son compteur pour San Antonio. [...] grâce à Jalen Brunson (32 pts).",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-25",
+      "date_evenement_extrait": "25 décembre 2026",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "les Spurs, champions en titre défaits par les Knicks en finale NBA il y a six mois sur le score de 4-1, ont pris leur revanche face à l'équipe new-yorkaise.",
+          "explication": "L'article attribue le titre de « champions en titre » aux Spurs, alors que les sources ([1] et [3]) désignent les Knicks comme champions en titre (« le champion NBA, les New York Knicks », « the defending champion New York Knicks »). Les Spurs ont été battus 4-1 en finale et ne sont pas champions en titre."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Europe 1, La Libre Belgique et AFP",
+          "explication": "Les trois sources (Europe 1, La Libre Belgique, AFP) reprennent les mêmes faits d'une dépêche commune (La Libre Belgique mentionne « © 2026 Belga Newsbriefing » et tous les extraits partagent les mêmes chiffres et formules). Elles ne constituent pas trois sources indépendantes mais des reprises d'un même contenu, ce qui fausse le comptage de sources indépendantes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Wembanyama signe 41 points, les Spurs battent les Knicks à Noël",
+    "n_sources": 3,
+    "n_mots": 165,
+    "titre_rss": "NBA : Wembanyama et les Spurs prennent leur revanche face aux Knicks",
+    "matiere_faits_distincts": 684,
+    "matiere_redondance": 0.07,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "charles-iii-message-noel-ia-humanite",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T07:20:29",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon La Croix, Europe 1, Le Monde et BFM TV, le souverain de 78 ans a décrit des technologies en développement rapide dotées d'« une puissance presque illimitée, capable de faire énormément de bien mais aussi beaucoup de mal », sans nommer explicitement l'IA.",
+          "passage": "« Des technologies nouvelles se développent à un rythme toujours plus rapide, qui ont le pouvoir de révolutionner le monde », avec « une puissance presque illimitée, capable de faire énormément de bien mais aussi beaucoup de mal », a souligné le souverain britannique, sans nommer explicitement l'intelligence artificielle. [1] / le roi de 78 ans [2]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le message pré-enregistré d'environ six minutes a été diffusé pour la première fois depuis la résidence privée de Highgrove, à 160 km à l'ouest de Londres.",
+          "passage": "Le message du roi, enregistré pour la première fois depuis sa résidence privée de Highgrove, à 160 km à l'ouest de Londres [1] / Dans ce message pré-enregistré d'environ six minutes [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le roi a souligné que la compassion et la générosité « ne peuvent être inscrites dans du code informatique ni gravées dans des puces électroniques ».",
+          "passage": "les qualités humaines qui selon lui « ne peuvent être inscrites dans du code informatique ni gravées dans des puces électroniques » : comme « la force fondamentale de la compassion et de la générosité [1]",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le premier ministre Andy Burnham s'est engagé à faire de la sécurisation de l'IA une priorité de sa présidence du G20 en 2027.",
+          "passage": "le premier ministre britannique Andy Burnham s'est de son côté engagé à faire de la sécurisation de l'intelligence artificielle une « priorité urgente » de sa présidence du G20 en 2027 [1]",
+          "ecart": "La source dit « priorité urgente », l'article dit « priorité » — atténuation du terme employé dans le discours attribué."
+        }
+      ],
+      "date_evenement": "2026-12-25",
+      "date_evenement_extrait": "Le roi Charles III a appelé vendredi 25 décembre à ne pas laisser les développements technologiques « éclipser » l'humanité qui est en nous, dans un message de Noël évoquant les bouleversements engendrés par l'intelligence artificielle et les inquiétudes qu'ils suscitent. [1]",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le premier ministre Andy Burnham s'est engagé à faire de la sécurisation de l'IA une priorité de sa présidence du G20 en 2027.",
+          "explication": "La source [1] dit « priorité urgente » ; l'article omet « urgente », atténuant le terme employé dans la déclaration rapportée."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, Europe 1, Le Monde et BFM TV",
+          "explication": "Les quatre sources (La Croix, Europe 1, Le Monde, BFM TV) couvrent le même événement (message de Noël du 25 décembre 2026) et leurs extraits sont très similaires ; elles sont toutes secondaires par rapport à la source primaire (le message royal lui-même). Le champ qualite_sources les classe correctement (0 primaire, 3 secondaires, 1 tertiaire), mais la formulation « Selon La Croix, Europe 1, Le Monde et BFM TV » dans le corps crée une impression de quadruple confirmation indépendante."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Charles III met en garde contre l'IA dans son message de Noël",
+    "n_sources": 4,
+    "n_mots": 150,
+    "titre_rss": "Royaume-Uni : Charles III appelle à ne pas laisser l’IA « éclipser » notre humanité",
+    "matiere_faits_distincts": 1002,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "mere-enfant-percutes-trains-bernay-eure",
+    "statut": "rejete_sensible",
+    "date": "2026-12-26T07:23:54",
+    "tentative": 1,
+    "sujet_sensible": true,
+    "raison": "Un mineur de 6 ans est victime d'un accident et une enquête judiciaire (article 74 du code de procédure pénale) est ouverte ; l'article implique un mineur dans un cadre pénal en cours.",
+    "article_type": "breve",
+    "titre": "Mère et fils de 6 ans percutés par deux trains à Bernay",
+    "n_sources": 6,
+    "n_mots": 158,
+    "titre_rss": "Eure : une mère et son enfant grièvement blessés après avoir été percutés par deux trains, le trafic reprend progressivement",
+    "matiere_faits_distincts": 1907,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "bresil-sao-paulo-record-chaleur-noel-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T07:27:12",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le 25 décembre 2026, São Paulo a atteint 36,6 °C, établissant un record de température pour un Noël depuis le début des relevés il y a 83 ans, selon la Protection civile brésilienne.",
+          "passage": "Le Brésil a fêté Noël accablé de chaleur, en particulier à São Paulo, la ville la plus peuplée du pays où le mercure est monté à 36,6 degrés Celsius. Il s'agit d'un record pour un 25 décembre depuis le début des relevés il y a 83 ans, selon la protection civile.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon RTS, Radio-Canada et France 24, ce pic s'inscrit dans une vague de chaleur qui touche le sud-est du Brésil depuis la mi-octobre.",
+          "passage": "La ville est en état d'alerte depuis la mi-octobre en raison d'événements climatiques extrêmes associés à El Niño.",
+          "ecart": "La source dit que la ville est en état d'alerte depuis la mi-octobre, pas que la vague de chaleur elle-même dure depuis la mi-octobre. L'article étend la durée de la vague de chaleur à toute la période, alors que la source ne parle que de l'état d'alerte."
+        },
+        {
+          "phrase": "La veille de Noël, la mégalopole de 12 millions d'habitants avait déjà enregistré 36,9 °C, la température la plus élevée de l'année.",
+          "passage": "déjà éprouvés la veille par un pic de température à 36,9 degrés. C'est la température la plus élevée enregistrée cette année, a rappelé la Protection civile",
+          "ecart": ""
+        },
+        {
+          "phrase": "À Rio de Janeiro, les thermomètres ont atteint 38,8 °C vendredi, et la ville a été placée en alerte maximale à la chaleur pour le troisième jour consécutif.",
+          "passage": "À Rio de Janeiro, la ville a été placée en niveau d'alerte maximal à la chaleur pour le troisième jour d'affilée. Les thermomètres ont atteint 38,8 degrés vendredi, selon la mairie.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Depuis le samedi précédent, 4 086 personnes ont été prises en charge pour des complications possiblement liées à la chaleur dans la cité carioca, un chiffre supérieur de 31 % aux prévisions du secrétariat à la Santé locale.",
+          "passage": "Depuis samedi dernier, 4086 personnes ont été prises en charge pour des complications \"possiblement liées à la chaleur\", a indiqué le secrétariat à la santé de Rio de Janeiro. Ce nombre est supérieur de 31% aux prévisions de l'organisme pour cette période.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La mairie de Rio a ouvert des dizaines de points de rafraîchissement et invité les habitants à éviter l'exposition directe au soleil entre 10 h et 16 h.",
+          "passage": "La mairie a ouvert des dizaines de points de rafraîchissement offrant de l'ombre et de l'eau potable. Elle a également invité les habitants à éviter de s'exposer directement au soleil entre 10h00 et 16h00.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les villes de Belo Horizonte et Cuiabá sont également placées en alerte « grand danger ».",
+          "passage": "D'autres villes du Brésil, comme Belo Horizonte (sud-est) et Cuiabá (centre-ouest), sont également placées en alerte \"grand danger\" en raison de la chaleur.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Protection civile attribue cette chaleur extrême à El Niño, combiné au réchauffement climatique, un phénomène qui approche de son pic en cette fin d'année.",
+          "passage": "El Niño, phénomène cyclique provoqué par le réchauffement de l'océan Pacifique, \"contribue\" à cette chaleur extrême touchant le sud-est du Brésil, tout comme le changement climatique, selon la protection civile brésilienne. Le phénomène, qui approche de son pic en cette fin d'année",
+          "ecart": "La source dit qu'El Niño 'contribue' à la chaleur extrême, tout comme le changement climatique — deux facteurs distincts. L'article dit 'attribue à El Niño, combiné au réchauffement climatique', ce qui reformule le rapport causal. De plus, 'un phénomène qui approche de son pic' dans la source désigne El Niño, mais dans l'article le pronom 'un phénomène' est ambigu et pourrait se lire comme se rapportant au 'réchauffement climatique' (antécédent le plus proche)."
+        }
+      ],
+      "date_evenement": "2026-12-25",
+      "date_evenement_extrait": "le 24 décembre 2026 [KEY - ANDRE COELHO] ... 25 décembre 2026",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "ce pic s'inscrit dans une vague de chaleur qui touche le sud-est du Brésil depuis la mi-octobre",
+          "explication": "La source [1] dit que São Paulo est « en état d'alerte depuis la mi-octobre », ce qui ne signifie pas que la vague de chaleur dure depuis cette date. L'article étend la durée de la vague de chaleur à toute la période, là où la source ne mentionne que l'état d'alerte."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "La Protection civile attribue cette chaleur extrême à El Niño, combiné au réchauffement climatique, un phénomène qui approche de son pic en cette fin d'année.",
+          "explication": "La source dit qu'El Niño « contribue » à la chaleur extrême, « tout comme le changement climatique » — deux facteurs distincts contribuant séparément. L'article reformule en disant que la Protection civile « attribue » la chaleur à El Niño « combiné au » réchauffement climatique, ce qui durcit le lien causal (contribuer ≠ attribuer comme cause principale). De plus, le pronom « un phénomène » est ambigu : dans la source il renvoie clairement à El Niño, mais dans la formulation de l'article l'antécédent le plus proche est « réchauffement climatique », ce qui prête à confusion."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon RTS, Radio-Canada et France 24",
+          "explication": "Les trois sources (RTS, Radio-Canada, France 24) reprennent le même texte de dépêche AFP — le contenu est quasi identique mot pour mot. Elles ne constituent qu'une seule source primaire (l'AFP) relayée par trois médias, et non trois sources indépendantes. Le compteur de sources indépendantes est donc surestimé."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 3 et qualite_sources indique 2 secondaires + 1 tertiaire, mais les trois médias (RTS, Radio-Canada, France 24) reprennent la même dépêche AFP. La source primaire réelle est l'AFP, absente de la liste. Le compteur ne reflète pas le nombre réel de sources indépendantes."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "La mairie de Rio a ouvert des dizaines de points de rafraîchissement et invité les habitants à éviter l'exposition directe au soleil entre 10 h et 16 h.",
+          "explication": "La phrase reprend très étroitement la structure et le vocabulaire de la source [1] : « La mairie a ouvert des dizaines de points de rafraîchissement offrant de l'ombre et de l'eau potable. Elle a également invité les habitants à éviter de s'exposer directement au soleil entre 10h00 et 16h00. » La reformulation est minimale (fusion en une phrase, légères variations syntaxiques)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "São Paulo bat le record de chaleur pour un Noël depuis 83 ans",
+    "n_sources": 3,
+    "n_mots": 214,
+    "titre_rss": "Le Brésil célèbre Noël accablé de chaleur",
+    "matiere_faits_distincts": 653,
+    "matiere_redondance": 0.55,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "tchad-attaque-boko-haram-lac-tchad-militaires",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T07:34:07",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Au moins vingt-quatre soldats tchadiens ont été tués et plus de cent blessés le 24 décembre 2026 lors d'une attaque de Boko Haram contre une patrouille dans la région du lac Tchad.",
+          "passage": "Au moins vingt-quatre soldats ont été tués et plus de 100 blessés lors d'affrontements avec le groupe djihadiste, jeudi, dans la région du lac Tchad, selon l'Agence France-Presse qui s'appuie sur des sources concordantes.",
+          "ecart": "La date du 24 décembre 2026 n'apparaît pas dans l'extrait [1] (qui dit 'jeudi') mais est confirmée par la source non citée Ouest-France ('jeudi 24 décembre 2026'). Le terme 'tchadiens' est un ajout raisonnable (contexte du pays). Pas d'écart substantiel."
+        },
+        "faits_phrase1": {
+          "phrase": "Selon Le Monde et Le Parisien, l'attaque a visé une patrouille militaire dans la région du lac Tchad.",
+          "passage": "Extrait [1] : 'dans la région du lac Tchad'. Extrait [2] titre : 'contre une patrouille'.",
+          "ecart": ""
+        },
+        "faits_phrase2": {
+          "phrase": "Le bilan fait état de plus de 100 blessés en plus des vingt-quatre tués.",
+          "passage": "Extrait [1] : 'Au moins vingt-quatre soldats ont été tués et plus de 100 blessés'.",
+          "ecart": "L'article dit 'vingt-quatre tués' alors que la source dit 'au moins vingt-quatre'. L'omission de 'au moins' transforme un minimum en chiffre exact."
+        },
+        "faits_phrase3": {
+          "phrase": "Emmanuel Macron a dénoncé un nouvel acte de « terrorisme ».",
+          "passage": "Titre source [1] : 'Emmanuel Macron dénonce un nouvel acte de « terrorisme »'.",
+          "ecart": ""
+        },
+        "faits_phrase4": {
+          "phrase": "La région du lac Tchad, à la frontière avec le Nigeria et le Niger, est depuis des années le théâtre de regularly attaques du groupe jihadiste Boko Haram contre les forces de défense tchadiennes.",
+          "passage": "",
+          "ecart": "Aucun extrait ne confirme cette affirmation générale. 'regularly' est une erreur linguistique (mot anglais dans un texte français). L'affirmation 'depuis des années' n'est étayée par aucun des extraits fournis."
+        },
+        "faits_phrase5": {
+          "phrase": "En mai 2026, une attaque distincte sur l'île de Barka Tolorom avait déjà fait vingt-trois morts et vingt-six blessés selon le Système des Nations Unies au Tchad, qui avait alors condamné cet acte et présenté ses condoléances à la nation.",
+          "passage": "Extrait [3] : 'l'attaque meurtrière perpétrée dans la nuit du 4 mai 2026, par des éléments de Boko Haram contre une position des forces de défense et de sécurité tchadiennes sur l'île de Barka Tolorom… (23 morts et 26 blessés)… Le Système des Nations Unies condamne… exprime sa pleine solidarité… adresse ses sincères condoléances'.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-24",
+      "date_evenement_extrait": "jeudi 24 décembre 2026 lors d'une attaque du groupe jihadiste Boko Haram contre une patrouille dans la région du lac Tchad (source non citée Ouest-France)",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le bilan fait état de plus de 100 blessés en plus des vingt-quatre tués.",
+          "explication": "La source [1] dit « Au moins vingt-quatre soldats ont été tués » — l'article omet « au moins », transformant un minimum en chiffre exact, ce qui est plus affirmatif que la source."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La région du lac Tchad, à la frontière avec le Nigeria et le Niger, est depuis des années le théâtre de regularly attaques du groupe jihadiste Boko Haram contre les forces de défense tchadiennes.",
+          "explication": "Aucun des trois extraits fournis ne contient cette affirmation générale sur la récurrence des attaques 'depuis des années'. Le mot 'regularly' (anglais) dans un texte français constitue en outre une erreur rédactionnelle."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Au moins vingt-quatre soldats tchadiens ont été tués et plus de cent blessés le 24 décembre 2026 lors d'une attaque de Boko Haram contre une patrouille dans la région du lac Tchad.",
+          "explication": "La date '24 décembre 2026' n'apparaît dans aucun des trois extraits autorisés ([1] dit 'jeudi', [2] ne donne pas la date dans l'extrait, [3] concerne une attaque distincte). Elle ne peut être vérifiée par rapport aux sources listées."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Au moins vingt-quatre soldats tués par Boko Haram au Tchad",
+    "n_sources": 3,
+    "n_mots": 147,
+    "titre_rss": "Tchad : plusieurs dizaines de militaires tués lors d’une attaque de Boko Haram contre une patrouille",
+    "matiere_faits_distincts": 2280,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "haiti-340000-personnes-aide-urgente-carrefour-onu",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-26T07:42:51",
+    "article_type": "breve",
+    "titre": "Haïti : 340 000 personnes en besoin d'aide urgente à Carrefour, alerte l'ONU",
+    "n_sources": 3,
+    "n_mots": 188,
+    "titre_rss": "Haïti: 340.000 personnes ont besoin d'une \"aide urgente\" à Carrefour au coeur de la guerre contre les gangs, alerte l'ONU",
+    "matiere_faits_distincts": 748,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 3
   }
 ]
