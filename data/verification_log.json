@@ -109635,5 +109635,911 @@
     "n_sources_pertinentes": 5,
     "couverture": 3,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "kiev-frappee-missiles-russes-fin-treve-noel",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T19:55:57",
+    "problemes_initiaux": 4,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Des missiles balistiques russes ont frappé Kiev dans la nuit du 25 au 26 décembre, une heure après l'expiration du cessez-le-feu de Noël, provoquant au moins un mort et privant plus de 3 000 immeubles de chauffage.",
+          "ecart": "Le chapeau attribue la privation de chauffage à l'attaque du 25-26 décembre seule, alors que la source [1] précise que les 3 000 immeubles le sont 'à la suite de cette attaque et de la précédente'. Le chiffre cumule deux vagues de frappes."
+        },
+        {
+          "phrase": "Selon RTS, Mediapart, TV5 Monde et L'Express, l'attaque a été lancée peu après 22h01 heure suisse, moment de l'expiration officielle de la trêve.",
+          "ecart": "La source [1] dit 'moins d'une heure après la fin' de la trêve (donc avant 23h01), pas 'peu après 22h01'. L'article transforme la fin de la trêve en heure de lancement de l'attaque."
+        },
+        {
+          "phrase": "Le maire de Kiev Vitali Klitschko a appelé les habitants à rejoindre les abris.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Des centrales électriques, le réseau de transport d'électricité et une station de pompage ont été endommagés.",
+          "ecart": "La source [5] précise que la station de pompage alimente Kiev en EAU, pas en électricité. L'article place cette station dans une énumération d'infrastructures électriques, ce qui induit une confusion."
+        },
+        {
+          "phrase": "Le gestionnaire du réseau électrique ukrainien a signalé des coupures dans plusieurs quartiers de la capitale ainsi que dans les régions de Volhynie, de Jytomyr et de Zaporijjia, selon L'Express.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'armée de l'air ukrainienne a indiqué que 56 drones sur 73 avaient été interceptés.",
+          "ecart": ""
+        },
+        {
+          "phrase": "En dehors de Kiev, une femme a été tuée à Zaporijjia et un drone a partiellement détruit un immeuble à Ternopil, dans l'ouest du pays.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le ministère russe de la Défense a confirmé l'attaque en affirmant avoir visé une centrale thermique alimentant des sites de production militaire.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Deux nouvelles trêves sont convenues : du 31 décembre au 2 janvier pour le Nouvel An, puis du 6 au 8 janvier pour Noël orthodoxe.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-25",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "provoquant au moins un mort et privant plus de 3 000 immeubles de chauffage",
+          "explication": "La source [1] (Zelensky) indique que les 3 000 immeubles sont privés de chauffage « à la suite de cette attaque et de la précédente », c'est-à-dire deux vagues de frappes combinées. Le résumé attribue ce chiffre uniquement à l'attaque du 25-26 décembre, ce qui est une attribution erronée."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "l'attaque a été lancée peu après 22h01 heure suisse, moment de l'expiration officielle de la trêve",
+          "explication": "La source [1] dit que l'attaque a eu lieu « moins d'une heure après la fin de cette trêve vendredi soir » et que la trêve s'est terminée à 22h01. L'article transforme l'heure de fin de trêve en heure supposée de lancement de l'attaque (« peu après 22h01 »), ce que la source ne dit pas."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Des centrales électriques, le réseau de transport d'électricité et une station de pompage ont été endommagés.",
+          "explication": "La source [5] précise que la station de pompage « alimente Kiev en eau ». L'article l'inclut dans une énumération d'infrastructures électriques sans distinguer qu'il s'agit d'une infrastructure hydraulique, ce qui induit le lecteur en erreur sur la nature de la cible."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 5 et la qualité liste 4 secondaires + 1 tertiaire, mais le texte ne cite que 4 médias (RTS, Mediapart, TV5 Monde, L'Express). Le Temps (source [5]) figure dans la liste mais n'est jamais référencé dans le corps de l'article."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Kiev frappée par des missiles balistiques dès la fin de la trêve de Noël",
+    "n_sources": 5,
+    "n_mots": 205,
+    "titre_rss": "Kiev frappée par des missiles russes dès la fin de la trêve de Noël",
+    "matiere_faits_distincts": 2323,
+    "matiere_redondance": 0.07,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 14,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "hezbollah-bloque-acces-aeroport-beyrouth",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T20:08:21",
+    "problemes_initiaux": 3,
+    "tentatives": 2,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Des partisans du Hezbollah ont bloqué samedi 26 décembre la voie principale menant à l'aéroport international de Beyrouth, reprenant leur mobilisation entamée début décembre après une trêve décrétée pour Noël.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon RTS, Europe 1 et L'Orient-Le Jour, des dizaines de manifestants ont rassemblé des camions chargés de décombres et de pneus pour barrer la chaussée dès la mi-journée.",
+          "ecart": "La source [1] dit 'décombres et de terre', pas 'décombres et de pneus'. La source [3] mentionne 'gravats, des barrières métalliques ainsi que des pneus' comme éléments distincts. L'article fusionne les deux en 'décombres et de pneus', ce qui est un raccourci mais globalement fidèle à la réalité décrite par les sources combinées."
+        },
+        "faits_2": {
+          "phrase": "Des pneus en flammes ont brûlé aux abords du site, et certains voyageurs ont dû poursuivre à pied.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "Des escarmouches limitées avaient éclaté dans la nuit de vendredi à samedi aux abords du Grand Sérail, siège du gouvernement.",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "Le blocage intervient après une vague de mobilisation sans précédent la semaine précédente : selon RFI, une vingtaine d'axes routières avaient déjà été bloquées mercredi 23 décembre à Beyrouth et dans sa banlieue, avant la trêve de Noël.",
+          "ecart": "L'article dit 'avant la trêve de Noël' alors que la source [4] dit 'À la veille de Noël'. La trêve de Noël n'avait pas encore été décrétée au moment du blocage du 23 décembre ; elle a été décrétée APRÈS ce jour-là. La formulation 'avant la trêve de Noël' est donc correcte chronologiquement (le blocage du 23 a bien eu lieu avant la trêve). Pas d'écart."
+        },
+        "faits_5": {
+          "phrase": "La contestation a été déclenchée début décembre par la décision du gouvernement de porter devant une juridiction pénale d'exception l'affaire de la saisie d'une demi-tonne d'explosifs appartenant au Hezbollah.",
+          "ecart": "L'article dit 'une juridiction pénale d'exception' alors que la source dit 'la plus haute juridiction pénale d'exception'. L'article simplifie en retirant 'la plus haute', ce qui est une atténuation du fait."
+        }
+      },
+      "date_evenement": "2026-12-26",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La contestation a été déclenchée début décembre par la décision du gouvernement de porter devant une juridiction pénale d'exception l'affaire de la saisie d'une demi-tonne d'explosifs appartenant au Hezbollah.",
+          "explication": "Les sources [1] et [2] disent 'la plus haute juridiction pénale d'exception du Liban', pas 'une juridiction pénale d'exception'. L'article retire le superlatif 'la plus haute', ce qui atténue un fait : il ne s'agit pas d'une juridiction quelconque mais de la plus haute instance de ce type au Liban."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le blocage intervient après une vague de mobilisation sans précédent la semaine précédente",
+          "explication": "La source [4] dit 'la mobilisation la plus importante depuis le début de leur contestation' et la source [1] dit 'les blocages routiers les plus importants depuis le début des actions'. L'article transforme 'les plus importants depuis le début' en 'sans précédent', ce qui est plus fort : 'sans précédent' pourrait s'entendre comme sans précédent dans la période récente, mais trahit une absolutisation par rapport aux sources qui se limitent à 'depuis le début de la contestation'."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Des escarmouches limitées avaient éclaté dans la nuit de vendredi à samedi aux abords du Grand Sérail, siège du gouvernement.",
+          "explication": "La source [1] rapporte la réaction du président libanais Joseph Aoun qui a appelé le Hezbollah à 'privilégier la raison sur la logique de la force' et a déclaré 'Ce qui se passe dans les rues est inacceptable'. L'article ne rapporte aucune position officielle du gouvernement ou de la présidence libanaise face à la crise, alors que cette information figure dans les sources citées."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Hezbollah bloque les accès à l'aéroport de Beyrouth après Noël",
+    "n_sources": 4,
+    "n_mots": 162,
+    "titre_rss": "Liban : le Hezbollah bloque l'aéroport de Beyrouth après une trêve à Noël",
+    "matiere_faits_distincts": 3321,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 11,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "battue-250-benevoles-adolescente-disparue-bauzemont",
+    "statut": "rejete_sensible",
+    "date": "2026-12-26T20:14:24",
+    "sujet_sensible": true,
+    "raison": "L'article implique une mineure (Joy Valentin, 15 ans) dans une affaire judiciaire en cours (enquête pour disparition inquiétante ouverte sous direction du procureur de la République de Nancy).",
+    "article_type": "breve",
+    "titre": "Une battue mobilise 250 bénévoles pour retrouver une adolescente disparue à Bauzemont",
+    "n_sources": 5,
+    "n_mots": 161,
+    "titre_rss": "Meurthe-et-Moselle : mobilisation pour retrouver une adolescente disparue",
+    "matiere_faits_distincts": 403,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 10,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "trump-loi-agricole-appellations-fromageres-europeennes-decembre-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T20:26:55",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Donald Trump a promulgué le 24 décembre une loi agricole américaine obligeant Washington à faire reconnaître 53 appellations alimentaires européennes comme des dénominations génériques dans les négociations commerciales internationales.",
+          "ecart": "Le résumé dit 'obligeant Washington à faire reconnaître' alors que la source [1] dit 'oblige [...] à œuvrer pour faire reconnaître' — nuance entre obligation de résultat et obligation d'effort."
+        },
+        "faits_1": {
+          "phrase": "la « Farm bill », signée la veille de Noël, prévoit 1 374 milliards de dollars de dépenses fédérales sur dix ans, incluant des subventions importantes pour les agriculteurs américains.",
+          "ecart": "Pas d'écart majeur. 'subventions importantes' vs 'subventions considérables' est un synonyme acceptable."
+        },
+        "faits_2": {
+          "phrase": "Parmi les 53 appellations ciblées figurent le gruyère, le camembert, le parmesan, la feta, le gorgonzola, le prosciutto, l'edam et le gouda.",
+          "ecart": "Pas d'écart. Tous les fromages listés correspondent à la source [1]."
+        },
+        "faits_3": {
+          "phrase": "La loi mentionne aussi les termes « emmental », « swiss » et « tilsiter », qui bénéficient en Suisse d'une appellation d'origine protégée.",
+          "ecart": "La source dit 'les deux premières' (gruyère et emmental) bénéficient d'une AOP en Suisse. L'article inclut 'swiss' et 'tilsiter' dans le 'qui bénéficient', ce qui est ambigu mais pourrait laisser croire que les trois termes mentionnés bénéficient tous d'une AOP, ce que la source ne dit pas."
+        },
+        "faits_4": {
+          "phrase": "Le texte autorise les producteurs américains à exporter sous ces noms, sans être soumis aux cahiers des charges européens.",
+          "ecart": "La source dit 'pourraient reproduire' (conditionnel), l'article dit 'autorise [...] à exporter' (indicatif). La source [3] dit 'l'autorisation pour les fermiers américains d'exporter' ce qui confirme l'indicatif. Pas d'écart bloquant."
+        },
+        "faits_5": {
+          "phrase": "Le SECO a précisé que la législation américaine ne modifie pas la protection des AOP sur le sol suisse, mais des incertitudes subsistent pour les marchés tiers, notamment en Amérique latine.",
+          "ecart": "Pas d'écart. La source dit 'pourrait toucher' (conditionnel), l'article dit 'des incertitudes subsistent' ce qui est fidèle."
+        },
+        "faits_6": {
+          "phrase": "Le président de la Fédération française des producteurs de lait a dénoncé un « vol » et demandé à la Commission européenne de surtaxer les produits américains, selon France 24.",
+          "ecart": "Pas d'écart. La source [4] confirme 'voler' et la demande de surtaxe."
+        }
+      },
+      "date_evenement": "2026-12-24",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La loi mentionne aussi les termes « emmental », « swiss » et « tilsiter », qui bénéficient en Suisse d'une appellation d'origine protégée.",
+          "explication": "La source [1] dit 'En Suisse, les deux premières bénéficient d'une appellation d'origine protégée (AOP)' — c'est-à-dire gruyère et emmental. L'article inclut 'swiss' et 'tilsiter' dans la proposition relative 'qui bénéficient', ce qui laisse entendre que ces trois termes bénéficient tous d'une AOP suisse, alors que la source ne l'affirme que pour deux d'entre eux (gruyère et emmental, déjà mentionnés dans le paragraphe précédent)."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Donald Trump a promulgué le 24 décembre une loi agricole américaine obligeant Washington à faire reconnaître 53 appellations alimentaires européennes comme des dénominations génériques dans les négociations commerciales internationales.",
+          "explication": "La source [1] dit que la loi oblige le gouvernement 'à œuvrer pour faire reconnaître' ces appellations — c'est-à-dire une obligation de moyens (agir en ce sens), pas une obligation de résultat (faire reconnaître). Le résumé tranche une nuance juridique importante en supprimant 'œuvrer pour'."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le texte autorise les producteurs américains à exporter sous ces noms, sans être soumis aux cahiers des charges européens.",
+          "explication": "La source [1] rapporte la position de l'USDEC (Conseil des exportateurs américains de produits laitiers) qui a salué cette loi et justifié la mesure. L'article ne rapporte aucune position des producteurs ou institutions américains mis en cause dans le cadrage général de la loi."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Trump promulgue le 24 décembre une loi agricole ciblant les appellations fromagères européennes",
+    "n_sources": 4,
+    "n_mots": 182,
+    "titre_rss": "Camembert, parmesan... Aux États-Unis, une loi vise à passer outre les appellations européennes protégées",
+    "matiere_faits_distincts": 696,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "alpine-a390-rappel-risque-incendie-onduleur-arriere",
+    "statut": "rejete_qualite",
+    "date": "2026-12-26T20:30:18",
+    "evenement_ancien": true,
+    "raison": "fait vieux de 732 jours, « Les premiers appels sont arrivés ce jeudi 24 décembre, le jour du réveillon. »",
+    "article_type": "breve",
+    "titre": "Alpine immobilise des A390 pour un risque d'incendie du moteur arrière",
+    "n_sources": 4,
+    "n_mots": 176,
+    "titre_rss": "En plein Noël, Alpine demande l’arrêt immédiat de ses A390 pour un risque d’incendie",
+    "matiere_faits_distincts": 522,
+    "matiere_redondance": 0.08,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 732
+  },
+  {
+    "slug": "israel-manifestation-pro-netanyahou-tel-aviv-decembre-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T20:43:35",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Benjamin Netanyahu a appelé le 26 décembre à une nouvelle manifestation à Tel-Aviv contre le gouvernement de Gadi Eisenkot, soutenu par des partis arabes, une semaine après des débordements ayant fait 43 blessés parmi les forces de l'ordre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon Radio France et TV5 Monde, l'ancien chef d'État israélien a appelé à un rassemblement devant débuter dans une trentaine de minutes à Tel-Aviv.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La manifestation du 19 décembre avait dégénéré en affrontements : des manifestants avaient jeté des pierres et des engins pyrotechniques sur la police, bloquant un grand axe routier de la métropole.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Monde rapporte que la police avait annoncé l'interpellation de plus de 20 personnes et un bilan de 29 policiers blessés.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les Échos font état de 45 interpellations et 43 policiers blessés.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Des points de blocage pris par de petits groupes parfois violents se multiplient dans le pays à l'approche de ce nouveau rassemblement.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-26",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Benjamin Netanyahu a appelé le 26 décembre à une nouvelle manifestation à Tel-Aviv contre le gouvernement de Gadi Eisenkot, soutenu par des partis arabes, une semaine après des débordements ayant fait 43 blessés parmi les forces de l'ordre.",
+          "explication": "la phrase fait croire que l'appel a été lancé le 26 décembre, alors que la source dit qu'il a été déclaré la veille (vendredi selon l'OLJ, jeudi selon l'AFP) ; le 26 décembre est la date de la manifestation appelée, pas celle de l'appel. Le reste (gouvernement Eisenkot soutenu par des partis arabes, 43 blessés parmi les forces de l'ordre une semaine auparavant) est conforme. Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Nouvelle manifestation pro-Netanyahou prévue à Tel-Aviv le 26 décembre",
+    "n_sources": 4,
+    "n_mots": 146,
+    "titre_rss": "Nouvelle manifestation pro-Netanyahou en Israël",
+    "matiere_faits_distincts": 2391,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "navire-guerre-americain-repere-large-cuba",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T21:00:29",
+    "problemes_initiaux": 1,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Le 24 décembre, un navire de guerre américain, l'USS Hershel « Woody » Williams, a été aperçu à quelques kilomètres des côtes cubaines par des passagers d'un paquebot de croisière, selon Euronews, Le Monde et Le Parisien.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon Euronews, Le Monde et Le Parisien, le navire a été repéré par des passagers du paquebot Volendam lors de sa traversée du soir de Noël, à environ 12 km d'une plage cubaine, indique France 24.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Le bâtiment, un navire expéditionnaire de la marine américaine chargé d'hélicoptères sur son pont, a également été confirmé par des données de suivi maritime et des images vérifiées par Reuters, rapporte Le Figaro.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "Le Commandement Sud des États-Unis a annoncé le 22 décembre que ses forces menaient des exercices militaires dans les Caraïbes, près de la base navale de Guantánamo.",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "Un porte-parole militaire a précisé que les manœuvres incluaient des opérations de blocus naval, la récupération de personnels ainsi que l'évacuation de blessés.",
+          "ecart": "L'article dit « opérations de blocus naval » ; la source dit « exercices d'interdiction maritime ». Ce sont deux concepts militaires distincts : un blocus est une mesure de coercition contre un tiers, une interdiction maritime est un exercice opérationnel."
+        },
+        "faits_5": {
+          "phrase": "Le président américain Donald Trump a déclaré lors d'un entretien téléphonique à NBC News que son administration déterminerait dans les prochaines semaines si une intervention militaire contre Cuba était nécessaire.",
+          "ecart": ""
+        },
+        "faits_6": {
+          "phrase": "Le président cubain Miguel Díaz-Canel a affirmé avoir atteint un niveau élevé de préparation au combat et publié des photos le montrant en uniforme militaire.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-24",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Un porte-parole militaire a précisé que les manœuvres incluaient des opérations de blocus naval, la récupération de personnels ainsi que l'évacuation de blessés.",
+          "explication": "La source [1] (Euronews) dit « exercices d'interdiction maritime », non « opérations de blocus naval ». Un blocus naval est une mesure de coercition internationale contre un État, alors qu'une interdiction maritime est un exercice militaire opérationnel : le terme employé dans l'article change le sens du fait et pourrait laisser croire à une mesure de blocus contre Cuba."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "L'USS Hershel « Woody » Williams repéré à 12 km des côtes cubaines le 24 décembre",
+    "n_sources": 5,
+    "n_mots": 209,
+    "titre_rss": "Au large de Cuba, un navire de guerre américain surprend des croisiéristes",
+    "matiere_faits_distincts": 1465,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "ebola-rdc-7000-morts-pire-epidemie-histoire",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T21:10:03",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Plus de 870 patients se trouvaient en isolement ou recevaient un traitement dans des cliniques spécialisées.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'épidémie est causée par la souche Bundibugyo du virus, pour laquelle aucun vaccin ni traitement spécifique n'existe.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Quatre provinces — le Sud-Kivu, le Nord-Ubangi, le Sud-Ubangi et le Bas-Uélé — ont atteint les 42 jours sans nouveau cas requis pour être déclarées exemptes du virus, a annoncé le directeur général de l'OMS, Tedros Adhanom Ghebreyesus, selon RTS.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Plus de 130 attaques contre des établissements de santé ont été signalées depuis mai dans l'est du pays, selon Radio-Canada.",
+          "ecart": "L'article ajoute la restriction « dans l'est du pays » absente de la source [1], qui ne précise pas de zone géographique pour les attaques."
+        },
+        {
+          "phrase": "L'Ituri et le Nord-Kivu concentrent à eux seuls plus de 90 % des nouveaux cas déclarés au cours des trois dernières semaines, d'après l'OMS.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-26",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Plus de 130 attaques contre des établissements de santé ont été signalées depuis mai dans l'est du pays, selon Radio-Canada.",
+          "explication": "La source [1] dit « Plus de 130 attaques contre des établissements de santé ont été signalées depuis que l'épidémie a été déclarée en mai » sans restreindre ces attaques à « l'est du pays » ; l'article ajoute une limitation géographique absente de la source citée."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 5 et qualite_sources donne 1+2+2=5, mais les extraits de RTBF [2], La Libre Belgique [3] et RTS [4] portent tous sur les mêmes données officielles du gouvernement congolais (7021 décès, 870 patients en isolement, souche Bundibugyo sans vaccin) ; elles comptent comme des reprises d'une source primaire unique, ce qui surestime le nombre de sources indépendantes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "L'épidémie d'Ebola en RDC dépasse 7 000 morts, la pire du pays",
+    "n_sources": 5,
+    "n_mots": 148,
+    "titre_rss": "Épidémie d'Ebola : plus de 7 000 morts et 14 000 cas confirmés en République démocratique du Congo",
+    "matiere_faits_distincts": 2759,
+    "matiere_redondance": 0.09,
+    "matiere_donnees_chiffrees": 12,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "violences-bangladesh-retour-hasina",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-26T21:18:50",
+    "article_type": "breve",
+    "titre": "Des violences éclatent au Bangladesh avant le retour annoncé de Hasina",
+    "n_sources": 3,
+    "n_mots": 186,
+    "titre_rss": "Violences au Bangladesh avant l'hypothétique retour de Hasina",
+    "matiere_faits_distincts": 2521,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "intemperies-etats-unis-noel-2026-vols-perturbes",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-26T21:23:45",
+    "article_type": "breve",
+    "titre": "Intempéries aux États-Unis : des milliers de vols perturbés à Noël",
+    "n_sources": 3,
+    "n_mots": 184,
+    "titre_rss": "Neige, vent et inondations continuent de perturber le Noël des Américains",
+    "matiere_faits_distincts": 1425,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "enfant-mere-percutes-deux-trains-bernay-eure",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-26T21:32:52",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Bernay, Eure : deux personnes percutées par des trains le 25 décembre",
+    "n_sources": 4,
+    "n_mots": 173,
+    "titre_rss": "Accident sur une voie ferrée de l’Eure",
+    "matiere_faits_distincts": 1611,
+    "matiere_redondance": 0.08,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "serbie-presidentielle-radomir-saicic-favori-explosions-baric",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T21:39:38",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Les Serbes élisent dimanche leur président, deux semaines après l'explosion d'une usine d'armement ayant fait au moins vingt morts, dans un scrutin donné à la Liste étudiante.",
+          "ecart": "La source dit « doit confirmer la Liste étudiante » (anticipation), l'article dit « donné à la Liste étudiante » (fait acquis). L'explosion est datée du 12 décembre dans les sources ; « deux semaines après » est cohérent avec le 26 décembre."
+        },
+        {
+          "phrase": "Selon RTS, TV5 Monde et France 24, trois candidats figurent au bulletin, dont Radomir Saicic, professeur de 65 ans soutenu par le mouvement étudiant.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le parti nationaliste du former président Aleksandar Vučić, le SNS, n'a présenté personne face à lui et n'a donné aucune consigne de vote.",
+          "ecart": "Faute de frappe : « former président » au lieu de « former président » — probablement « ancien président » ou « ex-président ». Le sens reste compréhensible mais c'est une coquille."
+        },
+        {
+          "phrase": "Ivica Dacic, ministre sortant de l'Intérieur, et l'homme d'affaires Bogoljub Karic composaient les deux autres tickets, dont les prétentions étaient jugées marginales.",
+          "ecart": "Les sources disent « chances infimes », l'article dit « prétentions jugées marginales » — sens proche mais « jugées » sans attribution de qui juge."
+        },
+        {
+          "phrase": "Les candidats ont suspendu leur campagne après la déflagration de Baric, localité de 6,5 millions d'habitants située près de Belgrade.",
+          "ecart": "L'article attribue les 6,5 millions d'habitants à la localité de Baric ; les sources attribuent ce chiffre au PAYS (la Serbie). C'est une erreur factuelle majeure."
+        },
+        {
+          "phrase": "RFI indique que Saicic, proeuropéen aux convictions conservatrices, n'avait jamais fait de politique avant les manifestations étudiantes de fin 2024.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le chef de l'État serbe cumule les fonctions de chef de l'armée et dispose de prérogatives diplomatiques.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-26",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les candidats ont suspendu leur campagne après la déflagration de Baric, localité de 6,5 millions d'habitants située près de Belgrade.",
+          "explication": "Les sources attribuent les 6,5 millions d'habitants au PAYS (la Serbie : « ce pays des Balkans qui compte 6,5 millions d'habitants »), pas à la localité de Baric. L'article rattache ce chiffre à la mauvaise entité géographique."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "dans un scrutin donné à la Liste étudiante.",
+          "explication": "Les sources disent que le scrutin « devrait confirmer » ou « doit confirmer » la Liste étudiante (anticipation avant vote), l'article affirme que le scrutin est « donné à » la Liste étudiante comme s'il s'agissait d'un fait acquis alors que le vote n'a pas encore eu lieu."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "formule_vague",
+          "phrase_exacte": "dont les prétentions étaient jugées marginales",
+          "explication": "La source dit « leurs chances de l'emporter sont infimes » (constat journalistique des sources elles-mêmes), mais l'article reformule en « jugées marginales » sans attribution de qui juge, créant une formule vague."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La Serbie élit son président après l'explosion mortelle d'une usine d'armement",
+    "n_sources": 4,
+    "n_mots": 154,
+    "titre_rss": "Serbie : Radomir Saicic, le professeur de 65 ans, fait figure de grand favori",
+    "matiere_faits_distincts": 1760,
+    "matiere_redondance": 0.14,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "kim-jong-un-station-ski-samjiyon-coree-nord",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T21:45:27",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Kim Jong Un a inauguré le 24 décembre une station de ski à Samjiyon, près de la frontière chinoise, en compagnie de sa fille Kim Ju Ae, selon les médias d'État nord-coréens relayés le 26 décembre.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon Europe 1, France 24 et France Info, des photos publiées par l'agence étatique KCNA ont montré Kim Ju Ae skiant vêtue d'un long manteau de cuir noir, tandis que Kim Jong Un coupait un ruban rouge aux côtés de sa fille et de plusieurs hauts dignitaires.",
+          "ecart": "L'article dit 'vêtue d'un long manteau de cuir noir' alors que la source dit 'vêtue de ce qui SEMBLE être un long manteau de cuir noir' — l'incertitude ('semble') a disparu."
+        },
+        "faits_2": {
+          "phrase": "La station, située près du mont Paektu, volcan frontière considéré comme le lieu de naissance sacré du défunt Kim Jong Il, père de Kim Jong Un, dispose de pistes, d'hôtels, d'un centre de services pour les skieurs et d'établissements de restauration, selon L'Indépendant.",
+          "ecart": "L'extrait de L'Indépendant fourni ne contient pas ces détails ; ils figurent dans la source non autorisée (TV5Monde). Le titre de L'Indépendant mentionne 'pistes vertigineuses' et 'établissements de restauration' mais pas le mont Paektu, les hôtels ni le centre de services."
+        },
+        "faits_3": {
+          "phrase": "La famille Kim avait déjà visité les lieux mi-décembre, époque à laquelle KCNA avait diffusé des images de Kim Ju Ae équipée de matériel d'une marque suisse.",
+          "ecart": "L'article dit 'mi-décembre' alors que la source (TV5Monde, non autorisée) dit 'mi-novembre'. Erreur de date d'un mois."
+        },
+        "faits_4": {
+          "phrase": "Kim Jong Un, dont la fille adolescente est considérée par certains comme une héritière potentielle de la dynastie au pouvoir, a multiplié ces dernières années les inaugurations d'infrastructures touristiques malgré les sanctions internationales pesant sur le programme nucléaire et balistique du pays.",
+          "ecart": "Cohérent avec les sources."
+        }
+      },
+      "date_evenement": "2026-12-24",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La famille Kim avait déjà visité les lieux mi-décembre, époque à laquelle KCNA avait diffusé des images de Kim Ju Ae équipée de matériel d'une marque suisse.",
+          "explication": "La source (TV5Monde, fournie mais non citée dans la liste autorisée) indique que la première visite de la famille Kim a eu lieu « mi-novembre », et non « mi-décembre » comme l'affirme l'article — erreur d'un mois sur une date factuelle."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "des photos publiées par l'agence étatique KCNA ont montré Kim Ju Ae skiant vêtue d'un long manteau de cuir noir",
+          "explication": "La source [1] dit « vêtue de ce qui semble être un long manteau de cuir noir » ; l'article a supprimé le conditionnel « semble être », transformant une observation incertaine en fait établi."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La station, située près du mont Paektu, volcan frontière considéré comme le lieu de naissance sacré du défunt Kim Jong Il, père de Kim Jong Un, dispose de pistes, d'hôtels, d'un centre de services pour les skieurs et d'établissements de restauration, selon L'Indépendant.",
+          "explication": "L'extrait de L'Indépendant fourni ne mentionne ni le mont Paektu, ni les hôtels, ni le centre de services pour les skieurs ; ces détails proviennent de la source TV5Monde qui n'est pas dans la liste des sources autorisées. L'attribution à L'Indépendant de faits que son extrait ne contient pas constitue une source inventée pour ces informations."
+        },
+        {
+          "bloc": 2,
+          "section": "positions",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "qualite_sources: primaire 0, secondaire 3, tertiaire 1",
+          "explication": "Le compteur indique 4 sources (0+3+1) mais le champ nb_sources vaut 4 ; en revanche, les 4 sources listées (Europe 1, France 24, France Info, L'Indépendant) reprennent toutes la même dépêche AFP, ce qui devrait être signalé comme source_dérivée_comptée_comme_primaire plutôt que comptées comme 4 sources indépendantes."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Europe 1, France 24 et France Info",
+          "explication": "Les extraits d'Europe 1, France 24, France Info et la source TV5Monde reprenent mot pour mot la même dépêche AFP (« Le dirigeant nord-coréen Kim Jong Un a inauguré une nouvelle station de ski près de la frontière chinoise, et sa fille adolescente en a profité pour dévaler une des pistes devant les caméras, ont rapporté… ») ; ces médias ne sont pas des sources indépendantes mais des reprises d'une même dépêche, et ne devraient pas être comptés comme telles."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Kim Jong Un inaugure une station de ski à Samjiyon en Corée du Nord",
+    "n_sources": 4,
+    "n_mots": 195,
+    "titre_rss": "Corée du Nord : Kim et sa fille inaugurent une nouvelle station de ski",
+    "matiere_faits_distincts": 542,
+    "matiere_redondance": 0.1,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cyberattaques-banques-europees-doublement-2026-enisa",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-26T21:53:51",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Les cyberattaques contre les banques européennes ont doublé en 2026",
+    "n_sources": 3,
+    "n_mots": 200,
+    "titre_rss": "\"Tout appareil connecté à internet peut servir à une attaque\", alerte l'Agence européenne de cybersécurité",
+    "matiere_faits_distincts": 2456,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0
+  },
+  {
+    "slug": "presidentielle-2027-regles-scrutin-parrainages-rappel",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-26T22:00:50",
+    "problemes_initiaux": 8,
+    "tentatives": 1,
+    "problemes_residuels_style": 6,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le 23 décembre 2026, Vie publique a rappelé que la présidentielle 2027 se tiendra les 18 avril et 2 mai",
+          "ecart": "La source [1] (Vie publique) indique les 11 et 25 avril 2027 comme dates du scrutin, alors que l'article affirme 18 avril et 2 mai. Ces dernières correspondent à un article non listé dans les sources autorisées (publicsenat.fr) et à une page Vie publique non citée (communication gouvernementale)."
+        },
+        {
+          "phrase": "chaque candidat doit rassembler 500 parrainages d'élus avant le 12 mars",
+          "ecart": "La source [2] (data.gouv.fr) indique une date limite du 5 mars 2027, alors que l'article affirme le 12 mars. Le 12 mars provient d'un article non listé (publicsenat.fr)."
+        },
+        {
+          "phrase": "chaque aspirant doit obtenir ces 500 signatures auprès d'au moins 30 départements ou collectivités d'outre-mer, sans qu'un même territoire puisse en fournir plus de 10 %",
+          "ecart": "La limite de 10 % par territoire n'apparaît pas dans les extraits des sources autorisées [1] ni [2]."
+        },
+        {
+          "phrase": "Les formulaires officiels ne seront transmis aux équipes de campagne qu'en janvier ou février 2027.",
+          "ecart": "Aucun extrait des sources autorisées ne mentionne cette information."
+        },
+        {
+          "phrase": "Les maires représentaient près de 70 % des signatures validées lors du scrutin de 2022.",
+          "ecart": "Aucun extrait des sources autorisées ne mentionne ce chiffre."
+        },
+        {
+          "phrase": "Une quarantaine de personnes ont déclaré leur candidature en cette fin d'année 2026.",
+          "ecart": "Aucun extrait des sources autorisées ne mentionne ce chiffre."
+        },
+        {
+          "phrase": "De nombreux maires militent pour rendre ces parrainages anonymes afin d'éviter la pression de leurs administrés.",
+          "ecart": "Aucun extrait des sources autorisées ne mentionne cette information."
+        },
+        {
+          "phrase": "Le dispositif des parrainages, instauré en 1962, s'applique à tout candidat ayant 18 ans, la nationalité française et ne faisant l'objet d'aucune peine d'inéligibilité.",
+          "ecart": "Aucun extrait des sources autorisées ne mentionne la date de 1962 ni ces conditions de candidature."
+        }
+      ],
+      "date_evenement": "2026-12-23",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le 23 décembre 2026, Vie publique a rappelé que la présidentielle 2027 se tiendra les 18 avril et 2 mai, et que chaque candidat doit rassembler 500 parrainages d'élus avant le 12 mars.",
+          "explication": "La source [1] (Vie publique) indique « L'élection a lieu les dimanches 11 et 25 avril 2027 », et non les 18 avril et 2 mai. Les dates de l'article proviennent d'un article non listé dans les sources autorisées (publicsenat.fr)."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le 23 décembre 2026, Vie publique a rappelé que la présidentielle 2027 se tiendra les 18 avril et 2 mai, et que chaque candidat doit rassembler 500 parrainages d'élus avant le 12 mars.",
+          "explication": "La source [2] (data.gouv.fr) indique « reçus par le Conseil constitutionnel au plus tard le 5 mars 2027 à 18 heures », et non le 12 mars. Le 12 mars provient d'un article non listé dans les sources autorisées."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "sans qu'un même territoire puisse en fournir plus de 10 %",
+          "explication": "La limite de 10 % par territoire n'apparaît dans aucun extrait des sources autorisées [1] ni [2]. La source [2] ne mentionne que « 500 parrainages d'élus venus d'au moins 30 départements ou collectivités d'outre-mer » sans préciser de plafond de 10 %."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les formulaires officiels ne seront transmis aux équipes de campagne qu'en janvier ou février 2027.",
+          "explication": "Aucun extrait des sources autorisées ne mentionne cette information sur le calendrier de transmission des formulaires."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les maires représentaient près de 70 % des signatures validées lors du scrutin de 2022.",
+          "explication": "Aucun extrait des sources autorisées ne mentionne ce chiffre de 70 % pour les maires en 2022."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Une quarantaine de personnes ont déclaré leur candidature en cette fin d'année 2026.",
+          "explication": "Aucun extrait des sources autorisées ne mentionne ce chiffre de « une quarantaine de personnes »."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "De nombreux maires militent pour rendre ces parrainages anonymes afin d'éviter la pression de leurs administrés.",
+          "explication": "Aucun extrait des sources autorisées ne mentionne cette revendication des maires."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le dispositif des parrainages, instauré en 1962, s'applique à tout candidat ayant 18 ans, la nationalité française et ne faisant l'objet d'aucune peine d'inéligibilité.",
+          "explication": "Aucun extrait des sources autorisées ne mentionne la date de 1962 ni les conditions d'éligibilité (18 ans, nationalité française, absence d'inéligibilité)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Présidentielle 2027 : rappel des règles du scrutin et des parrainages",
+    "n_sources": 2,
+    "n_mots": 147,
+    "titre_rss": "Présidentielle 2027 : 5 choses à savoir sur l’organisation du scrutin",
+    "matiere_faits_distincts": 1568,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 3
   }
 ]
