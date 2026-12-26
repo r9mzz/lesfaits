@@ -204,6 +204,8 @@ def essai_sens(o) -> None:
             c = _git("log", "--diff-filter=A", "--format=%h", "--", rel).split()[-1]
             lot.append(("fautive", article(_git("show", f"{c}:{rel}"), page.stem), SENS[prefixe], textes))
         lot.append(("juste", article(page.read_text(encoding="utf-8"), page.stem), None, textes))
+    k, n = map(int, o.part.split("/"))
+    lot = lot[k - 1::n]
     if o.lister:
         for g, a, attendu, textes in lot:
             print(f"{g:8} {a['slug'][:46]:46} phrases={len(C.phrases(a))} consigne={len(C.consigne(a, textes))}")
@@ -234,7 +236,7 @@ def essai_sens(o) -> None:
                 print(f"  PANNE {g} {a['slug'][:40]} {panne}", flush=True)
                 continue
             if attendu:
-                bon = any(re.search(attendu, q["ecart"] + " " + q["phrase"], re.I) for q in trouves)
+                bon = any(re.search(attendu, q["ecart"], re.I) for q in trouves)
                 joues, vues = joues + 1, vues + bon
             else:
                 bon = not trouves
@@ -258,6 +260,7 @@ def main() -> None:
     p.add_argument("--lister", action="store_true", help="montre les cas, aucun appel")
     p.add_argument("--sens", action="store_true", help="contrôle du sens seul (controle_sens.py)")
     p.add_argument("--paralleles", type=int, default=4)
+    p.add_argument("--part", default="1/1", help="k/n : un cas sur n, pour répartir")
     o = p.parse_args()
     if o.sens:
         return essai_sens(o)
