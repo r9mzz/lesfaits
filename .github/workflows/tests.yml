@@ -55,6 +55,7 @@ jobs:
           scripts/test_format_breve.py
           scripts/test_retour_modele.py
           scripts/test_doublon_texte.py
+          scripts/test_listes_vitesse.py
           scripts/test_controles_texte.py
           scripts/test_dates_titres.py
           scripts/test_compteur_visites.py

@@ -253,7 +253,7 @@ header{{position:sticky;top:0;z-index:5;background:#fbfbfacc;backdrop-filter:sat
 .barre{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}}
 .marque{{justify-self:center;display:inline-flex;align-items:baseline;font-family:"Schibsted",ui-sans-serif,"Segoe UI",sans-serif;font-weight:800;font-size:clamp(30px,2.8vw,38px);letter-spacing:-.05em;color:var(--ink)}}.marque b{{font-weight:800}}.marque::after{{content:"";width:.3em;height:.3em;border-radius:50%;background:#2F54FF;margin-left:.06em}}
 .barre .date{{font-size:13px;color:var(--mute)}}.barre .droite{{justify-self:end;display:flex;gap:8px}}
-.pilule{{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--ligne),0 1px 2px #0000000a;font-size:13.5px;font-weight:500;transition:transform .4s var(--doux)}}.pilule:hover{{transform:translateY(-1px)}}
+.pilule{{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--ligne),0 1px 2px #0000000a;font-size:13.5px;font-weight:500;transition:transform .2s var(--doux)}}.pilule:hover{{transform:translateY(-1px)}}
 .pilule.noire{{background:var(--ink);color:#fff;box-shadow:none}}
 nav.rubriques{{display:flex;justify-content:center;gap:4px;padding:0 0 14px;overflow-x:auto;scrollbar-width:none}}
 nav.rubriques a{{padding:7px 13px;border-radius:99px;font-size:13.5px;color:var(--mute);white-space:nowrap;transition:background .25s,color .25s}}nav.rubriques a:hover,nav.rubriques a[aria-current]{{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--ligne)}}
@@ -262,7 +262,7 @@ nav.rubriques a{{padding:7px 13px;border-radius:99px;font-size:13.5px;color:var(
 .ouverture p{{margin-top:16px;color:var(--mute);font-size:17px;max-width:34em}}
 .ouverture .actions{{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;justify-content:center}}
 .une{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:stretch}}.une .grande{{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}}
-.carte{{background:var(--carte);border-radius:var(--rayon);box-shadow:0 0 0 1px var(--ligne),0 1px 2px #00000008,0 24px 48px -36px #00000026;overflow:hidden;transition:transform .6s var(--doux),box-shadow .6s var(--doux)}}
+.carte{{background:var(--carte);border-radius:var(--rayon);box-shadow:0 0 0 1px var(--ligne),0 1px 2px #00000008,0 24px 48px -36px #00000026;overflow:hidden;transition:transform .2s var(--doux),box-shadow .2s var(--doux)}}
 .carte:hover{{transform:translateY(-3px);box-shadow:0 0 0 1px var(--ligne),0 30px 60px -34px #00000038}}
 .grande .img{{aspect-ratio:16/10;overflow:hidden;width:100%;height:100%;min-width:0}}.grande .txt{{padding:clamp(28px,4vw,64px)}}.grande h2{{font-size:clamp(28px,3vw,46px);line-height:1.16;margin:14px 0 14px}}.grande p{{color:var(--mute);max-width:40em}}
 .meta{{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mute)}}.meta b{{font-weight:600;color:var(--blue-ink)}}.meta .pt{{width:3px;height:3px;border-radius:50%;background:#c4c5c9}}
@@ -271,7 +271,7 @@ nav.rubriques a{{padding:7px 13px;border-radius:99px;font-size:13.5px;color:var(
 .moy{{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center}}.moy .img{{aspect-ratio:4/3;overflow:hidden;width:100%;height:100%;min-width:0}}@media(max-width:860px){{.moy .img{{height:auto}}}}.moy>div:last-child{{padding:28px 32px}}.moy h3{{font-size:clamp(20px,1.6vw,26px);line-height:1.25;margin-top:12px}}
 .bloc{{margin-top:112px}}.bloc-tete{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}}.bloc-tete h2{{font-size:clamp(24px,2.6vw,32px)}}
 .fil{{border-radius:var(--rayon);background:#fff;box-shadow:0 0 0 1px var(--ligne);padding:8px 32px}}
-.fil a{{display:grid;grid-template-columns:62px 110px 1fr auto;gap:20px;align-items:center;padding:21px 0;border-bottom:1px solid var(--ligne);transition:padding .35s var(--doux)}}.fil a:last-child{{border:0}}.fil a:hover{{padding-inline-start:6px}}
+.fil a{{display:grid;grid-template-columns:62px 110px 1fr auto;gap:20px;align-items:center;padding:21px 0;border-bottom:1px solid var(--ligne);transition:padding .2s var(--doux)}}.fil a:last-child{{border:0}}.fil a:hover{{padding-inline-start:6px}}
 .fil time{{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}}.fil .rub{{font-size:12.5px;font-weight:600;color:var(--blue-ink)}}.fil .t{{font-weight:500}}.fil .fl{{color:#b5b6ba}}
 .trois{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}.trois .img{{aspect-ratio:4/3;overflow:hidden}}.trois .txt{{padding:24px 26px 28px}}.trois h3{{font-size:20px;line-height:1.28;margin-top:8px}}
 .pourquoi{{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center;border-radius:36px;background:linear-gradient(160deg,#fff,#f3f5fb);box-shadow:0 0 0 1px var(--ligne);padding:48px}}
@@ -303,7 +303,7 @@ MAIN = """<main class="page">
  </section>
 
  <section class="une" id="une" aria-label="À la une">
-  <a class="carte grande" href="{une_lien}"><div class="img"><img src="{une_img}" alt=""></div>
+  <a class="carte grande" href="{une_lien}"><div class="img"><img src="{une_img}" alt="" fetchpriority="high"></div>
    <div class="txt">{une_meta}
    <h2 class="titre">{une_titre}</h2><p>{une_resume}</p></div></a>
   <div class="pile">{pile}</div>

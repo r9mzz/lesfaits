@@ -3305,3 +3305,25 @@ Pourquoi rien ne l'a vu :
 - un run dont tous les sujets plantent finissait en vert. Il s'arrête maintenant au troisième sujet mort de la même erreur (`[PANNE PROGRAMME]`), et le run finit en échec dès trois sujets plantés.
 
 Vu dans ces mêmes journaux : la redite par le texte a écarté 7 brouillons, tous de vraies redites de brèves en ligne (tempête américaine, rencontre Eisenkot-Trump ×3, Starlink, succession à l'ONU ×2).
+
+## 26/12 — Listes, vitesse et vignette de partage
+
+Demande de Nahil : le titre des rubriques n'était pas celui d'Articles et Brèves,
+le passage d'une page à l'autre et les animations étaient lents, la vignette de
+partage datait de l'ancien logo.
+
+- **Listes.** Articles, Brèves et les six rubriques sortent de `unifier_pages._liste`.
+  Les cartes sont écrites dans la page : avant, Articles et Brèves attendaient
+  `data/articles.json` (200 Ko, 54 Ko compressés) avant d'afficher quoi que ce soit.
+  Page de 22 Ko compressés, tout compris.
+- **Animations.** L'entrée en fondu des cartes (0,7 s) est retirée, les survols
+  passent de 0,4-0,6 s à 0,2 s, le menu de 0,25 à 0,15 s, plus de flou derrière la
+  barre sur téléphone.
+- **Page suivante téléchargée d'avance** au toucher ou au survol. `prefetch`, pas
+  `prerender` : le script d'Umami, lu ce jour, n'attend pas l'ouverture de la page
+  et compterait une visite par lien effleuré.
+- **Vignette.** `scripts/cartes_partage.py` dessine neuf images 1200 × 630. Les
+  anciennes `og-home` et `og-default` (une photo de la Sorbonne, partagée pour
+  Articles, Brèves et la page Méthode) reçoivent la même image que l'accueil.
+- **Trouvé en testant** : avec `<base href="/">`, le filtre écrivait `/?cat=tech` au
+  lieu de `/breves.html?cat=tech` ; un rechargement ramenait à l'accueil.

@@ -56,8 +56,8 @@ body.pg3 h1,body.pg3 h2,body.pg3 h3,body.pg3 h4{font-family:var(--v4-sans)}
 .k-tete h1{font-weight:800!important;letter-spacing:-.05em!important}
 .k-tete p{font-size:16px!important}
 .k-filtres{border-top:1px solid var(--v4-rule)!important}
-.k-filtres button{border-radius:10px!important;font-weight:600!important;font-size:15px!important;border-color:var(--v4-rule)!important}
-.k-filtres button.on{background:var(--v4-ink)!important;border-color:var(--v4-ink)!important}
+.k-filtres :is(button,a){border-radius:10px!important;font-weight:600!important;font-size:15px!important;border-color:var(--v4-rule)!important}
+.k-filtres :is(button,a).on{background:var(--v4-ink)!important;border-color:var(--v4-ink)!important}
 .k-im{border-radius:18px!important;background:var(--v4-soft)!important}
 .k-im span{color:var(--v4-muted)!important;font-weight:700!important}
 .k-societe,.k-science,.k-economie,.k-tech,.k-sante,.k-environnement{background:var(--v4-soft)!important}
@@ -311,7 +311,7 @@ body{letter-spacing:0}
 .pg3-gros a{font-weight:600!important;letter-spacing:-.015em!important}
 
 /* cartes : blanches, très arrondies, légère élévation au survol */
-.k-c,.card3{background:#fff!important;border-radius:var(--pm-rayon)!important;box-shadow:var(--pm-ombre)!important;overflow:hidden;gap:0!important;transition:transform .6s var(--pm-doux),box-shadow .6s var(--pm-doux)}
+.k-c,.card3{background:#fff!important;border-radius:var(--pm-rayon)!important;box-shadow:var(--pm-ombre)!important;overflow:hidden;gap:0!important;transition:transform .2s var(--pm-doux),box-shadow .2s var(--pm-doux)}
 .k-c:hover,.card3:hover{transform:translateY(-3px);box-shadow:var(--pm-ombre-h)!important}
 .k-c .k-im,.card3__img{border-radius:0!important}
 .k-c .k-tx{padding:20px 22px 24px}
@@ -321,8 +321,8 @@ body{letter-spacing:0}
 .pg3 main[style*="max-width:1200px"]{max-width:1680px!important;padding:0 clamp(24px,4vw,64px)!important}
 
 /* filtres et rubriques en pilules */
-.k-filtres button,.pg3 main nav[style*="gap:24px"] a,.contact-tab{border-radius:99px!important;background:#fff;border:0!important;box-shadow:0 0 0 1px var(--pm-ligne)}
-.k-filtres button.on,.pg3 main nav[style*="gap:24px"] a[style*="font-weight:700"],.contact-tab.active{background:var(--v4-ink)!important;box-shadow:none;color:#fff!important}
+.k-filtres :is(button,a),.pg3 main nav[style*="gap:24px"] a,.contact-tab{border-radius:99px!important;background:#fff;border:0!important;box-shadow:0 0 0 1px var(--pm-ligne)}
+.k-filtres :is(button,a).on,.pg3 main nav[style*="gap:24px"] a[style*="font-weight:700"],.contact-tab.active{background:var(--v4-ink)!important;box-shadow:none;color:#fff!important}
 
 /* boutons : pilules noires */
 .v4p-btn,.form-submit,.conf__btn,.pg3 .nl-compact__btn{background:var(--v4-ink)!important;border-radius:99px!important}
@@ -402,8 +402,8 @@ body{letter-spacing:0}
 #favoris-empty p:first-child{font-size:22px!important;font-weight:600;color:var(--v4-ink);letter-spacing:-.012em}
 /* Focus visible partout (clavier). */
 .pg3 a:focus-visible,.pg3 button:focus-visible,.premium a:focus-visible,.premium button:focus-visible{outline:2px solid var(--pm-bleu,#4A66A0)!important;outline-offset:3px;border-radius:8px}
-/* Entrée douce des cartes, coupée si l'utilisateur réduit les animations. */
-@media(prefers-reduced-motion:no-preference){@keyframes pm-entree{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.pg3 main .card3,.pg3 main .k-c,.v4p-retrait,.v4p-carte{animation:pm-entree .7s cubic-bezier(.22,1,.36,1) both}}
+/* 26/12 : l'entrée en fondu des cartes (0,7 s) est retirée. À chaque changement de
+   page, tout restait pâle près d'une seconde : Nahil, « c'est un peu lent ». */
 
 /* ═══ 12. CONTACT (21/12/2026, Nahil : « améliore la page contact »). Deux
    colonnes : présentation à gauche, formulaire dans une carte à droite.
@@ -463,7 +463,7 @@ html,a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-high
  .pg3-in{padding-left:20px!important;padding-right:20px!important}
  /* barre : 92 px, et la ligne des rubriques se replie quand on descend.
     clip-path et non une hauteur : la page ne saute pas. */
- .pg3-bar{background:#FBFBFAf5!important;transition:clip-path .3s var(--pm-doux)}
+ .pg3-bar{background:#FBFBFAf5!important;transition:clip-path .2s var(--pm-doux)}
  .pg3-bar.replie:not(:focus-within){clip-path:inset(0 0 42px 0)}
  .pg3-bar>.pg3-in{padding-top:8px;padding-bottom:0;gap:0 12px}
  .pg3-bar .pg3-nav{margin:0 -20px;padding:0 40px 0 10px;gap:0;scroll-padding:0 48px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),#0000)}
@@ -504,7 +504,7 @@ html,a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-high
  /* filtres sur une ligne, qui glisse sous le doigt */
  .k-filtres,.pg3 main nav[style*="gap:24px"]{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:8px!important;margin:0 -20px 8px!important;padding:12px 20px}
  .k-filtres::-webkit-scrollbar,.pg3 main nav[style*="gap:24px"]::-webkit-scrollbar{display:none}
- .k-filtres button,.pg3 main nav[style*="gap:24px"] a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px!important;font-size:15px!important;opacity:1}
+ .k-filtres :is(button,a),.pg3 main nav[style*="gap:24px"] a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px!important;font-size:15px!important;opacity:1}
  .pg3 main nav[style*="gap:24px"] a[style*="font-weight:700"]{order:-1}
 
  /* rubriques */
@@ -631,7 +631,7 @@ html,a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-high
 .breve .art__related{margin-top:56px!important;padding-top:0;border-top:0}
 .br-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);gap:24px;margin:16px -28px 0;padding:4px 28px 28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 28px;scrollbar-width:none}
 .br-rail::-webkit-scrollbar{display:none}
-.br-carte{display:flex;flex-direction:column;overflow:hidden;scroll-snap-align:start;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--pm-ligne);text-decoration:none;color:var(--v4-ink);transition:transform .4s var(--pm-doux)}
+.br-carte{display:flex;flex-direction:column;overflow:hidden;scroll-snap-align:start;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--pm-ligne);text-decoration:none;color:var(--v4-ink);transition:transform .2s var(--pm-doux)}
 .br-carte img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .br-r{padding:16px 20px 0;font-size:13px;font-weight:600;color:var(--r)}
 .br-t{padding:4px 20px 20px;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.008em}
@@ -667,3 +667,14 @@ html,a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-high
  .br-rail{grid-auto-columns:min(264px,76vw);gap:12px;margin:12px -20px 0;padding:4px 20px 20px;scroll-padding:0 20px}
 }
 @media(prefers-reduced-motion:reduce){.br-carte{transition:none}}
+
+/* ═══ 16. LISTES ET VITESSE (26/12/2026, Nahil : « c'est plus le même » dans les
+   rubriques, « les animations, c'est un peu lent »). Articles, Brèves et rubriques
+   partagent le gabarit de unifier_pages._liste. Aucune animation au-delà de 0,2 s. */
+.k-filtres a{font:inherit;padding:8px 14px;color:#111112;text-decoration:none;opacity:1}
+.k-c[hidden]{display:none!important}
+.k-im img{transition-duration:.2s}
+.pg3-ov{transition-duration:.15s,.15s,0s;transition-delay:0s,0s,.15s}
+.pg3-ov.o{transition-duration:.15s;transition-delay:0s}
+/* La barre est presque opaque sur téléphone : le flou s'y paie à chaque défilement. */
+@media(max-width:640px){.pg3-bar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}

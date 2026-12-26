@@ -1,6 +1,7 @@
 """Pose la barre et le pied de page de la une v3 sur toutes les pages du site.
 Idempotent : relançable après chaque rebuild ou génération d'article."""
 import html, json, re, sys, pathlib
+from datetime import date
 RACINE = pathlib.Path(__file__).resolve().parent.parent if '__file__' in globals() else pathlib.Path('.').resolve()
 LOGO = '<svg class="brand__icon" width="28" height="28" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,\'Times New Roman\',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,\'Times New Roman\',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg>'
 RUB = [("breves","Brèves"),("categories/societe","Société"),("categories/science","Science"),("categories/economie","Économie"),("categories/tech","Tech"),("categories/sante","Santé"),("categories/environnement","Environnement")]
@@ -24,6 +25,8 @@ $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.le
 var B=document.querySelector(".pg3-bar"),N=B.querySelector(".pg3-nav"),y0=scrollY;
 N.querySelectorAll("a").forEach(function(a){if(a.pathname===location.pathname){a.setAttribute("aria-current","page");var x=a.offsetLeft-N.offsetLeft;if(x+a.offsetWidth>N.clientWidth-40)N.scrollLeft=x-24}});
 addEventListener("scroll",function(){var y=scrollY;if(Math.abs(y-y0)<8)return;B.classList.toggle("replie",y>y0&&y>160);y0=y},{passive:true});
+/* Safari et Firefox : la page visée est chargée dès qu'on pose le doigt (26/12). */
+if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))){var vus={};["touchstart","mouseover"].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest("a[href]");if(!a||a.origin!==location.origin||a.hash||a.target||!/(\/|\.html)$/.test(a.pathname)||vus[a.href])return;vus[a.href]=1;fetch(a.href).catch(function(){})},{passive:true})})}
 })();"""
 BARRE = ('<!--pg3-barre--><div class="pg3-bar"><div class="pg3-in"><a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a>'
   '<nav class="pg3-nav">'+L("archive","Articles")+L("breves","Brèves")+"".join(L(h,t) for h,t in RUB[1:])+L("methode","Méthode")+'</nav>'
@@ -42,19 +45,93 @@ PIED = ('<!--pg3-pied--><footer class="pg3-foot"><div class="pg3-in"><div class=
   '<div><h4>Contact</h4>'+L("contact","Nous écrire")+'<a href="/contact.html#erreur">Signaler une erreur</a>'+L("mentions-legales","Mentions légales")+L("confidentialite","Confidentialité")+L("cgu","CGU")+'</div></div>'
   '<div class="pg3-in pg3-bas"><span>© Les Faits · CC BY-NC-ND 4.0</span><span>Protocole éditorial v1.2</span></div></footer><!--/pg3-pied-->')
 
+# ── Listes : Articles, Brèves et rubriques, un seul gabarit (26/12) ────────
+# Les rubriques gardaient l'ancien titre, plus petit et décalé, et d'autres cartes.
+# Articles et Brèves attendaient data/articles.json (200 Ko) avant d'afficher quoi que
+# ce soit : les cartes sont maintenant écrites dans la page, le script ne fait que filtrer.
 KIOSQUE = {
  "breves.html": ("Brèves", "Le fait du jour en 150 mots, avec le même protocole de vérification qu'un article.", "breve"),
  "archive.html": ("Articles", "Les articles complets, sourcés et vérifiés en trois passes, du plus récent au plus ancien.", "article"),
 }
+_NOMS_RUB = {h.split("/")[-1]: n for h, n in RUB[1:]}
+_ARTICLES = {}
+def _articles():
+    """data/articles.json, lu une fois par racine."""
+    racine = RACINE_COURANTE[0]
+    if racine not in _ARTICLES:
+        f = racine / "data/articles.json"
+        _ARTICLES[racine] = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    return _ARTICLES[racine]
+
+def carte(a, grand=False):
+    """La carte de `pg3Carte` (JS ci-dessus, qui sert encore à la recherche), écrite d'avance."""
+    e, c = html.escape, a.get("categorie") or ""
+    nom = _NOMS_RUB.get(c, "")
+    jour = re.sub(rf" ({date.today().year})$", r'<span class="k-an"> \1</span>', e((a.get("date") or "").split(",")[0]))
+    src = f"/assets/images/{e(a['slug'])}{'' if grand else '-480'}.webp"
+    charge = 'fetchpriority="high"' if grand else 'loading="lazy" decoding="async"'
+    n = a.get("nb_sources")
+    return (f'<a class="k-c{" k-g" if grand else ""}" data-c="{e(c)}" href="/articles/{e(a["slug"])}.html">'
+            f'<div class="k-im k-{e(c)}"><img {charge} src="{src}" alt="" onerror="this.remove()"><span>{nom}</span></div>'
+            f'<div class="k-tx"><span class="k-m"><b class="r--{e(c)}">{nom}</b> · {jour}'
+            + ('<span class="k-fmt"> · Brève</span>' if a.get("format") == "breve" else "")
+            + (f'<span class="k-src">{n} sources</span>' if n else "")
+            + f'</span><h3>{e(str(a.get("titre") or ""), quote=False)}</h3></div></a>')
+
+def _pluriel(n, mot):
+    return f"{n} {mot}{'s' if n > 1 else ''}"
+
+def _liste(titre, sous, compte, filtres, articles, script=""):
+    return ('<main class="k-page"><div class="pg3-in"><header class="k-tete"><h1>'+titre+'</h1><p>'+sous+' <b id="k-n">'+compte+'</b></p></header>'
+      +filtres+'<div class="k-grid" id="k-g">'+"".join(carte(a, i == 0) for i, a in enumerate(articles))+'</div></div>'+script+'\n</main>')
+
+# `P` : avec <base href="/">, « ?cat=tech » seul donnait l'adresse de l'accueil, et un
+# rechargement ou un retour arrière quittait la liste (26/12).
+FILTRE = ('<script>(function(){var L=[].slice.call(document.querySelectorAll("#k-g>.k-c")),B=document.querySelectorAll("#k-f button"),P=location.pathname,cat=new URLSearchParams(location.search).get("cat")||"";'
+      'function rendu(){var k=0;L.forEach(function(c){var v=!cat||c.dataset.c===cat,g=v&&!k,i=c.querySelector("img");c.hidden=!v;if(v)k++;c.classList.toggle("k-g",g);'
+      'if(g&&i&&/-480\\.webp$/.test(i.src))i.src=i.src.replace("-480.webp",".webp")});'
+      'document.getElementById("k-nb").textContent=k;B.forEach(function(b){b.classList.toggle("on",b.dataset.c===cat)})}'
+      'B.forEach(function(b){b.onclick=function(){cat=b.dataset.c;history.replaceState(null,"",P+(cat?"?cat="+cat:""));rendu()}});if(cat)rendu()})();</script>')
+
 def kiosque(titre, sous, mode):
-    filtres = '<button class="on" data-c="">Tout</button>' + "".join(f'<button data-c="{h.split("/")[-1]}">{t}</button>' for h,t in RUB[1:])
-    return ('<main class="k-page"><div class="pg3-in"><header class="k-tete"><h1>'+titre+'</h1><p>'+sous+' <b id="k-n"></b></p></header>'
-      '<div class="k-filtres" id="k-f">'+filtres+'</div><div class="k-grid" id="k-g"></div></div>'
-      '<script>(function(){var M="'+mode+'",g=document.getElementById("k-g"),cat=new URLSearchParams(location.search).get("cat")||"";'
-      'function rendu(){pg3Data(function(d){var l=d.slice().filter(function(a){return (M==="breve"?a.format==="breve":a.format!=="breve")&&(!cat||a.categorie===cat)});'
-      'document.getElementById("k-n").innerHTML=l.length+(M==="breve"?" brèves":" articles")+" · "+(M==="breve"?"<a href=/archive.html>voir les articles</a>":"<a href=/breves.html>voir les brèves</a>");g.innerHTML=l.map(function(a,i){return pg3Carte(a,i===0)}).join("");'
-      'document.querySelectorAll("#k-f button").forEach(function(b){b.classList.toggle("on",b.dataset.c===cat)})})}'
-      'document.querySelectorAll("#k-f button").forEach(function(b){b.onclick=function(){cat=b.dataset.c;history.replaceState(null,"",cat?"?cat="+cat:location.pathname);rendu()}});rendu()})();</script>\n</main>')
+    l = [a for a in _articles() if (a.get("format") == "breve") == (mode == "breve")]
+    filtres = ('<div class="k-filtres" id="k-f"><button class="on" data-c="">Tout</button>'
+               + "".join(f'<button data-c="{c}">{n}</button>' for c, n in _NOMS_RUB.items()) + '</div>')
+    autre = '<a href="/archive.html">voir les articles</a>' if mode == "breve" else '<a href="/breves.html">voir les brèves</a>'
+    compte = f'<span id="k-nb">{len(l)}</span> {"brèves" if mode == "breve" else "articles"} · {autre}'
+    return _liste(titre, sous, compte, filtres, l, FILTRE)
+
+def rubrique(cat):
+    """Même phrase pour les six : aucune rubrique n'est mise en avant."""
+    l = [a for a in _articles() if a.get("categorie") == cat]
+    b = sum(a.get("format") == "breve" for a in l)
+    compte = " · ".join(_pluriel(n, mot) for n, mot in ((b, "brève"), (len(l) - b, "article")) if n)
+    filtres = ('<nav class="k-filtres" aria-label="Rubriques">'
+               + "".join(f'<a href="/categories/{c}.html"{" class=on aria-current=page" if c == cat else ""}>{n}</a>'
+                         for c, n in _NOMS_RUB.items()) + '</nav>'
+               # téléphone : la rubrique ouverte est amenée à l'écran
+               '<script>(function(){var n=document.querySelector(".k-filtres"),a=n.querySelector("[aria-current]").getBoundingClientRect();'
+               'if(a.right>innerWidth-20)n.scrollLeft+=a.right-innerWidth+40})()</script>')
+    return _liste(_NOMS_RUB[cat], "Les brèves et les articles, tous sourcés, du plus récent au plus ancien.", compte, filtres, l)
+
+# ── Vignette de partage et vitesse (26/12) ─────────────────────────────────
+_CARTE_PARTAGE = {"archive": "articles", "breves": "breves", **{c: c for c in _NOMS_RUB}}
+def partage(t, p):
+    """Les pages sans photo à elles prennent la vignette du site (scripts/cartes_partage.py)."""
+    nom = _CARTE_PARTAGE.get(p.stem, "accueil") if p.parent.name != "articles" else "accueil"
+    return re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")https://lesfaits\.info/assets/images/og-(?:home|default)\.jpg',
+                  lambda m: m[1] + f"https://lesfaits.info/assets/partage/{nom}.jpg", t)
+
+# Chrome télécharge la page visée dès qu'on pose le doigt ou qu'on s'attarde sur un
+# lien ; les autres navigateurs passent par le petit relais à la fin de JS. « prefetch »
+# et jamais « prerender » : la page serait exécutée d'avance, et le script d'Umami
+# (lu le 26/12) compterait une visite pour chaque lien effleuré.
+VITESSE = ('<!--vitesse--><link rel="preload" href="/src/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin/>'
+  '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}},'
+  '{"not":{"selector_matches":"a[href*=\'#\'],a[target],a[download]"}}]},"eagerness":"moderate"}]}</script><!--/vitesse-->')
+def vitesse(t):
+    t = re.sub(r'<!--vitesse-->.*?<!--/vitesse-->', '', t, flags=re.S)
+    return t.replace('<link rel="stylesheet" href="/src/style.css', VITESSE + '<link rel="stylesheet" href="/src/style.css', 1)
 
 def traiter(p):
     t = p.read_text(encoding="utf-8"); o = t
@@ -62,6 +139,8 @@ def traiter(p):
     t = re.sub(r'<!--pg3-pied-->.*?<!--/pg3-pied-->', '', t, flags=re.S)
     if p.name in KIOSQUE and p.parent == RACINE_COURANTE[0]:
         t = re.sub(r'<main[\s>].*?\n</main>', lambda m: kiosque(*KIOSQUE[p.name]), t, count=1, flags=re.S)
+    if p.parent.name == "categories" and p.stem in _NOMS_RUB and _articles():
+        t = re.sub(r'<main[\s>].*?</main>', lambda m: rubrique(p.stem), t, count=1, flags=re.S)
     t = re.sub(r'<header class="header">.*?</header>', '', t, count=1, flags=re.S)
     t = re.sub(r'<div class="nav-overlay"[^>]*></div>', '', t)
     t = re.sub(r'<nav class="nav-mobile".*?</nav>', '', t, count=1, flags=re.S)
@@ -75,6 +154,7 @@ def traiter(p):
     t = v4(t)
     t = pages_v4(t)
     t = breve(t, p.stem)
+    t = vitesse(partage(t, p))
     if t != o: p.write_text(t, encoding="utf-8")
 
 def une(p):
@@ -87,7 +167,7 @@ def une(p):
     # pied commun (15/12) : l'accueil v4 n'a plus de pied propre
     t = re.sub(r'<!--pg3-pied-->.*?<!--/pg3-pied-->', '', t, flags=re.S)
     t = t.replace('</body>', PIED+'</body>', 1)
-    t = v4(t)
+    t = vitesse(partage(v4(t), p))
     p.write_text(t, encoding="utf-8")
 
 # ── Format des brèves (23/12) ─────────────────────────────────────────────
@@ -95,15 +175,12 @@ def une(p):
 # Le texte n'est pas touché : la photo passe en tête, le texte et les faits sont
 # groupés, chaque renvoi porte le nom de sa source, et le bas de page mène à la
 # brève suivante. Tout est ici, donc les brèves déjà publiées en profitent.
-_NOMS_RUB = {h.split("/")[-1]: n for h, n in RUB[1:]}
 _BREVES = {}
 def _breves_illustrees():
     """Brèves avec photo, de la plus récente à la plus ancienne (lu une fois par racine)."""
     racine = RACINE_COURANTE[0]
     if racine not in _BREVES:
-        f = racine / "data/articles.json"
-        d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
-        _BREVES[racine] = [a for a in d if a.get("format") == "breve"
+        _BREVES[racine] = [a for a in _articles() if a.get("format") == "breve"
                            and (racine / f"assets/images/{a['slug']}-480.webp").exists()]
     return _BREVES[racine]
 
@@ -171,7 +248,7 @@ def _remplacer_div(t, debut, nouveau):
             return t[:i] + nouveau + t[i + m.end():]
     return t
 
-V4 = '<link rel="stylesheet" href="/src/v4.css?v=12"/>'
+V4 = '<link rel="stylesheet" href="/src/v4.css?v=13"/>'
 def v4(t):
     """Feuille v4 après style.css, et retrait des emoji d'interface (15/12)."""
     t = re.sub(r'<link rel="stylesheet" href="/src/v4\.css[^"]*"/>', '', t)
