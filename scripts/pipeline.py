@@ -11509,7 +11509,8 @@ def _chapeau(art: dict) -> str:
 
 def _redite_dune_publiee(art: dict, aujourd_hui=None) -> tuple | None:
     """(titre publié, ressemblance) si le texte écrit redit une brève récente :
-    même jour dans le chapeau ET texte proche (voir `doublon_texte`). Relit le
+    même jour dans le chapeau et texte proche, ou texte presque identique (voir
+    `doublon_texte`). Relit le
     corpus à chaque appel (une demi-seconde) : les brèves du run y sont déjà.
     Ne lève jamais."""
     try:
@@ -12110,7 +12111,7 @@ def generer_article(item: dict, dry_run: bool, published: set, new_pub: set, dat
             return False
         _redite = _redite_dune_publiee(art) if isinstance(art, dict) else None
         if _redite:
-            print(f"     [REJET] DÉJÀ PUBLIÉ — même jour et texte proche ({_redite[1]}) de "
+            print(f"     [REJET] DÉJÀ PUBLIÉ — même fait, texte proche ({_redite[1]}) de "
                   f"« {_redite[0][:70]} »")
             return False
         if _toutes_vieilles:

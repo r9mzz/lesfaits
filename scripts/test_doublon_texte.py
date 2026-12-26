@@ -40,6 +40,24 @@ def test_meme_fait_bloque_suite_acceptee():
     assert D.doublon(REDIT, FOND + [vieux]) is None, "hors de la fenêtre"
 
 
+def test_texte_presque_identique_sans_le_meme_jour():
+    faits = ("Les pluies ont fait déborder les rivières et effondré des bâtiments dans l'ouest de la ville. "
+             "Le gouverneur a décrit deux vagues de pluie, puis annoncé des relogements.")
+    un = D.fiche("Au moins 115 morts dans la capitale après des pluies diluviennes",
+                 "Les pluies diluviennes ont fait 115 morts et 12 disparus, selon un bilan du 25 décembre.",
+                 faits, date(2026, 12, 25))
+    deux = D.fiche("Au moins 115 morts après des pluies diluviennes dans la capitale",
+                   "Au moins 115 personnes sont mortes et 12 disparues après des pluies diluviennes depuis le 21 décembre.",
+                   faits, date(2026, 12, 26))
+    assert not un["jours"] & deux["jours"]
+    assert D.doublon(deux, FOND + [un])[0] == un["titre"]
+    monte = {**deux, "chiffres_titre": {"150"}}
+    assert D.doublon(monte, FOND + [un]) is None, "un bilan qui monte est une suite"
+    lendemain = {**deux, "jours": {date(2026, 12, 26)}}
+    assert D.doublon(lendemain, FOND + [un]) is None, "un fait daté d'après la première brève est une suite"
+    assert D.chiffres("34\u202f800 morts le 24 décembre 2026, 2,9 millions") == {"34800", "2.9"}
+
+
 def test_jours_du_chapeau():
     j = date(2026, 12, 24)  # jeudi
     assert D.jours_du_chapeau("annoncé mardi", j) == {date(2026, 12, 22)}

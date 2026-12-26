@@ -6,6 +6,13 @@ ici les sources différaient toutes. Le titre seul ne suffit pas (trois rustines
 trois échecs), le texte seul non plus : « SpaceX tente » puis « SpaceX réussit »
 se ressemblent autant que le vrai doublon. Il faut donc les deux : un texte
 proche ET un chapeau qui donne le même jour. Une suite porte une autre date.
+
+26/12 : « Au moins 115 morts à Kinshasa » publié deux fois, l'un daté du bilan (25),
+l'autre des pluies (21). Au-delà de SEUIL_SANS_JOUR, le même jour n'est plus exigé :
+sur les brouillons de huit runs, trois vrais doublons au-dessus (0,58 à 0,66), et
+aucune suite (« recommande » puis « prête serment » 0,52, vigilance orange puis rouge
+0,51, Starship 0,56). Du neuf laisse toujours passer : un chiffre nouveau dans le titre
+(un bilan qui monte), ou un jour que la brève publiée ne pouvait pas connaître.
 """
 from __future__ import annotations
 
@@ -20,6 +27,7 @@ MOIS = {m: i for i, m in enumerate(
     "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(), 1)}
 JOURS = {j: i for i, j in enumerate("lundi mardi mercredi jeudi vendredi samedi dimanche".split())}
 SEUIL = 0.40
+SEUIL_SANS_JOUR = 0.57
 JOURS_MAX = 7
 AGE_VIEUX_J = 15
 
@@ -73,9 +81,18 @@ def mots(texte: str) -> Counter:
                    if (len(m) > 3 or m.isdigit()) and m not in _VIDES)
 
 
+def chiffres(texte: str) -> set:
+    """Nombres du texte hors dates et années, « 34 800 » lu en un seul nombre."""
+    t = _DATE_RE.sub(" ", re.sub(r"(?<=\d)[\s\u00a0\u202f.](?=\d{3}\b)", "", str(texte or "")))
+    return {n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", t)
+            if not re.fullmatch(r"(?:19|20)\d\d", n)}
+
+
 def fiche(titre: str, chapeau: str, faits: str, publie: date) -> dict:
     corps = re.sub(r"\[\d+\]", " ", f"{chapeau} {faits}")
     return {"titre": titre, "publie": publie, "jours": jours_du_chapeau(chapeau, publie),
+            "jours_texte": jours_du_chapeau(f"{titre} {corps}", publie),
+            "chiffres_titre": chiffres(titre), "chiffres": chiffres(f"{titre} {corps}"),
             "mots": mots(f"{titre} {corps}")}
 
 
@@ -103,13 +120,18 @@ def ressemblance(a: dict, b: dict, frequence: Counter, total: int) -> float:
     return sum(x * vb.get(m, 0.0) for m, x in va.items()) / (na * nb)
 
 
+def du_neuf(nouvelle: dict, publiee: dict) -> bool:
+    return bool(nouvelle["chiffres_titre"] - publiee["chiffres"]) or any(
+        j >= publiee["publie"] and j not in publiee["jours_texte"] for j in nouvelle["jours"])
+
+
 def doublon(nouvelle: dict, publiees: list) -> tuple | None:
     """(titre publié, ressemblance) si `nouvelle` redit une brève récente, sinon None."""
     frequence = Counter(m for f in publiees for m in f["mots"])
     for f in publiees:
-        if (abs((nouvelle["publie"] - f["publie"]).days) <= JOURS_MAX
-                and nouvelle["jours"] & f["jours"]):
+        if abs((nouvelle["publie"] - f["publie"]).days) <= JOURS_MAX:
             r = ressemblance(nouvelle, f, frequence, len(publiees))
-            if r >= SEUIL:
+            if r >= SEUIL and nouvelle["jours"] & f["jours"] or (
+                    r >= SEUIL_SANS_JOUR and not du_neuf(nouvelle, f)):
                 return f["titre"], round(r, 2)
     return None

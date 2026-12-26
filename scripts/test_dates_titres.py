@@ -133,6 +133,12 @@ def test_une_nuit_va_d_un_jour_au_lendemain():
     assert "21" not in D.sans_dates_prouvees("Dans la nuit du 21 au 22 décembre 2026.", t, J)
 
 
+def test_un_jeudi_n_est_pas_une_date():
+    assert C.sans_repere_de_temps("Des soldats ont été tués lors d'affrontements survenus un jeudi au Tchad.")
+    assert not C.sans_repere_de_temps("Des soldats ont été tués jeudi au Tchad.")
+    assert not C.sans_repere_de_temps("Un jeudi 24 décembre meurtrier au Tchad.")
+
+
 def test_rubriques():
     s = P._scores_categories
     assert s("La série Harry Potter diffusée malgré une demande refusée")["science"] == 0

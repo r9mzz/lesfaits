@@ -76,7 +76,9 @@ def jours_faux(texte: str, publie: date) -> list:
 
 
 def sans_repere_de_temps(chapeau: str) -> bool:
-    return bool((chapeau or "").strip()) and not _REPERE_RE.search(chapeau)
+    """26/12 : « des affrontements survenus un jeudi » ne dit pas quand non plus."""
+    c = re.sub(r"\bun (?:" + "|".join(JOURS) + r")\b(?!\s+\d)", " ", str(chapeau or ""), flags=re.I)
+    return bool(c.strip()) and not _REPERE_RE.search(c)
 
 
 # 25/12 : « les positions de J. » / « K. Rowling, comme étant… » publié en deux

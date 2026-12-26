@@ -143,6 +143,14 @@ nuit, Qwen                32             0            14
   - *Rubriques* : « refusée » contenait « fusée ». Mots-clés cherchés en début de mot, une
     frappe avec victimes va en Société, un mot faible du titre ne tranche plus.
     3 changements sur 232 brèves, les 3 erreurs relevées.
+- **Kinshasa publiée deux jours de suite** (26/12) : mêmes mots, mais un chapeau daté du
+  bilan (25/12) et l'autre des pluies (21/12), donc pas « le même jour ». À partir de 0,57
+  de ressemblance, le même jour n'est plus exigé, sauf s'il y a du neuf : un chiffre
+  nouveau dans le titre, ou un jour que la première brève ne pouvait pas connaître. Rejeu
+  des brouillons de huit runs : 2 bloqués, 2 vrais doublons ; 12 suites laissées.
+  « Survenus un jeudi » (Tchad) ne compte plus comme une date.
+  *Écarté* : exiger 3 points de mots-clés pour classer d'après le corps (« centres de
+  santé » a classé des inondations en Santé) : 8 brèves bien rangées passaient en Société.
 - **Redites : même jour + texte proche** (`doublon_texte.py`, 24/12). Run du matin sur
   Qwen : 10 brèves, dont 2 déjà publiées la veille avec d'autres sources (grippe,
   Starship). Rejeu de 5 513 paires à 7 jours ou moins : ressemblance 0,70 et 0,51 pour
