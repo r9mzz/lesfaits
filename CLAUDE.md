@@ -71,7 +71,8 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
    (`doublon_texte.py` : même jour ET texte proche)
 4. Fact-check et correction (`verification.py` enveloppe `verification_legacy.py`),
    sur le **même texte de sources que le rédacteur**, phrase par phrase ; un second
-   lecteur d'une autre famille ne donne que la date du fait → ancrage rejoué
+   lecteur d'une autre famille ne donne que la date du fait ; puis **sens** de chaque
+   phrase face à sa source, avec raisonnement (`controle_sens.py`, `[SENS]`) → ancrage rejoué
 5. Grille vitrine (`showcase_quality.py`) → HTML → commit
 
 - Modèle, base et fenêtre : variables GitHub `GROQ_MODEL_OVERRIDE`, `LLM_BASE_URL` ;

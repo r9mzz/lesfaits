@@ -249,7 +249,7 @@ _VERIF_TOKENS = [0]
 _JSON_MODE = [True]
 
 
-def _corps_requete(prompt: str, max_tokens: int) -> dict:
+def _corps_requete(prompt: str, max_tokens: int, raisonner: bool = False) -> dict:
     corps = {
         "model": GROQ_MODEL,
         "max_tokens": max_tokens,
@@ -259,7 +259,8 @@ def _corps_requete(prompt: str, max_tokens: int) -> dict:
     if _JSON_MODE[0]:
         corps["response_format"] = {"type": "json_object"}
     from modele_fournisseur import corps_sans_reflexion
-    corps.update(corps_sans_reflexion(GROQ_MODEL))
+    if not raisonner:
+        corps.update(corps_sans_reflexion(GROQ_MODEL))
     return corps
 
 
@@ -729,6 +730,66 @@ def date_selon_second_lecteur(art: dict, article_type: str = "actu") -> dict:
         GROQ_MODEL, GROQ_KEYS = modele, cles
 
 
+# ── LE SENS DE CHAQUE PHRASE, DERNIÈRE PORTE (26/12) ────────────────────────
+# Relecture à la main des dix brèves du jour : huit à corriger, les mots et les
+# chiffres étaient dans la source mais la phrase disait autre chose. Joué sur le texte
+# accepté, donc aussi après une correction. Une panne ne bloque rien : le fact-check a
+# déjà jugé la brève, cette porte ne peut qu'ajouter un refus.
+_SENS_RESTE_S = [1800.0]  # par run : le raisonnement prend de 30 s à 3 min par brève
+_SENS_DELAI_S = 180
+
+
+def _appel_raisonne(prompt: str, reserve: int) -> str:
+    """Un appel avec raisonnement, deux essais au plus : pas les longues relances de `_llm_call`."""
+    erreur = "aucune clé"
+    for essai in range(2):
+        cles = [k for k in GROQ_KEYS if k not in _CLES_MORTES_JOUR]
+        if not cles:
+            break
+        if essai:
+            time.sleep(20)
+        try:
+            r = requests.post(GROQ_URL, timeout=_SENS_DELAI_S,
+                              headers={"Authorization": f"Bearer {cles[essai % len(cles)]}",
+                                       "content-type": "application/json"},
+                              json=_corps_requete(prompt, reserve, raisonner=True))
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+            erreur = type(e).__name__
+            continue
+        if r.status_code < 400:
+            choix = r.json()["choices"][0]
+            return texte_du_message(choix.get("message") or {}, fin=choix.get("finish_reason"))
+        erreur = f"HTTP {r.status_code}"
+    raise RuntimeError(erreur)
+
+
+def _avec_controle_du_sens(art: dict, rapport: dict, detail: dict) -> dict:
+    """Le rapport, plus un problème bloquant par phrase qui dit autre chose que sa source."""
+    import controle_sens
+    if (not _EXTRAITS_COURANTS or _SENS_RESTE_S[0] <= 0
+            or not any(m in GROQ_MODEL for m in controle_sens.MODELES_MESURES)):
+        return rapport
+    debut = time.monotonic()
+    try:
+        ecarts = controle_sens.ecarts(art, _EXTRAITS_COURANTS, _appel_raisonne)
+    except Exception as e:  # noqa: BLE001
+        print(f"     [SENS] non joué ({type(e).__name__} : {str(e)[:100]})", flush=True)
+        detail.setdefault("sens", []).append("non joué")
+        return rapport
+    finally:
+        _SENS_RESTE_S[0] -= time.monotonic() - debut
+    print(f"     [SENS] {len(ecarts)} écart(s) en {time.monotonic() - debut:.0f}s", flush=True)
+    for e in ecarts:
+        print(f"       └ {e['point']} : {e['ecart'][:220]}", flush=True)
+    detail.setdefault("sens", []).append(len(ecarts))
+    if not ecarts:
+        return rapport
+    return {**rapport, "conforme": False, "problemes": [*(rapport.get("problemes") or []), *(
+        {"bloc": 1, "section": "faits", "type": "sens_different", "phrase_exacte": e["phrase"],
+         "explication": f"{e['ecart']} Réécris cette phrase pour qu'elle dise exactement ce que dit le passage.",
+         "passage": e["passage"]} for e in ecarts)]}
+
+
 def corriger(art: dict, rapport: dict, article_type: str = "actu") -> dict:
     """Passe 3 — correction ciblée. Retourne l'article corrigé."""
     # La relecture phrase par phrase sert au juge ; le correcteur garde le rapport
@@ -764,6 +825,14 @@ def corriger(art: dict, rapport: dict, article_type: str = "actu") -> dict:
 # JOURNALISATION
 # ══════════════════════════════════════════════════════════════════════════════
 
+def _sans_extraits(o):
+    """Le dépôt est public : les phrases recopiées des sources n'y entrent pas (26/12)."""
+    if isinstance(o, dict):
+        return {k: _sans_extraits(v) for k, v in o.items()
+                if k not in ("passage", "date_evenement_extrait")}
+    return [_sans_extraits(v) for v in o] if isinstance(o, list) else o
+
+
 def _append_json(path: Path, entry: dict):
     data = []
     if path.exists():
@@ -771,7 +840,7 @@ def _append_json(path: Path, entry: dict):
             data = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
             data = []
-    data.append(entry)
+    data = _sans_extraits([*data, entry])
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
@@ -830,7 +899,8 @@ def _problemes_bloquants(problemes: list, article: dict | None = None) -> list:
     # comme un constat de la rédaction, sont des fautes de FOND — pas de style.
     # Elles touchent à la neutralité, qui est la seule valeur ajoutée du site.
     BLOC1_BLOQUANTS = {"chiffre_errone", "incoherence_inter_sections", "annonce_perimee",
-                       "niveau_preuve_insuffisant", "accusation_presentee_comme_fait"}
+                       "niveau_preuve_insuffisant", "accusation_presentee_comme_fait",
+                       "sens_different"}
     BLOC2_BLOQUANTS = {"source_inventee"}
     retenus = [
         p for p in problemes
@@ -1203,6 +1273,8 @@ def verifier_article(art: dict, article_type: str = "actu",
         return art, "rejete_qualite"
 
     if rapport.get("conforme"):
+        rapport = _avec_controle_du_sens(art, rapport, _type_detail)
+    if rapport.get("conforme"):
         # Même filet déterministe que pour corrige_automatiquement : bloc 3/4
         # (dont faux_debat) est non-bloquant et peut coexister avec
         # conforme=true — sans ce nettoyage, un faux débat resterait affiché
@@ -1346,6 +1418,11 @@ def verifier_article(art: dict, article_type: str = "actu",
                 **_type_detail,
             })
             return art_corrige, "rejete_qualite"
+
+        if rapport_final.get("conforme") or not bloquants:
+            rapport_final = _avec_controle_du_sens(art_corrige, rapport_final, _type_detail)
+            problemes = rapport_final.get("problemes", [])
+            bloquants = [p for p in problemes if p.get("type") == "sens_different"]
 
         if rapport_final.get("conforme") or not bloquants:
             # Filet déterministe : si "faux_debat" a été signalé (passe initiale

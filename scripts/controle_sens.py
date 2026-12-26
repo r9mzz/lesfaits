@@ -17,7 +17,11 @@ import re
 from controles_texte import couper_phrases
 
 PLAFOND_EXTRAITS = 60_000
-RESERVE = 6000
+# Mesuré le 26/12 sur 15 brèves fautives et 24 justes. Sans raisonnement : 2 erreurs vues
+# sur 15. Avec : environ la moitié, et aucun reproche à tort quand les extraits sont
+# entiers. Un autre modèle (nemotron) accusait 11 brèves justes sur 24.
+MODELES_MESURES = ("qwen4-35b",)
+RESERVE = 16_000
 
 CONSIGNE = """Tu compares une brève de presse à ses sources. Une seule question, phrase par phrase : la phrase dit-elle LA MÊME CHOSE que la source ? Les mots et les chiffres ont déjà été vérifiés, ils sont dans les sources. S'il y a une erreur, elle est dans ce qu'on leur fait dire.
 
@@ -67,7 +71,9 @@ def consigne(art: dict, extraits: list) -> str:
 def lire(reponse: str, art: dict, extraits: list) -> list:
     """Écarts retenus : passage retrouvé mot pour mot, phrase existante."""
     m = re.search(r"\{.*\}", re.sub(r"<think>.*?</think>", "", reponse or "", flags=re.S), re.S)
-    lignes = (json.loads(m[0]) if m else {}).get("phrases") or []
+    lignes = (json.loads(m[0]) if m else {}).get("phrases")
+    if not lignes:
+        raise ValueError("réponse illisible")  # « rien à redire » et « pas de réponse » ne se confondent pas
     textes, ps, sortie = [_compact(e.get("texte")) for e in extraits], phrases(art), []
     for q in lignes:
         if not isinstance(q, dict) or q.get("meme_sens") is not False:

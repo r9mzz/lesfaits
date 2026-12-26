@@ -3327,3 +3327,33 @@ partage datait de l'ancien logo.
   Articles, Brèves et la page Méthode) reçoivent la même image que l'accueil.
 - **Trouvé en testant** : avec `<base href="/">`, le filtre écrivait `/?cat=tech` au
   lieu de `/breves.html?cat=tech` ; un rechargement ramenait à l'accueil.
+
+## 26/12 — Le sens de chaque phrase, dernière porte avant publication
+
+Relecture à la main des dix brèves du jour : huit à corriger. Les mots et les chiffres
+étaient dans la source, la phrase disait autre chose. L'ancrage ne peut pas le voir.
+
+`controle_sens.py` pose une seule question par phrase. Banc : 15 brèves fautives
+d'origine, 24 justes (workflow « Essai — vérificateur », `--sens`).
+
+| Lecteur | Erreurs vues | Brèves justes accusées |
+|---|---|---|
+| Qwen sans raisonnement | 2 sur 15 | 6 sur 24 |
+| Nemotron super sans raisonnement | 1 sur 15 | 11 sur 24 |
+| Qwen avec raisonnement, banc 2 (15 cas joués) | 5 à 6 sur 8 | 0 sur 7 |
+| Qwen avec raisonnement, banc 3 (31 cas joués) | 4 sur 13 | 2 sur 18 |
+
+- Les deux accusées du banc 3, relues dans les sources : l'une contenait une **vraie**
+  erreur (la vidéo de François Hollande, rôles inversés, corrigée ce jour), l'autre
+  venait d'un extrait coupé dans le banc.
+- Le même texte n'est pas toujours vu deux fois (BHV : vu puis manqué). Le contrôle
+  rattrape entre un tiers et la moitié des erreurs, pas toutes.
+- Branché dans `verifier_article` sur le texte **accepté**, donc relu après chaque
+  correction. Un écart renvoie la phrase au correcteur avec le passage de la source ;
+  s'il reste après trois passes, la brève n'est pas publiée. Une panne ne bloque rien.
+- Coût : 30 s à 3 min par brève, 30 min au plus par run (`_SENS_RESTE_S`). Seul le
+  modèle mesuré y a droit (`MODELES_MESURES`).
+- À lire au prochain run : lignes `[SENS]`, et le champ `sens` de `verification_log.json`.
+
+Le journal public `verification_log.json` gardait les phrases recopiées des sources
+(champ `passage`). Elles n'y entrent plus, et les anciennes partent à la prochaine écriture.
