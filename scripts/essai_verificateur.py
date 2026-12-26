@@ -162,6 +162,88 @@ def cas(dossier: str) -> list:
     return lot
 
 
+# Erreurs de sens publiées les 25 et 26/12 : slug → ce que l'écart doit nommer.
+SENS = {
+    "aop-producteurs-lait": r"parmesan|italien",
+    "bhv-marais-parly-2": r"plainte|litige|fournisseur|propri[ée]taire|murs",
+    "charles-iii-message-noel": r"enregistr|diffus",
+    "finlande-missile-russe": r"probable|certain|[ée]tabli|identifi",
+    "fleuve-paraguay-niveau": r"56 ?355|total|ensemble|centres",
+    "treve-noel-ukraine-russie-fin": r"alerte|attaque|missile",
+    "sainte-soline-arrete": r"d[ée]rog|esp[èe]ces",
+    "serie-harry-potter-deux-premiers": r"saison",
+    "drone-russe-frappe-siege-cicr": r"six|bilan|ville|ensemble",
+    "ghalibaf-passage-navires": r"int[ée]r[êe]ts",
+    "trump-prochaines-semaines": r"18 d[ée]cembre|vendredi|date|jour",
+    "bethlehem-noel": r"h[ôo]tel",
+    "cyberattaque-site-paiement": r"attaque|incident|distinct|autre",
+    "macron-iran-actions": r"accus|contest|selon|d[ée]ment",
+    "rasonque-acces-accelere": r"avis|haute autorit|condition|d[ée]pend|sous r[ée]serve",
+}
+# Relues et jugées justes, ou modifiées sur la forme seulement.
+SENS_JUSTES = ("bresil-sao-paulo", "kinshasa-rdc-115", "clint-eastwood", "presidentielle-2027",
+               "senat-gratuite", "francois-hollande-video", "trump-sans-veto", "venezuela-double-seisme",
+               "chine-exhorte")
+
+
+def essai_sens(o) -> None:
+    """Chaque brève fautive est jugée deux fois : d'origine (l'écart doit être vu),
+    puis corrigée (rien ne doit être reproché)."""
+    from concurrent.futures import ThreadPoolExecutor
+    import controle_sens as C
+    ex, lot = extraits_par_slug(o.artefacts), []
+    for prefixe in (*SENS, *SENS_JUSTES):
+        page = next(iter(sorted((RACINE / "articles").glob(prefixe + "*.html"))), None)
+        if page is None or page.stem not in ex:
+            print(f"  (pas d'extraits conservés : {prefixe})")
+            continue
+        textes = [{"url": "https://" + u, "titre": u.split("/")[0], "texte": t}
+                  for u, t in ex[page.stem].items()]
+        if prefixe in SENS:
+            rel = f"articles/{page.name}"
+            c = _git("log", "--diff-filter=A", "--format=%h", "--", rel).split()[-1]
+            lot.append(("fautive", article(_git("show", f"{c}:{rel}"), page.stem), SENS[prefixe], textes))
+        lot.append(("juste", article(page.read_text(encoding="utf-8"), page.stem), None, textes))
+    if o.lister:
+        for g, a, attendu, textes in lot:
+            print(f"{g:8} {a['slug'][:46]:46} phrases={len(C.phrases(a))} consigne={len(C.consigne(a, textes))}")
+        return
+    import modele_fournisseur
+    if o.reflexion:
+        modele_fournisseur.corps_sans_reflexion = lambda *a, **k: {}
+    import verification as V
+    V.GROQ_MODEL = o.modele
+    debut = time.time()
+
+    def juger(cas_):
+        g, a, attendu, textes = cas_
+        if time.time() - debut > o.minutes * 60:
+            return g, a, attendu, None, "non joué", 0
+        t0 = time.time()
+        try:
+            return g, a, attendu, C.ecarts(a, textes, lambda p, n: V._llm_call(p, max_tokens=max(n, o.reserve))), "", time.time() - t0
+        except Exception as e:  # noqa: BLE001
+            return g, a, attendu, None, f"{type(e).__name__} {str(e)[:140]}", time.time() - t0
+    vues = joues = justes = propres = pannes = 0
+    with ThreadPoolExecutor(o.paralleles) as pool:
+        for g, a, attendu, trouves, panne, duree in pool.map(juger, lot):
+            if trouves is None:
+                pannes += 1
+                print(f"  PANNE {g} {a['slug'][:40]} {panne}", flush=True)
+                continue
+            if attendu:
+                bon = any(re.search(attendu, q["ecart"] + " " + q["phrase"], re.I) for q in trouves)
+                joues, vues = joues + 1, vues + bon
+            else:
+                bon = not trouves
+                justes, propres = justes + 1, propres + bon
+            print(f"  {'ok ' if bon else 'KO '} {g:8} {a['slug'][:44]:44} {duree:4.0f}s écarts={len(trouves)}", flush=True)
+            for q in trouves[:4]:
+                print(f"        [{q['n']}] {q['point']} : {q['ecart'][:300]}", flush=True)
+    print(f"\nBILAN SENS {o.modele}{' +réflexion' if o.reflexion else ''}\n  erreurs vues {vues}/{joues}\n"
+          f"  brèves justes sans reproche {propres}/{justes}\n  pannes {pannes} · {time.time() - debut:.0f}s")
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--artefacts", required=True)
@@ -172,7 +254,11 @@ def main() -> None:
     p.add_argument("--minutes", type=float, default=14)
     p.add_argument("--sans-mutants", action="store_true", help="brèves réelles seulement")
     p.add_argument("--lister", action="store_true", help="montre les cas, aucun appel")
+    p.add_argument("--sens", action="store_true", help="contrôle du sens seul (controle_sens.py)")
+    p.add_argument("--paralleles", type=int, default=4)
     o = p.parse_args()
+    if o.sens:
+        return essai_sens(o)
     lot = [c for c in cas(o.artefacts) if not (o.sans_mutants and c[0] == "mutant")]
     if o.lister:
         for genre, sous, a, attendu, textes, jour in lot:
