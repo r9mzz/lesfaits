@@ -225,8 +225,10 @@ def essai_sens(o) -> None:
         except Exception as e:  # noqa: BLE001
             return g, a, attendu, None, f"{type(e).__name__} {str(e)[:140]}", time.time() - t0
     vues = joues = justes = propres = pannes = 0
+    from concurrent.futures import as_completed
     with ThreadPoolExecutor(o.paralleles) as pool:
-        for g, a, attendu, trouves, panne, duree in pool.map(juger, lot):
+        for futur in as_completed([pool.submit(juger, c) for c in lot]):
+            g, a, attendu, trouves, panne, duree = futur.result()
             if trouves is None:
                 pannes += 1
                 print(f"  PANNE {g} {a['slug'][:40]} {panne}", flush=True)

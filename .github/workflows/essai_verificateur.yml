@@ -11,6 +11,10 @@ on:
         description: "Un essai par « ; » : modèle [--aveugle] [--reflexion] [--reserve N]"
         required: true
         type: string
+      limite:
+        description: "Minutes par essai, au plus"
+        default: "20"
+        type: string
 
 permissions:
   contents: read
@@ -41,6 +45,7 @@ jobs:
           LLM_BASE_URL: https://integrate.api.nvidia.com/v1
           LLM_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           ESSAIS: ${{ inputs.essais }}
+          LIMITE: ${{ inputs.limite }}
           PYTHONIOENCODING: utf-8
         run: |
           i=0
@@ -48,9 +53,11 @@ jobs:
           for e in "${LISTE[@]}"; do
             i=$((i+1))
             read -ra MOTS <<< "$e"
-            GROQ_MODEL_OVERRIDE="${MOTS[0]}" python scripts/essai_verificateur.py \
-              --artefacts "$RUNNER_TEMP/art" --modele "${MOTS[@]}" > "$RUNNER_TEMP/essai_$i.log" 2>&1 &
+            # 26/12 : un essai sans fin a emporté les résultats des deux autres.
+            # Chacun a sa limite et s'affiche au fil de l'eau.
+            (GROQ_MODEL_OVERRIDE="${MOTS[0]}" timeout "${LIMITE}m" python -u scripts/essai_verificateur.py \
+              --artefacts "$RUNNER_TEMP/art" --modele "${MOTS[@]}" 2>&1 || echo "ARRÊTÉ (code $?)") \
+              | tee "$RUNNER_TEMP/essai_$i.log" | sed -u "s/^/[essai $i] /" &
           done
           wait
-          for f in "$RUNNER_TEMP"/essai_*.log; do echo "################ $(basename "$f")"; cat "$f"; done
           { echo '```'; grep -h -A8 '^BILAN' "$RUNNER_TEMP"/essai_*.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
