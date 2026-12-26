@@ -10,15 +10,15 @@
   <meta property="og:description" content="Les Faits — Corrections publiques. Chaque erreur signalée et corrigée est publiée ici de manière transparente."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://lesfaits.info/corrections.html"/>
-  <meta property="og:image" content="https://lesfaits.info/assets/images/og-default.jpg"/>
+  <meta property="og:image" content="https://lesfaits.info/assets/partage/accueil.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Corrections publiques — Les Faits"/>
   <meta name="twitter:description" content="Les Faits — Corrections publiques. Chaque erreur signalée et corrigée est publiée ici de manière transparente."/>
-  <meta name="twitter:image" content="https://lesfaits.info/assets/images/og-default.jpg"/>
+  <meta name="twitter:image" content="https://lesfaits.info/assets/partage/accueil.jpg"/>
   <link rel="canonical" href="https://lesfaits.info/corrections.html"/>
   <title>Corrections publiques — Les Faits</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=12"/>
+  <!--vitesse--><link rel="preload" href="/src/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin/><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}},{"not":{"selector_matches":"a[href*='#'],a[target],a[download]"}}]},"eagerness":"moderate"}]}</script><!--/vitesse--><link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=13"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/manifest.json">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8d68a78f-97ae-4c95-a955-5d3df758f7e2"></script>
@@ -41,6 +41,8 @@ $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.le
 var B=document.querySelector(".pg3-bar"),N=B.querySelector(".pg3-nav"),y0=scrollY;
 N.querySelectorAll("a").forEach(function(a){if(a.pathname===location.pathname){a.setAttribute("aria-current","page");var x=a.offsetLeft-N.offsetLeft;if(x+a.offsetWidth>N.clientWidth-40)N.scrollLeft=x-24}});
 addEventListener("scroll",function(){var y=scrollY;if(Math.abs(y-y0)<8)return;B.classList.toggle("replie",y>y0&&y>160);y0=y},{passive:true});
+/* Safari et Firefox : la page visée est chargée dès qu'on pose le doigt (26/12). */
+if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))){var vus={};["touchstart","mouseover"].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest("a[href]");if(!a||a.origin!==location.origin||a.hash||a.target||!/(\/|\.html)$/.test(a.pathname)||vus[a.href])return;vus[a.href]=1;fetch(a.href).catch(function(){})},{passive:true})})}
 })();</script><!--/pg3-barre-->
 <script>
 (function(){var s=localStorage.getItem('theme');var d=false;document.documentElement.setAttribute('data-theme',d?'dark':'light');

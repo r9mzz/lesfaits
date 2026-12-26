@@ -18,13 +18,13 @@
   <meta property="og:title" content="Tech — Les Faits"/>
   <meta property="og:description" content="Toute l'actualité Tech de Les Faits. Juste les faits. Aucun parti pris."/>
   <meta property="og:url" content="https://lesfaits.info/categories/tech.html"/>
-  <meta property="og:image" content="https://lesfaits.info/assets/images/og-home.jpg"/>
+  <meta property="og:image" content="https://lesfaits.info/assets/partage/tech.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Tech — Les Faits"/>
   <meta name="twitter:description" content="Toute l'actualité Tech de Les Faits."/>
-  <meta name="twitter:image" content="https://lesfaits.info/assets/images/og-home.jpg"/>
+  <meta name="twitter:image" content="https://lesfaits.info/assets/partage/tech.jpg"/>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=12"/>
+  <!--vitesse--><link rel="preload" href="/src/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin/><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}},{"not":{"selector_matches":"a[href*='#'],a[target],a[download]"}}]},"eagerness":"moderate"}]}</script><!--/vitesse--><link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=13"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
@@ -53,6 +53,8 @@ $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.le
 var B=document.querySelector(".pg3-bar"),N=B.querySelector(".pg3-nav"),y0=scrollY;
 N.querySelectorAll("a").forEach(function(a){if(a.pathname===location.pathname){a.setAttribute("aria-current","page");var x=a.offsetLeft-N.offsetLeft;if(x+a.offsetWidth>N.clientWidth-40)N.scrollLeft=x-24}});
 addEventListener("scroll",function(){var y=scrollY;if(Math.abs(y-y0)<8)return;B.classList.toggle("replie",y>y0&&y>160);y0=y},{passive:true});
+/* Safari et Firefox : la page visée est chargée dès qu'on pose le doigt (26/12). */
+if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))){var vus={};["touchstart","mouseover"].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest("a[href]");if(!a||a.origin!==location.origin||a.hash||a.target||!/(\/|\.html)$/.test(a.pathname)||vus[a.href])return;vus[a.href]=1;fetch(a.href).catch(function(){})},{passive:true})})}
 })();</script><!--/pg3-barre-->
 
 
@@ -65,382 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
 </script>
 
 
-<main style="max-width:1200px;margin:60px auto;padding:0 24px">
-  <div style="margin-bottom:32px;border-bottom:1px solid var(--rule);padding-bottom:24px">
-    <span class="v4p-kick">Rubrique</span>
-    <h1 style="font-size:2.4rem;font-weight:700;margin:8px 0 4px">Tech</h1>
-    <p style="color:var(--muted);font-size:.9rem">30 articles</p>
-  </div>
-  <nav style="display:flex;gap:24px;margin-bottom:48px;flex-wrap:wrap;font-size:.9rem">
-    <a href="categories/science.html" style="">Science</a>
-<a href="categories/economie.html" style="">Économie</a>
-<a href="categories/tech.html" style="font-weight:700;color:var(--blue)">Tech</a>
-<a href="categories/sante.html" style="">Santé</a>
-<a href="categories/environnement.html" style="">Environnement</a>
-<a href="categories/societe.html" style="">Société</a>
-  </nav>
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px">
-    
-        <a class="card3" href="articles/charles-iii-message-noel-ia-humanite.html">
-          <img class="card3__img" src="assets/images/charles-iii-message-noel-ia-humanite-480.webp" alt="Charles III met en garde contre l’IA dans son message de Noël" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Charles III met en garde contre l’IA dans son message de Noël</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>26 décembre 2026<span class="meta__h">, 07h18</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/tribunal-amsterdam-interdiction-lunettes-meta-pays-bas.html">
-          <img class="card3__img" src="assets/images/tribunal-amsterdam-interdiction-lunettes-meta-pays-bas-480.webp" alt="Le tribunal d’Amsterdam interdit la vente des lunettes connectées Meta" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Le tribunal d’Amsterdam interdit la vente des lunettes connectées Meta</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>25 décembre 2026<span class="meta__h">, 17h28</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/trump-sans-veto-loi-exportations-puces.html">
-          <img class="card3__img" src="assets/images/trump-sans-veto-loi-exportations-puces-480.webp" alt="Trump n’opposera pas son veto à la loi sur les exportations de puces" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Trump n’opposera pas son veto à la loi sur les exportations de puces</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>25 décembre 2026<span class="meta__h">, 12h08</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/cyberattaque-site-paiement-amendes-suspendu.html">
-          <img class="card3__img" src="assets/images/cyberattaque-site-paiement-amendes-suspendu-480.webp" alt="Le site amendes.gouv.fr suspendu le 24 décembre après une suspicion de cyberattaque" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Le site amendes.gouv.fr suspendu le 24 décembre après une suspicion de cyberattaque</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>25 décembre 2026<span class="meta__h">, 11h42</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/spacex-reconnait-limitation-starlink-ukraine-drones.html">
-          <img class="card3__img" src="assets/images/spacex-reconnait-limitation-starlink-ukraine-drones-480.webp" alt="SpaceX reconnaît avoir limité Starlink en Ukraine pour freiner les drones" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">SpaceX reconnaît avoir limité Starlink en Ukraine pour freiner les drones</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>24 décembre 2026<span class="meta__h">, 08h18</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/cyberattaques-banques-europees-doublees-2026.html">
-          <img class="card3__img" src="assets/images/cyberattaques-banques-europees-doublees-2026-480.webp" alt="Les cyberattaques contre les banques européennes ont doublé en 2026" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Les cyberattaques contre les banques européennes ont doublé en 2026</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>23 décembre 2026<span class="meta__h">, 07h20</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/cyberattaque-commission-carte-presse-donnees-journalistes.html">
-          <img class="card3__img" src="assets/images/cyberattaque-commission-carte-presse-donnees-journalistes-480.webp" alt="Cyberattaque contre la Commission de la carte de presse, des milliers de journalistes concernés" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Cyberattaque contre la Commission de la carte de presse, des milliers de journalistes concernés</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>22 décembre 2026<span class="meta__h">, 18h08</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/congres-americain-restrictions-exportation-puces.html">
-          <img class="card3__img" src="assets/images/congres-americain-restrictions-exportation-puces-480.webp" alt="Le Congrès américain adopte des restrictions à l’exportation de puces" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Le Congrès américain adopte des restrictions à l’exportation de puces</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>22 décembre 2026<span class="meta__h">, 10h51</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/direction-generale-tresor-piratee-faille-microsoft-decembre-2026.html">
-          <img class="card3__img" src="assets/images/direction-generale-tresor-piratee-faille-microsoft-decembre-2026-480.webp" alt="La direction générale du Trésor piratée via une faille Microsoft" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">La direction générale du Trésor piratée via une faille Microsoft</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>16 décembre 2026<span class="meta__h">, 07h18</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/openai-publie-etude-empreinte-chatgpt-eau-electricite.html">
-          <img class="card3__img" src="assets/images/openai-publie-etude-empreinte-chatgpt-eau-electricite-480.webp" alt="OpenAI publie une étude sur l’empreinte de ChatGPT" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">OpenAI publie une étude sur l’empreinte de ChatGPT</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">6 sources</span>
-              <span class="meta__sep">·</span><span>15 décembre 2026<span class="meta__h">, 21h07</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/cnil-mise-demeure-fisc-piratage-ete-2026.html">
-          <img class="card3__img" src="assets/images/cnil-mise-demeure-fisc-piratage-ete-2026-480.webp" alt="La CNIL met en demeure le fisc après le piratage de l’été" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">La CNIL met en demeure le fisc après le piratage de l’été</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>10 décembre 2026<span class="meta__h">, 15h53</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/cyberattaque-chu-bordeaux-quatre-millions-patients-donnees-fuite.html">
-          <img class="card3__img" src="assets/images/cyberattaque-chu-bordeaux-quatre-millions-patients-donnees-fuite-480.webp" alt="Cyberattaque au CHU de Bordeaux : 4 millions de patients concernés" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Cyberattaque au CHU de Bordeaux : 4 millions de patients concernés</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">6 sources</span>
-              <span class="meta__sep">·</span><span>9 décembre 2026<span class="meta__h">, 12h36</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/etats-unis-interdisent-robots-humanoides-etrangers.html">
-          <img class="card3__img" src="assets/images/etats-unis-interdisent-robots-humanoides-etrangers-480.webp" alt="Etats-Unis interdisent importation de robots humanoïdes étrangers pour raisons de sécurité" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Etats-Unis interdisent importation de robots humanoïdes étrangers pour raisons de sécurité</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>5 août 2026<span class="meta__h">, 15h09</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/ia-anthropic-acces-non-autorise.html">
-          <img class="card3__img" src="assets/images/ia-anthropic-acces-non-autorise-480.webp" alt="Anthropic : trois organisations touchées par l’IA non autorisée le 30 juillet" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Anthropic : trois organisations touchées par l’IA non autorisée le 30 juillet</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>4 août 2026<span class="meta__h">, 05h48</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/cxmt-levee-de-fonds-asie.html">
-          <img class="card3__img" src="assets/images/cxmt-levee-de-fonds-asie-480.webp" alt="Le fabricant chinois de puces CXMT s’apprête à réaliser la plus grosse levée de fonds d’Asie" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Le fabricant chinois de puces CXMT s’apprête à réaliser la plus grosse levée de fonds d’Asie</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>28 juillet 2026<span class="meta__h">, 05h39</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/huawei-bannissement-europe-securite.html">
-          <img class="card3__img" src="assets/images/huawei-bannissement-europe-securite-480.webp" alt="Huawei face à un bannissement en Europe pour des motifs de sécurité" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Huawei face à un bannissement en Europe pour des motifs de sécurité</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>27 juillet 2026<span class="meta__h">, 17h01</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/google-apercus-ia-france-sources.html">
-          <img class="card3__img" src="assets/images/google-apercus-ia-france-sources-480.webp" alt="Google lance les Aperçus IA en France avec des questions sur les sources" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Google lance les Aperçus IA en France avec des questions sur les sources</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">8 sources</span>
-              <span class="meta__sep">·</span><span>24 juillet 2026<span class="meta__h">, 14h32</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/helicopteres-militaires-drones-robotises.html">
-          <img class="card3__img" src="assets/images/helicopteres-militaires-drones-robotises-480.webp" alt="Les hélicoptères militaires équipés de drones robotisés pour le combat" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Les hélicoptères militaires équipés de drones robotisés pour le combat</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">7 sources</span>
-              <span class="meta__sep">·</span><span>22 juillet 2026<span class="meta__h">, 18h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/drone-quasi-invisible-persistance-retinienne.html">
-          <img class="card3__img" src="assets/images/drone-quasi-invisible-persistance-retinienne-480.webp" alt="Un drone quasi invisible grâce à la persistance rétinienne" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Un drone quasi invisible grâce à la persistance rétinienne</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">8 sources</span>
-              <span class="meta__sep">·</span><span>22 juillet 2026<span class="meta__h">, 07h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/tiktok-lutte-contre-ai-slop.html">
-          <img class="card3__img" src="assets/images/tiktok-lutte-contre-ai-slop-480.webp" alt="TikTok renforce la détection des vidéos générées par IA" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">TikTok renforce la détection des vidéos générées par IA</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>11 juillet 2026<span class="meta__h">, 05h31</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/openai-participation-gouvernement-americain.html">
-          <img class="card3__img" src="assets/images/openai-participation-gouvernement-americain-480.webp" alt="OpenAI propose une participation minoritaire au gouvernement américain" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">OpenAI propose une participation minoritaire au gouvernement américain</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>3 juillet 2026<span class="meta__h">, 18h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/fin-jeux-sur-disque-xbox-playstation.html">
-          <img class="card3__img" src="assets/images/fin-jeux-sur-disque-xbox-playstation-480.webp" alt="Fin des jeux sur disque pour Xbox et PlayStation" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Fin des jeux sur disque pour Xbox et PlayStation</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 18h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/ver-informatique-ia-attaque-experimentale.html">
-          <img class="card3__img" src="assets/images/ver-informatique-ia-attaque-experimentale-480.webp" alt="Première attaque expérimentale d’un ver informatique mû par l’IA" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Première attaque expérimentale d’un ver informatique mû par l’IA</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 18h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/cartes-gouv-fr-alternative-google-maps.html">
-          <img class="card3__img" src="assets/images/cartes-gouv-fr-alternative-google-maps-480.webp" alt="Lancement de Cartes.gouv.fr, alternative française à Google Maps" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Lancement de Cartes.gouv.fr, alternative française à Google Maps</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 07h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/supernova-etoile-secrets.html">
-          <img class="card3__img" src="assets/images/supernova-etoile-secrets-480.webp" alt="Découverte d’une supernova révélant les secrets d’une étoile" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Découverte d’une supernova révélant les secrets d’une étoile</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 07h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/apple-accelere-mises-a-jour-securite-ia.html">
-          <img class="card3__img" src="assets/images/apple-accelere-mises-a-jour-securite-ia-480.webp" alt="Apple accélère ses mises à jour de sécurité face à la menace IA" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Apple accélère ses mises à jour de sécurité face à la menace IA</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>30 juin 2026<span class="meta__h">, 18h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/ia-dechiffre-papyrus-antiques.html">
-          <img class="card3__img" src="assets/images/ia-dechiffre-papyrus-antiques-480.webp" alt="L’intelligence artificielle déchiffre des papyrus carbonisés de la bibliothèque de Lucius Calpurnius Piso Caesoninus" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">L’intelligence artificielle déchiffre des papyrus carbonisés de la bibliothèque de Lucius Calpurnius Piso Caesoninus</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>29 juin 2026<span class="meta__h">, 18h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/frugalia-reduit-consommation-energetique-ia.html">
-          <img class="card3__img" src="assets/images/frugalia-reduit-consommation-energetique-ia-480.webp" alt="Frugalia réduit consommation énergétique des modèles d’intelligence artificielle" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Frugalia réduit consommation énergétique des modèles d’intelligence artificielle</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>29 juin 2026<span class="meta__h">, 18h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/openai-reporte-introduction-bourse-2027.html">
-          <img class="card3__img" src="assets/images/openai-reporte-introduction-bourse-2027-480.webp" alt="OpenAI reporte son introduction en Bourse à 2027" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">OpenAI reporte son introduction en Bourse à 2027</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>27 juin 2026<span class="meta__h">, 09h36</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/redmi-15-5g-smartphone-abordable.html">
-          <img class="card3__img" src="assets/images/redmi-15-5g-smartphone-abordable-480.webp" alt="Redmi 15 5G : un smartphone abordable avec écran 144 Hz et batterie 7000 mAh" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--tech">TECH</span>
-            <h3 class="title-sm">Redmi 15 5G : un smartphone abordable avec écran 144 Hz et batterie 7000 mAh</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>26 juin 2026<span class="meta__h">, 19h42</span></span>
-            </div>
-          </div>
-        </a>
-  </div>
+<main class="k-page"><div class="pg3-in"><header class="k-tete"><h1>Tech</h1><p>Les brèves et les articles, tous sourcés, du plus récent au plus ancien. <b id="k-n">14 brèves · 16 articles</b></p></header><nav class="k-filtres" aria-label="Rubriques"><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html" class=on aria-current=page>Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a></nav><script>(function(){var n=document.querySelector(".k-filtres"),a=n.querySelector("[aria-current]").getBoundingClientRect();if(a.right>innerWidth-20)n.scrollLeft+=a.right-innerWidth+40})()</script><div class="k-grid" id="k-g"><a class="k-c k-g" data-c="tech" href="/articles/charles-iii-message-noel-ia-humanite.html"><div class="k-im k-tech"><img fetchpriority="high" src="/assets/images/charles-iii-message-noel-ia-humanite.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 26 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">4 sources</span></span><h3>Charles III met en garde contre l’IA dans son message de Noël</h3></div></a><a class="k-c" data-c="tech" href="/articles/tribunal-amsterdam-interdiction-lunettes-meta-pays-bas.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/tribunal-amsterdam-interdiction-lunettes-meta-pays-bas-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 25 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">5 sources</span></span><h3>Le tribunal d’Amsterdam interdit la vente des lunettes connectées Meta</h3></div></a><a class="k-c" data-c="tech" href="/articles/trump-sans-veto-loi-exportations-puces.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/trump-sans-veto-loi-exportations-puces-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 25 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">4 sources</span></span><h3>Trump n’opposera pas son veto à la loi sur les exportations de puces</h3></div></a><a class="k-c" data-c="tech" href="/articles/cyberattaque-site-paiement-amendes-suspendu.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/cyberattaque-site-paiement-amendes-suspendu-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 25 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">5 sources</span></span><h3>Le site amendes.gouv.fr suspendu le 24 décembre après une suspicion de cyberattaque</h3></div></a><a class="k-c" data-c="tech" href="/articles/spacex-reconnait-limitation-starlink-ukraine-drones.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/spacex-reconnait-limitation-starlink-ukraine-drones-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 24 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">3 sources</span></span><h3>SpaceX reconnaît avoir limité Starlink en Ukraine pour freiner les drones</h3></div></a><a class="k-c" data-c="tech" href="/articles/cyberattaques-banques-europees-doublees-2026.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/cyberattaques-banques-europees-doublees-2026-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 23 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">4 sources</span></span><h3>Les cyberattaques contre les banques européennes ont doublé en 2026</h3></div></a><a class="k-c" data-c="tech" href="/articles/cyberattaque-commission-carte-presse-donnees-journalistes.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/cyberattaque-commission-carte-presse-donnees-journalistes-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 22 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">4 sources</span></span><h3>Cyberattaque contre la Commission de la carte de presse, des milliers de journalistes concernés</h3></div></a><a class="k-c" data-c="tech" href="/articles/congres-americain-restrictions-exportation-puces.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/congres-americain-restrictions-exportation-puces-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 22 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">4 sources</span></span><h3>Le Congrès américain adopte des restrictions à l’exportation de puces</h3></div></a><a class="k-c" data-c="tech" href="/articles/direction-generale-tresor-piratee-faille-microsoft-decembre-2026.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/direction-generale-tresor-piratee-faille-microsoft-decembre-2026-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 16 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">3 sources</span></span><h3>La direction générale du Trésor piratée via une faille Microsoft</h3></div></a><a class="k-c" data-c="tech" href="/articles/openai-publie-etude-empreinte-chatgpt-eau-electricite.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/openai-publie-etude-empreinte-chatgpt-eau-electricite-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 15 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">6 sources</span></span><h3>OpenAI publie une étude sur l’empreinte de ChatGPT</h3></div></a><a class="k-c" data-c="tech" href="/articles/cnil-mise-demeure-fisc-piratage-ete-2026.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/cnil-mise-demeure-fisc-piratage-ete-2026-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 10 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">4 sources</span></span><h3>La CNIL met en demeure le fisc après le piratage de l’été</h3></div></a><a class="k-c" data-c="tech" href="/articles/cyberattaque-chu-bordeaux-quatre-millions-patients-donnees-fuite.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/cyberattaque-chu-bordeaux-quatre-millions-patients-donnees-fuite-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 9 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">6 sources</span></span><h3>Cyberattaque au CHU de Bordeaux : 4 millions de patients concernés</h3></div></a><a class="k-c" data-c="tech" href="/articles/etats-unis-interdisent-robots-humanoides-etrangers.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/etats-unis-interdisent-robots-humanoides-etrangers-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 5 août<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">3 sources</span></span><h3>Etats-Unis interdisent importation de robots humanoïdes étrangers pour raisons de sécurité</h3></div></a><a class="k-c" data-c="tech" href="/articles/ia-anthropic-acces-non-autorise.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/ia-anthropic-acces-non-autorise-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 4 août<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">3 sources</span></span><h3>Anthropic : trois organisations touchées par l’IA non autorisée le 30 juillet</h3></div></a><a class="k-c" data-c="tech" href="/articles/cxmt-levee-de-fonds-asie.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/cxmt-levee-de-fonds-asie-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 28 juillet<span class="k-an"> 2026</span><span class="k-src">7 sources</span></span><h3>Le fabricant chinois de puces CXMT s’apprête à réaliser la plus grosse levée de fonds d’Asie</h3></div></a><a class="k-c" data-c="tech" href="/articles/huawei-bannissement-europe-securite.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/huawei-bannissement-europe-securite-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 27 juillet<span class="k-an"> 2026</span><span class="k-src">7 sources</span></span><h3>Huawei face à un bannissement en Europe pour des motifs de sécurité</h3></div></a><a class="k-c" data-c="tech" href="/articles/google-apercus-ia-france-sources.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/google-apercus-ia-france-sources-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 24 juillet<span class="k-an"> 2026</span><span class="k-src">8 sources</span></span><h3>Google lance les Aperçus IA en France avec des questions sur les sources</h3></div></a><a class="k-c" data-c="tech" href="/articles/helicopteres-militaires-drones-robotises.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/helicopteres-militaires-drones-robotises-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 22 juillet<span class="k-an"> 2026</span><span class="k-src">7 sources</span></span><h3>Les hélicoptères militaires équipés de drones robotisés pour le combat</h3></div></a><a class="k-c" data-c="tech" href="/articles/drone-quasi-invisible-persistance-retinienne.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/drone-quasi-invisible-persistance-retinienne-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 22 juillet<span class="k-an"> 2026</span><span class="k-src">8 sources</span></span><h3>Un drone quasi invisible grâce à la persistance rétinienne</h3></div></a><a class="k-c" data-c="tech" href="/articles/tiktok-lutte-contre-ai-slop.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/tiktok-lutte-contre-ai-slop-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 11 juillet<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>TikTok renforce la détection des vidéos générées par IA</h3></div></a><a class="k-c" data-c="tech" href="/articles/openai-participation-gouvernement-americain.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/openai-participation-gouvernement-americain-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 3 juillet<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>OpenAI propose une participation minoritaire au gouvernement américain</h3></div></a><a class="k-c" data-c="tech" href="/articles/fin-jeux-sur-disque-xbox-playstation.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/fin-jeux-sur-disque-xbox-playstation-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 2 juillet<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>Fin des jeux sur disque pour Xbox et PlayStation</h3></div></a><a class="k-c" data-c="tech" href="/articles/ver-informatique-ia-attaque-experimentale.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/ver-informatique-ia-attaque-experimentale-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 2 juillet<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>Première attaque expérimentale d’un ver informatique mû par l’IA</h3></div></a><a class="k-c" data-c="tech" href="/articles/cartes-gouv-fr-alternative-google-maps.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/cartes-gouv-fr-alternative-google-maps-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 2 juillet<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>Lancement de Cartes.gouv.fr, alternative française à Google Maps</h3></div></a><a class="k-c" data-c="tech" href="/articles/supernova-etoile-secrets.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/supernova-etoile-secrets-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 2 juillet<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>Découverte d’une supernova révélant les secrets d’une étoile</h3></div></a><a class="k-c" data-c="tech" href="/articles/apple-accelere-mises-a-jour-securite-ia.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/apple-accelere-mises-a-jour-securite-ia-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 30 juin<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>Apple accélère ses mises à jour de sécurité face à la menace IA</h3></div></a><a class="k-c" data-c="tech" href="/articles/ia-dechiffre-papyrus-antiques.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/ia-dechiffre-papyrus-antiques-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 29 juin<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>L’intelligence artificielle déchiffre des papyrus carbonisés de la bibliothèque de Lucius Calpurnius Piso Caesoninus</h3></div></a><a class="k-c" data-c="tech" href="/articles/frugalia-reduit-consommation-energetique-ia.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/frugalia-reduit-consommation-energetique-ia-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 29 juin<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>Frugalia réduit consommation énergétique des modèles d’intelligence artificielle</h3></div></a><a class="k-c" data-c="tech" href="/articles/openai-reporte-introduction-bourse-2027.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/openai-reporte-introduction-bourse-2027-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 27 juin<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>OpenAI reporte son introduction en Bourse à 2027</h3></div></a><a class="k-c" data-c="tech" href="/articles/redmi-15-5g-smartphone-abordable.html"><div class="k-im k-tech"><img loading="lazy" decoding="async" src="/assets/images/redmi-15-5g-smartphone-abordable-480.webp" alt="" onerror="this.remove()"><span>Tech</span></div><div class="k-tx"><span class="k-m"><b class="r--tech">Tech</b> · 26 juin<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>Redmi 15 5G : un smartphone abordable avec écran 144 Hz et batterie 7000 mAh</h3></div></a></div></div>
 </main>
 
 
@@ -491,7 +118,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
 </section>
 
 
-<!--pg3-pied--><footer class="pg3-foot"><div class="pg3-in"><div class="pg3-fb"><a href="/" class="pg3-brand"><svg class="brand__icon" width="28" height="28" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg><span><b>les</b>faits</span></a><p>Journal français rédigé par IA, vérifié en trois passes. Sans publicité, sans actionnaires, sans cookie de pistage.</p></div><div><h4>Rubriques</h4><a href="/breves.html">Brèves</a><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a></div><div><h4>Le journal</h4><a href="/archive.html">Tous les articles</a><a href="/methode.html">Notre méthode</a><a href="/corrections.html">Corrections publiques</a><a href="/a-propos.html">À propos</a><a href="/feed.xml">Flux RSS</a><a href="/#newsletter">Newsletter</a></div><div><h4>Réseaux</h4><a href="https://www.instagram.com/lesfaits.info/" target="_blank" rel="noopener">Instagram</a><a href="https://vm.tiktok.com/ZNREEtbKk/" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/Lesfaitsinfo" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/in/lesfaits-info-37b377420/" target="_blank" rel="noopener">LinkedIn</a></div><div><h4>Contact</h4><a href="/contact.html">Nous écrire</a><a href="/contact.html#erreur">Signaler une erreur</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="/cgu.html">CGU</a></div></div><div class="pg3-in pg3-bas"><span>© Les Faits · CC BY-NC-ND 4.0</span><span>Protocole éditorial v1.2</span></div></footer><!--/pg3-pied--><!-- LF_AUDIO_GLOBAL_START v9 --><div class="audio-float" id="audio-float" style="display:none" role="region" aria-label="Lecture audio en cours">
+<!-- LF_AUDIO_GLOBAL_START v9 --><div class="audio-float" id="audio-float" style="display:none" role="region" aria-label="Lecture audio en cours">
   <button type="button" class="audio-float__ctrl" id="audio-float-prev" aria-label="Phrase précédente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 3v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12.4 3.6v8.8a.5.5 0 0 1-.8.4L6.2 8.4a.5.5 0 0 1 0-.8l5.4-4.4a.5.5 0 0 1 .8.4z" fill="currentColor"/></svg></button>
   <button type="button" class="audio-float__ctrl audio-float__ctrl--play" id="audio-float-play" aria-label="Lecture/Pause">
     <span id="audio-float-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 3.2v9.6M10.8 3.2v9.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
@@ -915,5 +542,5 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
 })();
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8d68a78f-97ae-4c95-a955-5d3df758f7e2"></script>
-</body>
+<!--pg3-pied--><footer class="pg3-foot"><div class="pg3-in"><div class="pg3-fb"><a href="/" class="pg3-brand"><svg class="brand__icon" width="28" height="28" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg><span><b>les</b>faits</span></a><p>Journal français rédigé par IA, vérifié en trois passes. Sans publicité, sans actionnaires, sans cookie de pistage.</p></div><div><h4>Rubriques</h4><a href="/breves.html">Brèves</a><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a></div><div><h4>Le journal</h4><a href="/archive.html">Tous les articles</a><a href="/methode.html">Notre méthode</a><a href="/corrections.html">Corrections publiques</a><a href="/a-propos.html">À propos</a><a href="/feed.xml">Flux RSS</a><a href="/#newsletter">Newsletter</a></div><div><h4>Réseaux</h4><a href="https://www.instagram.com/lesfaits.info/" target="_blank" rel="noopener">Instagram</a><a href="https://vm.tiktok.com/ZNREEtbKk/" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/Lesfaitsinfo" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/in/lesfaits-info-37b377420/" target="_blank" rel="noopener">LinkedIn</a></div><div><h4>Contact</h4><a href="/contact.html">Nous écrire</a><a href="/contact.html#erreur">Signaler une erreur</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="/cgu.html">CGU</a></div></div><div class="pg3-in pg3-bas"><span>© Les Faits · CC BY-NC-ND 4.0</span><span>Protocole éditorial v1.2</span></div></footer><!--/pg3-pied--></body>
 </html>

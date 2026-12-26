@@ -18,13 +18,13 @@
   <meta property="og:title" content="Économie — Les Faits"/>
   <meta property="og:description" content="Toute l'actualité Économie de Les Faits. Juste les faits. Aucun parti pris."/>
   <meta property="og:url" content="https://lesfaits.info/categories/economie.html"/>
-  <meta property="og:image" content="https://lesfaits.info/assets/images/og-home.jpg"/>
+  <meta property="og:image" content="https://lesfaits.info/assets/partage/economie.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Économie — Les Faits"/>
   <meta name="twitter:description" content="Toute l'actualité Économie de Les Faits."/>
-  <meta name="twitter:image" content="https://lesfaits.info/assets/images/og-home.jpg"/>
+  <meta name="twitter:image" content="https://lesfaits.info/assets/partage/economie.jpg"/>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=12"/>
+  <!--vitesse--><link rel="preload" href="/src/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin/><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}},{"not":{"selector_matches":"a[href*='#'],a[target],a[download]"}}]},"eagerness":"moderate"}]}</script><!--/vitesse--><link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=13"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
@@ -53,6 +53,8 @@ $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.le
 var B=document.querySelector(".pg3-bar"),N=B.querySelector(".pg3-nav"),y0=scrollY;
 N.querySelectorAll("a").forEach(function(a){if(a.pathname===location.pathname){a.setAttribute("aria-current","page");var x=a.offsetLeft-N.offsetLeft;if(x+a.offsetWidth>N.clientWidth-40)N.scrollLeft=x-24}});
 addEventListener("scroll",function(){var y=scrollY;if(Math.abs(y-y0)<8)return;B.classList.toggle("replie",y>y0&&y>160);y0=y},{passive:true});
+/* Safari et Firefox : la page visée est chargée dès qu'on pose le doigt (26/12). */
+if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))){var vus={};["touchstart","mouseover"].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest("a[href]");if(!a||a.origin!==location.origin||a.hash||a.target||!/(\/|\.html)$/.test(a.pathname)||vus[a.href])return;vus[a.href]=1;fetch(a.href).catch(function(){})},{passive:true})})}
 })();</script><!--/pg3-barre-->
 
 
@@ -65,178 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
 </script>
 
 
-<main style="max-width:1200px;margin:60px auto;padding:0 24px">
-  <div style="margin-bottom:32px;border-bottom:1px solid var(--rule);padding-bottom:24px">
-    <span class="v4p-kick">Rubrique</span>
-    <h1 style="font-size:2.4rem;font-weight:700;margin:8px 0 4px">Économie</h1>
-    <p style="color:var(--muted);font-size:.9rem">13 articles</p>
-  </div>
-  <nav style="display:flex;gap:24px;margin-bottom:48px;flex-wrap:wrap;font-size:.9rem">
-    <a href="categories/science.html" style="">Science</a>
-<a href="categories/economie.html" style="font-weight:700;color:var(--blue)">Économie</a>
-<a href="categories/tech.html" style="">Tech</a>
-<a href="categories/sante.html" style="">Santé</a>
-<a href="categories/environnement.html" style="">Environnement</a>
-<a href="categories/societe.html" style="">Société</a>
-  </nav>
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px">
-    
-        <a class="card3" href="articles/aop-producteurs-lait-farm-bill-trump-surtaxe.html">
-          <img class="card3__img" src="assets/images/aop-producteurs-lait-farm-bill-trump-surtaxe-480.webp" alt="Les producteurs français de lait dénoncent la Farm Bill américaine sur les AOP" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">Les producteurs français de lait dénoncent la Farm Bill américaine sur les AOP</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>26 décembre 2026<span class="meta__h">, 07h10</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/budgets-2027-adoption-definitive-assemblee-nationale.html">
-          <img class="card3__img" src="assets/images/budgets-2027-adoption-definitive-assemblee-nationale-480.webp" alt="Les budgets 2027 adoptés après le rejet de quatorze motions de censure" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">Les budgets 2027 adoptés après le rejet de quatorze motions de censure</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>23 décembre 2026<span class="meta__h">, 08h57</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/stellantis-ferme-usine-rennes-fevrier-2027.html">
-          <img class="card3__img" src="assets/images/stellantis-ferme-usine-rennes-fevrier-2027-480.webp" alt="Stellantis ferme son usine de Rennes un mois de plus en février 2027" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">Stellantis ferme son usine de Rennes un mois de plus en février 2027</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>23 décembre 2026<span class="meta__h">, 08h47</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/fmi-approuve-pret-2-milliards-dollars-senegal.html">
-          <img class="card3__img" src="assets/images/fmi-approuve-pret-2-milliards-dollars-senegal-480.webp" alt="Le FMI approuve un prêt de 2 milliards de dollars pour le Sénégal" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">Le FMI approuve un prêt de 2 milliards de dollars pour le Sénégal</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>23 décembre 2026<span class="meta__h">, 08h36</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/fonds-chaleur-demandes-reprendront-janvier-2027.html">
-          <img class="card3__img" src="assets/images/fonds-chaleur-demandes-reprendront-janvier-2027-480.webp" alt="Le fonds chaleur rouvrira aux demandes d’ici fin janvier 2027" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">Le fonds chaleur rouvrira aux demandes d’ici fin janvier 2027</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>22 décembre 2026<span class="meta__h">, 21h33</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/canal-plus-resiliation-accords-financement-cinema-tva.html">
-          <img class="card3__img" src="assets/images/canal-plus-resiliation-accords-financement-cinema-tva-480.webp" alt="Canal+ ouvre la voie à la résiliation de ses accords cinéma après la hausse de TVA" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">Canal+ ouvre la voie à la résiliation de ses accords cinéma après la hausse de TVA</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>22 décembre 2026<span class="meta__h">, 11h17</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/ue-nouvelles-taxes-tabac-vapotage-juillet-2028.html">
-          <img class="card3__img" src="assets/images/ue-nouvelles-taxes-tabac-vapotage-juillet-2028-480.webp" alt="L’UE adopte de nouvelles taxes sur le tabac et le vapotage pour 2028" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">L’UE adopte de nouvelles taxes sur le tabac et le vapotage pour 2028</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">3 sources</span>
-              <span class="meta__sep">·</span><span>14 décembre 2026<span class="meta__h">, 05h21</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/inflation-france-juillet-2026.html">
-          <img class="card3__img" src="assets/images/inflation-france-juillet-2026-480.webp" alt="Inflation à 2,1% en France sur un an en juillet" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">Inflation à 2,1% en France sur un an en juillet</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>14 août 2026<span class="meta__h">, 15h40</span></span><span class="meta__sep">·</span><span class="meta__format">Brève</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/changements-aout-budget.html">
-          <img class="card3__img" src="assets/images/changements-aout-budget-480.webp" alt="Changements au 1er août pour votre budget" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">Changements au 1er août pour votre budget</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">5 sources</span>
-              <span class="meta__sep">·</span><span>2 août 2026<span class="meta__h">, 06h01</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/reformes-economiques-allemagne-merz.html">
-          <img class="card3__img" src="assets/images/reformes-economiques-allemagne-merz-480.webp" alt="Allemagne : le chancelier Friedrich Merz annonce des réformes économiques" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">Allemagne : le chancelier Friedrich Merz annonce des réformes économiques</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>2 juillet 2026<span class="meta__h">, 18h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/france-dette-publique-insoutenable.html">
-          <img class="card3__img" src="assets/images/france-dette-publique-insoutenable-480.webp" alt="La France face à une dette publique non soutenable selon Jean Peyrelevade" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">La France face à une dette publique non soutenable selon Jean Peyrelevade</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>1 juillet 2026<span class="meta__h">, 18h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/regularisation-sans-papiers-espagne.html">
-          <img class="card3__img" src="assets/images/regularisation-sans-papiers-espagne-480.webp" alt="Régularisation de sans-papiers en Espagne" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">Régularisation de sans-papiers en Espagne</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>1 juillet 2026<span class="meta__h">, 07h00</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a class="card3" href="articles/cma-cgm-investit-mombasa.html">
-          <img class="card3__img" src="assets/images/cma-cgm-investit-mombasa-480.webp" alt="CMA CGM investit 700 millions de dollars à Mombasa" loading="lazy">
-          <div class="card3__body">
-            <span class="cat cat--economie">ÉCONOMIE</span>
-            <h3 class="title-sm">CMA CGM investit 700 millions de dollars à Mombasa</h3>
-            <div class="meta" style="margin-top:10px">
-              <span class="meta__src">4 sources</span>
-              <span class="meta__sep">·</span><span>27 juin 2026<span class="meta__h">, 09h36</span></span>
-            </div>
-          </div>
-        </a>
-  </div>
+<main class="k-page"><div class="pg3-in"><header class="k-tete"><h1>Économie</h1><p>Les brèves et les articles, tous sourcés, du plus récent au plus ancien. <b id="k-n">8 brèves · 5 articles</b></p></header><nav class="k-filtres" aria-label="Rubriques"><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html" class=on aria-current=page>Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a></nav><script>(function(){var n=document.querySelector(".k-filtres"),a=n.querySelector("[aria-current]").getBoundingClientRect();if(a.right>innerWidth-20)n.scrollLeft+=a.right-innerWidth+40})()</script><div class="k-grid" id="k-g"><a class="k-c k-g" data-c="economie" href="/articles/aop-producteurs-lait-farm-bill-trump-surtaxe.html"><div class="k-im k-economie"><img fetchpriority="high" src="/assets/images/aop-producteurs-lait-farm-bill-trump-surtaxe.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 26 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">4 sources</span></span><h3>Les producteurs français de lait dénoncent la Farm Bill américaine sur les AOP</h3></div></a><a class="k-c" data-c="economie" href="/articles/budgets-2027-adoption-definitive-assemblee-nationale.html"><div class="k-im k-economie"><img loading="lazy" decoding="async" src="/assets/images/budgets-2027-adoption-definitive-assemblee-nationale-480.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 23 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">3 sources</span></span><h3>Les budgets 2027 adoptés après le rejet de quatorze motions de censure</h3></div></a><a class="k-c" data-c="economie" href="/articles/stellantis-ferme-usine-rennes-fevrier-2027.html"><div class="k-im k-economie"><img loading="lazy" decoding="async" src="/assets/images/stellantis-ferme-usine-rennes-fevrier-2027-480.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 23 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">4 sources</span></span><h3>Stellantis ferme son usine de Rennes un mois de plus en février 2027</h3></div></a><a class="k-c" data-c="economie" href="/articles/fmi-approuve-pret-2-milliards-dollars-senegal.html"><div class="k-im k-economie"><img loading="lazy" decoding="async" src="/assets/images/fmi-approuve-pret-2-milliards-dollars-senegal-480.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 23 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">5 sources</span></span><h3>Le FMI approuve un prêt de 2 milliards de dollars pour le Sénégal</h3></div></a><a class="k-c" data-c="economie" href="/articles/fonds-chaleur-demandes-reprendront-janvier-2027.html"><div class="k-im k-economie"><img loading="lazy" decoding="async" src="/assets/images/fonds-chaleur-demandes-reprendront-janvier-2027-480.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 22 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">5 sources</span></span><h3>Le fonds chaleur rouvrira aux demandes d’ici fin janvier 2027</h3></div></a><a class="k-c" data-c="economie" href="/articles/canal-plus-resiliation-accords-financement-cinema-tva.html"><div class="k-im k-economie"><img loading="lazy" decoding="async" src="/assets/images/canal-plus-resiliation-accords-financement-cinema-tva-480.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 22 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">5 sources</span></span><h3>Canal+ ouvre la voie à la résiliation de ses accords cinéma après la hausse de TVA</h3></div></a><a class="k-c" data-c="economie" href="/articles/ue-nouvelles-taxes-tabac-vapotage-juillet-2028.html"><div class="k-im k-economie"><img loading="lazy" decoding="async" src="/assets/images/ue-nouvelles-taxes-tabac-vapotage-juillet-2028-480.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 14 décembre<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">3 sources</span></span><h3>L’UE adopte de nouvelles taxes sur le tabac et le vapotage pour 2028</h3></div></a><a class="k-c" data-c="economie" href="/articles/inflation-france-juillet-2026.html"><div class="k-im k-economie"><img loading="lazy" decoding="async" src="/assets/images/inflation-france-juillet-2026-480.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 14 août<span class="k-an"> 2026</span><span class="k-fmt"> · Brève</span><span class="k-src">4 sources</span></span><h3>Inflation à 2,1% en France sur un an en juillet</h3></div></a><a class="k-c" data-c="economie" href="/articles/changements-aout-budget.html"><div class="k-im k-economie"><img loading="lazy" decoding="async" src="/assets/images/changements-aout-budget-480.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 2 août<span class="k-an"> 2026</span><span class="k-src">5 sources</span></span><h3>Changements au 1er août pour votre budget</h3></div></a><a class="k-c" data-c="economie" href="/articles/reformes-economiques-allemagne-merz.html"><div class="k-im k-economie"><img loading="lazy" decoding="async" src="/assets/images/reformes-economiques-allemagne-merz-480.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 2 juillet<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>Allemagne : le chancelier Friedrich Merz annonce des réformes économiques</h3></div></a><a class="k-c" data-c="economie" href="/articles/france-dette-publique-insoutenable.html"><div class="k-im k-economie"><img loading="lazy" decoding="async" src="/assets/images/france-dette-publique-insoutenable-480.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 1 juillet<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>La France face à une dette publique non soutenable selon Jean Peyrelevade</h3></div></a><a class="k-c" data-c="economie" href="/articles/regularisation-sans-papiers-espagne.html"><div class="k-im k-economie"><img loading="lazy" decoding="async" src="/assets/images/regularisation-sans-papiers-espagne-480.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 1 juillet<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>Régularisation de sans-papiers en Espagne</h3></div></a><a class="k-c" data-c="economie" href="/articles/cma-cgm-investit-mombasa.html"><div class="k-im k-economie"><img loading="lazy" decoding="async" src="/assets/images/cma-cgm-investit-mombasa-480.webp" alt="" onerror="this.remove()"><span>Économie</span></div><div class="k-tx"><span class="k-m"><b class="r--economie">Économie</b> · 27 juin<span class="k-an"> 2026</span><span class="k-src">4 sources</span></span><h3>CMA CGM investit 700 millions de dollars à Mombasa</h3></div></a></div></div>
 </main>
 
 
@@ -287,7 +118,7 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
 </section>
 
 
-<!--pg3-pied--><footer class="pg3-foot"><div class="pg3-in"><div class="pg3-fb"><a href="/" class="pg3-brand"><svg class="brand__icon" width="28" height="28" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg><span><b>les</b>faits</span></a><p>Journal français rédigé par IA, vérifié en trois passes. Sans publicité, sans actionnaires, sans cookie de pistage.</p></div><div><h4>Rubriques</h4><a href="/breves.html">Brèves</a><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a></div><div><h4>Le journal</h4><a href="/archive.html">Tous les articles</a><a href="/methode.html">Notre méthode</a><a href="/corrections.html">Corrections publiques</a><a href="/a-propos.html">À propos</a><a href="/feed.xml">Flux RSS</a><a href="/#newsletter">Newsletter</a></div><div><h4>Réseaux</h4><a href="https://www.instagram.com/lesfaits.info/" target="_blank" rel="noopener">Instagram</a><a href="https://vm.tiktok.com/ZNREEtbKk/" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/Lesfaitsinfo" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/in/lesfaits-info-37b377420/" target="_blank" rel="noopener">LinkedIn</a></div><div><h4>Contact</h4><a href="/contact.html">Nous écrire</a><a href="/contact.html#erreur">Signaler une erreur</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="/cgu.html">CGU</a></div></div><div class="pg3-in pg3-bas"><span>© Les Faits · CC BY-NC-ND 4.0</span><span>Protocole éditorial v1.2</span></div></footer><!--/pg3-pied--><!-- LF_AUDIO_GLOBAL_START v9 --><div class="audio-float" id="audio-float" style="display:none" role="region" aria-label="Lecture audio en cours">
+<!-- LF_AUDIO_GLOBAL_START v9 --><div class="audio-float" id="audio-float" style="display:none" role="region" aria-label="Lecture audio en cours">
   <button type="button" class="audio-float__ctrl" id="audio-float-prev" aria-label="Phrase précédente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 3v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12.4 3.6v8.8a.5.5 0 0 1-.8.4L6.2 8.4a.5.5 0 0 1 0-.8l5.4-4.4a.5.5 0 0 1 .8.4z" fill="currentColor"/></svg></button>
   <button type="button" class="audio-float__ctrl audio-float__ctrl--play" id="audio-float-play" aria-label="Lecture/Pause">
     <span id="audio-float-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 3.2v9.6M10.8 3.2v9.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
@@ -711,5 +542,5 @@ document.addEventListener('DOMContentLoaded',function(){var btn=document.getElem
 })();
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8d68a78f-97ae-4c95-a955-5d3df758f7e2"></script>
-</body>
+<!--pg3-pied--><footer class="pg3-foot"><div class="pg3-in"><div class="pg3-fb"><a href="/" class="pg3-brand"><svg class="brand__icon" width="28" height="28" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg><span><b>les</b>faits</span></a><p>Journal français rédigé par IA, vérifié en trois passes. Sans publicité, sans actionnaires, sans cookie de pistage.</p></div><div><h4>Rubriques</h4><a href="/breves.html">Brèves</a><a href="/categories/societe.html">Société</a><a href="/categories/science.html">Science</a><a href="/categories/economie.html">Économie</a><a href="/categories/tech.html">Tech</a><a href="/categories/sante.html">Santé</a><a href="/categories/environnement.html">Environnement</a></div><div><h4>Le journal</h4><a href="/archive.html">Tous les articles</a><a href="/methode.html">Notre méthode</a><a href="/corrections.html">Corrections publiques</a><a href="/a-propos.html">À propos</a><a href="/feed.xml">Flux RSS</a><a href="/#newsletter">Newsletter</a></div><div><h4>Réseaux</h4><a href="https://www.instagram.com/lesfaits.info/" target="_blank" rel="noopener">Instagram</a><a href="https://vm.tiktok.com/ZNREEtbKk/" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/Lesfaitsinfo" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/in/lesfaits-info-37b377420/" target="_blank" rel="noopener">LinkedIn</a></div><div><h4>Contact</h4><a href="/contact.html">Nous écrire</a><a href="/contact.html#erreur">Signaler une erreur</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="/cgu.html">CGU</a></div></div><div class="pg3-in pg3-bas"><span>© Les Faits · CC BY-NC-ND 4.0</span><span>Protocole éditorial v1.2</span></div></footer><!--/pg3-pied--></body>
 </html>

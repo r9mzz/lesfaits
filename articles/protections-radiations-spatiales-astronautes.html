@@ -28,7 +28,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Nouvelles protections contre les radiations spatiales pour les astronautes","description":"Les astronautes sont exposés à des radiations spatiales qui peuvent avoir des effets néfastes sur leur santé, notamment un risque accru de cancer et de tro","datePublished":"2026-06-29T11:20:45+02:00","dateModified":"2026-06-29T11:20:45+02:00","articleSection":"science","inLanguage":"fr","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://lesfaits.info/assets/images/protections-radiations-spatiales-astronautes.jpg","width":1200,"height":630},"author":{"@type":"Organization","name":"Les Faits"},"publisher":{"@type":"Organization","name":"Les Faits","@id":"https://lesfaits.info/#org","logo":{"@type":"ImageObject","url":"https://lesfaits.info/assets/images/og-default.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://lesfaits.info/articles/protections-radiations-spatiales-astronautes.html"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://lesfaits.info/"},{"@type":"ListItem","position":2,"name":"Science","item":"https://lesfaits.info/categories/science.html"},{"@type":"ListItem","position":3,"name":"Nouvelles protections contre les radiations spatiales pour les astronautes"}]}</script>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=12"/>
+  <!--vitesse--><link rel="preload" href="/src/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin/><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}},{"not":{"selector_matches":"a[href*='#'],a[target],a[download]"}}]},"eagerness":"moderate"}]}</script><!--/vitesse--><link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=13"/>
   <script>
 (function(){var s=localStorage.getItem('theme'),d=false;document.documentElement.setAttribute('data-theme',d?'dark':'light');
   // Header scroll shadow
@@ -60,6 +60,8 @@ $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.le
 var B=document.querySelector(".pg3-bar"),N=B.querySelector(".pg3-nav"),y0=scrollY;
 N.querySelectorAll("a").forEach(function(a){if(a.pathname===location.pathname){a.setAttribute("aria-current","page");var x=a.offsetLeft-N.offsetLeft;if(x+a.offsetWidth>N.clientWidth-40)N.scrollLeft=x-24}});
 addEventListener("scroll",function(){var y=scrollY;if(Math.abs(y-y0)<8)return;B.classList.toggle("replie",y>y0&&y>160);y0=y},{passive:true});
+/* Safari et Firefox : la page visée est chargée dès qu'on pose le doigt (26/12). */
+if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))){var vus={};["touchstart","mouseover"].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest("a[href]");if(!a||a.origin!==location.origin||a.hash||a.target||!/(\/|\.html)$/.test(a.pathname)||vus[a.href])return;vus[a.href]=1;fetch(a.href).catch(function(){})},{passive:true})})}
 })();</script><!--/pg3-barre-->
 
 

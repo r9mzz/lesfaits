@@ -10,15 +10,15 @@
   <meta property="og:description" content="Les Faits — Nous contacter. Posez une question, signalez une erreur ou proposez un sujet."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://lesfaits.info/contact.html"/>
-  <meta property="og:image" content="https://lesfaits.info/assets/images/og-default.jpg"/>
+  <meta property="og:image" content="https://lesfaits.info/assets/partage/accueil.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Contact — Les Faits"/>
   <meta name="twitter:description" content="Les Faits — Nous contacter. Posez une question, signalez une erreur ou proposez un sujet."/>
-  <meta name="twitter:image" content="https://lesfaits.info/assets/images/og-default.jpg"/>
+  <meta name="twitter:image" content="https://lesfaits.info/assets/partage/accueil.jpg"/>
   <link rel="canonical" href="https://lesfaits.info/contact.html"/>
   <title>Contact — Les Faits</title>
   <base href="/"/>
-  <link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=12"/>
+  <!--vitesse--><link rel="preload" href="/src/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin/><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}},{"not":{"selector_matches":"a[href*='#'],a[target],a[download]"}}]},"eagerness":"moderate"}]}</script><!--/vitesse--><link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=13"/>
   <style>
     .contact-tabs { display:flex; gap:0; border-bottom:2px solid var(--rule); margin-bottom:40px; }
     .contact-tab { padding:12px 24px; font-size:.9rem; font-weight:700; cursor:pointer; border:none; background:none; color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-2px; transition:color .15s, border-color .15s; }
@@ -71,6 +71,8 @@ $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.le
 var B=document.querySelector(".pg3-bar"),N=B.querySelector(".pg3-nav"),y0=scrollY;
 N.querySelectorAll("a").forEach(function(a){if(a.pathname===location.pathname){a.setAttribute("aria-current","page");var x=a.offsetLeft-N.offsetLeft;if(x+a.offsetWidth>N.clientWidth-40)N.scrollLeft=x-24}});
 addEventListener("scroll",function(){var y=scrollY;if(Math.abs(y-y0)<8)return;B.classList.toggle("replie",y>y0&&y>160);y0=y},{passive:true});
+/* Safari et Firefox : la page visée est chargée dès qu'on pose le doigt (26/12). */
+if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))){var vus={};["touchstart","mouseover"].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest("a[href]");if(!a||a.origin!==location.origin||a.hash||a.target||!/(\/|\.html)$/.test(a.pathname)||vus[a.href])return;vus[a.href]=1;fetch(a.href).catch(function(){})},{passive:true})})}
 })();</script><!--/pg3-barre-->
 <script>
 (function(){var s=localStorage.getItem('theme');var d=false;document.documentElement.setAttribute('data-theme',d?'dark':'light');
