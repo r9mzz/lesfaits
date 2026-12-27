@@ -80,6 +80,8 @@ def test_une_panne_ne_bloque_rien():
 def test_temps_borne_et_modele_mesure_seulement():
     jouer(JUSTE, reste=0)
     assert not corps, "temps du run épuisé"
+    assert journal[-1][1]["sens"] == ["temps épuisé"], "une brève non relue doit se voir au journal"
+    assert len(V._SENS_DELAI_S) == 2, "un délai par essai"
     jouer(JUSTE, modele="nvidia/nemotron-3-super")
     assert not corps, "ce modèle accuse une brève juste sur deux"
 

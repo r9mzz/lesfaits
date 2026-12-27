@@ -3371,3 +3371,18 @@ passée deux fois, alors que la règle est le rejet sec. `_MINEUR_RE` attend « 
 blessé », pas « enfant de six ans ». `_enfant_atteint` lit le titre et le chapeau :
 un âge de moins de 18 ans et une atteinte dans la même phrase. Sur 260 brèves
 publiées, trois touchées : les deux de ce fait et une affaire de meurtre d'enfant.
+
+**Dix-neuf brèves de la nuit relues face à leurs sources, dix-sept corrigées.** Les
+erreurs de fond : avertissement de l'Irak attribué à l'Iran, chiffres de la BCE
+attribués à l'Enisa, citation du 19 novembre donnée comme une réaction du 26 décembre,
+Farm Bill datée du 24 au lieu du 23, pluies en Équateur datées du 25 au lieu du 24.
+Toutes sont dans les huit brèves que le contrôle du sens n'avait pas lues : trois
+délais dépassés, cinq après épuisement des 30 min du run. Rien ne le disait au journal.
+Deux autres ont passé le contrôle : 1 783 Alpine à l'arrêt (une source le dit, Renault
+le corrige dans une autre) et une loi américaine présentée comme déjà signée.
+
+- Budget porté à 80 min, second essai à 300 s, et la ligne `[SENS] non joué (temps du
+  run épuisé)` avec `sens: ["temps épuisé"]` dans `verification_log.json`.
+- L'adresse des dépêches AFP porte leur date (`.afp.com.20261119.doc`), qui n'était pas
+  reconnue. Sur 435 adresses citées : 2 datées de plus, les 2 justes.
+- À lire au prochain run : combien de brèves restent non relues.

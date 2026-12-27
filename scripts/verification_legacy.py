@@ -735,8 +735,10 @@ def date_selon_second_lecteur(art: dict, article_type: str = "actu") -> dict:
 # chiffres étaient dans la source mais la phrase disait autre chose. Joué sur le texte
 # accepté, donc aussi après une correction. Une panne ne bloque rien : le fact-check a
 # déjà jugé la brève, cette porte ne peut qu'ajouter un refus.
-_SENS_RESTE_S = [1800.0]  # par run : le raisonnement prend de 30 s à 3 min par brève
-_SENS_DELAI_S = 180
+# 80 min par run. À 30 min (26/12), le temps s'épuisait à la huitième brève : sur les
+# huit parues sans ce contrôle, six contenaient une vraie erreur de fond.
+_SENS_RESTE_S = [4800.0]
+_SENS_DELAI_S = (180, 300)  # le soir, le second essai a besoin de plus que le premier
 
 
 def _appel_raisonne(prompt: str, reserve: int) -> str:
@@ -749,7 +751,7 @@ def _appel_raisonne(prompt: str, reserve: int) -> str:
         if essai:
             time.sleep(20)
         try:
-            r = requests.post(GROQ_URL, timeout=_SENS_DELAI_S,
+            r = requests.post(GROQ_URL, timeout=_SENS_DELAI_S[essai],
                               headers={"Authorization": f"Bearer {cles[essai % len(cles)]}",
                                        "content-type": "application/json"},
                               json=_corps_requete(prompt, reserve, raisonner=True))
@@ -766,8 +768,11 @@ def _appel_raisonne(prompt: str, reserve: int) -> str:
 def _avec_controle_du_sens(art: dict, rapport: dict, detail: dict) -> dict:
     """Le rapport, plus un problème bloquant par phrase qui dit autre chose que sa source."""
     import controle_sens
-    if (not _EXTRAITS_COURANTS or _SENS_RESTE_S[0] <= 0
-            or not any(m in GROQ_MODEL for m in controle_sens.MODELES_MESURES)):
+    if not _EXTRAITS_COURANTS or not any(m in GROQ_MODEL for m in controle_sens.MODELES_MESURES):
+        return rapport
+    if _SENS_RESTE_S[0] <= 0:
+        print("     [SENS] non joué (temps du run épuisé)", flush=True)
+        detail.setdefault("sens", []).append("temps épuisé")
         return rapport
     debut = time.monotonic()
     try:

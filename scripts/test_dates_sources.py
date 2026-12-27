@@ -31,6 +31,9 @@ for u, d in (("https://www.lemonde.fr/economie/article/2026/12/21/x_1.html", dat
              ("https://www.la-croix.com/culture/hausse-de-la-tva-20261221", date(2026, 12, 21)),
              ("https://www.leparisien.fr/meteo/iles-22-12-2026-5J6E.php", date(2026, 12, 22)),
              ("https://www.lapresse.ca/bresil/2026-12-22/flavio.php", date(2026, 12, 22)),
+             # Dépêche AFP de novembre, citée le 26/12 comme une réaction du jour.
+             ("https://www.courrierinternational.com/depeche/x.afp.com.20261119.doc.d7xx99e.xml",
+              date(2026, 11, 19)),
              ("https://www.senat.fr/rap/r25-504/r25-504.html", None), (NAT, None)):
     verifie(f"adresse {u[-34:]}", D.dans_l_adresse(u) == d)
 verifie("préfixe du moteur", D.dans_l_extrait("Nov 14, 2026 · SpaceX", J) == date(2026, 11, 14))
