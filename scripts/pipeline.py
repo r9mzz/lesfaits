@@ -5392,6 +5392,28 @@ _MINEUR_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Un enfant désigné par son âge, dans le titre ou le chapeau, et atteint dans la
+# même phrase (27/12) : « Un enfant de six ans et sa mère percutés par deux
+# trains », publiée deux fois dans la nuit. Aucun mot de `_MINEUR_RE` n'y est.
+# Titre et chapeau seulement : dans le corps, un adolescent parmi les 25 morts
+# d'une coulée de boue n'est pas le sujet. Mesuré sur 260 brèves publiées :
+# les deux de Bernay, et une affaire de meurtre d'enfant.
+_AGE_MINEUR = (r"(?:1[0-7]|[1-9]|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|"
+               r"douze|treize|quatorze|quinze|seize|dix-sept)\s+ans|(?:\d{1,2}|\w+)\s+(?:mois|jours)")
+_ENFANT_PAR_AGE_RE = re.compile(
+    r"\b(?:enfants?|gar[çc]ons?|gar[çc]onnets?|filles?|fillettes?|fils|b[ée]b[ée]s?|"
+    r"nourrissons?|adolescent\w*|coll[ée]gien\w*|lyc[ée]en\w*|[ée]coli\w+)\s+"
+    r"(?:[^\s.,;]+\s+)?(?:de|âgée?s?\s+de)\s+(?:" + _AGE_MINEUR + r")\b", re.IGNORECASE)
+_ATTEINTE_RE = re.compile(
+    r"\b(?:percut|bless|tu[ée]e?s?\b|mort|d[ée]c[ée]d|meurt|viol|agress|victim|dispar|retrouv|"
+    r"noy|renvers|poignard|enlev|enl[èe]v|maltrait|frapp|br[ûu]l|interpell|suspect|mis\w*\s+en\s+)",
+    re.IGNORECASE)
+
+
+def _enfant_atteint(texte: str) -> bool:
+    return any(_ENFANT_PAR_AGE_RE.search(p) and _ATTEINTE_RE.search(p)
+               for p in re.split(r"(?<=[.!?])\s+|\n", texte or ""))
+
 
 # « Mineurs » au pluriel, catégorie du DROIT et non personne impliquée (22/12) :
 # l'amende de la Commission à TikTok, sur la protection des mineurs, était
@@ -5419,6 +5441,10 @@ def _est_rejete_sensible_deterministe(art: dict) -> tuple[bool, str]:
 
     if _MINEUR_RE.search(_MINEURS_CATEGORIE_RE.sub(" ", texte)):
         return True, "mineur impliqué détecté"
+    resume = art.get("resume") or ""
+    if _enfant_atteint(str(art.get("titre") or "") + "\n"
+                       + (" ".join(map(str, resume)) if isinstance(resume, list) else str(resume))):
+        return True, "enfant désigné par son âge et victime"
 
     # Volet pénal / sécurité uniquement : le volet sanitaire a été retiré de ce
     # veto le 11/08 (voir `_DOMAINE_SANITAIRE_RE`). Une épidémie en cours passe

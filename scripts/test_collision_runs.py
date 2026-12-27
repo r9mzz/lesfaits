@@ -73,6 +73,15 @@ def test_aucun_run_actif_laisse_passer():
     assert _appel(runs, "99", "--en-cours") == ""
 
 
+def test_un_run_en_file_voit_les_breves_du_precedent():
+    """Le 26/12, un run lancé à 17 h 36 et démarré à 18 h 35 a travaillé sur le
+    dépôt de 17 h 36 : six brèves republiées. Le checkout doit viser `main`."""
+    chemin = os.path.join(os.path.dirname(SCRIPT), "..", ".github", "workflows", "pipeline.yml")
+    with open(chemin, encoding="utf-8") as f:
+        etape = f.read().split("uses: actions/checkout@v4", 1)[1].split("- name:", 1)[0]
+    assert "\n          ref: main\n" in etape
+
+
 def test_json_illisible_ne_bloque_jamais():
     """Règle du fichier : en cas de doute, valeur neutre. Une panne de l'API
     GitHub ne doit pas empêcher un run de tourner."""

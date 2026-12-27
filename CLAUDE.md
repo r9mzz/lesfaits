@@ -89,7 +89,8 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
 - cron-job.org (compte du propriétaire) lance aussi pipeline et déploiement : **ne pas
   supprimer ces tâches**. Si elles cessent, vérifier d'abord l'expiration du jeton.
 - Un run dure jusqu'à 2 h 40. **Un seul run peut attendre : chaque nouveau
-  lancement annule celui qui attend.** Un run en attente garde le code de son lancement.
+  lancement annule celui qui attend.** Il démarre sur le
+  `main` du moment (`ref: main`) ; sans cela il republie les brèves du run précédent.
 - Un seul contrôle à la fin d'un run, pas de relevé toutes les 30 minutes.
 
 ## Pièges qui ont déjà coûté cher

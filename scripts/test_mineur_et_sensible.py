@@ -69,6 +69,33 @@ for t in NE_DOIT_PAS:
     print(f"  {'OK   ' if not m else 'FAUX+'}  {t[:66]}")
 
 
+# Un enfant désigné par son âge et atteint (27/12, « Bernay » publiée deux fois).
+ENFANT_ATTEINT = [
+    "Un enfant de six ans et sa mère percutés par deux trains à Bernay",
+    "Un garçon de six ans et sa mère ont été grièvement blessés le 25 décembre.",
+    "Une fillette de 4 ans retrouvée morte dans un étang",
+    "Un bébé de trois mois maltraité par sa nourrice",
+    "Une femme et son fils de 9 ans tués dans un accident",
+]
+ENFANT_PAS_ATTEINT = [
+    "Un adolescent de 16 ans remporte le championnat du monde d'échecs",
+    "L'école obligatoire pour les enfants de trois ans",
+    "Une collision fait deux morts. Le vaccin est proposé aux filles de 11 ans.",
+    "Un garçon de 25 ans blessé dans une collision",
+]
+print("\n=== 1 bis. ENFANT DÉSIGNÉ PAR SON ÂGE ===")
+for attendu, textes in ((True, ENFANT_ATTEINT), (False, ENFANT_PAS_ATTEINT)):
+    for t in textes:
+        for art in ({"titre": t, "corps": {}}, {"titre": "Titre", "resume": t, "corps": {}}):
+            if P._est_rejete_sensible_deterministe(art)[0] != attendu:
+                ok = False
+                print(f"  ÉCHEC  {t[:66]}")
+if P._est_rejete_sensible_deterministe({"titre": "Coulée de boue : 25 morts", "corps": {
+        "faits": "Les corps d'un homme et d'un adolescent de 15 ans ont été retrouvés."}})[0]:
+    ok = False
+    print("  ÉCHEC  le corps du texte ne doit pas déclencher")
+
+
 def _art(titre, faits, sources):
     return {"titre": titre, "resume": [titre],
             "corps": {"faits": faits, "contexte": "", "nuances": ""},

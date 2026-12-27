@@ -3357,3 +3357,17 @@ d'origine, 24 justes (workflow « Essai — vérificateur », `--sens`).
 
 Le journal public `verification_log.json` gardait les phrases recopiées des sources
 (champ `passage`). Elles n'y entrent plus, et les anciennes partent à la prochaine écriture.
+
+## 27/12 — Six brèves publiées deux fois dans la nuit
+
+Le run lancé à 17 h 36 UTC le 26/12 a attendu la fin du précédent et démarré à 18 h 35.
+Son journal : `git log -1` donne `a35b3970`, le commit de 17 h 36, alors que le run
+précédent avait poussé ses brèves à 18 h 34. Le contrôle des redites fonctionnait :
+rejoué sur le dépôt à jour, il voit les six paires (0,40 à 0,81). Il n'avait pas les
+brèves à comparer. Correction : `ref: main` dans l'étape de récupération.
+
+Dans la même nuit, « Un enfant de six ans et sa mère percutés par deux trains » est
+passée deux fois, alors que la règle est le rejet sec. `_MINEUR_RE` attend « enfant
+blessé », pas « enfant de six ans ». `_enfant_atteint` lit le titre et le chapeau :
+un âge de moins de 18 ans et une atteinte dans la même phrase. Sur 260 brèves
+publiées, trois touchées : les deux de ce fait et une affaire de meurtre d'enfant.

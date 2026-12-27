@@ -81,6 +81,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          # Sans `ref`, un run resté en file récupère le commit du moment où il a
+          # été LANCÉ : le 26/12, le run du soir n'a pas vu les brèves publiées
+          # par le précédent et en a republié six. `main` = l'état au démarrage.
+          ref: main
           fetch-depth: 1
 
       # ── Garde-fou : ignorer un déclenchement trop rapproché ──────────────
