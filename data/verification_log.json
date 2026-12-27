@@ -111002,5 +111002,728 @@
     "sens": [
       1
     ]
+  },
+  {
+    "slug": "liban-frappes-israeliennes-escalade-hezbollah-beyrouth",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T17:08:06",
+    "problemes_initiaux": 5,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Des frappes israéliennes ont visé l'est du Liban le 27 décembre, la veille de la mort confirmée d'un chef militaire du Hezbollah près de Beyrouth, provoquant la condamnation du président Joseph Aoun."
+        },
+        {
+          "phrase": "l'armée israélienne a mené une série de frappes dans l'est du pays, visant notamment un bâtiment dans le village de Nabi Chit, dans la plaine de la Bekaa, après avoir appelé les habitants à évacuer les lieux.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Il s'agit du premier ordre de ce type depuis septembre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'Express rapporte que plus de 17 raids aériens ont touché les hauteurs d'Al Chaara, impliquant huit avions de combat.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Deux membres de la défense civile libanaise ont été blessés en tentant de secourir un civil près d'un bâtiment ciblé, selon TV5 Monde.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La frappe de samedi avait tué Mohammad Ali Sharaf, identifié par Israël sous le nom de Bilal Abou Issa, dans un appartement d'un complexe résidentiel au sud de Beyrouth, selon La Libre Belgique."
+        },
+        {
+          "phrase": "Le président Aoun a qualifié ces attaques de violation flagrante de la souveraineté libanaise et de transgression de l'accord-cadre conclu sous l'égide des États-Unis."
+        },
+        {
+          "phrase": "Le Hezbollah, dont le chef avait 55 ans, a promis de poursuivre sa mobilisation contre le gouvernement libanais.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-27",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "Des frappes israéliennes ont visé l'est du Liban le 27 décembre, la veille de la mort confirmée d'un chef militaire du Hezbollah près de Beyrouth, provoquant la condamnation du président Joseph Aoun.",
+          "explication": "La source [1] indique que la frappe a tué « samedi 26 décembre 2026 un chef militaire du Hezbollah » et que les frappes dans l'est ont eu lieu le dimanche 27. L'article inverse la chronologie en disant que les frappes du 27 ont eu lieu « la veille de la mort », alors que la mort (26 décembre) précède les frappes (27 décembre)."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "la veille de la mort confirmée d'un chef militaire du Hezbollah près de Beyrouth",
+          "explication": "Le 27 décembre n'est pas « la veille » du 26 décembre : c'est le lendemain. La source [1] précise « la frappe israélienne qui a tué samedi 26 décembre 2026 [...] et celle menée ce matin dans l'est du Liban », confirmant que les frappes dans l'est (27) suivent la mort (26)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "La frappe de samedi avait tué Mohammad Ali Sharaf, identifié par Israël sous le nom de Bilal Abou Issa, dans un appartement d'un complexe résidentiel au sud de Beyrouth, selon La Libre Belgique.",
+          "explication": "La phrase utilise le plus-que-parfait (« avait tué ») comme si la frappe de samedi était antérieure aux frappes du jour, ce qui est correct chronologiquement (samedi 26 < dimanche 27), mais le chapeau inverse cette relation temporelle en disant que les frappes du 27 ont eu lieu « la veille » de la mort, créant une contradiction entre le résumé et les faits."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le Hezbollah, dont le chef avait 55 ans, a promis de poursuivre sa mobilisation contre le gouvernement libanais.",
+          "explication": "La source [1] dit que le Hezbollah poursuivrait sa mobilisation « contre les décisions injustes du gouvernement », et la source [5] précise que c'est le « comité d'organisation de la mobilisation » (comité des manifestations populaires) qui a promis de poursuivre, pas le Hezbollah en tant que tel. L'article simplifie en attribuant au Hezbollah une promesse qui, dans les sources, est formulée par un comité de mobilisation distinct et cible les « décisions » du gouvernement, pas le gouvernement lui-même."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "la veille de la mort confirmée d'un chef militaire du Hezbollah près de Beyrouth",
+          "explication": "Le résumé place les frappes du 27 « la veille » de la mort, alors que les faits datent correctement la frappe mortelle de « samedi » (26 décembre), soit le jour AVANT les frappes dans l'est. Le résumé et les faits décrivent la même séquence temporelle en sens inverse."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Le Liban dénonce une escalade après de nouvelles frappes israéliennes",
+    "n_sources": 5,
+    "n_mots": 205,
+    "titre_rss": "Guerre au Moyen-Orient : le Hezbollah et l’Iran dénoncent une série de frappes israéliennes au Liban",
+    "matiere_faits_distincts": 1913,
+    "matiere_redondance": 0.07,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 16,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "presidentielle-serbie-radomir-saicic-favori-scrutin",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T17:14:50",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Les 6,4 millions d'électeurs serbes sont appelés aux urnes le 27 décembre pour élire leur président, avec Radomir Saicic, candidat du mouvement étudiant, largement favori selon La Croix, TV5 Monde et Radio-Canada.",
+          "ecart": ""
+        },
+        "fait_1": {
+          "phrase": "Le taux de participation à 10 heures s'est établi à 5 %, un quart des inscrits ayant déjà voté à la même heure lors des législatives d'octobre, indique Le Temps en se fondant sur les données de la commission électorale.",
+          "ecart": ""
+        },
+        "fait_2": {
+          "phrase": "Professeur de chimie de 65 ans, Radomir Saicic se présente pour un mandat de cinq ans.",
+          "ecart": ""
+        },
+        "fait_3": {
+          "phrase": "Un second tour serait nécessaire si aucun candidat ne réunit 50 % des voix dès ce premier tour.",
+          "ecart": ""
+        },
+        "fait_4": {
+          "phrase": "Le SNS, au pouvoir, n'a présenté personne et n'a donné aucune consigne.",
+          "ecart": "L'article dit 'Le SNS, au pouvoir' alors que TV5 Monde dit 'balayé après 14 ans de pouvoir' et L'Express dit 'largement battu lors des élections d'octobre'. Le SNS a perdu le pouvoir aux législatives d'octobre."
+        },
+        "fait_5": {
+          "phrase": "Ivica Dacic, ministre sortant de l'Intérieur, et l'homme d'affaires Bogoljub Karic figurent parmi les autres candidats, tous deux jugés sans réelle chance de l'emporter par L'Express et Radio-Canada.",
+          "ecart": ""
+        },
+        "fait_6": {
+          "phrase": "La campagne a été suspendue après les explosions du 12 décembre dans une usine d'armement à Baric, qui ont fait 20 morts et plus de 1 700 blessés selon La Croix.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-27",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le SNS, au pouvoir, n'a présenté personne et n'a donné aucune consigne.",
+          "explication": "Le SNS n'est plus au pouvoir : TV5 Monde indique qu'il a été « balayé après 14 ans de pouvoir » et L'Express que « son parti a été largement battu lors des élections d'octobre ». L'article le présente à tort comme encore au pouvoir."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La Serbie élit son président, le candidat étudiant Radomir Saicic favori",
+    "n_sources": 5,
+    "n_mots": 176,
+    "titre_rss": "Élection présidentielle en Serbie : le mouvement des étudiants favori mais sous pression",
+    "matiere_faits_distincts": 2394,
+    "matiere_redondance": 0.18,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 13,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "bhv-fermeture-definitive-grand-magasin-paris",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T17:20:04",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le BHV Marais et sa succursale BHV Parly 2 ont fermé définitivement leurs portes le 27 décembre à 19h, après 170 ans d'existence, faute d'offre de reprise suffisamment solide.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon Le Temps, RTS, Europe 1 et 20 Minutes, aucune des offres de reprise examinées lors d'une audience devant le tribunal des affaires économiques de Paris le 18 décembre n'a satisfait les conditions requises, et la date de fermeture a été fixée au 24 décembre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Trois offres et une lettre d'intention avaient toutefois été déposées, indique Le Soir.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'enseigne, fondée en 1856 par François-Xavier Ruel et son épouse Marie-Madeleine Poncerry comme modeste boutique de bonneterie et de bibelots rue de Rivoli, est passée sous le giron du groupe Galeries Lafayette en 1991.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Elle avait été placée en redressement judiciaire début novembre par le même tribunal.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le partenariat commercial noué fin 2025 avec la plateforme chinoise Shein avait suscité une controverse et des tensions avec certains fournisseurs.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le tribunal des affaires économiques doit désormais acter la liquidation judiciaire.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-27",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Le partenariat commercial noué fin 2025 avec la plateforme chinoise Shein avait suscité une controverse et des tensions avec certains fournisseurs.",
+          "explication": "la phrase fait croire que le partenariat avec Shein a suscité à la fois la controverse ET les tensions avec les fournisseurs, alors que la source présente les tensions avec les fournisseurs comme une difficulté distincte, le partenariat Shein n'étant cité que comme source de controverse (et les difficultés antérieures au partenariat) Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le BHV ferme définitivement ses portes après 170 ans d'existence",
+    "n_sources": 5,
+    "n_mots": 166,
+    "titre_rss": "France: le BHV, emblématique grand magasin de Paris, ferme définitivement ses portes",
+    "matiere_faits_distincts": 1618,
+    "matiere_redondance": 0.07,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 12,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "bauzemont-recherches-adolescente-disparue-meurthe-moselle",
+    "statut": "rejete_sensible",
+    "date": "2026-12-27T17:21:09",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire en cours (enquête judiciaire ouverte) visant une disparition d'une mineure de 15 ans, non définitivement jugée.",
+    "article_type": "breve",
+    "titre": "Recherches mobilisées à Bauzemont pour retrouver une adolescente disparue",
+    "n_sources": 3,
+    "n_mots": 150,
+    "titre_rss": "Meurthe-et-Moselle : mobilisation pour retrouver une adolescente disparue",
+    "matiere_faits_distincts": 783,
+    "matiere_redondance": 0.11,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "boisserie-colombey-classee-monument-historique",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T17:30:05",
+    "problemes_initiaux": 1,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le domaine de la Boisserie, ancienne demeure du général de Gaulle à Colombey-les-Deux-Églises, a été classé monument historique le 27 décembre, avec l'accord des trois petits-enfants du général.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon Europe 1, La Croix et Le Parisien, le classement porte sur la maison d'habitation, le parc, la prairie et les murs de la propriété.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La ministre de la Culture Catherine Pégard a annoncé la décision.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La procédure avait été lancée fin 2025, mais les trois héritiers — Pierre, Yves et Jean de Gaulle — s'y étaient d'abord opposés, au point qu'un dossier de saisine du Conseil d'État pour un classement d'office avait été préparé, selon l'Assemblée nationale.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'accord est intervenu à la suite d'un déjeuner organisé chez la ministre en présence des trois héritiers, a précisé à La Croix Me Olivier Baratelli, avocat de Jean et Yves de Gaulle.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le domaine, qui accueille entre 35 000 et 40 000 visiteurs par an, restera propriété de la famille.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Pierre de Gaulle, qui détient 50 % des parts, a exprimé en août son souhait de maintenir la demeure dans le giron familial.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-27",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "decision_officielle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "L'accord est intervenu à la suite d'un déjeuner organisé chez la ministre en présence des trois héritiers, a précisé à La Croix Me Olivier Baratelli, avocat de Jean et Yves de Gaulle.",
+          "explication": "la phrase fait croire que l'accord des héritiers est intervenu après le déjeuner, alors que la source dit que l'avocat a précisé que c'est la décision de classement qui a été prise à la suite de ce déjeuner (l'accord des héritiers étant présenté comme antérieur ou obtenu avec eux, et non comme une conséquence du déjeuner) Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La Boisserie, demeure de Gaulle à Colombey, classée monument historique",
+    "n_sources": 4,
+    "n_mots": 176,
+    "titre_rss": "La maison de De Gaulle à Colombey classée monument historique avec l'accord des héritiers",
+    "matiere_faits_distincts": 1455,
+    "matiere_redondance": 0.31,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 10,
+    "nature_contenu": "decision_officielle",
+    "age_evenement_j": 0,
+    "sens": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "trois-drones-moldavie-espace-aerien-ferme",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T17:36:10",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 5,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Trois drones ont été détectés dimanche 27 décembre en Moldavie, entraînant la fermeture pendant quinze minutes d'une partie de l'espace aérien du nord du pays, près de la frontière ukrainienne.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon RTBF, Le Parisien et BFM TV, un troisième drone s'est écrasé et a explosé à Mihaileni, localité située à une cinquantaine de kilomètres de la frontière ukrainienne.",
+          "ecart": "L'article attribue ce fait à RTBF, Le Parisien et BFM TV alors que seul l'extrait de RTBF le détaille ; les extraits de Le Parisien et BFM TV ne contiennent que des titres."
+        },
+        "faits_2": {
+          "phrase": "Les fragments retrouvés sur place « ressemblent » à ceux d'un drone de type Geran, appareil d'attaque russe dérivé du Shahed iranien, selon les autorités moldaves rapportées par Sud Ouest.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "Le ministère moldave des Affaires étrangères a déclaré que ces incidents « mettent directement en danger la vie et la sécurité de nos citoyens » et a appelé Moscou à « mettre immédiatement fin à son agression militaire contre l'Ukraine ».",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "Plus de 120 incidents impliquant des missiles ou des drones ont été enregistrés en Moldavie depuis février 2022, dont 20 rien qu'au mois de novembre.",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "Samedi soir, un drone « très probablement russe » s'est par ailleurs écrasé dans un champ dans le sud-est de la Pologne, après avoir été « perturbé par l'armée ukrainienne ».",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-27",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon RTBF, Le Parisien et BFM TV, un troisième drone s'est écrasé et a explosé à Mihaileni, localité située à une cinquantaine de kilomètres de la frontière ukrainienne.",
+          "explication": "Les quatre sources (RTBF, Sud Ouest, Le Parisien, BFM TV) reprennent le même communiqué des autorités moldaves et le même fait divers ; elles ne sont pas des sources indépendantes mais des dérivés d'une dépêche unique, ce qui rend le comptage de 4 sources trompeur."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 4, mais les 4 médias listés reprennent tous la même dépêche des autorités moldaves sans apport distinctif ; le nombre réel de sources indépendantes est 1."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Samedi soir, un drone « très probablement russe » s'est par ailleurs écrasé dans un champ dans le sud-est de la Pologne, après avoir été « perturbé par l'armée ukrainienne ».",
+          "explication": "Cet événement se produit en Pologne, pas en Moldavie, et n'est pas lié à l'actualité principale (intrusion de drones en Moldavie) ; il est introduit sans lien explicite avec le sujet de l'article, créant une confusion sur le périmètre de l'information."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Trois drones détectés en Moldavie, fragments attribués à des appareils russes",
+    "n_sources": 4,
+    "n_mots": 175,
+    "titre_rss": "Trois drones détectés en Moldavie, une partie de l'espace aérien brièvement fermé",
+    "matiere_faits_distincts": 525,
+    "matiere_redondance": 0.09,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "lecornu-reveillon-guyane-militaires-orpaillage-illegal",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-27T17:40:14",
+    "article_type": "breve",
+    "titre": "Le Premier ministre passera le réveillon en Guyane auprès des militaires",
+    "n_sources": 5,
+    "n_mots": 148,
+    "titre_rss": "Réveillon du Nouvel An : Sébastien Lecornu en Guyane auprès des militaires engagés contre l’orpaillage illégal",
+    "matiere_faits_distincts": 1452,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": -4,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "deblocage-anticipe-per-parents-enfant-handicape",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T17:45:37",
+    "problemes_initiaux": 7,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le texte opérationnalise le motif de déblocage prévu par la loi du 12 juin 2026",
+          "ecart": "L'article dit 'le motif' (singulier) alors que la source et le Journal officiel parlent d'un motif couvrant trois cas (affection grave, handicap, accident). Simplification mineure mais le titre et le chapeau ne mentionnent que 'handicap' ou 'affection grave ou handicap' sans l'accident."
+        },
+        {
+          "phrase": "qui couvre également les cas d'accident particulièrement grave survenant chez l'enfant à charge",
+          "ecart": ""
+        },
+        {
+          "phrase": "Introduit par la loi Pacte de 2019, le PER était jusqu'ici débloquable par anticipation dans des situations limitées, comme le chômage, l'invalidité, le décès du conjoint ou l'achat de la résidence principale.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La même loi de juin a par ailleurs étendu de dix semaines la période de protection contre le licenciement après la fin d'un congé de présence parentale",
+          "ecart": "L'article dit 'étendu de dix semaines' ce qui est ambigu : la source dit 'étend [...] aux dix semaines qui suivent' (période totale = 10 semaines), pas 'étendu DE dix semaines' (extension de 10 semaines supplémentaires). La formulation de l'article laisse croire à une extension de 10 semaines au lieu d'une protection totale de 10 semaines."
+        },
+        {
+          "phrase": "allongé de cinq à dix jours le congé accordé à l'annonce de la maladie ou du handicap",
+          "ecart": ""
+        },
+        {
+          "phrase": "ouvert droit à des aménagements d'horaires pour les parents dont la présence est indispensable auprès de leur enfant",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'ergothérapie, la psychomotricité et la diététique figurent aussi parmi les séances de ville désormais remboursables par l'assurance-maladie, sous réserve qu'elles soient rattachées à un protocole de soins.",
+          "ecart": "La source dit 'le texte prévoit le remboursement' (futur/projet), l'article dit 'désormais remboursables' (fait accompli). La mesure est issue de la loi de juin 2026 mais la source ne dit pas qu'elle est déjà en vigueur — elle dit 'prévoit'. L'article transforme une prévision légale en fait acquis."
+        }
+      ],
+      "date_evenement": "2026-12-27",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "decision_officielle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "L'ergothérapie, la psychomotricité et la diététique figurent aussi parmi les séances de ville désormais remboursables par l'assurance-maladie, sous réserve qu'elles soient rattachées à un protocole de soins.",
+          "explication": "La source [1] (La Croix) dit « le texte prévoit le remboursement par l'assurance-maladie des séances de ville d'ergothérapie, de psychomotricité et de diététique », c'est-à-dire une prévision légale. L'article transforme cette prévision en fait accompli (« désormais remboursables ») sans qu'aucune source ne confirme que le remboursement est déjà effectif."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La même loi de juin a par ailleurs étendu de dix semaines la période de protection contre le licenciement après la fin d'un congé de présence parentale",
+          "explication": "La source [1] (La Croix) dit « La nouvelle loi étend la période pendant laquelle le licenciement est interdit aux dix semaines qui suivent la fin du congé de présence parentale » — la protection totale est de dix semaines. La formulation « étendu de dix semaines » de l'article laisse comprendre que la période a été prolongée de dix semaines supplémentaires, ce qui est différent."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "formule_vague",
+          "phrase_exacte": "Le texte opérationnalise le motif de déblocage prévu par la loi du 12 juin 2026, qui couvre également les cas d'accident particulièrement grave survenant chez l'enfant à charge.",
+          "explication": "Aucun renvoi [n] n'accompagne cette phrase ni la phrase suivante sur la loi Pacte, les congés et les aménagements d'horaires. Ces faits proviennent de sources [1] et [4] mais ne sont pas attribués par numéro, ce qui les laisse sans sourcing vérifiable dans le format requis."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "formule_vague",
+          "phrase_exacte": "Introduit par la loi Pacte de 2019, le PER était jusqu'ici débloquable par anticipation dans des situations limitées, comme le chômage, l'invalidité, le décès du conjoint ou l'achat de la résidence principale.",
+          "explication": "Aucun renvoi [n] n'accompagne cette phrase. Les faits (loi Pacte 2019, motifs de déblocage existants) sont confirmés par les sources [1], [2] et [4] mais ne portent pas de numéro de renvoi."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "formule_vague",
+          "phrase_exacte": "La même loi de juin a par ailleurs étendu de dix semaines la période de protection contre le licenciement après la fin d'un congé de présence parentale, allongé de cinq à dix jours le congé accordé à l'annonce de la maladie ou du handicap, et ouvert droit à des aménagements d'horaires pour les parents dont la présence est indispensable auprès de leur enfant.",
+          "explication": "Aucun renvoi [n] n'accompagne cette phrase dont les faits sont tirés de la source [1] (La Croix)."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "formule_vague",
+          "phrase_exacte": "L'ergothérapie, la psychomotricité et la diététique figurent aussi parmi les séances de ville désormais remboursables par l'assurance-maladie, sous réserve qu'elles soient rattachées à un protocole de soins.",
+          "explication": "Aucun renvoi [n] n'accompagne cette phrase dont les faits proviennent de la source [1] (La Croix)."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "",
+          "explication": "Les sources [1] La Croix, [2] Europe 1 et [3] Le Monde rapportent toutes le même événement (décret du 27 décembre sur le déblocage du PER) à partir du même communiqué/annonce officielle. Elles ne sont pas trois sources indépendantes mais trois reprises d'une même information primaire (le décret). Le champ qualite_sources les compte comme 1 primaire + 3 secondaires indépendantes, ce qui est trompeur : les trois médias secondaires reprennent le même document sans investigation distincte."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Depuis le 28 décembre, les parents d'enfants handicapés peuvent débloquer leur PER",
+    "n_sources": 4,
+    "n_mots": 191,
+    "titre_rss": "Les parents d’un enfant handicapé vont pouvoir débloquer leur plan épargne retraite",
+    "matiere_faits_distincts": 2066,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 4,
+    "nature_contenu": "decision_officielle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "marche-marseille-trappes-800km-contre-racisme",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T17:58:50",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "controle_phrases": [
+          {
+            "phrase": "La marche Marseille-Trappes de près de 800 kilomètres, lancée le 23 novembre depuis le Vieux-Port de Marseille en hommage à Pengo Bossio Wangi, touche à sa fin, avec une arrivée prévue dimanche 27 décembre à Trappes.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon France 24, Mediapart et 20 Minutes, une quinzaine de marcheurs ont parcouru la France à pied en douze étapes pour rejoindre les Yvelines.",
+            "ecart": ""
+          },
+          {
+            "phrase": "L'initiative a été lancée un mois jour pour jour après l'attentat raciste de Trappes et de La Verrière, qui a coûté la vie à Pengo Bossio Wangi et blessé grièvement plusieurs personnes.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Abdelilah Eddarraz, dit « Abi », a initié ce périple qualifié d'apolitique, en référence à la Marche de 1983.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les participants ont traversé des villes comme Auxerre et Joigny, dans l'Yonne, sous la pluie.",
+            "ecart": ""
+          },
+          {
+            "phrase": "L'arrivée est programmée à Trappes le 27 décembre, date symbolique correspondant à l'attentat qui a motivé le départ.",
+            "ecart": ""
+          }
+        ],
+        "date_evenement": "2026-12-27"
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "L'arrivée est programmée à Trappes le 27 décembre, date symbolique correspondant à l'attentat qui a motivé le départ.",
+          "explication": "la phrase fait croire que le 27 décembre est une date correspondant à l'attentat (son anniversaire), alors que les sources situent l'attentat un mois avant le départ du 23 novembre, soit fin octobre : le 27 décembre n'est que la date d'arrivée prévue, un mois après le départ. Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La marche Marseille-Trappes contre le racisme touche à sa fin",
+    "n_sources": 3,
+    "n_mots": 143,
+    "titre_rss": "France : une marche Marseille-Trappes de 800km en hommage à Pengo Bossio Wangi",
+    "matiere_faits_distincts": 1067,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "cedric-gouagout-lanceur-alerte-mine-imerys-glomel-mort",
+    "statut": "rejete_sensible",
+    "date": "2026-12-27T18:06:13",
+    "tentative": 2,
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire en cours (enquête du parquet de Saint-Brieuc, audience au pôle social du tribunal) visant nommément une entreprise (Imerys) et ses responsables, non définitivement jugée.",
+    "article_type": "breve",
+    "titre": "Le lanceur d'alerte de la mine d'Imerys à Glomel est mort à 44 ans",
+    "n_sources": 5,
+    "n_mots": 194,
+    "titre_rss": "Mort du lanceur d’alerte de la mine d’Imerys des suites d’une maladie respiratoire",
+    "matiere_faits_distincts": 1337,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "rer-b-sud-paris-reprise-trafic-date-incertaine",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T18:10:19",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-26"
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Des bus de substitution sont assurés pour les voyageurs.",
+          "explication": "la phrase fait croire que des bus de substitution circulent effectivement pour les voyageurs, alors que la source dit qu'ils sont seulement proposés aux voyageurs Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "RER B au sud de Paris : reprise du trafic à date incertaine",
+    "n_sources": 3,
+    "n_mots": 140,
+    "titre_rss": "Pas de retour à la normale sur le RER B au sud de Paris en début de semaine prochaine",
+    "matiere_faits_distincts": 1527,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "commission-europeenne-neuvieme-rapport-exemption-visa",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-27T18:16:17",
+    "article_type": "breve",
+    "titre": "La Commission européenne adopte son neuvième rapport sur l'exemption de visa",
+    "n_sources": 2,
+    "n_mots": 176,
+    "titre_rss": "Rapports de la Commission sur le respect par les pays partenaires des exigences en matière d'exemption de visa",
+    "matiere_faits_distincts": 3404,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 1,
+    "nature_contenu": "decision_officielle",
+    "age_evenement_j": 4,
+    "sens": [
+      0
+    ]
   }
 ]
