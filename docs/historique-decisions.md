@@ -3415,3 +3415,12 @@ nomme aucun pays (« Close-up of man voting at ballot box »).
   se comparent sans relancer la banque.
 - Reste invisible à ce filtre : un autre lieu du même pays. Les deux brèves sur le BHV
   montraient la Samaritaine ; photos remplacées à la main (Wikimedia Commons).
+
+## 27/12 — Deux adresses, une seule maison
+
+La brève sur les visas citait `home-affairs.ec.europa.eu` et `europa.eu` : la Commission
+deux fois. La grille comptait les hôtes, pas les éditeurs ; `editeurs_de_l_evenement`
+regarde les sources reçues, pas celles qui restent citées. `showcase_quality._maison`
+réunit les sous-domaines. Mesuré sur les 124 brèves en ligne : 2 seraient refusées (les
+visas, retirée ; Santé publique France du 15/12, laissée). La BCE, la Cour des comptes
+européenne et les ministères restent des maisons distinctes.

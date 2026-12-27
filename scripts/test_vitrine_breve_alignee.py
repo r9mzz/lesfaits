@@ -125,6 +125,15 @@ ok5, r5 = SQ.validate_generated_article(art5, "breve")
 verifier("deux URLs du MÊME domaine : toujours refusé",
          not ok5 and any("concentré" in r or "hiérarchie" in r for r in r5), str(r5))
 
+art5b = breve(MOT * 2, [("Commission européenne", "https://home-affairs.ec.europa.eu/news/a"),
+                        ("EUROPA", "https://europa.eu/newsroom/b.pdf")])
+ok5b, r5b = SQ.validate_generated_article(art5b, "breve")
+verifier("la Commission européenne sous deux adresses compte pour une",
+         not ok5b and any("concentré" in r for r in r5b), str(r5b))
+verifier("des institutions distinctes restent distinctes",
+         len({SQ._maison(u) for u in ("https://www.ecb.europa.eu/a", "https://ec.europa.eu/b", "https://sante.gouv.fr/c",
+                                      "https://www.education.gouv.fr/d", "https://www.bbc.co.uk/e")}) == 5)
+
 art6 = breve(MOT * 2, DEUX_SOURCES)
 art6["resume"] = ["Première phrase.", "Deuxième phrase.", "Troisième phrase."]
 ok6, r6 = SQ.validate_generated_article(art6, "breve")

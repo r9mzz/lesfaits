@@ -316,6 +316,19 @@ def _host(url: str) -> str:
         return ""
 
 
+def _maison(url: str) -> str:
+    """L'éditeur derrière une adresse. 27/12 : une brève citait la Commission européenne
+    deux fois, sur `home-affairs.ec.europa.eu` et `europa.eu`, et passait pour deux sources."""
+    h = _host(url)
+    if h == "europa.eu" or h.endswith("ec.europa.eu") or h == "commission.europa.eu":
+        return "commission européenne"
+    if h.endswith(".europa.eu"):
+        return h  # BCE, Cour des comptes, Parlement : des institutions distinctes
+    m = h.split(".")
+    # ministères et domaines nationaux : `sante.gouv.fr`, `bbc.co.uk`
+    return ".".join(m[-3:] if len(m) > 2 and m[-2] in {"gouv", "gov", "gc", "co", "ac", "com", "qc"} else m[-2:])
+
+
 def _source_quality(url: str) -> str:
     host = _host(url)
     if any(host == suffix.lstrip(".") or host.endswith(suffix) for suffix in _PRIMARY_SUFFIXES):
@@ -413,7 +426,7 @@ def _valider_breve(art: dict) -> tuple[bool, list[str]]:
     sources = [s for s in (art.get("sources") or []) if isinstance(s, dict)]
     urls = [u for u in (_canonical_url(s.get("url") or "") for s in sources) if u]
     distinct_urls = set(urls)
-    domains = {_host(u) for u in distinct_urls if _host(u)}
+    domains = {_maison(u) for u in distinct_urls if _host(u)}
     if len(distinct_urls) < MIN_SOURCES_BREVE:
         reasons.append(f"sourcing trop court ({len(distinct_urls)} URL distinctes, "
                        f"minimum {MIN_SOURCES_BREVE})")
@@ -530,7 +543,7 @@ def validate_generated_article(art: dict, article_type: str) -> tuple[bool, list
     urls = [_canonical_url(s.get("url") or "") for s in sources]
     urls = [url for url in urls if url]
     distinct_urls = set(urls)
-    domains = {_host(url) for url in distinct_urls if _host(url)}
+    domains = {_maison(url) for url in distinct_urls if _host(url)}
     if len(distinct_urls) < MIN_SOURCES:
         reasons.append(f"sourcing trop court ({len(distinct_urls)} URL distinctes, minimum {MIN_SOURCES})")
     if len(domains) < MIN_DISTINCT_DOMAINS:
