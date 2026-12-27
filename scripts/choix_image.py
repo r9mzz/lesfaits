@@ -77,6 +77,25 @@ def _lieu_etranger(alt: str, req: str, ctx: str) -> bool:
     return False
 
 
+# Ces objets portent la marque d'un pays (urne aux couleurs américaines, « UNITED STATES
+# NATIONAL BANK » au fronton) que la description passe souvent sous silence (27/12 : trois
+# brèves, France, Serbie et Canada, illustrées par les États-Unis).
+_NATIONAL = (r"vot(?:e|es|er|ers|ing)|ballots?|polling|elections?|banks?|banknotes?|dollars?|currency|capitol|"
+             r"courthouse|parliament|government|city hall|police\w*|embassy")
+
+
+def _pays_tu(alt: str, req: str, ctx: str) -> bool:
+    """La photo montre-t-elle un objet « national » sans dire de quel pays ?"""
+    if not re.search(rf"\b(?:{_NATIONAL})\b", alt):
+        return False
+    tous = [*_LIEUX, _FRANCE]
+    if any(re.search(rf"\b(?:{lieu})\b", alt) for lieu, _ in tous) or "united nations" in alt:
+        return False  # pays dit : `_lieu_etranger` juge
+    # La banque d'images est surtout américaine : sans précision, le doute ne gêne que les autres pays.
+    return (any(re.search(rac, ctx) or re.search(rf"\b(?:{lieu})\b", req) for lieu, rac in tous)
+            and not re.search("états-unis|américain|trump|washington", ctx))
+
+
 def _marques(titre: str) -> set[str]:
     """SpaceX, OpenAI, ChatGPT : un nom à majuscule interne se reconnaît tel quel
     dans une description anglaise. Cinq lettres au moins : « CoV » (SARS-CoV-2) se
@@ -94,10 +113,14 @@ def requete_propre(texte: str) -> str:
 
 
 def requetes(mots: str, titre: str = "") -> list[str]:
-    """Recherches à lancer : les mots du rédacteur, et la marque du titre s'il y en a une."""
+    """Recherches à lancer : les mots du rédacteur, la marque du titre s'il y en a une, et le
+    pays seul : une vue de Belgrade vaut mieux qu'une urne américaine."""
     q = requete_propre(mots)
     marques = sorted(m for m in _marques(titre) if m not in q)
-    return [q] + ([f"{' '.join(marques[:2])} {' '.join(q.split()[:2])}"] if marques else [])
+    pays = next((m[0] for lieu, _ in [*_LIEUX, _FRANCE]
+                 if (m := re.search(rf"\b(?:{lieu})\b", q)) and m[0] not in ("us", "eu", "uk")), None)
+    return ([q] + ([f"{' '.join(marques[:2])} {' '.join(q.split()[:2])}"] if marques else [])
+            + ([f"{pays} city"] if pays and len(q.split()) > 1 else []))
 
 
 def _racines(texte: str) -> set[str]:
@@ -125,7 +148,7 @@ def note(alt: str, requete: str, contexte: str = "") -> int:
             if nom == "drapeau" and not etranger and re.search(r"french|france|european|united nations", alt_l):
                 continue
             points -= malus
-    return points - (4 if etranger else 0)
+    return points - (4 if etranger else 6 if _pays_tu(alt_l, req_l, ctx) else 0)
 
 
 # Deux mots du sujet dans la description, sans intrus. En dessous, la photo ne

@@ -3395,3 +3395,23 @@ le corrige dans une autre) et une loi américaine présentée comme déjà sign�
 - L'adresse des dépêches AFP porte leur date (`.afp.com.20261119.doc`), qui n'était pas
   reconnue. Sur 435 adresses citées : 2 datées de plus, les 2 justes.
 - À lire au prochain run : combien de brèves restent non relues.
+
+## 27/12 — Une photo qui montre un autre pays sans le dire
+
+Trois brèves illustrées par les États-Unis : une urne aux couleurs américaines pour la
+présidentielle française puis pour la serbe, « UNITED STATES NATIONAL BANK » pour le
+Canada. Le filtre `_lieu_etranger` ne pouvait rien voir : la description de Pexels ne
+nomme aucun pays (« Close-up of man voting at ballot box »).
+
+- `_pays_tu` : un objet marqué par un pays (vote, banque, gouvernement, police, dollar)
+  dont la description ne dit pas lequel perd 6 points, sauf si la brève parle des
+  États-Unis. Avec 4, l'urne restait à égalité avec Belgrade.
+- `requetes` ajoute « <pays> city » quand les mots du rédacteur nomment un pays : une vue
+  de Belgrade vaut mieux qu'une urne américaine.
+- Mesuré sur les 40 dernières brèves (mêmes propositions de la banque, avant et après) :
+  6 choix changent, tous voulus. 13 brèves au lieu de 9 passent sous le seuil et vont à
+  la recherche suivante.
+- `essai_images.py` enregistre toutes les descriptions reçues (`toutes`) : deux réglages
+  se comparent sans relancer la banque.
+- Reste invisible à ce filtre : un autre lieu du même pays. Les deux brèves sur le BHV
+  montraient la Samaritaine ; photos remplacées à la main (Wikimedia Commons).

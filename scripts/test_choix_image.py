@@ -48,6 +48,17 @@ assert n >= ci.NOTE_MIN
 n, p = premier("hospital corridor winter", "Grippe : la circulation du SARS-CoV-2 reste faible",
                "Abandoned corridor featuring graffiti-covered walls", "Bright hospital corridor with doors")
 assert p["id"] == 1
+# Objets marqués par un pays que la description ne dit pas (27/12).
+for q, ctx, urne in (("ballot box serbia voting", "La Serbie élit son président", "Close-up of man voting at ballot box"),
+                     ("bank building canada", "Le Canada recommande de garder des espèces", "Exterior of historic national bank building")):
+    pays = q.replace("ballot box ", "").replace("bank building ", "").split()[0]
+    n, p = premier(q, ctx, urne, f"Scenic city skyline in {pays.title()}")
+    assert p["id"] == 1 and n >= ci.NOTE_PASSABLE, (q, n)
+    assert f"{pays} city" in ci.requetes(q, ctx)
+n, _ = premier("ballot box voting", "Les États-Unis votent pour les élections de mi-mandat", "Close-up of man voting at ballot box")
+assert n >= ci.NOTE_MIN, "une urne américaine est à sa place pour les États-Unis"
+n, _ = premier("bank building canada", "Le Canada recommande des espèces", "Bank building in Toronto, Canada")
+assert n >= ci.NOTE_MIN
 # Rien qui convienne : la note le dit, au lieu de prendre la première venue.
 assert premier("tax office paperwork", "Impôts", "Woman portrait outdoors")[0] < ci.NOTE_PASSABLE
 assert ci.classer([], "x") == []

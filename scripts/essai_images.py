@@ -36,7 +36,9 @@ def traiter(a: dict) -> dict:
     qs = ci.requetes(a.get("mots") or a.get("image_keyword", ""), a["titre"])
     q, photos = qs[0], [p for x in qs for p in chercher(x)]
     rangs = ci.classer(photos, q, f"{a['titre']} {resume}")
-    return {"slug": a["slug"], "titre": a["titre"], "requete": q, "trouvees": len(photos),
+    return {"slug": a["slug"], "titre": a["titre"], "requete": q, "trouvees": len(photos), "resume": resume,
+            # toutes les descriptions : comparer deux réglages sans relancer la banque d'images
+            "toutes": [{"id": p["id"], "alt": p.get("alt"), "url": p.get("url")} for p in photos],
             "premiere": {"alt": photos[0].get("alt"), "note": ci.note(photos[0].get("alt", ""), q, a["titre"] + resume)}
             if photos else None,
             "choix": [{"note": n, "id": p["id"], "alt": p.get("alt"), "auteur": p.get("photographer"),
