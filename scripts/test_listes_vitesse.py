@@ -40,18 +40,36 @@ PAGES = site()
 def test_meme_gabarit_partout():
     for f, t in PAGES.items():
         main = re.search(r"<main[\s>].*?</main>", t, re.S)[0]
-        ordre = [main.index(x) for x in ('class="k-page"', 'class="k-tete"><h1>', 'class="k-filtres"', 'class="k-grid"')]
+        ordre = [main.index(x) for x in ('class="f-page"', 'class="f-tete"><h1>', 'class="f-filtres"', 'class="f-g"' if "f-g" in main else "</main>")]
         assert ordre == sorted(ordre), f
         assert "style=" not in main and t.count("<h1") == 1, f"un style propre à {f} le ferait diverger"
 
 
 def test_les_cartes_sont_dans_la_page():
     """Rien à télécharger avant de lire : la liste n'attend plus data/articles.json."""
-    liens = lambda f: re.findall(r'class="k-c[^"]*" data-c="\w+" href="/articles/(\w+)\.html"', PAGES[f])
+    liens = lambda f: re.findall(r'class="f-c r--\w+" data-c="\w+" href="/articles/(\w+)\.html"', PAGES[f])
     assert liens("breves.html") == ["un", "trois"] and liens("archive.html") == ["deux"]
     assert liens("categories/tech.html") == ["un", "deux"] and liens("categories/science.html") == []
     assert "Un &lt;b&gt; &amp; deux" in PAGES["breves.html"]
-    assert "1 brève · 1 article<" in PAGES["categories/tech.html"]
+    # dans une rubrique, un article long le dit ; toute carte annonce ses sources
+    tech = PAGES["categories/tech.html"]
+    assert tech.count("· Article</span>") == 1 and "3 sources" in tech
+
+
+def test_rangees_par_date():
+    """Le jour pour la dernière semaine, le mois avant : une brève d'août ne passe pas pour récente."""
+    t = PAGES["breves.html"]
+    assert 'id="j-2026-12-25"' in t and 'id="m-2026-08"' in t
+    assert t.index("Vendredi 25 décembre") < t.index("Un &lt;b&gt;") < t.index("Août") < t.index("Trois")
+
+
+def test_grandes_images():
+    """27/12, Nahil : « petites images, grand texte ». Une carte = une grande photo."""
+    assert "/assets/images/un.webp 1200w" in PAGES["breves.html"]
+    assert re.search(r"\.f-im\{[^}]*aspect-ratio", CSS), "la photo garde sa place avant d'être chargée"
+
+
+def test_pas_de_telechargement():
     assert not any("pg3Data(function" in re.search(r"<main.*?</main>", t, re.S)[0] for t in PAGES.values())
 
 
@@ -60,7 +78,7 @@ def test_le_filtre_garde_l_adresse_de_la_liste():
 
 
 def test_aucune_rubrique_mise_en_avant():
-    phrases = {re.search(r'class="k-tete"><h1>[^<]+</h1><p>([^<]+)', PAGES[f"categories/{c}.html"])[1] for c in U._NOMS_RUB}
+    phrases = {re.search(r'class="f-tete"><h1>[^<]+</h1><p>([^<]+)', PAGES[f"categories/{c}.html"])[1] for c in U._NOMS_RUB}
     assert len(phrases) == 1
 
 
@@ -124,11 +142,11 @@ def test_page_suivante_preparee():
 
 
 def test_pas_d_animation_qui_fait_attendre():
-    listes = [l for l in CSS.splitlines() if re.search(r"\.k-c|\.card3|\.k-im|\.pg3-ov|\.br-carte", l) and not l.startswith("/*")]
+    listes = [l for l in CSS.splitlines() if re.search(r"\.f-c|\.f-im|\.card3|\.pg3-ov|\.tuile", l) and not l.startswith("/*")]
     assert not any("animation:" in l for l in listes), "une carte qui apparaît en fondu se lit plus tard"
     durees = [float(d) for l in listes for d in re.findall(r"transition[^;}]*?(\.\d+)s", l)]
     assert durees and max(durees) <= .25, durees
-    assert int(re.search(r"v4\.css\?v=(\d+)", U.V4)[1]) >= 13
+    assert int(re.search(r"v4\.css\?v=(\d+)", U.V4)[1]) >= 14
 
 
 if __name__ == "__main__":

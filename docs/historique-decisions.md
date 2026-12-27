@@ -3424,3 +3424,22 @@ regarde les sources reçues, pas celles qui restent citées. `showcase_quality._
 réunit les sous-domaines. Mesuré sur les 124 brèves en ligne : 2 seraient refusées (les
 visas, retirée ; Santé publique France du 15/12, laissée). La BCE, la Cour des comptes
 européenne et les ministères restent des maisons distinctes.
+
+## 27/12 — « Ça fait gros média » : tout le site refait
+
+Nahil valide la maquette de l'accueil (ambiance HugoDécrypte), puis : « même pour tout le
+site, là ça fait très lourd, très gros média, beaucoup de texte, pas de couleur, c'est un
+peu décourageant. Nous, c'est des petites brèves. »
+
+- Mesuré avant de dessiner : 73 brèves sur 123 ont trois paragraphes, 36 en ont quatre, 13
+  un seul ; 38 mots par paragraphe (médiane). D'où un carton par paragraphe plutôt qu'une
+  colonne de texte.
+- 74 brèves sur 124 portent un « Corrigé le » : placé avant les faits, il repoussait
+  l'information. Il vient maintenant juste après, toujours visible.
+- 36 articles de juin avaient une étiquette de rubrique vide et des sources écrites
+  autrement (`<strong>` au lieu de `<cite>`) : reprises à l'affichage, sans toucher au texte.
+- « Mots en moins » (les mots barrés) passe de l'accueil à la page Méthode.
+- Contrôlé dans Chrome : 48 affichages (12 pages, 320 à 1024 px), aucun débordement, rien
+  de cliquable sous 44 px dans la barre, les filtres et les onglets.
+- `check_seo.py` échoue sur le dépôt tant que les pages n'ont pas été régénérées (anciennes
+  classes) : le lancer après `--rebuild`, comme le fait `deploy.yml`.

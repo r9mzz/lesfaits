@@ -48,9 +48,17 @@ assert une_fois.index("<figure") < une_fois.index("<h1") < une_fois.index('class
 faits = re.search(r'<div class="br-faits">(.*?)</div><!--/br-->', une_fois, re.S).group(1)
 assert "Autre fait." in faits and "Corrigé" not in faits
 assert une_fois.count("<div") == une_fois.count("</div>")
+# Les faits passent avant la note de correction : 74 brèves sur 124 en portent une.
+assert une_fois.index("Autre fait.") < une_fois.index("Corrigé le") < une_fois.index('class="art__share"')
 # Un article long garde sa mise en page.
 long_ = PAGE.replace('class="art__format"', 'class="autre"')
 assert u.breve(long_, "x") == long_
+
+# Commun à toutes les pages de lecture : couleur, « Pourquoi » plié mais entier, stable.
+lu = u.article(une_fois.replace('class="art__meta">', 'class="art__meta"><span class="art__cat cat--tech">Tech</span>'), "x")
+assert u.article(lu, "x") == lu and 'class="pg3 breve r--tech"' in lu
+pli = re.search(r'<details class="art__pli"><summary>(.*?)</details>', lu, re.S)[1]
+assert "Pourquoi cet article a été publié" in pli and mots(lu) == sorted(mots(une_fois) + ["Tech"])
 
 # Sur les vraies brèves publiées : même texte, et toujours stable.
 publiees = [a for a in json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
@@ -58,17 +66,13 @@ publiees = [a for a in json.loads((ROOT / "data/articles.json").read_text(encodi
 for a in publiees:
     t = (ROOT / f"articles/{a['slug']}.html").read_text(encoding="utf-8")
     n = u.breve(t, a["slug"])
-    assert 'class="br-texte"' in n and "br-carte" in n, a["slug"]
+    assert 'class="br-texte"' in n and n.split("br-rail")[1].count('class="f-c ') >= 3, a["slug"]
     assert mots(n) == mots(t) and u.breve(n, a["slug"]) == n, a["slug"]
     assert f'href="/articles/{a["slug"]}.html"' not in n.split("br-rail")[1].split("art__badge")[0]
 
-# Accueil : chaque carte dit son nombre de sources, et le lien du fil mène à une
-# page qui contient ce que le fil montre (« Articles » exclut les brèves).
+# Accueil : chaque titre dit qui le rapporte, ou à défaut combien de sources.
 v = b.valeurs()
-for bloc in ("une_meta", "pile", "trois"):
-    assert v[bloc].count('class="verif"') == max(1, v[bloc].count('class="carte')), bloc
-fil = set(re.findall(r'href="/articles/([^"]+)\.html"', v["fil"]))
-que_des_breves = fil <= {a["slug"] for a in publiees}
-assert v["fil_url"] == ("/breves.html" if que_des_breves else "/archive.html")
-assert "nb_sources" in u.JS and "k-src" in u.JS
+titres = re.findall(r'<span class="s"><b [^>]*>[^<]+</b>( · [^<]+)?</span>', v["panneaux"])
+assert len(titres) == v["panneaux"].count('href="/articles/') and all(titres)
+assert "nb_sources" in u.JS
 print(f"OK test_format_breve ({len(publiees)} brèves)")
