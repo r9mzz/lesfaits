@@ -110541,5 +110541,466 @@
     "couverture": 1,
     "nature_contenu": "actualite_factuelle",
     "age_evenement_j": 3
+  },
+  {
+    "slug": "avions-ravitailleurs-americains-deployes-floride-cuba",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T06:44:08",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": {
+        "phrases": [
+          {
+            "phrase": "Selon Mediapart, RTS, TV5 Monde et Le Parisien, les appareils — dont des KC-135 Stratotanker et des KC-46A — ont rejoint la base aérienne de MacDill à Tampa ainsi que l'aéroport Cecil à Jacksonville.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Des vols en provenance de Washington, d'Ohio, du Kansas, de Californie et du New Jersey ont traversé le pays d'ouest en est pour rejoindre la côte atlantique.",
+            "ecart": "L'article généralise en disant que TOUS les vols ont traversé le pays d'ouest en est, alors que la source dit que seuls CERTAINS appareils ont traversé les États-Unis et que d'autres sont partis de bases plus à l'est (Ohio, New Jersey)."
+          },
+          {
+            "phrase": "Trois avions de recherche et de sauvetage ont également effectué des rotations entre la base de Moody en Géorgie et les Keys de Floride, selon TV5 Monde.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Un porte-parole du commandement militaire américain pour l'Amérique latine et les Caraïbes a écarté de préciser les motifs de ces mouvements, invoquant la sensibilité opérationnelle.",
+            "ecart": ""
+          },
+          {
+            "phrase": "L'identification de ces trajectoires repose sur les données publiques ADS-B Exchange, qui ne couvrent pas l'intégralité des déplacements militaires américains.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Samedi, le président cubain Miguel Diaz-Canel a déclaré que son pays refuserait de céder face à une agression éventuelle.",
+            "ecart": ""
+          }
+        ],
+        "date_evenement": "2026-12-26"
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Mediapart, RTS, TV5 Monde et Le Parisien, les appareils — dont des KC-135 Stratotanker et des KC-46A — ont rejoint la base aérienne de MacDill à Tampa ainsi que l'aéroport Cecil à Jacksonville.",
+          "explication": "Les quatre médias (Mediapart, RTS, TV5 Monde, Le Parisien) reprennent tous la même dépêche AFP (analyse des données de vol réalisée par l'AFP). Ils ne constituent qu'une seule source primaire (l'AFP) relayée par quatre médias, et non quatre sources indépendantes. Le compteur de sources indépendantes est donc surévalué."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Des vols en provenance de Washington, d'Ohio, du Kansas, de Californie et du New Jersey ont traversé le pays d'ouest en est pour rejoindre la côte atlantique.",
+          "explication": "La source [2] dit que « Certains appareils ont traversé les États-Unis d'ouest en est, décollant notamment de la base aérienne de Fairchild, dans l'État de Washington » et que « D'autres sont partis de bases situées dans l'Ohio, le Kansas, la Californie et le New Jersey », sans indiquer que tous ont traversé le pays d'ouest en est. L'article généralise ce qui n'est vrai que pour une partie des appareils."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "Selon Mediapart, RTS, TV5 Monde et Le Parisien",
+          "explication": "nb_sources indique 4 (primaire: 0, secondaire: 3, tertiaire: 1), mais les quatre médias citent la même dépêche AFP comme source unique. La source primaire réelle est l'AFP (non listée dans le tableau sources), et les quatre médias ne sont que des relais d'une même dépêche. Le compteur reflète des sources indépendantes fictives."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "L'armée américaine déploie au moins 22 avions ravitailleurs en Floride près de Cuba",
+    "n_sources": 4,
+    "n_mots": 180,
+    "titre_rss": "Cuba: l'armée américaine repositionne des avions ravitailleurs en Floride",
+    "matiere_faits_distincts": 1550,
+    "matiere_redondance": 0.21,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 11,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "tel-aviv-manifestation-heurts-violents-policiers-blesses",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T06:47:16",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Trente et un policiers ont été blessés et vingt-neuf manifestants interpellés samedi 26 décembre soir à Tel-Aviv, lors d'une manifestation antigouvernementale qui a dégénéré en heurts violents avec les forces de l'ordre.",
+          "ecart": "La source RFI indique que les blessures se sont produites « entre samedi 26 décembre au soir et les premières heures de dimanche », pas uniquement le samedi soir. Le corps de l'article est plus précis (« Aux premières heures du dimanche »), créant une incohérence avec le résumé."
+        },
+        {
+          "phrase": "Selon TV5 Monde et RFI, la mobilisation, organisée à l'appel de l'ancien Premier ministre Benjamin Netanyahu, a réuni des milliers de personnes contre le gouvernement du nouveau Premier ministre Gadi Eisenkot.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Un axe routier majeur de la ville a été bloqué par les manifestants, qui ont allumé des feux sur la chaussée et jeté des projectiles.",
+          "ecart": "La source dit « lancé des pétards » et « incendié des débris », pas « jeté des projectiles » qui est plus large et pourrait inclure tout type d'objet."
+        },
+        {
+          "phrase": "La police, qui avait déployé plus de 2 000 agents, a utilisé des canons à eau et des grenades assourdissantes pour rétablir l'ordre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Aux premières heures du dimanche, les manifestants avaient quitté l'autoroute et la plupart se dispersaient progressivement.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Gadi Eisenkot doit tenir dimanche une réunion du Conseil de sécurité nationale consacrée à la violence et à l'incitation à la haine au sein de la société israélienne.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Cette manifestation s'inscrit dans la continuité de mobilisations hebdomadaires entamées après l'investiture du gouvernement Eisenkot le 10 décembre, soutenu au Parlement par des partis à majorité arabe.",
+          "ecart": "La source dit « ce troisième samedi de manifestation », ce qui suggère des manifestations hebdomadaires, mais le terme « hebdomadaires » n'est pas explicitement utilisé dans l'extrait."
+        }
+      ],
+      "date_evenement": "2026-12-26",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Trente et un policiers ont été blessés et vingt-neuf manifestants interpellés samedi 26 décembre soir à Tel-Aviv, lors d'une manifestation antigouvernementale qui a dégénéré en heurts violents avec les forces de l'ordre.",
+          "explication": "Le résumé situe les blessures uniquement au « samedi 26 décembre soir », alors que la source RFI indique « entre samedi 26 décembre au soir et les premières heures de dimanche » et que le corps de l'article mentionne « Aux premières heures du dimanche ». La source TV5 Monde précise que les heurts ont eu lieu « samedi soir » mais que la dispersion s'est faite « aux premières heures de dimanche », ce qui suggère une période prolongée."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Un axe routier majeur de la ville a été bloqué par les manifestants, qui ont allumé des feux sur la chaussée et jeté des projectiles.",
+          "explication": "La source TV5 Monde dit que les manifestants ont « lancé des pétards et incendié des débris sur la chaussée », pas « jeté des projectiles » qui est une formulation plus large et imprécise."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Cette manifestation s'inscrit dans la continuité de mobilisations hebdomadaires entamées après l'investiture du gouvernement Eisenkot le 10 décembre, soutenu au Parlement par des partis à majorité arabe.",
+          "explication": "La source TV5 Monde mentionne « ce troisième samedi de manifestation » mais n'utilise pas le terme « hebdomadaires ». Qualifier les mobilisations d'hebdomadaires sans que la source le dise explicitement est une généralisation."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon TV5 Monde et RFI",
+          "explication": "TV5 Monde et RFI citent tous deux l'AFP comme source primaire (TV5 Monde : « Par AFP »). Les deux médias ne sont pas des sources indépendantes l'un de l'autre mais reprennent la même dépêche. Le compteur de sources indépendantes est surévalué."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 3, mais TV5 Monde et RFI dérivent tous deux de l'AFP (source primaire commune). AP News couvre un événement différent (20 décembre). Il y a en réalité 2 sources indépendantes distinctes (AFP via TV5/RFI + AP News), pas 3."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Trente et un policiers blessés lors d'une manifestation antigouvernementale à Tel-Aviv",
+    "n_sources": 3,
+    "n_mots": 182,
+    "titre_rss": "Israël: la manifestation antigouvernementale à Tel-Aviv dégénère en violents heurts, sous fond de slogans racistes",
+    "matiere_faits_distincts": 1336,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 11,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "equateur-17-morts-glissements-terrain-el-nino",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T07:09:41",
+    "problemes_initiaux": 1,
+    "tentatives": 2,
+    "problemes_residuels_style": 10,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Au moins 17 personnes ont péri le 26 décembre dans des glissements de terrain déclenchés par des pluies diluviennes liées à El Niño dans la province côtière d'Esmeraldas, en Équateur.",
+          "ecart": "La date du 26 décembre est la date de publication des articles (26/12/2026), pas la date de survenue des glissements de terrain. Les sources indiquent que les pluies ont commencé le jeudi précédent (24/12). Le bilan a été annoncé le 26 mais les décès ont pu avoir lieu les jours précédents. L'article présente le 26 décembre comme la date des décès, ce qui n'est pas établi par les extraits."
+        },
+        {
+          "phrase": "Selon Euronews, Europe 1 et RFI, les coulées de boue ont enseveli des habitations dans les cantons d'Esmeraldas et d'Atacames, où les fortes pluies s'abattent depuis le 25 décembre.",
+          "ecart": "L'article dit 'depuis le 25 décembre' alors que la source [2] dit 'depuis jeudi'. Le 26 décembre 2026 est un vendredi, donc 'jeudi' = 25 décembre. C'est cohérent."
+        },
+        {
+          "phrase": "Le ministre équatorien des Infrastructures, Roberto Luque, a annoncé le maintien des équipes de première intervention sur place pour l'aide humanitaire et la remise en état des infrastructures.",
+          "ecart": "L'article abrège le titre du ministre ('des Infrastructures' au lieu de 'des Infrastructures et des Technologies') mais le fond est correct."
+        },
+        {
+          "phrase": "Trois centres d'hébergement temporaires ont été ouverts pour les familles déplacées et des engins de chantier ont été déployés pour dégager les zones touchées.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Plusieurs routes restent bloquées par des arbres tombés ou des ponceaux effondrés.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La compagnie pétrolière publique Petroecuador a suspendu les opérations de sa raffinerie d'Esmeraldas, la plus importante du pays, pour protéger ses installations.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le président Daniel Noboa avait décrété l'état d'urgence pour 90 jours ce mois-ci.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Entre le 29 août et le 25 décembre, le bilan s'établit à 101 décès imputables à des événements météorologiques extrêmes, selon le Secrétariat national à la gestion des risques.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-26",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Au moins 17 personnes ont péri le 26 décembre dans des glissements de terrain déclenchés par des pluies diluviennes liées à El Niño dans la province côtière d'Esmeraldas, en Équateur.",
+          "explication": "la phrase fait croire que les 17 décès sont survenus le 26 décembre, alors que la source ne donne que la date de l'annonce (article publié le 26 décembre, autorités annonçant « vendredi », pluies débutées « jeudi ») et ne date pas les glissements de terrain ni les morts Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Au moins 17 morts dans des glissements de terrain en Équateur",
+    "n_sources": 3,
+    "n_mots": 187,
+    "titre_rss": "Équateur : au moins 17 morts dans des glissements de terrain",
+    "matiere_faits_distincts": 899,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "etats-unis-restrictions-puces-chine-contre-mesures",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-27T07:16:16",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "resume_repete_corps"
+    ],
+    "titre": "Washington durcit les restrictions sur les puces, Pékin menace de contre-mesures",
+    "n_sources": 5,
+    "n_mots": 96,
+    "titre_rss": "Etats-Unis : la Chine promet une riposte après les nouvelles restrictions sur les exportations de puces américaines",
+    "matiere_faits_distincts": 1866,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "cameroun-bousculade-concert-tiakola-yaounde-neuf-morts",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-27T07:23:31",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Au moins neuf morts dans une bousculade avant un concert de Tiakola à Yaoundé",
+    "n_sources": 4,
+    "n_mots": 148,
+    "titre_rss": "Cameroun: plusieurs morts dans un mouvement de foule avant un concert du rappeur français Tiakola",
+    "matiere_faits_distincts": 1519,
+    "matiere_redondance": 0.32,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "teddy-riner-premier-meeting-campagne-guadeloupe",
+    "statut": "rejete_sensible",
+    "date": "2026-12-27T07:35:34",
+    "tentative": 1,
+    "sujet_sensible": true,
+    "raison": "Critère 3 : affirmation négative visant nommément une personne identifiée — « prises de position controversées » à l'égard de Teddy Riner, candidat politique nommé.",
+    "article_type": "breve",
+    "titre": "Teddy Riner tient son premier meeting de campagne en Guadeloupe",
+    "n_sources": 3,
+    "n_mots": 153,
+    "titre_rss": "Présidentielle française : Teddy Riner veut relancer sa campagne à 6 000 kilomètres de Paris",
+    "matiere_faits_distincts": 1035,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1
+  },
+  {
+    "slug": "calendrier-election-presidentielle-2027-data-gouv",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T07:56:29",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "data.gouv.fr a publié le 23 décembre 2026 un jeu de données détaillant les échéances du calendrier de l'élection présidentielle 2027",
+          "ecart": "La source [1] mentionne le 23 décembre 2026 comme date d'annonce des dates du scrutin par l'Élysée, pas explicitement comme date de publication du jeu de données sur data.gouv.fr. La page data.gouv.fr porte cette date dans la liste des sources mais l'extrait ne dit pas 'publié le 23 décembre'. Écart mineur : l'article attribue la date de publication au jeu de données alors que la source l'attribue à l'annonce élyséenne."
+        },
+        {
+          "phrase": "dont le premier tour est fixé au dimanche 11 avril et le second au dimanche 25 avril selon Vie publique",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon data.gouv.fr, Vie publique et Les Échos, le calendrier recense dix échéances, chacune avec son état et sa source officielle.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le décret de convocation des électeurs est attendu au plus tard le 31 janvier 2027.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La fin de la collecte des parrainages est fixée au vendredi 5 mars 2027 à 18 heures, tout comme la dernière date d'inscription sur les listes électorales.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La liste officielle des candidats doit être publiée au plus tard le vendredi 19 mars",
+          "ecart": ""
+        },
+        {
+          "phrase": "la campagne officielle débutera le lundi 29 mars",
+          "ecart": ""
+        },
+        {
+          "phrase": "La période de réserve s'ouvrira le vendredi 9 avril à minuit.",
+          "ecart": ""
+        },
+        {
+          "phrase": "En Guadeloupe, Martinique, Guyane, Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin et Polynésie française, le vote aura lieu la veille, le samedi, aux deux tours.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-23",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "data.gouv.fr a publié le 23 décembre 2026 un jeu de données détaillant les échéances du calendrier de l'élection présidentielle 2027, dont le premier tour est fixé au dimanche 11 avril et le second au dimanche 25 avril selon Vie publique.",
+          "explication": "la phrase fait croire que le jeu de données a été publié le 23 décembre 2026 et que les dates des deux tours sont fixées, alors que la source dit que le 23 décembre 2026 est la date à laquelle l'Élysée a annoncé ces dates, qui restent 'à confirmer par le décret de convocation des électeurs' Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le calendrier détaillé de la présidentielle 2027 publié sur data.gouv.fr",
+    "n_sources": 3,
+    "n_mots": 162,
+    "titre_rss": "Présidentielle 2027 : 5 choses à savoir sur l’organisation du scrutin",
+    "matiere_faits_distincts": 1147,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 4,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "enisa-lepassaar-appareils-connectes-cyberattaques-decembre-2026",
+    "statut": "rejete_qualite",
+    "date": "2026-12-27T08:05:57",
+    "problemes_initiaux": 3,
+    "tentatives": 3,
+    "problemes_restants": 4,
+    "bloquants_restants": 1,
+    "bloquants_types": [
+      "sens_different"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "sens_different",
+        "description": "La phrase fait croire que c'est Juhan Lepassaar, chef de l'Enisa, qui lance personnellement cette alerte, alors que la source l'attribue à l'Agence européenne de cybersécurité elle-même et que l'interviewée qui détaille ",
+        "phrase": "Juhan Lepassaar, chef de l'Enisa, alerte sur la vulnérabilité de tout appareil connecté"
+      }
+    ],
+    "types_restants": [
+      "paraphrase_structurelle",
+      "paraphrase_structurelle",
+      "paraphrase_structurelle",
+      "sens_different"
+    ],
+    "article_type": "breve",
+    "titre": "Juhan Lepassaar, chef de l'Enisa, alerte sur la vulnérabilité de tout appareil connecté",
+    "n_sources": 8,
+    "n_mots": 138,
+    "titre_rss": "Après les frigos des supermarchés, l'agence européenne de cybersécurité prévient : l'électroménager pourrait suivre",
+    "matiere_faits_distincts": 794,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      1
+    ]
   }
 ]
