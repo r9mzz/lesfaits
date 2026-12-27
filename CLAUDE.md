@@ -135,11 +135,11 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
 - L'accueil est `body.a3.premium`, les autres pages `body.pg3` : un style écrit
   pour `.pg3` ne s'y applique pas. Tester une barre, une recherche ou un menu sur
   l'accueil **et** sur une autre page, à 384 × 744.
-- **Style du 27/12** : « ça fait gros média, beaucoup de texte, pas de couleur ». Grandes photos, peu de texte à la fois, fond blanc, aucune image réduite en vignette. Une couleur par rubrique, définie une seule fois dans `src/v4.css` (`--r` pour le texte, `--t` pour le fond pâle), de même force : ne pas en rendre une plus vive.
-- **Page d'une brève** : `unifier_pages.breve()` puis `article()`, et `src/v4.css` § 15, donc aussi sur les brèves déjà publiées. Photo et fait côte à côte sur ordinateur, puis un petit carton par paragraphe ; « Corrigé le » après les faits ; « Pourquoi cet article » plié, texte inchangé. Aucun mot ne change (`test_format_breve.py`).
-- **Accueil** : `scripts/build_test_premium.py` (le nom est historique). Les trois derniers jours en onglets, la dernière brève en grand, cinq titres avec **le nom des médias** ; une édition qui commence est complétée par la veille, sous sa date. Partout ailleurs, chaque carte dit « N sources ».
+- **Une couleur par rubrique** (23/12) : définies une seule fois, à la fin de `src/v4.css` (`--r`), de même luminosité pour qu'aucune rubrique ne ressorte. Ne pas en rendre une plus vive.
+- **Format des brèves** (23/12) : la mise en page est posée par `unifier_pages.breve()` et `src/v4.css` § 15, donc aussi sur les brèves déjà publiées. Elle ne change aucun mot du texte (`test_format_breve.py`). Le renvoi `[n]` devient le nom de la source, « À suivre » enchaîne sur les brèves suivantes.
+- **« N sources »** s'affiche sur toutes les cartes, jamais sur la une seule : son absence se lisait comme un manque de sources.
 - **Photos** : `scripts/choix_image.py` note la description de chaque photo Pexels face au sujet (autre pays, militaires, inconnus : écartés) ; ne jamais revenir à « la première photo rendue ». Pour changer la photo d'une brève publiée : workflow « Essai images » (`slug=mots anglais | …`), qui propose sans rien publier. Le crédit (`data-img-credit`) s'affiche sous la photo.
-- **Listes** : Articles, Brèves et rubriques sortent toutes de `unifier_pages._liste`, rangées par jour puis par mois ; rien de propre à une seule page. Aucune animation au-delà de 0,2 s, pas d'entrée en fondu. Page suivante : `prefetch`, jamais `prerender` (fausserait les visites).
+- **Listes** (26/12) : Articles, Brèves et rubriques sortent toutes de `unifier_pages._liste` ; rien de propre à une seule page. Aucune animation au-delà de 0,2 s, pas d'entrée en fondu. Page suivante : `prefetch`, jamais `prerender` (fausserait les visites).
 - **Vignette de partage** (27/12) : `deploy.yml` redessine `assets/partage/une.jpg` avec la brève la plus récente (`cartes_partage.py`, modèle `templates/carte-partage.html`). Le fichier du dépôt n'est qu'un secours : ne pas committer celui qu'un essai local produit.
 
 ## Corriger une brève publiée

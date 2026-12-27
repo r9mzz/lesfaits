@@ -3443,3 +3443,9 @@ peu décourageant. Nous, c'est des petites brèves. »
   de cliquable sous 44 px dans la barre, les filtres et les onglets.
 - `check_seo.py` échoue sur le dépôt tant que les pages n'ont pas été régénérées (anciennes
   classes) : le lancer après `--rebuild`, comme le fait `deploy.yml`.
+
+**Retiré le soir même.** Mis en ligne à 22 h 15, vu par Nahil : « oula nan, comme avant »,
+« ça fait trop IA avec les logos et tout, et c'est trop court ». L'ancien site est remis ;
+la refonte entière reste dans le commit 1ed02d35. À retenir avant d'y revenir : pas
+d'icônes de rubrique, pas de cartons teintés numérotés, une page d'accueil qui montre
+plus qu'une photo et cinq titres, et les pages montrées en image avant toute mise en ligne.

@@ -12,49 +12,31 @@ JS = r"""(function(){var $=function(i){return document.getElementById(i)},C={soc
 function ouvre(o){o.classList.add("o");o.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden"}
 function ferme(){document.querySelectorAll(".pg3-ov.o").forEach(function(o){o.classList.remove("o");o.setAttribute("aria-hidden","true")});document.documentElement.style.overflow=""}
 function data(cb){if(D)return cb(D);fetch("/data/articles.json").then(function(r){return r.json()}).then(function(d){D=(Array.isArray(d)?d:d.articles||[]);cb(D)})}
-window.pg3Carte=function(a){var c=C[a.categorie]||"",e=function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")};return '<a class="f-c r--'+a.categorie+'" href="/articles/'+a.slug+'.html"><span class="f-im"><img loading="lazy" src="/assets/images/'+a.slug+'-480.webp" alt="" onerror="this.remove()"></span><span class="f-tx"><span class="f-m"><b>'+c+'</b> · '+(a.nb_sources?a.nb_sources+' sources':(a.date||"").split(",")[0])+'</span><h3>'+e(a.titre)+'</h3></span></a>'};
+window.pg3Carte=function(a,grand){var c=C[a.categorie]||"";return '<a class="k-c'+(grand?' k-g':'')+'" href="/articles/'+a.slug+'.html"><div class="k-im k-'+a.categorie+'"><img loading="lazy" src="/assets/images/'+a.slug+(grand?'':'-480')+'.webp" alt="" onerror="this.remove()"><span>'+c+'</span></div><div class="k-tx"><span class="k-m"><b class="r--'+a.categorie+'">'+c+'</b> · '+(a.date||"").split(",")[0].replace(" "+new Date().getFullYear(),function(y){return '<span class="k-an">'+y+'</span>'})+(a.format==="breve"?'<span class="k-fmt"> · Brève</span>':'')+(a.nb_sources?'<span class="k-src">'+a.nb_sources+' sources</span>':'')+'</span><h3>'+a.titre+'</h3></div></a>'};
 window.pg3Data=data;
-$("pg3b").onclick=function(){ouvre($("pg3m"))};$("pg3c").onclick=function(e){e.preventDefault();ouvre($("pg3m"))};
-$("pg3a").onclick=function(e){if(history.length>1&&document.referrer.indexOf(location.origin+"/")===0){e.preventDefault();history.back()}};
-$("pg3s").onclick=function(){ouvre($("pg3r"));setTimeout(function(){$("pg3q").focus()},60);if(n($("pg3q").value.trim()).length<2)recents()};
+$("pg3b").onclick=function(){ouvre($("pg3m"))};$("pg3s").onclick=function(){ouvre($("pg3r"));setTimeout(function(){$("pg3q").focus()},60);if(n($("pg3q").value.trim()).length<2)recents()};
 /* Champ vide : les derniers titres, plutôt qu'un écran blanc (22/12). */
 function recents(){data(function(d){if(n($("pg3q").value.trim()).length>1)return;$("pg3qn").textContent="Les plus récents";$("pg3qr").innerHTML=d.slice(0,4).map(function(a){return pg3Carte(a)}).join("")})}
 $("pg3q").onkeydown=function(e){if(e.key==="Enter"&&matchMedia("(pointer:coarse)").matches)this.blur()};
 document.querySelectorAll(".pg3-x").forEach(function(b){b.onclick=ferme});document.addEventListener("keydown",function(e){if(e.key==="Escape")ferme()});
 var n=function(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")};
 $("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.length<2)return recents();var r=d.filter(function(a){return n(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||"")).indexOf(q)>=0});$("pg3qn").textContent=r.length?r.length+" résultat"+(r.length>1?"s":""):"Aucun article trouvé. Essayez un seul mot.";$("pg3qr").innerHTML=r.slice(0,24).map(function(a){return pg3Carte(a)}).join("")})};
-document.querySelectorAll(".pg3-nav a:not([id]),.pg3-pages a").forEach(function(a){if(a.pathname===location.pathname&&!a.hash)a.setAttribute("aria-current","page")});
+/* Téléphone (22/12) : la rubrique ouverte est marquée et visible, et la ligne des rubriques se replie quand on descend. */
+var B=document.querySelector(".pg3-bar"),N=B.querySelector(".pg3-nav"),y0=scrollY;
+N.querySelectorAll("a").forEach(function(a){if(a.pathname===location.pathname){a.setAttribute("aria-current","page");var x=a.offsetLeft-N.offsetLeft;if(x+a.offsetWidth>N.clientWidth-40)N.scrollLeft=x-24}});
+addEventListener("scroll",function(){var y=scrollY;if(Math.abs(y-y0)<8)return;B.classList.toggle("replie",y>y0&&y>160);y0=y},{passive:true});
 /* Safari et Firefox : la page visée est chargée dès qu'on pose le doigt (26/12). */
 if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))){var vus={};["touchstart","mouseover"].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest("a[href]");if(!a||a.origin!==location.origin||a.hash||a.target||!/(\/|\.html)$/.test(a.pathname)||vus[a.href])return;vus[a.href]=1;fetch(a.href).catch(function(){})},{passive:true})})}
 })();"""
-# Six rubriques, même taille et même force : aucune n'est mise en avant (27/12).
-_ICONES = {
- "societe": '<circle cx="9" cy="8.2" r="3.2"/><path d="M3.5 19.500c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5M16 5.200a3.1 3.1 0 0 1 0 6M17.5 14.800c1.8.7 2.8 2.3 3 4.7"/>',
- "science": '<path d="M9 3.500h6M10.5 3.500v6L5.3 18a1.7 1.7 0 0 0 1.5 2.500h10.400a1.7 1.7 0 0 0 1.5-2.500l-5.2-8.500v-6M8 15h8"/>',
- "economie": '<path d="M5 20v-6M12 20V9M19 20V4"/>',
- "tech": '<rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M10 3.500V7M14 3.500V7M10 17v3.500M14 17v3.500M3.5 10H7M3.5 14H7M17 10h3.500M17 14h3.5"/>',
- "sante": '<path d="M12 20S4 15.2 4 9.400A4.2 4.2 0 0 1 12 7.600a4.2 4.2 0 0 1 8 1.800C20 15.2 12 20 12 20z"/>',
- "environnement": '<path d="M6 17.500C4.5 10 9 5 19.5 4.5 20 15 14 20 6 17.500zM4 20.500c2-4.5 5-7.5 9-9.5"/>',
-}
-def _svg(d, trait=2):
-    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
-            f'stroke-width="{trait}" aria-hidden="true">{d}</svg>')
-def tuiles():
-    return ('<nav class="tuiles" aria-label="Rubriques">'
-            + "".join(f'<a class="tuile r--{h.split("/")[-1]}" href="/{h}.html">{_svg(_ICONES[h.split("/")[-1]], 1.8)}<span>{n}</span></a>' for h, n in RUB[1:])
-            + '</nav>')
-_MARQUE = '<a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a>'
-_LOUPE = _svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>')
-BARRE = ('<!--pg3-barre--><div class="pg3-bar"><div class="pg3-in"><a href="/breves.html" class="pg3-ret" id="pg3a" aria-label="Retour">'+_svg('<path d="M19 12H5m6-6-6 6 6 6"/>')+'</a>'+_MARQUE
-  +'<nav class="pg3-nav" aria-label="Le journal">'+L("breves","Brèves")+'<a href="/breves.html" id="pg3c">Rubriques</a>'+L("methode","Méthode")+'</nav>'
-  '<span class="pg3-r"><button class="pg3-t" id="pg3s" aria-label="Chercher un sujet">'+_LOUPE+'Chercher un sujet</button>'
-  '<button class="pg3-t" id="pg3b" aria-label="Menu">'+_svg('<path d="M4 9h16M4 15h16"/>')+'</button></span></div></div>'
-  '<div class="pg3-ov" id="pg3m" aria-hidden="true"><div class="pg3-in pg3-ovh">'+_MARQUE+'<button class="pg3-t pg3-x">Fermer</button></div>'
-  '<div class="pg3-in pg3-ovc"><p>Rubriques</p>'+tuiles()
-  +'<nav class="pg3-pages" aria-label="Pages du journal"><a href="/">Aujourd’hui</a>'+L("breves","Toutes les brèves")+L("archive","Articles longs")+L("favoris","Mes favoris")
-  +'<a href="/#newsletter">Newsletter</a>'+L("methode","Notre méthode")+L("corrections","Corrections")+L("a-propos","À propos")+L("contact","Nous écrire")+'</nav></div></div>'
-  '<div class="pg3-ov" id="pg3r" aria-hidden="true"><div class="pg3-in pg3-ovh">'+_MARQUE+'<button class="pg3-t pg3-x">Fermer</button></div>'
-  '<div class="pg3-in"><label class="pg3-qb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pg3q" class="pg3-q" type="search" placeholder="Un sujet, un lieu, un nom…" aria-label="Rechercher" enterkeyhint="search" autocomplete="off"></label><p class="pg3-qn" id="pg3qn"></p><div class="f-grid" id="pg3qr"></div></div></div>'
+BARRE = ('<!--pg3-barre--><div class="pg3-bar"><div class="pg3-in"><a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a>'
+  '<nav class="pg3-nav">'+L("archive","Articles")+L("breves","Brèves")+"".join(L(h,t) for h,t in RUB[1:])+L("methode","Méthode")+'</nav>'
+  '<span class="pg3-r"><button class="pg3-t" id="pg3s" aria-label="Rechercher"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Rechercher</button>'
+  '<button class="pg3-t" id="pg3b" aria-expanded="false"><i></i><i></i>Menu</button><a class="pg3-nl" href="/#newsletter">Newsletter</a></span></div></div>'
+  '<div class="pg3-ov" id="pg3m" aria-hidden="true"><div class="pg3-in pg3-ovh"><a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a><button class="pg3-t pg3-x">Fermer</button></div>'
+  '<div class="pg3-in pg3-ovc"><nav class="pg3-gros"><a href="/">À la une</a>'+L("archive","Articles")+L("breves","Brèves")+L("methode","Méthode")+L("a-propos","À propos")+L("contact","Contact")+'</nav>'
+  '<div class="pg3-cols"><div><p>Rubriques</p>'+"".join(L(h,t) for h,t in RUB[1:])+'</div><div><p>Le journal</p>'+L("corrections","Corrections publiques")+L("favoris","Mes favoris")+'<a href="/#newsletter">Newsletter gratuite</a><a href="/feed.xml">Flux RSS</a>'+L("contact","Signaler une erreur")+L("mentions-legales","Mentions légales")+'</div><div><p>Réseaux</p>'+"".join(S(h,t) for h,t in SOC)+'</div></div></div></div>'
+  '<div class="pg3-ov" id="pg3r" aria-hidden="true"><div class="pg3-in pg3-ovh"><a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a><button class="pg3-t pg3-x">Fermer</button></div>'
+  '<div class="pg3-in"><label class="pg3-qb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pg3q" class="pg3-q" type="search" placeholder="Un sujet, un lieu, un nom…" aria-label="Rechercher" enterkeyhint="search" autocomplete="off"></label><p class="pg3-qn" id="pg3qn"></p><div class="k-grid k-petit" id="pg3qr"></div></div></div>'
   '<script>'+JS+'</script><!--/pg3-barre-->')
 PIED = ('<!--pg3-pied--><footer class="pg3-foot"><div class="pg3-in"><div class="pg3-fb"><a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a><p>Journal français rédigé par IA, vérifié en trois passes. Sans publicité, sans actionnaires, sans cookie de pistage.</p></div>'
   '<div><h4>Rubriques</h4>'+"".join(L(h,t) for h,t in RUB)+'</div>'
@@ -68,8 +50,8 @@ PIED = ('<!--pg3-pied--><footer class="pg3-foot"><div class="pg3-in"><div class=
 # Articles et Brèves attendaient data/articles.json (200 Ko) avant d'afficher quoi que
 # ce soit : les cartes sont maintenant écrites dans la page, le script ne fait que filtrer.
 KIOSQUE = {
- "breves.html": ("Brèves", "L’essentiel d’une info, en une minute.", "breve"),
- "archive.html": ("Articles", "Nos articles longs, pour aller plus loin.", "article"),
+ "breves.html": ("Brèves", "Le fait du jour en 150 mots, avec le même protocole de vérification qu'un article.", "breve"),
+ "archive.html": ("Articles", "Les articles complets, sourcés et vérifiés en trois passes, du plus récent au plus ancien.", "article"),
 }
 _NOMS_RUB = {h.split("/")[-1]: n for h, n in RUB[1:]}
 _ARTICLES = {}
@@ -81,75 +63,56 @@ def _articles():
         _ARTICLES[racine] = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
     return _ARTICLES[racine]
 
-def carte(a, vite=False):
-    """La carte de `pg3Carte` (JS ci-dessus, qui sert encore à la recherche), écrite d'avance.
-    Grande photo, titre court, couleur de la rubrique (27/12 : « petites images, grand texte »)."""
-    e, c, s = html.escape, a.get("categorie") or "societe", html.escape(a["slug"])
+def carte(a, grand=False):
+    """La carte de `pg3Carte` (JS ci-dessus, qui sert encore à la recherche), écrite d'avance."""
+    e, c = html.escape, a.get("categorie") or ""
+    nom = _NOMS_RUB.get(c, "")
+    jour = re.sub(rf" ({date.today().year})$", r'<span class="k-an"> \1</span>', e((a.get("date") or "").split(",")[0]))
+    src = f"/assets/images/{e(a['slug'])}{'' if grand else '-480'}.webp"
+    charge = 'fetchpriority="high"' if grand else 'loading="lazy" decoding="async"'
     n = a.get("nb_sources")
-    infos = ([f"{n} sources"] if n else []) + (["Article"] if a.get("format") != "breve" else [])
-    return (f'<a class="f-c r--{e(c)}" data-c="{e(c)}" href="/articles/{s}.html"><span class="f-im">'
-            f'<img {"fetchpriority=" + chr(34) + "high" + chr(34) if vite else "loading=" + chr(34) + "lazy" + chr(34)} decoding="async" src="/assets/images/{s}-480.webp" '
-            f'srcset="/assets/images/{s}-480.webp 480w, /assets/images/{s}.webp 1200w" sizes="(max-width:640px) 88vw, 390px" alt="" onerror="this.remove()"></span>'
-            f'<span class="f-tx"><span class="f-m"><b>{_NOMS_RUB.get(c, "Société")}</b>{"".join(" · " + i for i in infos)}</span>'
-            f'<h3>{e(str(a.get("titre") or ""), quote=False)}</h3></span></a>')
+    return (f'<a class="k-c{" k-g" if grand else ""}" data-c="{e(c)}" href="/articles/{e(a["slug"])}.html">'
+            f'<div class="k-im k-{e(c)}"><img {charge} src="{src}" alt="" onerror="this.remove()"><span>{nom}</span></div>'
+            f'<div class="k-tx"><span class="k-m"><b class="r--{e(c)}">{nom}</b> · {jour}'
+            + ('<span class="k-fmt"> · Brève</span>' if a.get("format") == "breve" else "")
+            + (f'<span class="k-src">{n} sources</span>' if n else "")
+            + f'</span><h3>{e(str(a.get("titre") or ""), quote=False)}</h3></div></a>')
 
-_JOURS = ("Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche")
-_MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
-def jour_de(a):
-    """La date de parution, ou None si elle est illisible."""
-    m = re.match(r"(\d{1,2})(?:er)? (\S+) (\d{4})", a.get("date") or "")
-    return date(int(m[3]), _MOIS.index(m[2]) + 1, int(m[1])) if m and m[2] in _MOIS else None
+def _pluriel(n, mot):
+    return f"{n} {mot}{'s' if n > 1 else ''}"
 
-def _nom_jour(d):
-    return f"{_JOURS[d.weekday()]} {d.day}{'er' if d.day == 1 else ''} {_MOIS[d.month - 1]}"
-
-def _groupes(articles):
-    """Par jour pour les sept derniers jours de la liste, par mois avant."""
-    jours = [j for j in map(jour_de, articles) if j]
-    debut = max(jours).toordinal() - 6 if jours else 0
-    groupes = {}
-    for a in articles:
-        j = jour_de(a)
-        if j is None: cle = ("date-inconnue", "Sans date")
-        elif j.toordinal() >= debut: cle = (f"j-{j.isoformat()}", _nom_jour(j))
-        else:
-            memes = any(x.toordinal() >= debut and (x.year, x.month) == (j.year, j.month) for x in jours)
-            cle = (f"m-{j.year}-{j.month:02d}", f"{'Plus tôt en ' + _MOIS[j.month - 1] if memes else _MOIS[j.month - 1].capitalize() + ' ' + str(j.year)}")
-        groupes.setdefault(cle, []).append(a)
-    return groupes
-
-def _liste(titre, sous, filtres, articles, script=""):
-    premier = articles[0]["slug"] if articles else ""
-    return ('<main class="f-page"><div class="pg3-in"><header class="f-tete"><h1>'+titre+'</h1><p>'+sous+'</p></header>'+filtres
-      +"".join(f'<section class="f-g" id="{i}"><h2>{n}</h2><div class="f-grid">'+"".join(carte(a, a["slug"] == premier) for a in l)+'</div></section>'
-               for (i, n), l in _groupes(articles).items())
-      +'</div>'+script+'\n</main>')
+def _liste(titre, sous, compte, filtres, articles, script=""):
+    return ('<main class="k-page"><div class="pg3-in"><header class="k-tete"><h1>'+titre+'</h1><p>'+sous+' <b id="k-n">'+compte+'</b></p></header>'
+      +filtres+'<div class="k-grid" id="k-g">'+"".join(carte(a, i == 0) for i, a in enumerate(articles))+'</div></div>'+script+'\n</main>')
 
 # `P` : avec <base href="/">, « ?cat=tech » seul donnait l'adresse de l'accueil, et un
 # rechargement ou un retour arrière quittait la liste (26/12).
-FILTRE = ('<script>(function(){var B=document.querySelectorAll("#k-f button"),P=location.pathname,cat=new URLSearchParams(location.search).get("cat")||"";'
-      'function rendu(){document.querySelectorAll(".f-g").forEach(function(g){var n=0;g.querySelectorAll(".f-c").forEach(function(c){c.hidden=!!cat&&c.dataset.c!==cat;if(!c.hidden)n++});g.hidden=!n});'
-      'B.forEach(function(b){var o=b.dataset.c===cat;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o);'
-      # téléphone : le filtre choisi reste à l'écran
-      'if(o){var f=b.parentNode,p=b.offsetLeft-f.offsetLeft;if(p<f.scrollLeft||p+b.offsetWidth>f.scrollLeft+f.clientWidth-20)f.scrollLeft=p-40}})}'
+FILTRE = ('<script>(function(){var L=[].slice.call(document.querySelectorAll("#k-g>.k-c")),B=document.querySelectorAll("#k-f button"),P=location.pathname,cat=new URLSearchParams(location.search).get("cat")||"";'
+      'function rendu(){var k=0;L.forEach(function(c){var v=!cat||c.dataset.c===cat,g=v&&!k,i=c.querySelector("img");c.hidden=!v;if(v)k++;c.classList.toggle("k-g",g);'
+      'if(g&&i&&/-480\\.webp$/.test(i.src))i.src=i.src.replace("-480.webp",".webp")});'
+      'document.getElementById("k-nb").textContent=k;B.forEach(function(b){b.classList.toggle("on",b.dataset.c===cat)})}'
       'B.forEach(function(b){b.onclick=function(){cat=b.dataset.c;history.replaceState(null,"",P+(cat?"?cat="+cat:""));rendu()}});if(cat)rendu()})();</script>')
 
 def kiosque(titre, sous, mode):
     l = [a for a in _articles() if (a.get("format") == "breve") == (mode == "breve")]
-    filtres = ('<div class="f-filtres" id="k-f"><button class="on" data-c="" aria-pressed="true">Tout</button>'
-               + "".join(f'<button class="r--{c}" data-c="{c}" aria-pressed="false">{n}</button>' for c, n in _NOMS_RUB.items()) + '</div>')
-    return _liste(titre, sous, filtres, l, FILTRE)
+    filtres = ('<div class="k-filtres" id="k-f"><button class="on" data-c="">Tout</button>'
+               + "".join(f'<button data-c="{c}">{n}</button>' for c, n in _NOMS_RUB.items()) + '</div>')
+    autre = '<a href="/archive.html">voir les articles</a>' if mode == "breve" else '<a href="/breves.html">voir les brèves</a>'
+    compte = f'<span id="k-nb">{len(l)}</span> {"brèves" if mode == "breve" else "articles"} · {autre}'
+    return _liste(titre, sous, compte, filtres, l, FILTRE)
 
 def rubrique(cat):
     """Même phrase pour les six : aucune rubrique n'est mise en avant."""
     l = [a for a in _articles() if a.get("categorie") == cat]
-    filtres = ('<nav class="f-filtres" aria-label="Rubriques"><a href="/breves.html">Tout</a>'
-               + "".join(f'<a class="r--{c}{" on" if c == cat else ""}" href="/categories/{c}.html"{" aria-current=page" if c == cat else ""}>{n}</a>'
+    b = sum(a.get("format") == "breve" for a in l)
+    compte = " · ".join(_pluriel(n, mot) for n, mot in ((b, "brève"), (len(l) - b, "article")) if n)
+    filtres = ('<nav class="k-filtres" aria-label="Rubriques">'
+               + "".join(f'<a href="/categories/{c}.html"{" class=on aria-current=page" if c == cat else ""}>{n}</a>'
                          for c, n in _NOMS_RUB.items()) + '</nav>'
                # téléphone : la rubrique ouverte est amenée à l'écran
-               '<script>(function(){var n=document.querySelector(".f-filtres"),a=n.querySelector("[aria-current]").getBoundingClientRect();'
+               '<script>(function(){var n=document.querySelector(".k-filtres"),a=n.querySelector("[aria-current]").getBoundingClientRect();'
                'if(a.right>innerWidth-20)n.scrollLeft+=a.right-innerWidth+40})()</script>')
-    return _liste(_NOMS_RUB[cat], "Du plus récent au plus ancien.", filtres, l)
+    return _liste(_NOMS_RUB[cat], "Les brèves et les articles, tous sourcés, du plus récent au plus ancien.", compte, filtres, l)
 
 # ── Vignette de partage et vitesse (26/12) ─────────────────────────────────
 def partage(t, p):
@@ -196,8 +159,6 @@ def traiter(p):
     t = v4(t)
     t = pages_v4(t)
     t = breve(t, p.stem)
-    if p.parent.name == "articles":
-        t = article(t, p.stem)
     t = vitesse(partage(t, p))
     if t != o: p.write_text(t, encoding="utf-8")
 
@@ -235,12 +196,15 @@ def _suite(slug, n=6):
     suivantes = [a for a in l[i + 1:] + l[:max(i, 0)] if a["slug"] != slug][:n]
     if not suivantes:
         return None
-    return _rail(suivantes)
-
-def _rail(articles):
+    e = html.escape
+    cartes = "".join(
+        f'<a class="br-carte" href="/articles/{e(a["slug"])}.html">'
+        f'<img src="/assets/images/{e(a["slug"])}-480.webp" alt="" loading="lazy"/>'
+        f'<span class="br-r r--{e(a.get("categorie") or "societe")}">{e(_NOMS_RUB.get(a.get("categorie"), "Société"))}</span>'
+        f'<span class="br-t">{e(a["titre"])}</span></a>' for a in suivantes)
     return ('<div class="art__related"><div class="art__related-title">À suivre'
             '<a href="breves.html" class="art__related-more">Toutes les brèves →</a></div>'
-            f'<div class="br-rail">{"".join(map(carte, articles))}</div></div>')
+            f'<div class="br-rail">{cartes}</div></div>')
 
 def _nom_court(nom, n=22):
     return nom if len(nom) <= n else nom[:n].rsplit(" ", 1)[0].rstrip(" ,-–—(") + "…"
@@ -255,18 +219,9 @@ def breve(t, slug):
     t = re.sub(r'(<body[^>]*class="pg3)(?! breve)', r'\1 breve', t, count=1)
     t = t.replace(fig.group(0), "", 1)
     t = re.sub(r'<div class="art">\s*', lambda m: '<div class="art">\n' + fig.group(0) + '<!--br--><div class="br-texte">', t, count=1)
-    # les faits : le titre de section et ses paragraphes, sans la note de correction.
-    # Hors de `br-texte` : sur ordinateur ils prennent toute la largeur sous la photo.
-    t, n = re.subn(r'(<h2 class="art__h2".*?</h2>(?:\s*<p>.*?</p>)+)', r'</div><!--/br--><!--br--><div class="br-faits">\1</div><!--/br-->', t, count=1, flags=re.S)
-    if not n:
-        t = t.replace('<div class="art__share">', '</div><!--/br--><div class="art__share">', 1)
-    # la note de correction vient juste après les faits : 74 brèves sur 124 en portent une,
-    # et placée avant, elle repoussait l'information elle-même (27/12)
-    notes = re.findall(r'<p class="art__correction"[^>]*>.*?</p>\s*', t[:t.find('<div class="art__share">')], re.S)
-    if notes:
-        for x in notes:
-            t = t.replace(x, "", 1)
-        t = re.sub(r'<div class="art__share">', lambda m: "".join(x.strip() + "\n" for x in notes) + m[0], t, count=1)
+    t = re.sub(r'(<section[^>]*class="sources")', r'</div><!--/br-->\1', t, count=1)
+    # les faits : le titre de section et ses paragraphes, sans la note de correction
+    t = re.sub(r'(<h2 class="art__h2".*?</h2>(?:\s*<p>.*?</p>)+)', r'<!--br--><div class="br-faits">\1</div><!--/br-->', t, count=1, flags=re.S)
     # « 1 2 3 » → « LCP +2 » : le lecteur voit qui dit quoi sans descendre en bas
     noms = {n: html.unescape(re.sub(r"<[^>]+>", "", c)).strip()
             for n, c in re.findall(r'<li id="source-(\d+)"[^>]*>\s*<cite>(.*?)</cite>', t, re.S)}
@@ -286,32 +241,6 @@ def breve(t, slug):
         t = _remplacer_div(t, '<div class="art__related">', bloc)
     return t
 
-def article(t, slug=""):
-    """Commun à toutes les pages de lecture (27/12) : la couleur de la rubrique, la date de
-    chaque source, « Pourquoi cet article » plié. Aucun mot du texte ne change."""
-    t = re.sub(r'(<body[^>]*class="[^"]*?) r--\w+', r'\1', t, count=1)
-    # 36 pages de juin ont une étiquette de rubrique vide : on la remplit
-    a = next((x for x in _articles() if x["slug"] == slug), None)
-    if a and '<span class="art__cat"></span>' in t:
-        c = a.get("categorie") or "societe"
-        t = t.replace('<span class="art__cat"></span>', f'<span class="art__cat cat--{c}">{_NOMS_RUB.get(c, "Société")}</span>', 1)
-    cat = re.search(r'class="art__cat cat--(\w+)', t)
-    if cat:
-        t = re.sub(r'(<body[^>]*class="pg3(?: breve)?)', lambda m: f"{m[1]} r--{cat[1]}", t, count=1)
-    t = re.sub(r'(<li(?: id="source-\d+")?[^>]*>(?:(?!</li>).)*?</em> · )([^<·]+?)( · <a)', r'\1<span class="br-d">\2</span>\3', t, flags=re.S)
-    t = re.sub(r'<details class="art__pli"><summary>|</summary><!--pli-->|</details><!--/pli-->', '', t)
-    t = re.sub(r'(<div class="art__pourquoi">\s*)(<h3>.*?</h3>)(.*?)(\s*</div>)',
-               r'\1<details class="art__pli"><summary>\2</summary><!--pli-->\3</details><!--/pli-->\4', t, count=1, flags=re.S)
-    # « À lire aussi » des articles longs : mêmes titres, avec les cartes du site
-    i = t.find('<div class="art__related">')
-    if i >= 0 and "br-rail" not in t[i:]:
-        connus = {a["slug"]: a for a in _articles()}
-        slugs = dict.fromkeys(re.findall(r'href="/?articles/([^"/]+)\.html"', t[i:t.find("</main>", i)]))
-        lies = [connus[s] for s in slugs if s in connus]
-        if lies:
-            t = _remplacer_div(t, '<div class="art__related">', _rail(lies))
-    return t
-
 def _remplacer_div(t, debut, nouveau):
     """Remplace un <div> entier en comptant les div imbriqués."""
     i = t.find(debut)
@@ -324,7 +253,7 @@ def _remplacer_div(t, debut, nouveau):
             return t[:i] + nouveau + t[i + m.end():]
     return t
 
-V4 = '<link rel="stylesheet" href="/src/v4.css?v=14"/>'
+V4 = '<link rel="stylesheet" href="/src/v4.css?v=13"/>'
 def v4(t):
     """Feuille v4 après style.css, et retrait des emoji d'interface (15/12)."""
     t = re.sub(r'<link rel="stylesheet" href="/src/v4\.css[^"]*"/>', '', t)
