@@ -140,7 +140,7 @@ Codées dans les prompts ET dans les garde-fous ; toute modification les préser
 - **« N sources »** s'affiche sur toutes les cartes, jamais sur la une seule : son absence se lisait comme un manque de sources.
 - **Photos** : `scripts/choix_image.py` note la description de chaque photo Pexels face au sujet (autre pays, militaires, inconnus : écartés) ; ne jamais revenir à « la première photo rendue ». Pour changer la photo d'une brève publiée : workflow « Essai images » (`slug=mots anglais | …`), qui propose sans rien publier. Le crédit (`data-img-credit`) s'affiche sous la photo.
 - **Listes** (26/12) : Articles, Brèves et rubriques sortent toutes de `unifier_pages._liste` ; rien de propre à une seule page. Aucune animation au-delà de 0,2 s, pas d'entrée en fondu. Page suivante : `prefetch`, jamais `prerender` (fausserait les visites).
-- **Vignettes de partage** : `python scripts/cartes_partage.py` (Chrome local, modèle `templates/carte-partage.html`), puis committer `assets/partage/`.
+- **Vignette de partage** (27/12) : `deploy.yml` redessine `assets/partage/une.jpg` avec la brève la plus récente (`cartes_partage.py`, modèle `templates/carte-partage.html`). Le fichier du dépôt n'est qu'un secours : ne pas committer celui qu'un essai local produit.
 
 ## Corriger une brève publiée
 

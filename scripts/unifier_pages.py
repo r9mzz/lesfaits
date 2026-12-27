@@ -1,6 +1,6 @@
 """Pose la barre et le pied de page de la une v3 sur toutes les pages du site.
 Idempotent : relançable après chaque rebuild ou génération d'article."""
-import html, json, re, sys, pathlib
+import hashlib, html, json, re, sys, pathlib
 from datetime import date
 RACINE = pathlib.Path(__file__).resolve().parent.parent if '__file__' in globals() else pathlib.Path('.').resolve()
 LOGO = '<svg class="brand__icon" width="28" height="28" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="28" fill="#141416"/><circle cx="100" cy="100" r="72" fill="none" stroke="#6C85BD" stroke-width="4"/><circle cx="28" cy="100" r="7" fill="#6C85BD"/><circle cx="172" cy="100" r="7" fill="#6C85BD"/><text x="84" y="132" font-family="Georgia,\'Times New Roman\',serif" font-size="92" font-weight="700" fill="#F1EFE8" text-anchor="middle">l</text><text x="128" y="132" font-family="Georgia,\'Times New Roman\',serif" font-size="92" font-weight="700" fill="#6C85BD" text-anchor="middle">f</text></svg>'
@@ -117,10 +117,15 @@ def rubrique(cat):
 # ── Vignette de partage et vitesse (26/12) ─────────────────────────────────
 def partage(t, p):
     """Les pages sans photo à elles prennent la vignette du site (scripts/cartes_partage.py).
-    Une brève sans photo prend le logo seul : l'autre image montre le titre d'une autre brève."""
-    nom = "logo" if p.parent.name == "articles" else "une"
-    return re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")https://lesfaits\.info/assets/(?:images/og-(?:home|default)|partage/\w+)\.jpg',
-                  lambda m: m[1] + f"https://lesfaits.info/assets/partage/{nom}.jpg", t)
+    Une brève sans photo prend le logo seul : l'autre image montre le titre de la dernière brève.
+    « ?v= » change avec elle : les réseaux gardent en mémoire l'image d'une adresse déjà vue."""
+    nom = "logo.jpg"
+    if p.parent.name != "articles":
+        a = (_articles() or [{}])[0]
+        vu = f"{a.get('slug')}|{a.get('titre')}|{a.get('nb_sources')}"
+        nom = "une.jpg?v=" + hashlib.sha1(vu.encode()).hexdigest()[:8]
+    return re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")https://lesfaits\.info/assets/(?:images/og-(?:home|default)|partage/\w+)\.jpg(?:\?v=\w+)?',
+                  lambda m: m[1] + f"https://lesfaits.info/assets/partage/{nom}", t)
 
 # Chrome télécharge la page visée dès qu'on pose le doigt ou qu'on s'attarde sur un
 # lien ; les autres navigateurs passent par le petit relais à la fin de JS. « prefetch »

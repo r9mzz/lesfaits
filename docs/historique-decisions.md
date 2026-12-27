@@ -3328,8 +3328,12 @@ partage datait de l'ancien logo.
 - **Remplacée le 27/12** : Nahil a refusé ces neuf cartes (« dégueulasse » : aplats
   de couleur, titres énormes, neuf fois la même). Une seule image pour tout le site,
   choisie par lui parmi trois : le nom du journal, une vraie brève, du vide. Le nom
-  a été agrandi pour rester lisible sur Discord (320 px de large). Sans date, avec
-  une brève qui ne vieillit pas. Une brève sans photo prend le logo seul.
+  a été agrandi pour rester lisible sur Discord (320 px de large). Une brève sans
+  photo prend le logo seul. Le même jour, à sa demande, l'image montre la brève la
+  plus récente, redessinée à chaque mise en ligne (moins d'une seconde) ; essayée sur
+  les 252 titres publiés, aucun ne déborde (corps 38, réduit jusqu'à 29 pour le plus
+  long, 116 signes). L'adresse porte un `?v=` tiré de la brève, sinon les réseaux
+  ressortent l'image déjà vue. Un lien déjà partagé garde l'image du jour où il l'a été.
 - **Trouvé en testant** : avec `<base href="/">`, le filtre écrivait `/?cat=tech` au
   lieu de `/breves.html?cat=tech` ; un rechargement ramenait à l'accueil.
 

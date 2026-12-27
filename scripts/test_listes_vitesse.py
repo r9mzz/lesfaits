@@ -68,11 +68,41 @@ def test_vignette_de_partage():
     from PIL import Image
     for f, t in PAGES.items():
         images = set(re.findall(r'(?:og:image|twitter:image)" content="([^"]+)"', t))
-        assert images == {"https://lesfaits.info/assets/partage/une.jpg"}, (f, images)
+        assert len(images) == 1 and re.fullmatch(r"https://lesfaits\.info/assets/partage/une\.jpg\?v=\w{8}", next(iter(images))), (f, images)
     fichiers = {p.stem: p for p in cartes_partage.DOSSIER.glob("*.jpg")}
-    assert set(fichiers) == set(cartes_partage.CARTES)
+    assert set(fichiers) == {"une", "logo"}
     for p in fichiers.values():
         assert Image.open(p).size == (1200, 630) and p.stat().st_size < 300_000  # WhatsApp n'affiche rien au-delà
+
+
+def test_l_adresse_de_la_vignette_suit_la_derniere_breve():
+    """Même adresse = même image gardée en mémoire par WhatsApp ou Discord."""
+    meta = '<meta property="og:image" content="https://lesfaits.info/assets/images/og-home.jpg"/>'
+    garde, vues = dict(U._ARTICLES), []
+    for titre in ("Un", "Un", "Un corrigé", "Deux"):
+        U._ARTICLES[U.RACINE_COURANTE[0]] = [{"slug": "s", "titre": titre, "nb_sources": 3}, {"slug": "vieille", "titre": "Vieille"}]
+        t = U.partage(meta, Path("index.html"))
+        assert U.partage(t, Path("index.html")) == t
+        vues.append(t)
+    U._ARTICLES.clear(); U._ARTICLES.update(garde)
+    assert vues[0] == vues[1] and len(set(vues)) == 3
+
+
+def test_ce_que_montre_la_vignette():
+    racine = Path(tempfile.mkdtemp())
+    for d in ("articles", "assets/images"):
+        (racine / d).mkdir(parents=True)
+    a = {"slug": "x", "titre": "Un « titre » & <b>", "categorie": "tech", "nb_sources": 3}
+    (racine / "assets/images/x.jpg").write_bytes(b"x")
+    def q(source):
+        (racine / "articles/x.html").write_text(f"<!-- Image source: {source} -->", encoding="utf-8")
+        return cartes_partage.champs(a, racine)
+    assert q("Pexels / A | Type: pexels")["i"] == "x.jpg" and "p" not in q("Pexels / A | Type: pexels")
+    assert q("A / Wikimedia Commons (CC BY-SA 4.0) | Type: wikimedia")["p"] == "Photo : A / Wikimedia Commons (CC BY-SA 4.0)"
+    assert "i" not in q("Les Faits | Type: default"), "l'image de remplacement n'est pas une photo"
+    assert q("Pexels / A | Type: pexels")["t"] == a["titre"] and q("Pexels / A | Type: pexels")["r"] == "Tech"
+    gabarit = (RACINE / "templates/carte-partage.html").read_text(encoding="utf-8")
+    assert "innerHTML" not in gabarit, "un titre est du texte, jamais du HTML"
 
 
 def test_une_breve_sans_photo_ne_montre_pas_le_titre_d_une_autre():

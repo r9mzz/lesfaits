@@ -122,6 +122,13 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: python scripts/check_seo.py
+      # 27/12 : l'image affichée quand on partage le site montre la dernière brève.
+      # Jamais bloquante : sans Chrome, l'image du dépôt reste en place.
+      - name: Dessiner la vignette de partage
+        if: ${{ steps.garde.outputs.passer != 'true' && github.event.inputs.dry_run != 'true' }}
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/cartes_partage.py || echo "::warning::Vignette de partage non redessinée"
       - name: Déployer vers lesfaits-site
         if: ${{ steps.garde.outputs.passer != 'true' && github.event.inputs.dry_run != 'true' }}
         env:

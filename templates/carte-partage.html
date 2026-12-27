@@ -1,23 +1,37 @@
 <!doctype html>
 <!-- Vignette affichée quand on partage un lien (1200 × 630). Rendue par
-     scripts/cartes_partage.py ; ?seul=1 ne garde que le logo -->
+     scripts/cartes_partage.py, qui passe la brève dans l'adresse :
+     ?t=titre&r=rubrique&c=couleur&s=sources&i=photo&p=crédit. Sans titre : le logo seul -->
 <html lang="fr"><meta charset="utf-8">
 <style>
 @font-face{font-family:"Schibsted";src:url(../src/fonts/schibsted.woff2) format("woff2");font-weight:400 900}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;background:#F5F5F4;color:#111112;font-family:"Schibsted";-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px}
+body{width:1200px;height:630px;overflow:hidden;background:#F5F5F4;color:#111112;font-family:"Schibsted";-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;position:relative}
 .logo{font-weight:700;font-size:76px;letter-spacing:-.05em;line-height:1;white-space:nowrap}
 .logo i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:#2F54FF;margin-left:.05em}
 .breve{width:800px;background:#fff;border-radius:40px;padding:14px;display:flex;gap:38px;align-items:center;box-shadow:0 0 0 1px #0000000a,0 2px 4px #00000008,0 40px 80px -40px #0000002e}
 .breve img{width:340px;height:300px;object-fit:cover;border-radius:26px;flex:none}
-.rub{font-size:21px;color:#3B63BE;font-weight:600;letter-spacing:-.01em}
-h1{font-size:38px;font-weight:600;letter-spacing:-.035em;line-height:1.14;margin:14px 0 24px;padding-right:22px;text-wrap:balance}
+.rub{font-size:21px;font-weight:600;letter-spacing:-.01em}
+h1{font-size:38px;font-weight:600;letter-spacing:-.035em;line-height:1.14;margin:14px 0 24px;padding-right:22px;text-wrap:balance;overflow-wrap:break-word}
+.sans-photo img{display:none}.sans-photo #b{padding:30px 34px}.sans-photo{width:auto;max-width:800px}
+.credit{position:absolute;right:28px;bottom:22px;font-size:15px;color:#8B8B90}
 .src{display:inline-flex;align-items:center;gap:9px;font-size:20px;font-weight:600;color:#1D6B3F;background:#E9F6EE;border-radius:99px;padding:8px 17px}
 .src:before{content:"";width:9px;height:9px;border-radius:50%;background:#2FA35F}
 .seul .breve{display:none}.seul .logo{font-size:120px}
 </style>
 <div class="logo">lesfaits<i></i></div>
-<!-- Une vraie brève du site, choisie parce qu'elle ne vieillit pas ; photo Pexels (Max Chen) -->
-<div class="breve"><img src="../assets/images/avions-bruyants-interdits-charles-de-gaulle-2033.jpg" alt="">
-<div><div class="rub">Société</div><h1>Les avions les plus bruyants interdits à Roissy d’ici 2033</h1><span class="src">6 sources</span></div></div>
-<script>if(location.search.includes("seul"))document.body.className="seul"</script></html>
+<div class="breve"><img alt=""><div id="b"><div class="rub"></div><h1></h1><span class="src"></span></div></div>
+<div class="credit"></div>
+<script>
+function $(s){return document.querySelector(s)}
+function poser(q){
+  document.body.className=q.get("t")?"":"seul";
+  $(".rub").textContent=q.get("r");$(".rub").style.color="#"+q.get("c");$("h1").textContent=q.get("t");
+  $(".src").textContent=q.get("s")+" sources";$(".credit").textContent=q.get("p")||"";
+  $(".breve").classList.toggle("sans-photo",!q.get("i"));if(q.get("i"))$("img").src="../assets/images/"+q.get("i");
+  // un titre long se réduit jusqu'à tenir à côté de la photo
+  for(var g=38;g>22;g--){$("h1").style.fontSize=g+"px";if($("#b").offsetHeight<=290&&$("h1").scrollWidth<=$("h1").clientWidth)break}
+  return g;
+}
+document.fonts.load('600 38px "Schibsted"').then(function(){poser(new URLSearchParams(location.search))});
+</script></html>
