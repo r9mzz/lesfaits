@@ -1,40 +1,24 @@
-"""Vignettes affichées quand on partage un lien du site (26/12, Nahil : « trop ancienne »).
+"""Vignettes affichées quand on partage un lien du site (27/12, choisie par Nahil).
 
-Avant : une carte beige à l'ancien logo pour l'accueil, et pour les Brèves une photo de
-cérémonie de la Sorbonne. Ici, une carte par page de liste, avec la typographie du site
-et le point du logo dans la couleur de la rubrique. À relancer seulement si le dessin
-change (Chrome ou Edge requis) : python scripts/cartes_partage.py
+Deux images : « une » (le nom du journal et une vraie brève) pour toutes les pages du
+site, « logo » (le nom seul) pour une brève sans photo, qui ne doit pas montrer le
+titre d'une autre. À relancer seulement si le dessin change (Chrome ou Edge requis) :
+python scripts/cartes_partage.py. Donner alors un nouveau nom aux fichiers : les
+réseaux gardent en mémoire l'image d'une adresse déjà vue.
 """
-import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urlencode
 
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER = RACINE / "assets" / "partage"
-DEVISE = "Les faits, sans notre avis."
+CARTES = {"une": "", "logo": "?seul=1"}  # nom du fichier → paramètre du gabarit
 NAVIGATEURS = ("chrome", "google-chrome", "chromium", "msedge",
                r"C:\Program Files\Google\Chrome\Application\chrome.exe",
                r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
-
-
-def cartes() -> dict:
-    """nom → paramètres du gabarit ; les couleurs viennent de src/v4.css, seul endroit où elles sont définies."""
-    css = (RACINE / "src/v4.css").read_text(encoding="utf-8")
-    teintes = dict(re.findall(r"^\.r--(\w+),[^{]*\{--r:#([0-9A-F]{6})\}", css, re.M))
-    noms = {"societe": "Société", "science": "Science", "economie": "Économie", "tech": "Tech",
-            "sante": "Santé", "environnement": "Environnement"}
-    toutes = {"accueil": {"t": "Les faits,|sans notre avis.", "g": 136,
-                          "s": "Un journal écrit par IA, qui donne toutes ses sources."},
-              "articles": {"t": "Articles", "g": 184, "s": DEVISE},
-              "breves": {"t": "Brèves", "g": 184, "s": DEVISE}}
-    for c, n in noms.items():
-        toutes[c] = {"t": n, "g": 140 if len(n) > 10 else 184, "s": DEVISE, "c": teintes[c]}
-    return toutes
 
 
 def main() -> int:
@@ -51,19 +35,19 @@ def main() -> int:
             png = Path(tmp) / f"{nom}.png"
             subprocess.run([nav, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
                             f"--user-data-dir={tmp}/{nom}", "--window-size=1200,630", "--virtual-time-budget=3000",
-                            f"--screenshot={png}", f"{gabarit}?{urlencode(q)}"], capture_output=True, timeout=60)
+                            f"--screenshot={png}", f"{gabarit}{q}"], capture_output=True, timeout=60)
             Image.open(png).convert("RGB").save(DOSSIER / f"{nom}.jpg", quality=90, optimize=True)
             return nom
         with ThreadPoolExecutor(4) as pool:
-            print("cartes :", ", ".join(pool.map(rendre, cartes().items())))
+            print("cartes :", ", ".join(pool.map(rendre, CARTES.items())))
     # Les deux anciens noms servent encore : logo de l'éditeur dans les données des
     # articles, et image d'une brève sans photo.
-    accueil = Image.open(DOSSIER / "accueil.jpg")
+    logo = Image.open(DOSSIER / "logo.jpg")
     for nom in ("og-home", "og-default"):
         base = RACINE / "assets" / "images" / nom
-        accueil.save(f"{base}.jpg", quality=90, optimize=True)
-        accueil.save(f"{base}.webp", quality=88)
-        accueil.resize((480, 252), Image.LANCZOS).save(f"{base}-480.webp", quality=88)
+        logo.save(f"{base}.jpg", quality=90, optimize=True)
+        logo.save(f"{base}.webp", quality=88)
+        logo.resize((480, 252), Image.LANCZOS).save(f"{base}-480.webp", quality=88)
     return 0
 
 

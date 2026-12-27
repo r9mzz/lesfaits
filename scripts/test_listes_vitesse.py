@@ -68,10 +68,18 @@ def test_vignette_de_partage():
     from PIL import Image
     for f, t in PAGES.items():
         images = set(re.findall(r'(?:og:image|twitter:image)" content="([^"]+)"', t))
-        assert len(images) == 1 and "/assets/partage/" in next(iter(images)), (f, images)
-        fichier = RACINE / next(iter(images)).split("lesfaits.info/")[1]
-        assert Image.open(fichier).size == (1200, 630) and fichier.stat().st_size < 300_000
-    assert {f"{n}.jpg" for n in cartes_partage.cartes()} == {p.name for p in cartes_partage.DOSSIER.glob("*.jpg")}
+        assert images == {"https://lesfaits.info/assets/partage/une.jpg"}, (f, images)
+    fichiers = {p.stem: p for p in cartes_partage.DOSSIER.glob("*.jpg")}
+    assert set(fichiers) == set(cartes_partage.CARTES)
+    for p in fichiers.values():
+        assert Image.open(p).size == (1200, 630) and p.stat().st_size < 300_000  # WhatsApp n'affiche rien au-delà
+
+
+def test_une_breve_sans_photo_ne_montre_pas_le_titre_d_une_autre():
+    meta = '<meta property="og:image" content="https://lesfaits.info/assets/%s"/>'
+    article = Path("articles/une-breve.html")
+    assert "partage/logo.jpg" in U.partage(meta % "images/og-default.jpg", article)
+    assert U.partage(meta % "images/une-breve.jpg", article) == meta % "images/une-breve.jpg", "une vraie photo reste"
 
 
 def test_page_suivante_preparee():

@@ -3325,6 +3325,11 @@ partage datait de l'ancien logo.
 - **Vignette.** `scripts/cartes_partage.py` dessine neuf images 1200 × 630. Les
   anciennes `og-home` et `og-default` (une photo de la Sorbonne, partagée pour
   Articles, Brèves et la page Méthode) reçoivent la même image que l'accueil.
+- **Remplacée le 27/12** : Nahil a refusé ces neuf cartes (« dégueulasse » : aplats
+  de couleur, titres énormes, neuf fois la même). Une seule image pour tout le site,
+  choisie par lui parmi trois : le nom du journal, une vraie brève, du vide. Le nom
+  a été agrandi pour rester lisible sur Discord (320 px de large). Sans date, avec
+  une brève qui ne vieillit pas. Une brève sans photo prend le logo seul.
 - **Trouvé en testant** : avec `<base href="/">`, le filtre écrivait `/?cat=tech` au
   lieu de `/breves.html?cat=tech` ; un rechargement ramenait à l'accueil.
 

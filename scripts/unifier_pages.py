@@ -115,11 +115,11 @@ def rubrique(cat):
     return _liste(_NOMS_RUB[cat], "Les brèves et les articles, tous sourcés, du plus récent au plus ancien.", compte, filtres, l)
 
 # ── Vignette de partage et vitesse (26/12) ─────────────────────────────────
-_CARTE_PARTAGE = {"archive": "articles", "breves": "breves", **{c: c for c in _NOMS_RUB}}
 def partage(t, p):
-    """Les pages sans photo à elles prennent la vignette du site (scripts/cartes_partage.py)."""
-    nom = _CARTE_PARTAGE.get(p.stem, "accueil") if p.parent.name != "articles" else "accueil"
-    return re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")https://lesfaits\.info/assets/images/og-(?:home|default)\.jpg',
+    """Les pages sans photo à elles prennent la vignette du site (scripts/cartes_partage.py).
+    Une brève sans photo prend le logo seul : l'autre image montre le titre d'une autre brève."""
+    nom = "logo" if p.parent.name == "articles" else "une"
+    return re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")https://lesfaits\.info/assets/(?:images/og-(?:home|default)|partage/\w+)\.jpg',
                   lambda m: m[1] + f"https://lesfaits.info/assets/partage/{nom}.jpg", t)
 
 # Chrome télécharge la page visée dès qu'on pose le doigt ou qu'on s'attarde sur un
