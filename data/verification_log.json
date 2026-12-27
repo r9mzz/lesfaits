@@ -111725,5 +111725,261 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "hezbollah-confirme-mort-chef-militaire-abou-issa",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T19:07:57",
+    "problemes_initiaux": 4,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Bilal Abou Issa, chef militaire du Hezbollah, a été tué samedi 26 décembre par une frappe israélienne dans la banlieue sud de Beyrouth, a annoncé le mouvement dimanche.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon RTS, Mediapart, L'Express et La Libre Belgique, la frappe a visé un appartement dans un complexe résidentiel à Dohat al-Hoss, et l'armée israélienne avait annoncé samedi avoir ciblé ce « chef d'état-major » du mouvement afin d'éliminer une menace immédiate.",
+          "ecart": "Le détail du lieu (appartement, complexe résidentiel, Dohat al-Hoss) est attribué aux 4 médias mais provient de l'ANI dans les extraits ; les médias le rapportent mais ne sont pas la source primaire du détail."
+        },
+        "faits_2": {
+          "phrase": "Agé de 55 ans, Bilal Abou Issa avait pris le commandement militaire du Hezbollah en 2025.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "Il s'agit du troisième chef militaire du mouvement pris pour cible depuis l'ouverture d'un front contre Israël en soutien au Hamas.",
+          "ecart": "L'attribution « d'après l'armée israélienne » est absente de l'article ; le fait est reformulé en constat neutre."
+        },
+        "faits_4": {
+          "phrase": "Les funérailles sont prévues dimanche à Haret Hreik, dans la banlieue sud de la capitale.",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "Le Hezbollah a suspendu son blocage des axes menant à l'aéroport de Beyrouth pour permettre ces funérailles, tout en assurant que la mort de son chef militaire ne le dissuaderait pas de poursuivre sa mobilisation contre le gouvernement libanais.",
+          "ecart": "La citation est du comité d'organisation de la mobilisation, pas directement du Hezbollah ; l'article simplifie l'attribution."
+        }
+      },
+      "date_evenement": "2026-12-26",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "accusation_presentee_comme_fait",
+          "phrase_exacte": "Il s'agit du troisième chef militaire du mouvement pris pour cible depuis l'ouverture d'un front contre Israël en soutien au Hamas.",
+          "explication": "La source [1] attribue ce chiffre à l'armée israélienne (« d'après l'armée israélienne, du troisième chef militaire ») ; l'article reformule en constat neutre sans attribution, ce qui transforme une affirmation militaire en fait établi par la rédaction."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "accusation_presentee_comme_fait",
+          "phrase_exacte": "Le Hezbollah a suspendu son blocage des axes menant à l'aéroport de Beyrouth pour permettre ces funérailles, tout en assurant que la mort de son chef militaire ne le dissuaderait pas de poursuivre sa mobilisation contre le gouvernement libanais.",
+          "explication": "La source [1] attribue la déclaration au « comité d'organisation de la mobilisation dans un communiqué », non directement au Hezbollah ; l'article simplifie l'attribution en prêtant la citation au mouvement lui-même."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Il s'agit du troisième chef militaire du mouvement pris pour cible depuis l'ouverture d'un front contre Israël en soutien au Hamas.",
+          "explication": "La phrase reprend quasi mot pour mot la structure et le vocabulaire de la source [1] (« Il s'agit, d'après l'armée israélienne, du troisième chef militaire du Hezbollah pris pour cible depuis que le mouvement chiite a ouvert un front contre Israël en soutien à son allié palestinien, le Hamas ») sans guillemets ni reformulation substantielle."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Le Hezbollah a suspendu son blocage des axes menant à l'aéroport de Beyrouth pour permettre ces funérailles, tout en assurant que la mort de son chef militaire ne le dissuaderait pas de poursuivre sa mobilisation contre le gouvernement libanais.",
+          "explication": "La première partie reprend mot pour mot la structure de la source [1] (« Le Hezbollah […] a suspendu son blocage des axes menant à l'aéroport de Beyrouth, pour les funérailles dimanche de son chef militaire ») et la seconde paraphrase étroitement la citation source sans guillemets."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Hezbollah confirme la mort de son chef militaire Bilal Abou Issa",
+    "n_sources": 4,
+    "n_mots": 159,
+    "titre_rss": "Le Hezbollah annonce la mort de son chef militaire dans une frappe israélienne, le blocage de l'aéroport de Beyrouth suspendu",
+    "matiere_faits_distincts": 2124,
+    "matiere_redondance": 0.3,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 12,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "rer-b-sud-paris-reprise-trafic-date-incertaine",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T19:35:37",
+    "problemes_initiaux": 1,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-26",
+        "phrases": [
+          {
+            "phrase": "La RATP a annoncé le 26 décembre que la reprise du trafic du RER B entre Antony et Le Guichet, interrompu depuis un incendie survenu le 19 décembre en gare de Massy Palaiseau, interviendra à une date indéterminée.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon Europe 1 et Libération, sept gares dans les Hauts-de-Seine et l'Essonne restent actuellement non desservies en train sur ce tronçon.",
+            "ecart": ""
+          },
+          {
+            "phrase": "La RATP avait initialement évoqué une reprise au plus tôt le 28 décembre, mais un communiqué publié samedi indique que la circulation ne pourra pas reprendre en début de semaine prochaine.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Un nouveau point de situation sera communiqué dans ce sens.",
+            "ecart": "L'article omet la précision temporelle « en début de semaine » présente dans la source."
+          },
+          {
+            "phrase": "Plus d'une centaine de personnes sont mobilisées pour remettre en état les installations endommagées par l'incendie.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Des bus de substitution sont assurés pour les voyageurs concernés.",
+            "ecart": "L'article dit « assurés » (faits) alors que la source dit « proposés » (disponibilité), ce qui est un engagement plus fort."
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Des bus de substitution sont assurés pour les voyageurs concernés.",
+          "explication": "La source [1] dit « Des bus de substitution sont proposés aux voyageurs » ; « assurés » (qui garantit un service effectif) est plus engageant que « proposés » (qui indique une disponibilité), ce qui modifie le sens du fait."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "RER B au sud de Paris : reprise du trafic à date incertaine",
+    "n_sources": 2,
+    "n_mots": 127,
+    "titre_rss": "Pas de retour à la normale sur le RER B au sud de Paris en début de semaine prochaine",
+    "matiere_faits_distincts": 1656,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "cedric-gouagout-lanceur-alerte-mine-imerys-mort-glomel",
+    "statut": "rejete_sensible",
+    "date": "2026-12-27T19:37:31",
+    "sujet_sensible": true,
+    "raison": "L'article mentionne une enquête pénale en cours (parquet de Saint-Brieuc, infractions présumées en matière de santé au travail) visant nommément une entreprise (Imerys) et fait référence à une procédure judiciaire (faute inexcusable) non encore jugée.",
+    "article_type": "breve",
+    "titre": "Cédric Gouagout, lanceur d'alerte contre la mine d'Imerys, est mort à 44 ans",
+    "n_sources": 5,
+    "n_mots": 185,
+    "titre_rss": "Mort du lanceur d’alerte de la mine d’Imerys des suites d’une maladie respiratoire",
+    "matiere_faits_distincts": 1364,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "canada-recommande-argent-liquide-cyberattaques",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-27T19:39:35",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Le Canada a appelé le 15 décembre ses citoyens à conserver de l'argent liquide et à préparer une trousse d'urgence, face à la multiplication des cyberattaques ciblant les infrastructures numériques du pays.",
+          "ecart": "La source [1] dit 'face à la multiplication des ...' (tronqué, probablement 'cyberattaques' mais sans mention explicite de 'infrastructures numériques'). L'article ajoute 'ciblant les infrastructures numériques du pays' qui n'apparaît pas dans l'extrait."
+        },
+        "fait1": {
+          "phrase": "Selon Le Monde et AP News, cette recommandation s'inscrit dans un contexte de cyberattaques ayant déjà compromis des données gouvernementales canadiennes début décembre.",
+          "ecart": ""
+        },
+        "fait2": {
+          "phrase": "Le Premier ministre Mark Carney a indiqué que ces attaques pouvaient temporairement paralyser des villes entières, expliquant pourquoi son gouvernement conseillait de disposer d'argent en espèces, de cartes papier et de documents imprimés.",
+          "ecart": "L'article dit 'cartes papier' alors que la source dit 'paper maps' (cartes papier au sens de cartes géographiques). 'Cartes papier' en français peut être ambigu mais la source dit 'maps', pas 'cards'."
+        },
+        "fait3": {
+          "phrase": "Le 1er décembre, le Canada avait confirmé le vol de données gouvernementales et signalé une activité non autorisée dans ses réseaux, apparemment liée à des outils d'intelligence artificielle, en avertissant que certains services publics en ligne pouvaient être temporairement indisponibles.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-15",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le Premier ministre Mark Carney a indiqué que ces attaques pouvaient temporairement paralyser des villes entières, expliquant pourquoi son gouvernement conseillait de disposer d'argent en espèces, de cartes papier et de documents imprimés.",
+          "explication": "La source [2] dit 'paper maps' (cartes géographiques papier), et non 'cartes papier' au sens de cartes bancaires papier. L'article a traduit 'maps' par 'cartes papier' qui est ambigu et trompeur en français — 'cartes papier' évoque naturellement des cartes de paiement, alors que la source parle de cartes géographiques."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "face à la multiplication des cyberattaques ciblant les infrastructures numériques du pays",
+          "explication": "L'extrait [1] s'arrête à 'face à la multiplication des ...' sans préciser 'ciblant les infrastructures numériques du pays'. Cette qualification ajoutée dans le résumé n'est étayée par aucun extrait fourni."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 4, et 4 sources sont listées, mais les sources [3] et [4] sont deux articles AP News distincts du même 1er décembre couvrant le même événement (cyberattaque confirmée + activité IA détectée). Le champ qualite_sources indique 'secondaire: 2' ce qui semble sous-compter par rapport aux 4 entrées. De plus, les sources [3] et [4] sont deux dépêches AP News sur le même événement du même jour — elles pourraient être comptées comme une seule source primaire (AP News) plutôt que deux sources secondaires distinctes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Canada recommande aux citoyens de conserver des espèces face aux cyberattaques",
+    "n_sources": 4,
+    "n_mots": 128,
+    "titre_rss": "Canada: ce que l'on sait de la ruée sur l'argent liquide après l'alerte aux cyberattaques",
+    "matiere_faits_distincts": 883,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 12,
+    "sens": [
+      0
+    ]
   }
 ]
