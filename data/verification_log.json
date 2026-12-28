@@ -111981,5 +111981,398 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "serbie-radomir-saicic-elu-president-premier-tour",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-28T07:23:38",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Radomir Saicic, novice en politique, est élu président de Serbie dès le premier tour avec 84,75 % des suffrages selon les résultats de la Commission électorale publiés le 27 décembre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon Europe 1, Le Temps, RTS et TV5 Monde, la Commission électorale a publié des résultats issus de près de 98 % des bureaux de vote, donnant Radomir Saicic à 84,75 %.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Liste étudiante, qui contrôle le Parlement serbe, revendique de son côté 86,6 % des suffrages.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le taux de participation a plafonné autour de 33 %, un scrutin peu mobilisé en partie calé sur les fêtes de fin d'année.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Agé de 65 ans, Radomir Saicic était novice en politique.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les deux autres candidats, l'ancien ministre de l'Intérieur Ivica Dacic et l'homme d'affaires Bogoljub Karic, ont recueilli respectivement 8,5 % et 4,19 % des suffrages.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le parti du président démissionnaire Aleksandar Vucic, le SNS, ne présentait aucun candidat et n'avait donné aucune consigne de vote.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les fonctions présidentielles, essentiellement protocolaires, donnent au chef de l'État la direction de l'armée et des prérogatives diplomatiques.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La présidente de la Commission européenne Ursula von der Leyen a félicité le nouveau président sur X.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-27",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les deux autres candidats, l'ancien ministre de l'Intérieur Ivica Dacic et l'homme d'affaires Bogoljub Karic, ont recueilli respectivement 8,5 % et 4,19 % des suffrages.",
+          "explication": "Les sources [2] et [4] qualifient Ivica Dacic de « ministre sortant de l'Intérieur » (sortant, c'est-à-dire en fonction au moment de l'élection), tandis que l'article le présente comme « ancien ministre de l'Intérieur », ce qui suggère qu'il n'était plus en fonction — une nuance qui change le sens."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Europe 1, Le Temps, RTS et TV5 Monde, la Commission électorale a publié des résultats issus de près de 98 % des bureaux de vote, donnant Radomir Saicic à 84,75 %.",
+          "explication": "Les sources [1] (Europe 1), [2] (Le Temps, qui crédite explicitement l'AFP) et [4] (TV5 Monde, signé AFP Par Mina PEJAKOVIC) reprennent le même dépêche AFP avec un contenu quasi identique ; elles ne constituent qu'une seule source primaire (l'AFP) et non trois sources indépendantes, ce qui fausse le décompte de sources secondaires indépendantes."
+        },
+        {
+          "bloc": 2,
+          "section": "positions",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ qualite_sources classe 3 sources comme secondaires et 1 comme tertiaire, mais les sources [1], [2] et [4] sont toutes des dépêches AFP (la source [2] crédite explicitement « Le Temps avec l'AFP », la source [4] est signée « Par AFP ») ; elles devraient être regroupées comme dérivées d'une même source primaire, le décompte réel étant 1 source primaire (AFP via 3 médias) + 1 source indépendante (RTS)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Radomir Saicic élu président de Serbie dès le premier tour",
+    "n_sources": 4,
+    "n_mots": 190,
+    "titre_rss": "Présidentielle en Serbie : la Liste étudiante revendique la victoire de son candidat Radomir Saicic",
+    "matiere_faits_distincts": 1839,
+    "matiere_redondance": 0.31,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 18,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "canal-vidange-bauzemont-recherches-joy-valentin",
+    "statut": "rejete_sensible",
+    "date": "2026-12-28T07:30:09",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire en cours (enquête ouverte sous la direction du procureur de la République de Nancy) visant une disparition d'une mineure de 15 ans, non encore résolue.",
+    "article_type": "breve",
+    "titre": "Un canal vidé à Bauzemont pour retrouver l'adolescente Joy Valentin",
+    "n_sources": 4,
+    "n_mots": 172,
+    "titre_rss": "Meurthe-et-Moselle : mobilisation pour retrouver une adolescente disparue",
+    "matiere_faits_distincts": 807,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "elus-americains-opposition-intervention-militaire-cuba",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-28T07:38:47",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-27",
+        "phrases": [
+          {
+            "phrase": "Des élus américains de plusieurs partis se sont opposés dimanche 27 décembre à toute intervention militaire à Cuba, après le déploiement de 22 avions ravitailleurs en Floride et les propos de Donald Trump évoquant une « chance de libérer » l'île.",
+            "ecart": "L'article dit « le déploiement de 22 avions » alors que les sources disent « au moins 22 avions » — omission du minimum, ce qui présente un chiffre plancher comme un total exact."
+          },
+          {
+            "phrase": "Selon Europe 1, RTBF, TV5 Monde et Le Devoir, le sénateur démocrate Cory Booker a reproché au président américain de n'avoir fourni ni preuve d'une menace imminente, ni « justification convaincante », ni plan pour gérer les conséquences d'une frappe.",
+            "ecart": "« d'une frappe » remplace « à une intervention militaire » — la source ne parle pas de « frappe » mais d'« intervention militaire », terme plus large."
+          },
+          {
+            "phrase": "Hakeem Jeffries, chef des députés démocrates, a écrit que « une guerre d'agression n'est pas la solution ».",
+            "ecart": "Vide — citation exacte et attribution correcte."
+          },
+          {
+            "phrase": "Le sénateur démocrate Chris Van Hollen a dénoncé des préparatifs non autorisés par le Congrès, tandis que le sénateur républicain Rand Paul a ironisé sur le risque d'un nouveau conflit.",
+            "ecart": "Vide — contenu fidèle aux sources."
+          },
+          {
+            "phrase": "Des exercices militaires ont été menés en début de semaine près de la base navale de Guantanamo, dans l'est de Cuba.",
+            "ecart": "Vide — contenu fidèle aux sources."
+          },
+          {
+            "phrase": "Le chef de la diplomatie cubaine Bruno Rodriguez a dénoncé une présentation cynique et dangereuse de son pays comme menace, et le président cubain Miguel Diaz-Canel a affirmé que toute agression militaire serait dépourvue de légalité.",
+            "ecart": "Vide — contenu fidèle aux sources."
+          },
+          {
+            "phrase": "La Caricom a proposé sa médiation pour prévenir une confrontation.",
+            "ecart": "Vide — contenu fidèle à la source."
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "après le déploiement de 22 avions ravitailleurs en Floride",
+          "explication": "Les quatre sources indiquent « au moins 22 avions ravitailleurs » ; l'article omet le minimum, présentant un chiffre plancher comme un total exact."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Europe 1, RTBF, TV5 Monde et Le Devoir",
+          "explication": "Les quatre médias reprennent la dépêche AFP (source 3 : « Par AFP Par Svetlana SHKOLNIKOVA ») ; ils ne comptent pas comme quatre sources indépendantes mais comme une seule source primaire relayée quatre fois."
+        },
+        {
+          "bloc": 2,
+          "section": "positions",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 4",
+          "explication": "Le compteur affiche 4 sources mais les quatre médias cités reprennent la même dépêche AFP ; le nombre réel de sources indépendantes est 1."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Des élus américains s'opposent à une intervention militaire à Cuba",
+    "n_sources": 4,
+    "n_mots": 190,
+    "titre_rss": "Aux États-Unis, des élus mettent en garde contre une offensive militaire à Cuba",
+    "matiere_faits_distincts": 1949,
+    "matiere_redondance": 0.22,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 9,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "tel-aviv-emeutes-manifestation-antigouvernementale-31-blesses",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-28T07:46:54",
+    "article_type": "breve",
+    "titre": "Tel-Aviv : 31 policiers blessés lors d'émeutes antigouvernementales",
+    "n_sources": 3,
+    "n_mots": 202,
+    "titre_rss": "Israël : scènes de chaos à Tel-Aviv et racisme débridé lors de nouvelles manifestations antigouvernementales",
+    "matiere_faits_distincts": 2080,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "singapour-inculpe-megaspeed-blanchiment-puces-nvidia",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-28T07:52:18",
+    "article_type": "breve",
+    "titre": "Singapour inculpe Megaspeed pour blanchiment lié aux puces Nvidia",
+    "n_sources": 4,
+    "n_mots": 183,
+    "titre_rss": "Éclaboussé par le scandale Nvidia, Megaspeed également dans la tourmente à Singapour, pour des infractions financières",
+    "matiere_faits_distincts": 2101,
+    "matiere_redondance": 0.14,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "sheikh-hasina-frontiere-bangladesh-retour-exil",
+    "statut": "rejete_sensible",
+    "date": "2026-12-28T07:55:52",
+    "sujet_sensible": true,
+    "raison": "Sheikh Hasina est condamnée à mort par contumace dans une affaire judiciaire pénale en cours au Bangladesh ; l'article mentionne sa condamnation et la menace d'arrestation, ce qui touche à une procédure pénale visant une personne nommée.",
+    "article_type": "breve",
+    "titre": "Sheikh Hasina arrive à la frontière du Bangladesh après deux ans d'exil",
+    "n_sources": 4,
+    "n_mots": 213,
+    "titre_rss": "Bangladesh : l'ex-Première ministre Hasina revient à la frontière après plus de deux ans d'exil",
+    "matiere_faits_distincts": 2665,
+    "matiere_redondance": 0.19,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "parents-enfant-handicape-deblocage-per",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-28T08:06:50",
+    "article_type": "breve",
+    "titre": "Décret du 27 décembre : déblocage anticipé du PER pour parents d'enfants handicapés",
+    "n_sources": 5,
+    "n_mots": 184,
+    "titre_rss": "Les parents d’un enfant handicapé vont pouvoir débloquer leur plan épargne retraite",
+    "matiere_faits_distincts": 786,
+    "matiere_redondance": 0.09,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "decision_officielle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "el-nino-200-morts-amerique-latine-decembre-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-28T08:29:01",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Euronews, Le Monde et La Tribune, le phénomène El Niño a provoqué des inondations, glissements de terrain et vagues de chaleur dans plusieurs pays d'Amérique du Sud, faisant plus de 200 morts au total depuis août.",
+          "ecart": "Le chiffre « plus de 200 » est confirmé par [1], mais la mention « depuis août » n'apparaît dans aucun extrait pour ce total global — [3] l'emploie uniquement pour les 89 morts en Équateur. L'article étend la borne temporelle « depuis août » à l'ensemble du bilan de 200+ morts sans que les sources ne le confirment."
+        },
+        {
+          "phrase": "au Paraguay le fleuve du même nom a atteint 9,03 mètres au port d'Asunción, dépassant le record de 9,01 mètres établi en 1983.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Au moins 28 personnes y sont mortes et 41 276 ont été déplacées dans la capitale.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Dans tout le pays, 45 475 familles ont été touchées et 11 793 personnes ont rejoigné 166 refuges.",
+          "ecart": "L'article omet « au moins » devant 45 475 familles, alors que la source [1] dit « au moins 45 475 familles »."
+        },
+        {
+          "phrase": "Les inondations affectent 16 des 17 départements paraguayens, et le gouvernement a déclaré l'état de « catastrophe climatique » pour une durée de 120 jours.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Une localité de 7 500 habitants a fait l'objet d'une évacuation préventive.",
+          "ecart": "L'article dit « 7 500 habitants » alors que la source dit « environ 7 500 habitants » — omission du qualificatif approximatif."
+        },
+        {
+          "phrase": "En Bolivie, le président Rodrigo Paz a confirmé 13 décès liés à des températures atteignant 42 °C dans le département de Tarija.",
+          "ecart": "La source [1] dit que le Service national de météorologie avait PRÉVU des températures entre 36 et 42 °C, pas qu'elles ont atteint 42 °C. L'article transforme une prévision en fait accompli."
+        },
+        {
+          "phrase": "Au Pérou, une coulée de boue a fait 73 morts, selon France Info.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Tribune indique que l'épisode en cours est le plus intense depuis le début des relevés météorologiques en 1950.",
+          "ecart": "La source [3] dit « relevés modernes », l'article dit « relevés météorologiques » — légère différence mais sens préservé."
+        }
+      ],
+      "date_evenement": "2026-12-27",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Dans tout le pays, 45 475 familles ont été touchées et 11 793 personnes ont rejoigné 166 refuges.",
+          "explication": "La source [1] dit « au moins 45 475 familles ont été touchées » ; l'article omet le qualificatif « au moins », présentant le chiffre comme exact alors que la source en fait un minimum."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "En Bolivie, le président Rodrigo Paz a confirmé 13 décès liés à des températures atteignant 42 °C dans le département de Tarija.",
+          "explication": "La source [1] indique que le Service national de météorologie avait PRÉVU des températures comprises entre 36 °C et 42 °C — il ne confirme pas que 42 °C ont effectivement été atteints. L'article transforme une prévision en fait accompli."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "faisant plus de 200 morts au total depuis août.",
+          "explication": "La source [1] dit « plus de 200 morts en Amérique latine » sans mentionner « depuis août ». La source [3] emploie « depuis août » uniquement pour les 89 morts en Équateur. L'article étend la borne temporelle « depuis août » au total global de 200+ morts sans appui dans les sources."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Une localité de 7 500 habitants a fait l'objet d'une évacuation préventive.",
+          "explication": "La source [1] dit « une localité d'environ 7 500 habitants » ; l'article omet « environ », présentant le chiffre comme exact alors que la source en fait une approximation."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "El Niño a fait plus de 200 morts en Amérique latine",
+    "n_sources": 4,
+    "n_mots": 192,
+    "titre_rss": "Pérou, Équateur, Paraguay : les ravages d'El Niño en Amérique du Sud",
+    "matiere_faits_distincts": 921,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
   }
 ]
