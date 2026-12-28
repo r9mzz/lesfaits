@@ -112374,5 +112374,766 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "etats-unis-frappes-cibles-militaires-havane-cuba",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-28T17:12:37",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Les États-Unis frappent des installations militaires dans le port de La Havane",
+    "n_sources": 4,
+    "n_mots": 204,
+    "titre_rss": "Cuba : les États-Unis frappent des cibles militaires à La Havane",
+    "matiere_faits_distincts": 1264,
+    "matiere_redondance": 0.26,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 10,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "macron-deplore-frappes-americaines-cuba-violation-droit-international",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-28T17:27:52",
+    "problemes_initiaux": 3,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Emmanuel Macron a déploré le 28 décembre des frappes aériennes américaines contre le port de La Havane, qualifiant cette action militaire de violation du droit international et appelant Washington à la retenue.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon LCP, Europe 1, Le Parisien et Le Figaro, le président français a publié sa réaction sur le réseau social X quelques heures après les frappes.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Quai d'Orsay a de son côté publié un communiqué exprimant la grave préoccupation de la France.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Macron a également appelé le régime cubain à faire droit aux aspirations du peuple cubain à la liberté et à la prospérité.",
+          "ecart": ""
+        },
+        {
+          "phrase": "D'après ONU Info, le secrétaire général de l'ONU a jugé que l'attaque militaire américaine contre Cuba viole le droit international.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le chef de l'État a estimé que l'ingérence militaire ne produit jamais le changement que seuls les peuples mènent pour eux-mêmes.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Selon LCP, Europe 1, Le Parisien et Le Figaro, le président français a publié sa réaction sur le réseau social X quelques heures après les frappes.",
+          "explication": "Les États-Unis (Donald Trump) sont l'acteur principal de la frappe militaire mais aucune réaction américaine n'est rapportée dans l'article, alors que la source [5] contient la déclaration de Trump ('It was a direct threat to our territory', menace de frappes supplémentaires) et que la source [1] mentionne qu'il 'promet de nouvelles frappes en cas de riposte'."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Selon LCP, Europe 1, Le Parisien et Le Figaro, le président français a publié sa réaction sur le réseau social X quelques heures après les frappes.",
+          "explication": "Le régime cubain est directement concerné par la frappe et met en cause la justification américaine, mais aucune position de Miguel Díaz-Canel n'est rapportée, alors que la source [5] contient sa réponse ('Cuba has neither acquired nor developed offensive weaponry to attack US territory and will not do so in the future') et son annonce de rupture des relations diplomatiques."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon LCP, Europe 1, Le Parisien et Le Figaro, le président français a publié sa réaction sur le réseau social X quelques heures après les frappes.",
+          "explication": "Les quatre sources (LCP, Europe 1, Le Parisien, Le Figaro) rapportent le même tweet de Macron et le même communiqué du Quai d'Orsay ; ce sont quatre reprises d'une même déclaration présidentielle, pas quatre sources indépendantes. Le compteur de qualité (primaire:1, secondaire:3, tertiaire:1) surestime le nombre de sources réellement distinctes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Macron déplore à La Havane des frappes américaines qualifiées de violation du droit international",
+    "n_sources": 5,
+    "n_mots": 139,
+    "titre_rss": "Cuba: Emmanuel Macron \"déplore\" une attaque américaine \"menée en violation du droit international\"",
+    "matiere_faits_distincts": 2302,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "poutine-defaillance-technique-missile-russe-finlande",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-28T17:37:26",
+    "problemes_initiaux": 0,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Le 28 décembre, la présidence finlandaise a annoncé que Vladimir Poutine avait attribué, lors d'un appel téléphonique avec Alexander Stubb, l'intrusion d'un missile russe dans l'espace aérien finlandais à une défaillance technique.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon La Croix, Le Figaro et TV5 Monde, l'appel avait été initié par le président russe.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "L'engin s'agissait d'un missile de croisière Kh-101 transportant des explosifs, abattu le 23 décembre à 9h55 GMT dans le centre de la Finlande, à une vingtaine de kilomètres au nord-est de Pyhäjärvi."
+        }
+      }
+    },
+    "article_type": "breve",
+    "titre": "Poutine reconnaît une défaillance technique dans l'intrusion du missile en Finlande",
+    "n_sources": 3,
+    "n_mots": 161,
+    "titre_rss": "Guerre en Ukraine : l’intrusion d’un missile russe en Finlande due à « une défaillance technique » selon Poutine",
+    "matiere_faits_distincts": 1984,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 9,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "paracetamol-made-in-france-pharmacies-juillet-2027",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-28T17:55:17",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Dès juillet 2027, du paracétamol produit sur le sol français sera distribué dans les pharmacies, a annoncé le 28 décembre le ministère chargé de l'Industrie, sans répercussion sur le prix payé par le patient.",
+          "ecart": ""
+        },
+        {
+          "phrase": "le prix sera revalorisé de 6 centimes d'euros pour les industriels",
+          "ecart": ""
+        },
+        {
+          "phrase": "une baisse de 5 centimes sera appliquée à ceux qui n'utilisent pas le principe actif produit sur le sol français",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les laboratoires UPSA et Opella se sont engagés à acheter pendant cinq ans le principe actif fabriqué à Roussillon, dans l'Isère, par le chimiste Seqens",
+          "ecart": ""
+        },
+        {
+          "phrase": "dont l'usine a nécessité un investissement de plus de 100 millions d'euros, 42 millions provenant de l'État",
+          "ecart": ""
+        },
+        {
+          "phrase": "La production, arrêtée sur ce site en 2008",
+          "ecart": ""
+        },
+        {
+          "phrase": "consommerait quatre fois moins d'énergie et générerait 95 % de déchets en moins que les procédés utilisés en Chine et en Inde, selon le ministère",
+          "ecart": "L'article précise « Chine et en Inde » là où la source dit « procédés asiatiques standards » ; la source mentionne bien Chine et Inde plus haut mais le chiffre est attaché aux « procédés asiatiques standards », pas exclusivement à ces deux pays."
+        },
+        {
+          "phrase": "L'accord prévoit la création de 50 emplois directs chez Seqens, premier producteur européen de principes actifs pharmaceutiques.",
+          "ecart": "L'article dit « premier producteur européen » alors que la source dit « premier producteur […] en France et deuxième en Europe »."
+        },
+        {
+          "phrase": "Un amendement adopté dans la loi de financement de la Sécurité sociale autorise désormais la mention des étapes de fabrication françaises sur les boîtes de médicaments.",
+          "ecart": "L'article omet « à titre informatif » et « les notices », mais ces omissions sont des simplifications mineures dans un format de 200 mots."
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'accord prévoit la création de 50 emplois directs chez Seqens, premier producteur européen de principes actifs pharmaceutiques.",
+          "explication": "La source [1] dit que Seqens est « premier producteur de principes actifs pharmaceutiques en France et deuxième en Europe » ; l'article affirme « premier producteur européen », ce qui est inexact selon la source."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, Europe 1, Le Monde et Libération",
+          "explication": "Les quatre médias (La Croix, Europe 1, Le Monde, Libération) reprennent tous la même déclaration du ministère et le même communiqué ; ils ne constituent qu'une seule source primaire (le ministère) relayée quatre fois, et non quatre sources indépendantes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le paracétamol fabriqué en France disponible en pharmacie dès juillet 2027",
+    "n_sources": 4,
+    "n_mots": 192,
+    "titre_rss": "Du paracétamol fabriqué en France disponible en pharmacie dès juillet",
+    "matiere_faits_distincts": 901,
+    "matiere_redondance": 0.16,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "bhv-fermeture-definitive-grand-magasin-paris",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-28T18:08:30",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Le BHV Marais et le BHV Parly 2 ont fermé définitivement leurs portes le 27 décembre à Paris et dans les Yvelines, mettant fin à 170 ans d'activité commerciale.",
+          "ecart": ""
+        },
+        "fait1": {
+          "phrase": "Selon La Croix, RFI et Le Monde, la fermeture est intervenue près de deux heures avant l'horaire initialement prévu de 19h00, des policiers étant déployés devant les entrées pour des raisons de sécurité.",
+          "ecart": "L'article attribue ce fait à RFI et Le Monde, dont les extraits ne mentionnent ni la fermeture anticipée ni le déploiement de policiers. Seul [1] (La Croix) le confirme."
+        },
+        "fait2": {
+          "phrase": "La direction avait annoncé le 24 décembre la cessation d'activité, après l'échec des offres de reprise examinées lors d'une audience le 18 décembre au tribunal des affaires économiques de Paris.",
+          "ecart": ""
+        },
+        "fait3": {
+          "phrase": "Le projet de reprise porté par l'entrepreneur Cédric Meston n'a pas abouti, faute d'accord avec le propriétaire des murs, le fonds d'investissement canadien Brookfield.",
+          "ecart": ""
+        },
+        "fait4": {
+          "phrase": "Le maire de Paris, Emmanuel Grégoire, a appelé les pouvoirs publics à obtenir des garanties pour l'avenir des salariés.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-27",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon La Croix, RFI et Le Monde, la fermeture est intervenue près de deux heures avant l'horaire initialement prévu de 19h00, des policiers étant déployés devant les entrées pour des raisons de sécurité.",
+          "explication": "L'article attribue ce fait à trois médias (La Croix, RFI et Le Monde), mais seuls les extraits de La Croix [1] mentionnent la fermeture anticipée et le déploiement de policiers ; les extraits de RFI [2] et Le Monde [3] ne contiennent aucune de ces informations."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le BHV parisien ferme définitivement ses portes après 170 ans d'existence",
+    "n_sources": 5,
+    "n_mots": 135,
+    "titre_rss": "Le BHV, emblématique grand magasin parisien, a fermé ses portes après 170 ans d’histoire",
+    "matiere_faits_distincts": 1425,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "soudan-ethiopie-etat-agresseur-combats-gedaref",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-28T18:34:03",
+    "problemes_initiaux": 5,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le Soudan a désigné dimanche 27 décembre l'Éthiopie comme « État agresseur »",
+          "ecart": ""
+        },
+        {
+          "phrase": "les combats ont éclaté vendredi près de la ville frontalière de Gallabat, à environ 150 km de Gedaref",
+          "ecart": "L'article précise 'de Gedaref' alors que la source dit 'de là' (référence ambiguë, probablement à la distance depuis la frontière ou Khartoum). Différence mineure de rattachement géographique."
+        },
+        {
+          "phrase": "après le passage de combattants des Forces de soutien rapide (FSR) depuis le territoire éthiopien",
+          "ecart": "L'article omet l'attribution 'selon l'armée' pour le fait que les FSR ont franchi la frontière depuis l'Éthiopie, présenté comme un fait établi alors que c'est l'armée soudanaise qui l'affirme."
+        },
+        {
+          "phrase": "L'armée soudanaise affirme avoir repoussé l'attaque, tandis que les FSR revendiquent la prise de Gallabat — des affirmations contradictoires qui n'ont pas pu être vérifiées de façon indépendante.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Conseil de sécurité et de défense, présidé par le chef de l'armée Abdel Fattah al-Burhane, a déclaré disposer de « preuves » de l'ingérence éthiopienne.",
+          "ecart": ""
+        },
+        {
+          "phrase": "TV5 Monde rapporte que Khartoum a rappelé son ambassadeur à Addis Abeba « pour consultation »",
+          "ecart": ""
+        },
+        {
+          "phrase": "le Conseil de sécurité de l'ONU doit se réunir lundi à la demande du Soudan",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'ONU Info indique que plus de 200 000 réfugiés et déplacés déjà installés dans l'État de Gedaref se trouvent menacés par les hostilités.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'Éthiopie a démenti samedi toute implication dans le conflit.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-27",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "L'armée soudanaise affirme avoir repoussé l'attaque, tandis que les FSR revendiquent la prise de Gallabat — des affirmations contradictoires qui n'ont pas pu être vérifiées de façon indépendante.",
+          "explication": "Reprend mot pour mot la structure et le vocabulaire des sources [1] et [3] : « L'armée a affirmé avoir repoussé l'attaque mais les FSR ont dit avoir pris Gallabat. Ces affirmations contradictoires n'ont pas pu être vérifiées de façon indépendante par l'AFP. » — sans guillemets ni reformulation substantielle."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Les combats ont éclaté vendredi près de la ville frontalière de Gallabat, à environ 150 km de Gedaref, après le passage de combattants des Forces de soutien rapide (FSR) depuis le territoire éthiopien.",
+          "explication": "Reprend très largement la structure de la source [1] : « Les combats ont éclaté vendredi près de la ville frontalière de Gallabat, à quelque 150 km de là, après que des combattants des FSR ont franchi, selon l'armée, la frontière depuis l'Éthiopie pour attaquer ses positions. »"
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "accusation_presentee_comme_fait",
+          "phrase_exacte": "après le passage de combattants des Forces de soutien rapide (FSR) depuis le territoire éthiopien",
+          "explication": "Le passage des FSR depuis le territoire éthiopien est présenté comme un fait établi, alors que la source [1] précise « selon l'armée, la frontière depuis l'Éthiopie » — c'est une accusation de l'armée soudanaise, non un fait vérifié."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, RTS et TV5 Monde",
+          "explication": "La Croix [1], RTS [2] et TV5 Monde [3] reprennent tous la même dépêche AFP (les textes sont quasi identiques, avec les mêmes formules, les mêmes chiffres et les mêmes témoignages). Ils ne constituent pas trois sources indépendantes mais trois reprises d'une même dépêche AFP. Le compteur de sources indépendantes est donc surévalué."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "nb_sources = 4, mais La Croix, RTS et TV5 Monde sont trois reprises de la même dépêche AFP. Les sources réellement distinctes sont : la dépêche AFP (représentée par 3 médias) et l'ONU Info. Le nombre de sources indépendantes est donc 2, non 4."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Le Soudan qualifie l'Éthiopie d'« État agresseur » et accuse les FSR",
+    "n_sources": 4,
+    "n_mots": 187,
+    "titre_rss": "Est du Soudan: des milliers de personnes fuient les combats, l'Éthiopie à nouveau accusée d'ingérence",
+    "matiere_faits_distincts": 2023,
+    "matiere_redondance": 0.43,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      "non joué"
+    ]
+  },
+  {
+    "slug": "miami-cubains-celebrent-frappes-americaines-cuba",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-28T18:45:02",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Des centaines de personnes issues de la diaspora cubaine se sont rassemblées le 28 décembre à Little Havana, à Miami, pour célébrer les frappes militaires américaines menées ce jour-là contre Cuba.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon Euronews et Le Figaro, les manifestants brandissaient des drapeaux cubains et américains, chantaient et scandant des slogans réclamant la liberté sur l'île, tandis que les automobilistes klaxonnaient en passant.",
+          "ecart": "Contenu confirmé par [1]. Erreur grammaticale 'scandant' au lieu de 'scandaient' mais ce n'est pas un problème factuel."
+        },
+        "faits_2": {
+          "phrase": "Le Figaro rapporte que Washington a décrit ces opérations comme des frappes de précision sur des installations militaires.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "Le secrétaire général de l'ONU, António Guterres, a fermement condamné l'intervention et appelé les deux gouvernements à privilégier la voie diplomatique, indique ONU Info.",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "Le gouvernement cubain a dénoncé une violation de sa souveraineté et nié représenter une menace pour les États-Unis.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le Figaro rapporte que Washington a décrit ces opérations comme des frappes de précision sur des installations militaires.",
+          "explication": "La source [1] précise que Trump a justifié les frappes par un programme cubain de drones et de missiles 'bien que l'existence de ce programme reste non confirmée'. L'article reprend la version américaine ('frappes de précision sur des installations militaires') sans mentionner cette réserve essentielle, ce qui présente la justification officielle comme un fait établi alors que la source elle-même la qualifie de non confirmée."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le gouvernement cubain a dénoncé une violation de sa souveraineté et nié représenter une menace pour les États-Unis.",
+          "explication": "La position du gouvernement cubain est rapportée, mais aucune réponse américaine n'est donnée sur cette négation de la menace — or la source [1] signale explicitement que la justification américaine (programme de drones et de missiles) 'reste non confirmée', ce qui constitue une réponse directe à la négation cubaine et aurait dû être incluse."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 4 et qualite_sources liste 4 sources (primaire: 1, secondaire: 2, tertiaire: 1), mais la source RFI [3] n'est citée dans aucun renvoi du corps de l'article. Le compteur reflète les sources listées, pas les sources effectivement utilisées."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Des centaines de Cubains de Miami célèbrent les frappes américaines sur La Havane",
+    "n_sources": 4,
+    "n_mots": 122,
+    "titre_rss": "Frappes américaines à Cuba : à Miami, les Cubains de Floride exultent",
+    "matiere_faits_distincts": 807,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "david-lisnard-septennat-renouvelable-presidentielle-2027",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-28T19:14:39",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Le Figaro, Libération, LCP et Ouest-France, l'entretien a été mené avec le constitutionnaliste Benjamin Morel.",
+          "ecart": ""
+        },
+        {
+          "phrase": "David Lisnard, maire de Cannes et ancien membre des Républicains, juge que le quinquennat a dénaturé la présidence de la République."
+        },
+        {
+          "phrase": "Il entend mettre fin à l'« hyperprésidentialisme » et confier au Premier ministre la charge de gouverner."
+        },
+        {
+          "phrase": "Le candidat promet de gouverner « largement par ordonnances », dès l'été 2027, et de recourir à l'article 49.3 de la Constitution.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Il souhaite inscrire le principe de subsidiarité dans la Constitution et transférer le pouvoir réglementaire d'application de la loi aux collectivités locales dans les domaines non relevant du régalien."
+        },
+        {
+          "phrase": "Lisnard écarte l'hypothèse d'une cohabitation s'il remporte la présidentielle prévue en avril 2027, tout en ne fermant pas la porte à des alliances parlementaires."
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "declaration",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Le candidat promet de gouverner « largement par ordonnances », dès l'été 2027, et de recourir à l'article 49.3 de la Constitution.",
+          "explication": "la phrase fait croire que Lisnard promet de recourir à l'article 49.3, alors que la source dit seulement qu'il ne s'interdit pas d'utiliser les outils de la Constitution, le 49.3 n'étant cité qu'en exemple d'outil non exclu (le seul engagement explicite portant sur les ordonnances et l'été 2027) Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "David Lisnard propose le retour du septennat renouvelable une fois",
+    "n_sources": 4,
+    "n_mots": 158,
+    "titre_rss": "Présidentielle 2027 : David Lisnard propose le retour du septennat, renouvelable une fois",
+    "matiere_faits_distincts": 1148,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 4,
+    "nature_contenu": "declaration",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "iss-pompe-refroidissement-remplacee-sortie-spatiale",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-28T19:30:25",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "Deux sorties spatiales ont remplacé la pompe en panne de l'ISS les 24 et 27 décembre",
+    "n_sources": 3,
+    "n_mots": 138,
+    "titre_rss": "Oubliez la trêve des fêtes de fin d’année : les astronautes enchaînent trois sorties spatiales pour une pompe de 2006 sur l’ISS",
+    "matiere_faits_distincts": 1944,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      "non joué"
+    ]
+  },
+  {
+    "slug": "etats-unis-bombardement-port-havane-cuba",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-28T19:49:10",
+    "problemes_initiaux": 8,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": {
+        "phrase_resume": "Les forces américaines ont mené le 28 décembre une frappe contre le port de La Havane, a annoncé Donald Trump, qui a décrit l'opération comme un succès complet.",
+        "ecart": "La date du 28 décembre n'est pas confirmée dans les extraits comme étant celle de la frappe ; les sources sont datées du 28 décembre mais ne précisent pas quand la frappe a eu lieu. Le reste est cohérent."
+      },
+      "date_evenement": "",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les forces américaines ont mené le 28 décembre une frappe contre le port de La Havane",
+          "explication": "La date du 28 décembre n'apparaît dans aucun extrait comme étant celle de la frappe. Les sources sont publiées le 28 décembre mais ne datent pas explicitement l'événement lui-même ; la source [3] indique « ce lundi » sans donner de date chiffrée."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Washington impose depuis des décennies un embargo économique et financier à l'île, selon Le Monde.",
+          "explication": "L'attribution [1] (Le Monde) ne contient aucun extrait mentionnant un embargo « économique et financier ». La source [2] (RTBF) dit « embargo commercial et financier » et la source [3] (Ouest-France) ne parle pas d'embargo dans son extrait. L'attribution est incohérente avec le contenu fourni."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Washington impose depuis des décennies un embargo économique et financier à l'île, selon Le Monde.",
+          "explication": "Les États-Unis (gouvernement américain) sont mis en cause concernant l'impact de l'embargo, mais aucune réaction officielle américaine n'est rapportée sur ce point spécifique dans l'article."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le chef d'état-major cubain, le général Roberto Legra Sotolongo, avait déclaré devant le Parlement le 17 décembre que les forces américaines avaient intensifié leurs activités de reconnaissance contre Cuba entre février et mi-décembre, au moyen de drones MQ-4C et d'appareils pilotés RC-135.",
+          "explication": "Cuba est mise en cause (accusation d'activités de reconnaissance américaines) sans que le gouvernement cubain ne réponde aux frappes elles-mêmes, ni qu'aucune indication ne soit donnée sur l'absence de réaction cubaine."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "Washington impose depuis des décennies un embargo économique et financier à l'île, selon Le Monde.",
+          "explication": "Cette phrase sur l'embargo est insérée entre la description de la frappe et la déclaration du 17 décembre, sans indication claire de son rapport chronologique avec l'événement du jour. Le lecteur ne sait pas si cette phrase contextualise la frappe ou si elle est un fait détaché."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Les forces américaines ont mené le 28 décembre une frappe contre le port de La Havane, a annoncé Donald Trump, qui a décrit l'opération comme un succès complet.",
+          "explication": "Le résumé présente la frappe comme un fait établi sur la seule base de l'annonce de Trump sans mentionner qu'il s'agit d'une déclaration unilatérale du président américain, ni qu'aucune confirmation indépendante n'est fournie dans les extraits."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Le chef d'état-major cubain, le général Roberto Legra Sotolongo, avait déclaré devant le Parlement le 17 décembre que les forces américaines avaient intensifié leurs activités de reconnaissance contre Cuba entre février et mi-décembre, au moyen de drones MQ-4C et d'appareils pilotés RC-135.",
+          "explication": "La phrase reprend très largement la formulation de la source [1] : « Les forces armées des Etats-Unis ont intensifié leurs activités de reconnaissance de tout type à l'encontre de Cuba, de février à la mi-décembre, au moyen de drones MQ-4C et d'appareils pilotés RC-135 » — structure et vocabulaire quasi identiques sans guillemets."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Le département d'État américain avait qualifié les mesures cubiennes de signaux de fumée superficiels émanant du régime.",
+          "explication": "Reprise quasi littérale de la source [1] : « le département d'Etat américain les a qualifiées de "
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les États-Unis bombardent le port de La Havane, frappe qualifiée de succès",
+    "n_sources": 3,
+    "n_mots": 138,
+    "titre_rss": "Cuba et les États-Unis : de la révolution de 1959 à l'embargo, une histoire de tensions",
+    "matiere_faits_distincts": 1890,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      "non joué"
+    ]
+  },
+  {
+    "slug": "cellule-regularisation-fiscale-1er-janvier-2027",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-28T20:41:55",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "phrases": [
+          {
+            "phrase": "Les Finances publiques ouvrent le 1er janvier 2027 une cellule de régularisation fiscale sur impots.gouv.fr, destinée aux contribuables souhaitant corriger des déclarations erronées, avec des pénalités adoucies.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon ICI, Sud Ouest et le ministère de l'Économie, le dispositif sera accessible pendant toute l'année et permettra notamment de déclarer un compte bancaire ou un bien immobilier à l'étranger, ainsi que des crypto-actifs.",
+            "ecart": ""
+          },
+          {
+            "phrase": "L'administration fiscale précise qu'il ne s'agit pas d'une amnistie : seules les démarches spontanées seront recevables.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Amélie Verdier, directrice générale des Finances publiques, a indiqué à France Inter que le taux réduit des pénalités dépendra de la gravité de l'erreur commise.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le contrôle fiscal rapporte en moyenne 10 milliards d'euros par an, selon ICI.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Une cellule similaire ouverte en 2009 avait permis de récupérer 1 milliard d'euros supplémentaires auprès de 4 700 contribuables.",
+            "ecart": "L'article dit « contribuables » là où la source dit « fraudeurs repentis » ; l'article omet la précision « en droits, pénalités et intérêts de retard »."
+          }
+        ],
+        "date_evenement": "2026-12-21"
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "decision_officielle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Une cellule similaire ouverte en 2009 avait permis de récupérer 1 milliard d'euros supplémentaires auprès de 4 700 contribuables.",
+          "explication": "La source [1] dit « auprès de 4.700 fraudeurs repentis », pas « contribuables » : le terme « contribuables » est plus neutre et induit en erreur sur la nature des personnes concernées (il s'agissait de fraudeurs ayant régularisé)."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon ICI, Sud Ouest et le ministère de l'Économie, le dispositif sera accessible pendant toute l'année et permettra notamment de déclarer un compte bancaire ou un bien immobilier à l'étranger, ainsi que des crypto-actifs.",
+          "explication": "ICI, Sud Ouest et France Info reprennent tous la même dépêche France Inter (ICI indique explicitement « a appris France Inter ») : ce sont trois reprises d'une même source primaire, pas trois sources indépendantes. Le compteur de sources secondaires (2) est donc gonflé."
+        },
+        {
+          "bloc": 2,
+          "section": "positions",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "nb_sources = 4 et qualite_sources indique 2 secondaires, mais ICI et Sud Ouest dérivent tous deux de la même dépêche France Inter ; le nombre réel de sources secondaires indépendantes est 1 (France Info), pas 2."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Une cellule de régularisation fiscale ouvre le 1er janvier sur impots.gouv.fr",
+    "n_sources": 4,
+    "n_mots": 136,
+    "titre_rss": "Une cellule de régularisation ouverte sur le site des impôts dès le 1er janvier pour les repentis fiscaux",
+    "matiere_faits_distincts": 905,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 2,
+    "nature_contenu": "decision_officielle",
+    "sens": [
+      0
+    ]
   }
 ]
