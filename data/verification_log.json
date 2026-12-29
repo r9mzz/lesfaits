@@ -113856,5 +113856,798 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "echange-1400-prisonniers-russie-ukraine-bielarus",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T17:12:35",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Un nouvel échange de 1 400 prisonniers russo-ukrainiens prévu au Bélarus",
+    "n_sources": 5,
+    "n_mots": 142,
+    "titre_rss": "Guerre en Ukraine : un échange de 1 400 prisonniers prévu ; frappes mortelles sur Zaporijjia",
+    "matiere_faits_distincts": 663,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 12,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "mongolie-intronisation-10e-bogd-chef-spirituel-bouddhiste",
+    "statut": "rejete_sensible",
+    "date": "2026-12-29T17:23:36",
+    "sujet_sensible": true,
+    "raison": "Le sujet implique un mineur (garçon de 11 ans) au centre d'un événement public d'ordre spirituel et diplomatique, avec identification partielle du nom (A. Altannar).",
+    "article_type": "breve",
+    "titre": "Un garçon de 11 ans intronisé chef spirituel du bouddhisme mongol",
+    "n_sources": 5,
+    "n_mots": 169,
+    "titre_rss": "Un garçon de 11 ans devient le chef spirituel du bouddhisme mongol, au risque d’irriter Pékin",
+    "matiere_faits_distincts": 760,
+    "matiere_redondance": 0.44,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "espagne-feijoo-mandat-formation-gouvernement",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T17:41:57",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le roi Felipe VI a chargé mardi 29 décembre le conservateur Alberto Núñez Feijóo de former un nouveau gouvernement en Espagne, un mois après la victoire de son Parti populaire aux législatives.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon La Croix, 24 Heures et RTBF, la décision a été annoncée par la présidente du Congrès des députés, Cayetana Alvarez de Toledo, à l'issue de deux jours de consultations au palais de la Zarzuela.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le débat d'investiture a été fixé aux 12 et 13 janvier.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Núñez Feijóo, 65 ans, ancien président de la région de Galice, a accepté la mission, évoquant un honneur et une responsabilité.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Son dirigeant Santiago Abascal a confirmé que ses élus voteraient en faveur de Núñez Feijóo, sans exclure ni confirmer une participation de Vox au gouvernement.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les négociations portent sur l'élaboration d'un programme commun, avec des divergences persistantes sur la politique migratoire.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Parti populaire vise une investiture avant la rencontre budgétaire européenne du 21 janvier à Bruxelles.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, 24 Heures et RTBF, la décision a été annoncée par la présidente du Congrès des députés, Cayetana Alvarez de Toledo, à l'issue de deux jours de consultations au palais de la Zarzuela.",
+          "explication": "Les trois sources (La Croix, 24 Heures, RTBF) reprennent le même dépêche AFP couvrant l'annonce officielle du mandat royal ; elles ne sont pas des sources indépendantes mais des reprises d'un même document original. Le compteur de sources indépendantes est donc surestimé."
+        },
+        {
+          "bloc": 2,
+          "section": "positions",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ qualite_sources classe les trois médias comme 0 primaire, 2 secondaires et 1 tertiaire, comme s'ils apportaient des informations distinctes. En réalité les trois reprennent le même dépêche AFP : il n'y a qu'une seule source primaire (l'AFP) et deux ou trois reprises non indépendantes, ce qui fausse la qualification."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le roi d'Espagne charge Alberto Núñez Feijóo de former un gouvernement",
+    "n_sources": 3,
+    "n_mots": 157,
+    "titre_rss": "Espagne : le chef de la droite Alberto Nuñez Feijoo chargé de former un gouvernement",
+    "matiere_faits_distincts": 1436,
+    "matiere_redondance": 0.2,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "delai-tolerance-paiement-amendes-cyberattaque-site-suspendu",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T17:54:01",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": {
+        "resume": [
+          {
+            "phrase": "La Direction générale des Finances publiques a confirmé le 29 décembre l'instauration d'un délai de tolérance",
+            "ecart": ""
+          },
+          {
+            "phrase": "le site amendes.gouv.fr restant fermé depuis le 24 décembre",
+            "ecart": ""
+          },
+          {
+            "phrase": "après la compromission de 2,7 millions de références d'amendes",
+            "ecart": ""
+          }
+        ],
+        "faits": [
+          {
+            "phrase": "les automobilistes dont l'échéance est arrivée à terme pendant la panne ne seront pas sanctionnés",
+            "ecart": ""
+          },
+          {
+            "phrase": "La DGFiP et l'ANTAI, l'agence en charge du traitement automatisé des infractions, collaborent pour mettre ce dispositif en place",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le parquet de Paris a ouvert une enquête et l'Anssi, l'agence nationale de cybersécurité, a confirmé la compromission des données",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le ministère de l'Intérieur a affirmé qu'aucune donnée personnelle n'est concernée",
+            "ecart": ""
+          },
+          {
+            "phrase": "La durée exacte du sursis et son incidence sur le tarif minoré, réservé aux paiements rapides, n'ont pas été précisées",
+            "ecart": ""
+          }
+        ],
+        "titre": [
+          {
+            "phrase": "La DGFiP accorde un délai de tolérance après la cyberattaque sur amendes.gouv.fr",
+            "ecart": "Le titre dit « cyberattaque » alors que toutes les sources parlent de « suspicion de cyberattaque » ; l'Anssi a confirmé la compromission mais le terme « cyberattaque » n'apparaît dans aucun extrait"
+          }
+        ]
+      },
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "titre",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "La DGFiP accorde un délai de tolérance après la cyberattaque sur amendes.gouv.fr",
+          "explication": "Le titre affirme « la cyberattaque » comme un fait acquis, alors que les six sources fournies utilisent systématiquement le terme « suspicion de cyberattaque » (Le Figaro : « après une suspicion de cyberattaque » ; Ouest-France : « après une suspicion de cyberattaque » ; Libération : « après une suspicion de cyberattaque » ; France Info : « suspicion d'une cyberattaque » ; Europe 1 : « après une suspicion de cyberattaque »). L'Anssi a confirmé la compromission mais aucune source n'emploie le terme « cyberattaque » comme fait établi."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "après la compromission de 2,7 millions de références d'amendes",
+          "explication": "Le résumé présente la compromission comme un fait acquis, alors que les titres de cinq des six sources (Le Figaro, Ouest-France, Libération, France Info, Europe 1) qualifient l'incident de « suspicion de cyberattaque ». Seul Numerama utilise le mot « compromission », et même lui écrit « publication par un pirate de 2,7 millions de références d'amendes » plutôt que « compromission de 2,7 millions de références »."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Numerama, Le Figaro, Ouest-France, Libération, France Info et Europe 1",
+          "explication": "Les six médias reprennent très probablement la même dépêche AFP (Europe 1 mentionne explicitement « a confirmé mardi à l'AFP ») et/ou le même communiqué de la DGFiP. Les titres sont quasi identiques et le contenu est le même. Ils ne constituent pas six sources indépendantes mais une seule source primaire relayée six fois, ce qui fausse le comptage de sources indépendantes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "La DGFiP accorde un délai de tolérance après la cyberattaque sur amendes.gouv.fr",
+    "n_sources": 6,
+    "n_mots": 144,
+    "titre_rss": "Finalement, un répit pour les PV : le site des amendes est toujours fermé après un piratage, mais les retardataires auront droit à un délai « de tolérance »",
+    "matiere_faits_distincts": 1967,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 9,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "decret-plateforme-suivi-covid-long-france",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T18:02:49",
+    "article_type": "breve",
+    "titre": "Un décret officialise la plateforme de suivi des malades atteints de Covid long",
+    "n_sources": 4,
+    "n_mots": 165,
+    "titre_rss": "Covid long : lancement de la plateforme permettant l’information et le suivi des malades",
+    "matiere_faits_distincts": 403,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "decision_officielle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "you-can-see-everything-documentaire-elizabeth-holmes",
+    "statut": "rejete_qualite",
+    "date": "2026-12-29T18:15:25",
+    "tentative": 3,
+    "angle_insuffisant": true,
+    "raison": "Aucune phrase des « faits » ne contient de donnée chiffrée propre à l'événement (recettes, nombre de spectateurs, classement box-office). Le titre affirme un succès « au box-office » mais aucun chiffre ne le confirme ni ne le quantifie. L'article explique le contexte du documentaire et rapporte des réactions qualitatives, mais ne dit pas CE QUI VIENT DE SE PASSER concrètement (sortie, classement, recettes).",
+    "article_type": "breve",
+    "titre": "« You Can See Everything », documentaire sur Elizabeth Holmes au box-office",
+    "n_sources": 3,
+    "n_mots": 136,
+    "titre_rss": "You Can See Everything, le jeu troublant entre l’arnaqueuse de la tech et un maître du malaise",
+    "matiere_faits_distincts": 2014,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "manifestations-mondiales-soutien-cuba-frappes-americaines",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T18:25:36",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Le Monde, France 24, ICI et Courrier international, les rassemblements ont eu lieu à La Havane, Paris, Rome, Berlin, Bruxelles, Madrid, New York, Brasilia et en Provence.",
+          "ecart": "Berlin confirmé par [1] (extraits Le Monde mentionnant Berlin). Bruxelles confirmé par extraits Le Monde. Tous les lieux listés sont couverts par au moins une source."
+        },
+        {
+          "phrase": "À Paris, des centaines de personnes se sont réunies place de la République à l'appel du Parti communiste français.",
+          "ecart": ""
+        },
+        {
+          "phrase": "À La Havane, des milliers de manifestants ont marché en direction de l'ambassade américaine à l'appel du gouvernement cubain.",
+          "ecart": ""
+        },
+        {
+          "phrase": "En Provence, des rassemblements ont également eu lieu dans les Bouches-du-Rhône, les Alpes-de-Haute-Provence et les Hautes-Alpes.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "En Provence, des rassemblements ont également eu lieu dans les Bouches-du-Rhône, les Alpes-de-Haute-Provence et les Hautes-Alpes.",
+          "explication": "la phrase fait croire que des rassemblements ont déjà eu lieu dans les Hautes-Alpes le même jour, alors que la source dit qu'ils y sont seulement 'prévus' pour le mardi 29 décembre (les rassemblements tenus lundi se situent dans les Bouches-du-Rhône, le Var et les Alpes-de-Haute-Provence) Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite",
+      "article_sans_date"
+    ],
+    "titre": "Des milliers de manifestants à Paris, Rome et La Havane contre les frappes américaines du 28 décembre",
+    "n_sources": 4,
+    "n_mots": 116,
+    "titre_rss": "Cuba : des rassemblements de soutien partout dans le monde",
+    "matiere_faits_distincts": 1525,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "sheikh-hasina-empechee-rentrer-bangladesh-frontiere",
+    "statut": "rejete_sensible",
+    "date": "2026-12-29T18:30:51",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire pénale en cours visant une personne nommée (Sheikh Hasina, condamnée par contumace, non définitivement jugée en personne).",
+    "article_type": "breve",
+    "titre": "Sheikh Hasina empêchée de rentrer au Bangladesh malgré sa condamnation",
+    "n_sources": 3,
+    "n_mots": 197,
+    "titre_rss": "Au Bangladesh, le spectre d’un retour de Sheikh Hasina ravive les violences politiques",
+    "matiere_faits_distincts": 3022,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "trump-repond-macron-frappes-cuba",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T18:58:06",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Donald Trump a riposté lundi 28 décembre à Emmanuel Macron sur son réseau Truth social, après la condamnation par le président français des frappes américaines contre La Havane qualifiées de violation du droit international.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon LCP, Le Soir, Le Figaro et Le Monde, Donald Trump a publié plusieurs messages sur Truth social en réponse aux critiques d'Emmanuel Macron.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Il a affirmé gérer les affaires courantes, invoquant le soutien apporté à l'Europe dans le dossier ukrainien et le maintien du détroit d'Ormuz ouvert.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Trump a également questionné l'intérêt de la France pour des opérations américaines situées à 145 kilomètres des côtes cubaines.",
+          "ecart": "La source dit « 145 kilomètres de nos frontières » (frontières américaines) ; l'article dit « 145 kilomètres des côtes cubaines », ce qui est une reformulation acceptable puisque les frontières mentionnées sont celles des États-Unis par rapport à Cuba."
+        },
+        {
+          "phrase": "La frappe, qualifiée de « de précision » par Trump, a visé une installation militaire à La Havane, où six explosions ont été entendues sur place.",
+          "ecart": "Le détail des « six explosions » provient d'un extrait [fournie, non citée] (Le Monde vidéo) et non des sources listées dans le tableau sources de l'article. L'attribution collective aux quatre médias cités est donc inexacte pour ce dernier fait."
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La frappe, qualifiée de « de précision » par Trump, a visé une installation militaire à La Havane, où six explosions ont été entendues sur place.",
+          "explication": "Le détail des « six explosions entendues sur place » provient d'un extrait [fournie, non citée] (article vidéo du Monde distinct de la source [3] listée) et non des quatre sources autorisées dans le tableau sources. L'attribution collective en tête de la section « Selon LCP, Le Soir, Le Figaro et Le Monde » couvre donc un fait que les sources listées ne confirment pas dans les extraits fournis."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Selon LCP, Le Soir, Le Figaro et Le Monde, Donald Trump a publié plusieurs messages sur Truth social en réponse aux critiques d'Emmanuel Macron.",
+          "explication": "Emmanuel Macron est mis en cause comme ayant critiqué les frappes, mais l'article ne rapporte pas sa réponse à la réplique de Trump ni n'indique qu'elle n'était pas disponible dans les sources consultées."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Trump répond à Macron sur les frappes américaines contre Cuba",
+    "n_sources": 4,
+    "n_mots": 125,
+    "titre_rss": "Frappes sur Cuba: Donald Trump répond sèchement à Emmanuel Macron",
+    "matiere_faits_distincts": 984,
+    "matiere_redondance": 0.09,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      "non joué"
+    ]
+  },
+  {
+    "slug": "frappes-americaines-cuba-diaz-canel-havane",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T19:10:50",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-28",
+        "phrases": [
+          {
+            "phrase": "Des frappes américaines ont visé le 28 décembre des installations militaires et un chantier naval du port de La Havane",
+            "ecart": ""
+          },
+          {
+            "phrase": "provoquant une manifestation devant l'ambassade des États-Unis à laquelle le président cubain Miguel Diaz-Canel a participé",
+            "ecart": "L'extrait dit 'rejoint les milliers de Cubains qui manifestaient' — l'article dit 'a participé', ce qui est fidèle."
+          },
+          {
+            "phrase": "Selon Le Figaro et Le HuffPost, le président cubain a condamné des attaques qualifiées d'« injustifiées »",
+            "ecart": ""
+          },
+          {
+            "phrase": "et a rejoint les milliers de personnes qui manifestaient devant l'ambassade américaine.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Diaz-Canel, au pouvoir depuis 2018, est directement visé par des sanctions américaines depuis 2025.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Dans une interview publiée lundi, il a également affirmé que Washington envisageait trois scénarios contre l'île, dont le premier consistait à provoquer une explosion sociale par la pression économique, selon Ouest-France.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le Parlement européen avait adopté le 18 juin une résolution condamnant la répression du régime cubain et appelant à des sanctions ciblées, dont contre Diaz-Canel lui-même.",
+            "ecart": ""
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Des frappes américaines ont visé le 28 décembre des installations militaires et un chantier naval du port de La Havane, provoquant une manifestation devant l'ambassade des États-Unis à laquelle le président cubain Miguel Diaz-Canel a participé.",
+          "explication": "la phrase fait croire que les frappes ont provoqué (causé) la manifestation devant l'ambassade des États-Unis, alors que la source dit seulement que la manifestation a eu lieu après les frappes et que le président y a rejoint les manifestants, sans établir de lien de cause à effet Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Des frappes américaines visent La Havane, Diaz-Canel dénonce des attaques injustifiées",
+    "n_sources": 4,
+    "n_mots": 135,
+    "titre_rss": "Cuba : derrière Miguel Diaz-Canel, les véritables détenteurs du pouvoir",
+    "matiere_faits_distincts": 788,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "vigipirate-niveau-alerte-maintenu-presidentielle-2027",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T19:15:48",
+    "article_type": "breve",
+    "titre": "Le plan Vigipirate maintenu au niveau intermédiaire jusqu'à la présidentielle",
+    "n_sources": 4,
+    "n_mots": 141,
+    "titre_rss": "Le plan Vigipirate maintenu à son niveau intermédiaire \"vigilance renforcée\" jusqu'à la présidentielle",
+    "matiere_faits_distincts": 417,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 3,
+    "nature_contenu": "decision_officielle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "decret-conseils-discipline-lycee-academie",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T19:27:20",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Europe 1 et Le Monde, le Dasen pouvait jusqu'ici saisir un conseil disciplinaire uniquement en cas d'atteinte aux principes de la République, notamment au principe de laïcité, et à la demande motivée du chef d'établissement.",
+          "ecart": "L'article dit « saisir un conseil disciplinaire » alors que la source dit « la présidence du conseil disciplinaire pouvait être confiée aux Dasen » — ce n'est pas la même action (confier la présidence vs saisir le conseil)."
+        },
+        {
+          "phrase": "Désormais, il ou son représentant peuvent agir de leur propre initiative ou à la demande du chef d'établissement pour tout manquement portant atteinte aux personnes ou aux biens.",
+          "ecart": "La source dit « engager » un conseil disciplinaire, l'article dit « agir » — écart mineur de formulation, pas un changement de sens."
+        },
+        {
+          "phrase": "Le texte, soumis le 17 décembre au Conseil supérieur de l'éducation, avait été rejeté par 56 voix lors de ce vote, selon Le Monde.",
+          "ecart": "L'extrait est tronqué après « 56 » — le mot « voix » n'apparaît pas dans l'extrait fourni, mais le chiffre 56 est cohérent avec ce qui est lisible."
+        }
+      ],
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "decision_officielle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Selon Europe 1 et Le Monde, le Dasen pouvait jusqu'ici saisir un conseil disciplinaire uniquement en cas d'atteinte aux principes de la République, notamment au principe de laïcité, et à la demande motivée du chef d'établissement.",
+          "explication": "La source [1] dit que « la présidence du conseil disciplinaire pouvait être confiée aux Dasen », ce qui n'est pas équivalent à « saisir un conseil disciplinaire » — confier la présidence d'un conseil et le saisir sont deux actes distincts dans le vocabulaire administratif."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "",
+          "explication": "Europe 1 et Le Monde (29/12) semblent relayer le même décret paru au Journal officiel le même jour ; le qualitatif indique 1 source primaire et 2 secondaires, or les deux articles du 29/12 sont probablement des reprises du même communiqué ou du même texte officiel — la source primaire réelle est le décret lui-même, pas les médias qui le rapportent."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 4, mais seules 3 sources sont effectivement utilisées dans le corps de l'article (Europe 1 et Le Monde 29/12 sont citées, Le Monde 15/12 est citée indirectement via le vote au CSE). La source Sénat (question écrite du 19/11) n'est citée nulle part dans le texte — elle est comptée dans nb_sources mais pas utilisée."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Au lycée, un décret du 29 décembre confère de nouveaux pouvoirs au Dasen",
+    "n_sources": 4,
+    "n_mots": 121,
+    "titre_rss": "Mouvement lycéen : les conseils de discipline peuvent maintenant être engagés par l’académie",
+    "matiere_faits_distincts": 839,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 3,
+    "nature_contenu": "decision_officielle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "louwagie-presidente-conseil-simplification-entreprises",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T19:33:47",
+    "article_type": "breve",
+    "titre": "Véronique Louwagie présidente du conseil de simplification pour les entreprises",
+    "n_sources": 3,
+    "n_mots": 106,
+    "titre_rss": "L'ex-députée LR Véronique Louwagie nommée à la tête du conseil de la simplification pour les entreprises",
+    "matiere_faits_distincts": 1626,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "tarifs-intercites-paris-clermont-toulouse-geles-2027",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T19:46:00",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Les tarifs des trains Intercités Paris-Clermont-Ferrand et Paris-Orléans-Limoges-Toulouse resteront gelés en 2027, a annoncé le 29 décembre le ministre des Transports Philippe Tabarot, pour la deuxième année consécutive.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon Europe 1, France Info, Le Monde et TF1 Info, le gel tarifaire porte sur environ quatre millions de voyageurs annuels et vise à compenser les retards et annulations qui touchent ces deux lignes depuis plusieurs années.",
+          "ecart": "L'article dit « vise à compenser les retards et annulations » alors que la source [1] dit « Face aux retards et aux annulations à répétition… a décidé de ne pas répercuter la hausse de l'inflation » et « prolonge son geste tarifaire ». Le gel tarifaire est une réponse politique au contexte de retards, mais la source ne dit pas qu'il vise à les compenser — il ne les compense pas, il évite une hausse de prix."
+        },
+        {
+          "phrase": "La hausse de l'inflation, estimée à 1,9 %, n'a pas été répercutée sur les prix des billets, a précisé France Info.",
+          "ecart": "La source [2] utilise le futur (« ne répercutera ») pour 2027, l'article passe à l'imparfait (« n'a pas été répercutée ») comme si la décision était déjà appliquée. Écart mineur de temps, le fait est le même."
+        },
+        {
+          "phrase": "Le ministère des Transports a présenté cette décision comme un engagement en faveur des usagers face aux incidents à répétition enregistrés sur le réseau, malgré les rénovations annoncées.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "decision_officielle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "le gel tarifaire porte sur environ quatre millions de voyageurs annuels et vise à compenser les retards et annulations qui touchent ces deux lignes depuis plusieurs années.",
+          "explication": "La source [1] dit que le ministre a pris la décision « Face aux retards et aux annulations à répétition » et qu'il « prolonge son geste tarifaire », mais ne dit pas que le gel « vise à compenser » ces retards — le gel évite une hausse de prix, il ne compense pas les incidents. La formulation de l'article transforme un contexte motivationnel en objectif explicite de la mesure."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Europe 1, France Info, Le Monde et TF1 Info",
+          "explication": "Les quatre sources rapportent la même annonce gouvernementale du 29 décembre 2026 sans apporter d'information distincte les unes des autres ; elles constituent quatre reprises d'un même événement et non quatre sources indépendantes. Le compteur de sources indépendantes est surestimé."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les tarifs Intercités Paris-Clermont et Paris-Toulouse gelés en 2027",
+    "n_sources": 4,
+    "n_mots": 115,
+    "titre_rss": "Les tarifs des trains Intercités Paris-Clermont et Paris-Toulouse resteront gelés en 2027",
+    "matiere_faits_distincts": 956,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 3,
+    "nature_contenu": "decision_officielle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "un-an-apres-incendie-crans-montana-commemoration",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T20:15:49",
+    "problemes_initiaux": 1,
+    "tentatives": 3,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le 1er janvier 2027 marquera un an de l'incendie survenu à Crans-Montana, en Suisse, lors des célébrations du Nouvel An, qui avait fait 41 morts et 115 blessés.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon Europe 1 et Le Parisien, la commémoration est prévue quelques jours après cette date, et les familles des victimes italiennes ne participeront pas à la cérémonie.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La plupart des victimes étaient de très jeunes gens venus célébrer le passage à la nouvelle année.",
+          "ecart": "Ces informations proviennent d'une source France24 qui n'est PAS dans la liste des sources autorisées de l'article (seulement Europe 1 et Le Parisien)."
+        },
+        {
+          "phrase": "Hugo Hare, 20 ans, l'un des survivants, reste profondément marqué par les séquelles physiques de l'incendie.",
+          "ecart": "Ces informations proviennent d'une source France24 qui n'est PAS dans la liste des sources autorisées de l'article."
+        },
+        {
+          "phrase": "Un an après les faits, les blessés nécessitent toujours des soins constants.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La plupart des victimes étaient de très jeunes gens venus célébrer le passage à la nouvelle année. Hugo Hare, 20 ans, l'un des survivants, reste profondément marqué par les séquelles physiques de l'incendie.",
+          "explication": "Ces informations proviennent de la source France24 (« Incendie de Crans-Montana, en Suisse : le témoignage d'un survivant de 20 ans ») qui n'apparaît pas dans la liste des sources autorisées de l'article (Europe 1 et Le Parisien uniquement). L'extrait Europe 1 mentionne « des jeunes gens pour l'immense majorité » mais ne contient ni la mention «venus célébrer le passage à la nouvelle année» appliquée aux victimes, ni le nom Hugo Hare."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Un an après l'incendie de Crans-Montana, les familles italiennes boycottent la commémoration",
+    "n_sources": 2,
+    "n_mots": 100,
+    "titre_rss": "Incendie de Crans-Montana, en Suisse : le témoignage d'un survivant de 20 ans",
+    "matiere_faits_distincts": 1733,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "radomir-saicic-elu-president-serbie-decembre-2026",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T20:22:22",
+    "article_type": "breve",
+    "titre": "Radomir Saicic, professeur de chimie, élu président de la Serbie",
+    "n_sources": 4,
+    "n_mots": 133,
+    "titre_rss": "En Serbie, le nouveau président, Radomir Saicic, brouille les clivages",
+    "matiere_faits_distincts": 1397,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "commission-europeenne-neuvieme-rapport-exemption-visa",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T20:29:20",
+    "article_type": "breve",
+    "titre": "La Commission européenne adopte son neuvième rapport sur les exemptions de visa",
+    "n_sources": 2,
+    "n_mots": 171,
+    "titre_rss": "Rapports de la Commission sur le respect par les pays partenaires des exigences en matière d'exemption de visa",
+    "matiere_faits_distincts": 2742,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 1,
+    "nature_contenu": "decision_officielle",
+    "age_evenement_j": 6,
+    "sens": [
+      0
+    ]
   }
 ]
