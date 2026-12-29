@@ -15,27 +15,31 @@ import unifier_pages as u
 css = (ROOT / "src/v4.css").read_text(encoding="utf-8")
 tel = css.split("14. TÉLÉPHONE", 1)[1]
 
-# Le menu héritait de « nav a{opacity:.6} » (style.css) : gris sous 3:1.
-assert ".pg3-nav a{opacity:1}" in tel
-# Listes et rubriques : une seule colonne, vignette + titre.
-assert re.search(r"@media\(max-width:640px\)", tel)
-for regle in (".k-grid{grid-template-columns:minmax(0,1fr)!important",
-              ".k-c:not(.k-g){display:grid;grid-template-columns:108px minmax(0,1fr)",
-              "a.card3:not(:first-child){display:grid;grid-template-columns:108px minmax(0,1fr)"):
-    assert regle in tel, f"règle téléphone perdue : {regle}"
-# La barre se replie quand on descend, jamais sous le doigt du clavier.
-assert ".pg3-bar.replie:not(:focus-within)" in tel
-assert 'classList.toggle("replie"' in u.JS and 'setAttribute("aria-current","page")' in u.JS
+
+def regles(selecteur, feuille=css):
+    """Toutes les déclarations d'un sélecteur, mises bout à bout."""
+    return ";".join(re.findall(r"(?:^|[},])\s*" + re.escape(selecteur) + r"(?:,[^{}]*)?\{([^}]*)\}", feuille, re.M))
+
+
+# Les menus sont des <nav> : ils héritent de « nav a{opacity:.6} » (style.css), sous 3:1.
+for menu in (".pg3-nav a", ".rub", ".pg3-pages a"):
+    assert re.search(r"opacity:1", regles(menu)), f"{menu} redevient gris pâle"
+# Une seule colonne de grandes cartes sur téléphone (27/12 : « petites images, grand texte »).
+telephone = "".join(re.findall(r"@media\(max-width:640px\)\{(.*?)\n\}", tel, re.S))
+assert re.search(r"\.f-grid\{[^}]*grid-template-columns:(?:minmax\(0,1fr\)|1fr|none)", telephone)
+# Rien de cliquable sous 44 px dans la barre, les filtres et les onglets.
+assert "min-height:44px" in regles(".f-filtres :is(a,button)") and "min-height:44px" in regles(".seg label", b.STYLE)
+# Sur téléphone, la page de lecture garde un retour ; il ne quitte jamais le site.
+assert 'id="pg3a"' in u.BARRE and "document.referrer" in u.JS
+assert 'setAttribute("aria-current","page")' in u.JS
 
 # Accueil : même règle, avec ses propres sélecteurs (préfixés par main.page).
-accueil = b._style_accueil()
-assert "@media(max-width:640px)" in accueil
-assert "main.page .regle>div{display:contents}" in accueil, "les blocs « 0 mot qui oriente » reperdent la moitié de l'écran"
+assert "@media(max-width:640px)" in b.STYLE and ".pan{grid-template-columns:minmax(0,1fr)" in b.STYLE
 
 # Demande de Nahil (22/12) : pas de carré bleu quand on touche un élément.
 assert re.search(r"html,a,button[^{]*\{-webkit-tap-highlight-color:transparent\}", tel)
 # Recherche : l'accueil n'a pas la classe .pg3, la règle ne doit pas en dépendre.
-assert re.search(r"^ \.pg3-ov input\.pg3-q\{[^}]*font:400 17px", tel, re.M), "le champ de recherche redevient géant sur l'accueil"
+assert re.search(r"^\.pg3-ov input\.pg3-q\{[^}]*font:400 17px", tel, re.M), "le champ de recherche redevient géant sur l'accueil"
 assert 'id="pg3q"' in u.BARRE and "recents()" in u.JS
 
 # Crédit photo lisible sous l'image : obligation des licences libres, et le lecteur
@@ -55,10 +59,19 @@ assert set(teintes) == {"societe", "science", "economie", "tech", "sante", "envi
 assert len(set(teintes.values())) == 6
 contrastes = [1.05 / (_lum(h) + .05) for h in teintes.values()]
 assert min(contrastes) >= 4.5 and max(contrastes) - min(contrastes) < 1, contrastes
-assert 'class="r--\'+a.categorie+\'"' in u.JS
+assert "r--'+a.categorie+'" in u.JS
+# Le fond pâle de chaque rubrique laisse son nom lisible, et aucun n'est plus fort qu'un autre.
+fonds = dict(re.findall(r"\.r--(\w+)\{--t:(#[0-9A-F]{6})\}", css))
+assert set(fonds) == set(teintes)
+sur_fond = [(_lum(fonds[c]) + .05) / (_lum(teintes[c]) + .05) for c in teintes]
+assert min(sur_fond) >= 4.5 and max(map(_lum, fonds.values())) - min(map(_lum, fonds.values())) < .08, sur_fond
+# Rubriques de l'accueil et du menu : les six, dans l'ordre, sans autre différence.
+assert "<svg" not in u.tuiles(), "28/12, Nahil : « ça fait trop IA avec les logos »"
+assert len({re.sub(r'r--\w+|/categories/\w+|>[^<]+', "", x) for x in re.findall(r"<a .*?</a>", u.tuiles())}) == 1
+assert u.tuiles().count("<a ") == 6 and u.tuiles() in u.BARRE
 
 # Une feuille modifiée sans changer ?v= reste en cache chez le lecteur.
-assert int(re.search(r"v4\.css\?v=(\d+)", u.V4).group(1)) >= 11
+assert int(re.search(r"v4\.css\?v=(\d+)", u.V4).group(1)) >= 15
 
 # Le site est clair partout : aucune page ne suit le mode sombre du téléphone.
 sombres = [p.name for p in ROOT.glob("*.html")

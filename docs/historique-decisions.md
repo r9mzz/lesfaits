@@ -3463,3 +3463,15 @@ dans un autre sens, dans le titre (où il compte triple).
   changements, sept corrections, aucun texte déplacé à tort.
 - Reste connu : « neuf morts dans une bousculade » (Yaoundé) sort encore en Santé quand on
   le recalcule ; sa rubrique publiée est la bonne.
+
+## 29/12 — La refonte, deuxième version, validée en images
+
+Montrée le 28/12 en quatre images (téléphone, accueil, brève et liste, rubrique), mise en
+ligne le 29/12 sur « vas-y, mets en ligne ». Reprise du commit 1ed02d35, moins ce qui
+l'avait fait retirer.
+
+- Plus d'icônes, de cartons pastel ni de numéros ; la couleur reste sur le nom de la rubrique.
+- Accueil : six brèves en photo sous le sommaire, puis trois brèves par rubrique.
+- Brève : un seul texte. Une journée remplit ses rangées quel que soit le nombre de brèves
+  (`f-r0`, `f-r1`, `f-r2` : reste de la division par trois).
+- Une rubrique n'a souvent qu'une brève par jour : la dernière semaine s'y lit d'un bloc.
