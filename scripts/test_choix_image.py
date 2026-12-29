@@ -62,6 +62,11 @@ assert n >= ci.NOTE_MIN
 # Rien qui convienne : la note le dit, au lieu de prendre la première venue.
 assert premier("tax office paperwork", "Impôts", "Woman portrait outdoors")[0] < ci.NOTE_PASSABLE
 assert ci.classer([], "x") == []
+# 29/12 : pas de photo de fête pour un décès, même demandée par la recherche.
+fete = "Elderly woman smiling holding a birthday cake"
+assert premier("elderly woman birthday", "La doyenne des Français est morte à 114 ans", fete)[0] < ci.NOTE_PASSABLE
+assert ci.note(fete, "elderly woman birthday", "La doyenne des Français fête ses 114 ans") \
+    == ci.note(fete, "elderly woman birthday", "La doyenne des Français est morte à 114 ans") + 12, "un vrai anniversaire garde sa photo"
 
 from PIL import Image, ImageDraw  # noqa: E402
 import io  # noqa: E402

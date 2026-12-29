@@ -3475,3 +3475,6 @@ l'avait fait retirer.
 - Brève : un seul texte. Une journée remplit ses rangées quel que soit le nombre de brèves
   (`f-r0`, `f-r1`, `f-r2` : reste de la division par trois).
 - Une rubrique n'a souvent qu'une brève par jour : la dernière semaine s'y lit d'un bloc.
+- Photos en grand : la mort de la doyenne des Français était illustrée par une femme
+  souriante avec un gâteau d'anniversaire. Photo remplacée ; une image de fête est
+  maintenant écartée dès que la brève parle d'un décès (`_DEUIL`, `_FETE`).

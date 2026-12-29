@@ -129,6 +129,14 @@ def _racines(texte: str) -> set[str]:
             if m not in _VIDES and len(m) > 1}
 
 
+# 29/12 : la mort de la doyenne des Français illustrée par une femme souriante qui tient
+# un gâteau d'anniversaire. Une photo de fête n'accompagne jamais un décès, même si la
+# recherche la demandait (« elderly woman birthday »).
+_DEUIL = re.compile(r"\b(?:morte?s?|d[ée]c[èe]s|d[ée]c[ée]d[ée]e?s?|tu[ée]e?s?|obs[èe]ques|deuil)\b")
+_FETE = re.compile(r"\b(?:birthday|cakes?|cupcakes?|part(?:y|ies)|celebrat\w+|balloons?|wedding|bride|"
+                   r"smil(?:e|es|ing)|laugh\w*|cheerful\w*|happy|joyful\w*|festive)\b")
+
+
 def note(alt: str, requete: str, contexte: str = "") -> int:
     """Points gagnés par la description `alt`. `contexte` : titre et résumé français."""
     alt_l, req_l, ctx = (alt or "").lower(), (requete or "").lower(), (contexte or "").lower()
@@ -148,6 +156,8 @@ def note(alt: str, requete: str, contexte: str = "") -> int:
             if nom == "drapeau" and not etranger and re.search(r"french|france|european|united nations", alt_l):
                 continue
             points -= malus
+    if _DEUIL.search(ctx) and _FETE.search(alt_l):
+        points -= 12
     return points - (4 if etranger else 6 if _pays_tu(alt_l, req_l, ctx) else 0)
 
 
