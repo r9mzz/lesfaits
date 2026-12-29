@@ -113135,5 +113135,459 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "etats-unis-bombardement-port-la-havane-cuba",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T00:13:32",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Les États-Unis ont mené dans la nuit du 27 au 28 décembre une frappe aérienne contre le port de La Havane, ciblant une installation militaire et un chantier naval, ont annoncé Donald Trump et les autorités américaines.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon Radio France, Le Monde et Euronews, 32 bombes guidées ont été larguées par des avions de combat F-35, détruisant une installation militaire et le chantier naval du port.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Des témoins sur place ont entendu six explosions successives.",
+          "ecart": "L'article dit « Des témoins » (pluriel, générique) alors que les sources ne mentionnent que « les rares témoignages » [1] et « un journaliste de l'AFP » [2] — pas de confirmation de plusieurs témoins distincts."
+        },
+        "faits_3": {
+          "phrase": "Donald Trump a qualifié l'opération de « réussite totale » lors d'une conférence de presse depuis Mar-a-Lago, en Floride",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "affirmant que toutes les armes offensives cubaines avaient été neutralisées.",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "Le secrétaire d'État Marco Rubio a justifié l'intervention par le programme de drones de Cuba, qu'il a présenté comme une menace pour la sécurité nationale américaine.",
+          "ecart": "La source [1] utilise le conditionnel (« aurait justifié », « représenterait ») et la formule « au prétexte que », marquant la distance journalistique. L'article transforme en faits affirmés (« a justifié », « a présenté comme une menace »). Le conditionnel de la source suggère que la justification est contestée ou incertaine, ce que l'article efface."
+        },
+        "faits_6": {
+          "phrase": "Le gouvernement cubain a rejeté ces accusations par un communiqué relayé par le président Miguel Díaz-Canel, qualifiant le prétexte avancé par Washington de calomnieux.",
+          "ecart": ""
+        },
+        "faits_7": {
+          "phrase": "Trump a menacé d'une attaque « beaucoup plus puissante » en cas de riposte.",
+          "ecart": ""
+        },
+        "faits_8": {
+          "phrase": "Emmanuel Macron a déploré une violation du droit international sans condamner explicitement les frappes.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le secrétaire d'État Marco Rubio a justifié l'intervention par le programme de drones de Cuba, qu'il a présenté comme une menace pour la sécurité nationale américaine.",
+          "explication": "La source [1] utilise le conditionnel et la distance journalistique (« C'est cela qui aurait justifié cette intervention, au prétexte qu'il représenterait une menace »), marquant l'incertitude ou la contestation de ce prétexte. L'article tranche en indicatif (« a justifié », « a présenté comme une menace »), efface la mise à distance de la source et présente une justification contestée comme un fait établi."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Des témoins sur place ont entendu six explosions successives.",
+          "explication": "La source [1] dit « Les rares témoignages sur place disent avoir entendu six explosions » et la source [2] précise « un journaliste de l'AFP a entendu six explosions ». L'article généralise en « Des témoins » (pluriel indéterminé) et ajoute « successives », mot absent des sources. La formulation suggère un consensus de plusieurs témoins distincts alors que les sources ne confirment qu'un témoignage journalistique et des « rares témoignages »."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Radio France, Le Monde et Euronews",
+          "explication": "Les sources [1] et [4] sont toutes deux des journaux de France Culture (Radio France) du même 28 décembre (12h30 et 18h). Elles proviennent de la rédaction interne de Radio France et couvrent le même événement ; les compter comme deux sources distinctes gonfle artificiellement le nombre de sources indépendantes. Le compteur de qualité (primaire: 0, secondaire: 2, tertiaire: 1) ne reflète pas non plus cette double appartenance."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ qualite_sources indique tertiaire: 1, mais aucune des quatre sources (Radio France ×2, Le Monde, Euronews) n'est une source tertiaire (encyclopédie, wiki, agrégateur). Toutes sont des médias secondaires. Le compteur ne correspond pas à la nature réelle des sources listées."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les États-Unis bombardent le port de La Havane, 32 bombes guidées larguées",
+    "n_sources": 4,
+    "n_mots": 179,
+    "titre_rss": "Après des mois de pression, les États-Unis bombardent le port de La Havane",
+    "matiere_faits_distincts": 3617,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "macron-deplore-frappes-americaines-cuba-violation-droit-international",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T00:15:49",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Macron déplore les frappes américaines contre Cuba en violation du droit international",
+    "n_sources": 5,
+    "n_mots": 191,
+    "titre_rss": "Cuba: Emmanuel Macron \"déplore\" une attaque américaine \"menée en violation du droit international\"",
+    "matiere_faits_distincts": 2106,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "joy-valentin-corps-repeche-canal-meurthe-moselle",
+    "statut": "rejete_sensible",
+    "date": "2026-12-29T00:17:48",
+    "sujet_sensible": true,
+    "raison": "Affaire pénale en cours (disparition inquiétante d'une mineure, enquête gendarmerie, autopsie à venir) impliquant une mineure de 15 ans, non définitivement close.",
+    "article_type": "breve",
+    "titre": "Le corps de Joy Valentin repêché dans un canal près de Nancy",
+    "n_sources": 4,
+    "n_mots": 200,
+    "titre_rss": "Le corps de la jeune Joy aurait été retrouvé, la thèse de l’accident privilégiée",
+    "matiere_faits_distincts": 1439,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 10,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "madeleine-dellamonica-doyenne-francais-decedee-114-ans",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T00:21:53",
+    "article_type": "breve",
+    "titre": "Madeleine Dellamonica, doyenne des Français, est morte à 114 ans",
+    "n_sources": 6,
+    "n_mots": 121,
+    "titre_rss": "La doyenne des Français, Madeleine Dellamonica, est décédée à 114 ans dans les Yvelines",
+    "matiere_faits_distincts": 2773,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 11,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "sheikh-hasina-refoulee-frontiere-bangladesh",
+    "statut": "rejete_sensible",
+    "date": "2026-12-29T00:25:27",
+    "sujet_sensible": true,
+    "raison": "Affirmation négative visant nommément une personne identifiée (Sheikh Hasina) : le résumé et les faits la présentent comme ayant été « refoulée » de manière affirmative alors que les sources ne rapportent que ses propres dires à ce sujet, et le contexte judiciaire (condamnation, crimes contre l'humanité) touche à une personne nommément mise en cause.",
+    "article_type": "breve",
+    "titre": "Sheikh Hasina refoulée à la frontière du Bangladesh",
+    "n_sources": 4,
+    "n_mots": 245,
+    "titre_rss": "Le retour raté de Sheikh Hasina au Bangladesh porte le pays à ébullition",
+    "matiere_faits_distincts": 3132,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "rer-b-interrompu-antony-le-guichet-incendie-massy-palaiseau",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T00:36:13",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "La RATP a annoncé le 28 décembre que la reprise du trafic du RER B entre Antony et Le Guichet n'aurait pas lieu cette semaine",
+          "ecart": ""
+        },
+        {
+          "phrase": "à la suite d'un incendie survenu en gare de Massy-Palaiseau",
+          "ecart": ""
+        },
+        {
+          "phrase": "sept gares dans les Hauts-de-Seine et l'Essonne sont actuellement non desservies en train sur ce tronçon",
+          "ecart": ""
+        },
+        {
+          "phrase": "La RATP a indiqué que l'ampleur des dégâts et la complexité du chantier empêchaient toute reprise à court terme",
+          "ecart": "La source dit « complexité unique du chantier » et « empêchent toute reprise cette semaine » ; l'article dit « complexité du chantier » (omission de « unique ») et « empêchaient toute reprise à court terme » (généralisation de « cette semaine »). L'omission de « unique » atténue mais ne change pas le sens ; le passage de « cette semaine » à « à court terme » est une reformulation approximative."
+        },
+        {
+          "phrase": "Une reprise avait toutefois été envisagée au plus tôt le 28 décembre avant d'être écartée dès le 26 décembre",
+          "ecart": ""
+        },
+        {
+          "phrase": "Des bus de substitution sont proposés aux voyageurs pendant la durée de l'interruption",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "La RATP a annoncé le 28 décembre que la reprise du trafic du RER B entre Antony et Le Guichet n'aurait pas lieu cette semaine, à la suite d'un incendie survenu en gare de Massy-Palaiseau.",
+          "explication": "la phrase fait croire que l'annonce de la RATP a été faite le 28 décembre, alors que les sources placent l'annonce du report le samedi 26 décembre (le 28 décembre étant seulement la date de reprise envisagée au plus tôt) ; le reste (RATP, tronçon Antony–Le Guichet, incendie en gare de Massy-Palaiseau) est conforme Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "RER B interrompu entre Antony et Le Guichet, pas de reprise cette semaine",
+    "n_sources": 4,
+    "n_mots": 112,
+    "titre_rss": "RER B : La circulation reste interrompue pour une durée indéterminée au sud de Paris",
+    "matiere_faits_distincts": 587,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "beyrouth-trois-explosions-incendie-banlieue-sud-hezbollah",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T00:39:00",
+    "article_type": "breve",
+    "titre": "Trois explosions provoquées par un incendie dans la banlieue sud de Beyrouth",
+    "n_sources": 4,
+    "n_mots": 154,
+    "titre_rss": "Un incendie se déclare après trois explosions dans la banlieue sud de Beyrouth",
+    "matiere_faits_distincts": 1516,
+    "matiere_redondance": 0.42,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "leverkusen-effondrement-immeuble-deux-morts-disparus",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T00:43:32",
+    "article_type": "breve",
+    "titre": "Deux morts et une dizaine de disparus après l'effondrement d'un immeuble à Leverkusen",
+    "n_sources": 4,
+    "n_mots": 165,
+    "titre_rss": "Allemagne : Au moins deux morts et plusieurs disparus après l’effondrement d’un immeuble",
+    "matiere_faits_distincts": 2026,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "teddy-riner-premier-meeting-presidentielle-guadeloupe",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T00:53:32",
+    "problemes_initiaux": 1,
+    "tentatives": 3,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-26",
+        "phrases": [
+          {
+            "phrase": "Teddy Riner a tenu le 26 décembre son premier meeting de candidat à la présidentielle aux Abymes, en Guadeloupe, où il a annoncé un plan eau de 2 à 2,5 milliards d'euros pour les Outre-mer.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon LCP, France 24 et Le Monde, le candidat a présenté devant près de 400 personnes les premières mesures de son programme, dans un discours d'un peu plus d'un quart d'heure.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le plan eau, qu'il a chiffré entre 2 et 2,5 milliards d'euros, serait lancé sur cinq ans avec un partenariat public-privé.",
+            "ecart": ""
+          },
+          {
+            "phrase": "RFI indique que le judoka a fait campagne entre Noël et le jour de l'An dans son archipel d'origine.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Pour lutter contre la vie chère, il a proposé que des associations de consommateurs désignent dix produits essentiels dont les préfets négocieraient les prix avec les enseignes de distribution.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Sur l'éducation, il a évoqué la nécessité de savoir lire, écrire, compter et connaître la Marseillaise.",
+            "ecart": "L'article omet « courir » de l'énumération source."
+          },
+          {
+            "phrase": "Concernant la sécurité, il a promis de renforcer les contrôles contre le narcotrafic sur terre, dans les airs et en mer.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le candidat a également évoqué la crise du chlordécone, en demandant qu'un interlocuteur soit disponible dans chaque commune pour les familles souhaitant être indemnisées.",
+            "ecart": ""
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Teddy Riner présente un plan eau à 2,5 milliards en Guadeloupe",
+          "explication": "la phrase fait croire que le plan eau s'élève à 2,5 milliards et vise la Guadeloupe, alors que la source annonce un plan pour les Outre-mer (avec la Guadeloupe citée comme priorité locale) estimé « environ 2 à 2,5 milliards d'euros » Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Teddy Riner présente un plan eau à 2,5 milliards en Guadeloupe",
+    "n_sources": 4,
+    "n_mots": 198,
+    "titre_rss": "Plan eau, vie chère, éducation: Teddy Riner dévoile de premières mesures lors d'un meeting en Guadeloupe",
+    "matiere_faits_distincts": 1086,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "budget-2027-adoption-definitive-sept-49-3-assemblee",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T00:59:50",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": {
+        "phrases_controlees": [
+          {
+            "phrase": "Le projet de loi de finances et le projet de loi de financement de la Sécurité sociale pour 2027 ont été adoptés le 18 décembre à l'Assemblée nationale, pour la première fois depuis 2024 dans les délais constitutionnels.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon LCP, Sud Ouest, L'Express, France Info, Le Figaro, France 24 et 20 Minutes, le gouvernement de Sébastien Lecornu a fait adopter les deux textes sans vote, en recourant à sept articles 49.3 au total.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Quatorze motions de censure déposées par la gauche ont toutes été rejetées, faute de soutien du Rassemblement national.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les quatre dernières motions, discutées à partir de 16 heures, portaient sur les volets recettes et dépenses du PLFSS et du PLF.",
+            "ecart": "L'article attribue les quatre motions aux volets 'recettes et dépenses' du PLFSS et du PLF. Or LCP [1] dit 'deux motions relatives au PLFSS' et 'les deux motions déposées contre le PLF' sans mentionner les volets recettes/dépenses pour ces quatre dernières. Les extraits [3] et [6] parlent de 'recettes' pour les motions précédentes. L'article fusionne et généralise."
+          },
+          {
+            "phrase": "Les groupes La France insoumise, écologiste et social, Gauche démocrate et républicaine, puis Socialistes, en étaient à l'origine.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les textes doivent encore passer l'examen du Conseil constitutionnel avant promulgation et entrée en vigueur au 1er janvier 2027.",
+            "ecart": ""
+          }
+        ],
+        "date_evenement": "2026-12-18"
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les quatre dernières motions, discutées à partir de 16 heures, portaient sur les volets recettes et dépenses du PLFSS et du PLF.",
+          "explication": "LCP [1] indique que les quatre dernières motions portaient sur le PLFSS (deux motions) et le PLF (deux motions), sans qualifier ces motions de 'recettes et dépenses'. Les extraits [3] et [6] associent le terme 'recettes' aux motions précédentes, pas aux quatre dernières. L'article attribue à tort une double qualification 'recettes et dépenses' aux quatre dernières motions, ce que les sources ne disent pas."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "Selon LCP, Sud Ouest, L'Express, France Info, Le Figaro, France 24 et 20 Minutes",
+          "explication": "Le champ nb_sources indique 7, mais qualite_sources décompte 0 primaire + 6 secondaire + 1 tertiaire = 7. Or LCP est un canal de retransmission parlementaire (source primaire possible) et 20 Minutes est un direct qui renvoie à d'autres sources. Le compteur qualite_sources (0+6+1=7) est cohérent avec nb_sources=7, mais la source [1] LCP est classée 'tertiaire' ce qui est incohérent avec son rôle de retranscription directe des débats (primaire ou au moins secondaire). Ce n'est pas un blocage en soi mais la classification est douteuse."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Budget 2027 adopté sans vote grâce à sept articles 49.3 du gouvernement Lecornu",
+    "n_sources": 7,
+    "n_mots": 151,
+    "titre_rss": "Budget 2027: adoption définitive en vue, quatre motions de censure pour une journée décisive à l’Assemblée nationale",
+    "matiere_faits_distincts": 377,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
   }
 ]
