@@ -114649,5 +114649,746 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "conseil-securite-onu-urgence-frappes-cuba",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T21:03:59",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Le Conseil de sécurité de l'ONU s'est réuni en urgence mardi 29 décembre à New York, à la demande de la Russie et de la Chine, au lendemain des frappes américaines sur le port de La Havane.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon Mediapart, RTBF, Radio France, L'Express et ONU Info, la séance a été convoquée après le bombardement du port de La Havane survenu dans la nuit de dimanche à lundi, première intervention militaire américaine contre Cuba depuis 1961.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "La France a soutenu la demande de convocation.",
+          "ecart": "Fait absent des six sources autorisées listées ; confirmé uniquement par un extrait non autorisé (Europe1)."
+        },
+        "faits_3": {
+          "phrase": "Le secrétaire général de l'ONU, António Guterres, a condamné les frappes comme une violation du droit international et appelé Washington et La Havane à « faire preuve de la plus grande retenue ».",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "Le représentant américain Mike Waltz a affirmé que Donald Trump avait agi pour « protéger le territoire américain face à une menace militaire offensive grandissante », déclarant que les États-Unis ne laisseraient pas l'île devenir « les houthistes des Caraïbes ».",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "Le représentant cubain Ernesto Soberón Guzmán a démenti l'existence d'un programme d'armement offensif et confirmé la rupture des relations diplomatiques avec Washington.",
+          "ecart": ""
+        },
+        "faits_6": {
+          "phrase": "La Chine a exigé que les États-Unis cessent « immédiatement » leurs opérations militaires, tandis que la Russie a accusé Washington d'imposer ses « diktats néo-coloniaux » en Amérique latine.",
+          "ecart": ""
+        },
+        "faits_7": {
+          "phrase": "Le bilan précis des frappes, qui ont visé une installation militaire et un chantier naval, reste inconnu.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "La France a soutenu la demande de convocation.",
+          "explication": "Ce fait n'apparaît dans aucune des six sources autorisées ; il est confirmé uniquement par un extrait non listé (Europe1, marqué [fournie, non citée]). Le rédacteur ne peut pas utiliser une information absente de ses sources autorisées."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Mediapart, RTBF, Radio France, L'Express et ONU Info",
+          "explication": "Les deux entrées ONU Info (sources 5 et 6) sont deux articles du même média institutionnel ; le compteur_incoherent les classe comme 1 primaire + 4 secondaires = 5, alors que le texte en cite 5 médias distincts. Le nombre réel de sources distinctes est de 5, pas 6."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "nb_sources = 6, mais le texte ne cite que 5 institutions distinctes (Mediapart, RTBF, Radio France, L'Express, ONU Info). Les deux articles ONU Info sont comptés séparément dans le champ nb_sources mais présentés comme une seule entité dans le corps, créant une incohérence entre le compteur et les sources effectivement citées."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le représentant américain Mike Waltz a affirmé que Donald Trump avait agi pour « protéger le territoire américain face à une menace militaire offensive grandissante », déclarant que les États-Unis ne laisseraient pas l'île devenir « les houthistes des Caraïbes ».",
+          "explication": "La comparaison de Cuba avec les « houthistes des Caraïbes » est une accusation forte visant un pays et son régime ; l'article rapporte la position américaine mais ne mentionne pas la qualification de cette analogie par les autres acteurs au-delà du démenti cubain sur le programme d'armement. Le démenti de Soberón Guzmán porte sur le programme d'armement, pas sur la qualification « houthistes », qui reste sans réponse directe des autres membres du Conseil."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Conseil de sécurité de l'ONU se réunit en urgence sur Cuba",
+    "n_sources": 6,
+    "n_mots": 216,
+    "titre_rss": "Attaque des États-Unis: Cuba demande aux Nations unies de «défendre le droit à la paix»",
+    "matiere_faits_distincts": 3067,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 9,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "joseph-menconi-abattu-cannes-banditisme-corse",
+    "statut": "rejete_sensible",
+    "date": "2026-12-29T21:07:16",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire/pénale en cours visant des personnes nommées (Joseph Menconi, Yohan Carta, tireur présumé non identifié). L'article mentionne des condamnations antérieures et un acquittement, et décrit une affaire criminelle active (assassinat, interpellation en cours).",
+    "article_type": "breve",
+    "titre": "Joseph Menconi, figure du banditisme corse, abattu à Cannes",
+    "n_sources": 4,
+    "n_mots": 145,
+    "titre_rss": "Corse : Figure du grand banditisme, Joseph Menconi a été assassiné à Cannes",
+    "matiere_faits_distincts": 1341,
+    "matiere_redondance": 0.2,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 10,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "mongolie-intronisation-10e-bogd-bouddhisme",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T21:15:25",
+    "article_type": "breve",
+    "titre": "Un garçon de 11 ans sacré chef spirituel du bouddhisme mongol",
+    "n_sources": 4,
+    "n_mots": 176,
+    "titre_rss": "Un garçon de 11 ans devient le chef spirituel du bouddhisme mongol, au risque d’irriter Pékin",
+    "matiere_faits_distincts": 1152,
+    "matiere_redondance": 0.28,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "tgv-panne-retards-ligne-sud-est",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T21:25:08",
+    "article_type": "breve",
+    "titre": "Un TGV Paris-Toulon immobilisé par une panne, huit heures de retard",
+    "n_sources": 3,
+    "n_mots": 134,
+    "titre_rss": "SNCF : des retards de TGV vers le Sud-Est en raison de la panne d’un train entre Le Creusot et Mâcon",
+    "matiere_faits_distincts": 1911,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "patrons-ia-convoques-congres-americain-fevrier",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T21:32:45",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Europe 1, France Info, La Presse et Le Soir, les dirigeants de Meta, Anthropic, OpenAI, SpaceX et Alphabet (Google) ont été convoqués par le Congrès pour discuter des règles à établir en matière d'IA.",
+          "ecart": "La source dit « seront auditionnés » (futur, événement au 9 février) ; l'article dit « ont été convoqués » (passé). La nuance est acceptable : la convocation est un fait accompli (l'annonce du 29 décembre), l'audition est future. Pas d'écart bloquant."
+        },
+        {
+          "phrase": "Le député démocrate Frank Pallone a déclaré dans un communiqué que le but était d'entendre « ce que les patrons de ces entreprises de technologie de pointe ont à dire », espérant qu'ils se montrent « productifs » pour aider le Congrès à « assumer sa responsabilité dans la mise en place de règles codifiant l'IA ».",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les démocrates, désormais majoritaires, réclament des « limites solides et opposables » encadrant le développement de l'intelligence artificielle.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Le Congrès américain a annoncé le 29 décembre que cinq dirigeants de la tech — Meta, Anthropic, OpenAI, SpaceX et Google — seront entendus le 9 février sur la régulation de l'intelligence artificielle.",
+          "explication": "la phrase fait croire que c'est le Congrès américain lui-même qui a annoncé la convocation, le 29 décembre, alors que la source dit que l'annonce a été faite par un parlementaire (le député démocrate Frank Pallone, dans un communiqué) ; la date du 29 décembre ne figure dans aucune source Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Cinq patrons de la IA convoqués par le Congrès américain le 9 février",
+    "n_sources": 4,
+    "n_mots": 133,
+    "titre_rss": "Les grands patrons de l'IA auditionnés par le Congrès américain le 9 février",
+    "matiere_faits_distincts": 1130,
+    "matiere_redondance": 0.07,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "budget-2027-80000-etudiants-perdent-apl",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T21:40:30",
+    "article_type": "breve",
+    "titre": "Budget 2027 : environ 80 000 étudiants pourraient perdre leurs APL",
+    "n_sources": 5,
+    "n_mots": 233,
+    "titre_rss": "Budget 2027: environ 80.000 étudiants ne devraient plus toucher d'aides au logement",
+    "matiere_faits_distincts": 1302,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "president-bhv-juge-2027-travail-dissimule",
+    "statut": "rejete_sensible",
+    "date": "2026-12-29T21:44:09",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire en cours (travail dissimulé, plainte pour abus de confiance) visant nommément Karl-Stéphane Cottendin, non jugé.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Le président du BHV sera jugé en 2027 pour travail dissimulé",
+    "n_sources": 4,
+    "n_mots": 183,
+    "titre_rss": "Après la fermeture définitive du BHV, son président sera jugé en 2027 pour travail dissimulé",
+    "matiere_faits_distincts": 1420,
+    "matiere_redondance": 0.09,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cartes-invalidite-papier-prolongees-2032",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T21:56:38",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon LCP, Europe 1 et Le Figaro, près de 110 000 personnes, dont 10 000 anciens combattants, n'avaient pas remplacé leur carte avant la date butoir fixée au 31 décembre 2026.",
+          "ecart": "L'article dit 'avant la date butoir fixée au 31 décembre 2026' alors que les sources parlent d'un état actuel ('n'ont pas encore'). La formulation 'n'avaient pas remplacé avant la date butoir' sous-entend que la date butoir est déjà passée, or nous sommes le 29 décembre 2026 et la date butoir est le 31 décembre 2026 — elle n'est pas encore atteinte. De plus, la formulation au plus-que-parfait ('n'avaient pas remplacé') est incohérente avec le fait que la date n'est pas encore dépassée."
+        },
+        {
+          "phrase": "Ces cartes orangées, délivrées aux personnes dont le taux d'invalidité est au moins de 80 %, devaient être remplacées entre 2017 et 2026 par la carte mobilité inclusion (CMI).",
+          "ecart": "L'article omet 'progressivement' mais ce n'est qu'une nuance de forme. Le sens est fidèle."
+        },
+        {
+          "phrase": "La prolongation sera portée dans le projet de loi de simplification des normes, a indiqué LCP.",
+          "ecart": "L'article omet 'applicables aux collectivités territoriales' mais le sens général est conservé."
+        },
+        {
+          "phrase": "La mesure de tolérance s'appliquera jusqu'à ce que cette prolongation soit entérinée par la loi.",
+          "ecart": "Fidèle."
+        }
+      ],
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Selon LCP, Europe 1 et Le Figaro, près de 110 000 personnes, dont 10 000 anciens combattants, n'avaient pas remplacé leur carte avant la date butoir fixée au 31 décembre 2026.",
+          "explication": "La formulation au plus-que-parfait 'n'avaient pas remplacé leur carte avant la date butoir fixée au 31 décembre 2026' suggère que la date butoir est déjà passée et que le constat porte sur un fait accompli. Or, au 29 décembre 2026 (date de publication), la date butoir du 31 décembre 2026 n'est pas encore atteinte. Les sources disent 'n'ont pas encore procédé au remplacement' [1], c'est-à-dire un état présent, non un fait passé par rapport à une échéance dépassée. L'article transforme un état actuel en constat rétrospectif prématuré."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon LCP, Europe 1 et Le Figaro, près de 110 000 personnes, dont 10 000 anciens combattants, n'avaient pas remplacé leur carte avant la date butoir fixée au 31 décembre 2026.",
+          "explication": "Les cinq sources (LCP, Europe 1, Le Figaro, Le Parisien, Sud Ouest) reprennent toutes le même communiqué du gouvernement du 29 décembre 2026. La source primaire est le communiqué gouvernemental ; les médias qui le relaient ne sont pas des sources indépendantes. Le compteur de 'qualite_sources' indique 4 secondaires et 1 tertiaire, mais en réalité il n'y a qu'une seule source primaire (le communiqué gouvernemental relayé par LCP) et les autres ne font que recopier la même information sans apport distinct."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 5, et qualite_sources indique 4 secondaires et 1 tertiaire. Or, toutes les sources reprennent le même communiqué gouvernemental du 29 décembre 2026. Il n'y a pas 5 sources indépendantes mais une seule source primaire (le communiqué du gouvernement) relayée par 5 médias. Le classement en '4 secondaires et 1 tertiaire' est incohérent : LCP est qualifié de tertiaire alors que c'est un média journalistique (parlementaire), et les autres sont des médias relayant le même communiqué sans information distincte."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les anciennes cartes papier d'invalidité restent valables jusqu'en 2032",
+    "n_sources": 5,
+    "n_mots": 130,
+    "titre_rss": "L'expiration des cartes papier d'invalidité finalement repoussée à 2032",
+    "matiere_faits_distincts": 1084,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "bangladesh-accuse-inde-retour-hasina-echoue",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T22:19:02",
+    "problemes_initiaux": 5,
+    "tentatives": 2,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "L'ex-Première ministre bangladaise Sheikh Hasina a été refoulée le 28 décembre à la frontière terrestre du Bangladesh",
+          "ecart": "La source dit « frontière indienne », l'article dit « frontière terrestre du Bangladesh » — nuance de rattachement territorial, mais la source [fournie non citée] utilise « à sa frontière » (bangladaise) ; acceptable."
+        },
+        {
+          "phrase": "et Dacca a accusé l'Inde d'avoir facilité sa venue, ce que New Delhi a démenti le 29 décembre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon Courrier international et RFI, l'ex-Première ministre, chassée du pouvoir après deux ans d'exil, n'a pas réussi à regagner le Bangladesh par la frontière terrestre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le gouvernement bangladais a accusé l'Inde d'avoir facilité son déplacement vers la frontière.",
+          "ecart": "Cette information provient de la source RFI du 29 décembre (fournie non citée dans le tableau sources), pas de Courrier international ni de RFI [2] ou [3]."
+        },
+        {
+          "phrase": "New Delhi a rejeté ces accusations le 29 décembre tout en reconnaissant avoir pris des précautions légitimes sur son territoire pour protéger Sheikh Hasina.",
+          "ecart": ""
+        },
+        {
+          "phrase": "D'après Courrier international, des habitants craignaient un nouveau déchaînement de violence à la frontière.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Ligue Awami, parti de Sheikh Hasina, avait annoncé que son dirigeante rentrerait en franchissant la frontière terrestre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Des milliers de partisans avaient déjà manifesté samedi au Bangladesh, parfois avec des cocktails Molotov, selon France 24.",
+          "ecart": "La source est bien France 24 (fournie non citée), mais cette source n'est PAS dans le tableau « sources » de l'article ni dans les sources autorisées."
+        }
+      ],
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Des milliers de partisans avaient déjà manifesté samedi au Bangladesh, parfois avec des cocktails Molotov, selon France 24.",
+          "explication": "France 24 n'apparaît pas dans le tableau « sources » de l'article ni dans la liste des sources autorisées (seuls Courrier international et deux articles RFI y figurent). Le fait est étayé par une source « fournie non citée » France 24, mais celle-ci n'est pas déclarée dans les sources de l'article."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "New Delhi a rejeté ces accusations le 29 décembre tout en reconnaissant avoir pris des précautions légitimes sur son territoire pour protéger Sheikh Hasina.",
+          "explication": "Ce fait provient de la source RFI du 29 décembre (fournie non citée dans le tableau sources), qui n'est ni dans le tableau « sources » ni dans les sources autorisées déclarées. L'article attribue implicitement ces informations à Courrier international et RFI [2] ou [3], dont les extraits ne contiennent pas cette information."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Le gouvernement bangladais a accusé l'Inde d'avoir facilité son déplacement vers la frontière.",
+          "explication": "Ce fait est étayé uniquement par la source RFI du 29 décembre (fournie non citée dans le tableau sources), qui n'est pas dans la liste des sources autorisées. Les sources [1], [2] et [3] du tableau ne contiennent pas cette information dans leurs extraits."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 3, mais l'article utilise en réalité au moins 4 sources distinctes (Courrier international, RFI du 28/12, RFI du 25/12, RFI du 29/12, France 24), dont certaines ne figurent pas dans le tableau sources déclaré."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le gouvernement bangladais a accusé l'Inde d'avoir facilité son déplacement vers la frontière.",
+          "explication": "Si l'article mentionne le démenti de New Delhi, il ne rapporte pas la réaction du gouvernement bangladais aux éléments factuels du démenti indien (notamment la reconnaissance de « précautions légitimes »), ni ne précise si une réponse supplémentaire du Bangladesh a été obtenue."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Bangladesh accuse l'Inde d'avoir facilité le retour avorté de Sheikh Hasina",
+    "n_sources": 3,
+    "n_mots": 147,
+    "titre_rss": "Le Bangladesh accuse l'Inde d'avoir facilité la venue de Sheikh Hasina à sa frontière, New Delhi dément",
+    "matiere_faits_distincts": 915,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "drones-cubains-frappes-havane-evaluation-experts",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T22:32:39",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "les États-Unis ont frappé des installations portuaires et militaires à La Havane le 28 décembre",
+          "ecart": ""
+        },
+        {
+          "phrase": "invoquant la menace de drones cubains",
+          "ecart": ""
+        },
+        {
+          "phrase": "« semblent assez petits, relativement peu sophistiqués », a résumé Zachary Kallenborn, chercheur au King's College, interrogé par l'AFP",
+          "ecart": ""
+        },
+        {
+          "phrase": "Fabian Hinz, de l'Institut international d'études stratégiques de Londres, a relevé une fabrication sommaire involving un outil GPS commercial et des têtes explosives soviétiques recyclées.",
+          "ecart": "L'article reformule la citation entre guillemets de la source (\"apparaît assez sommaire\") en paraphrase sans guillemets, et contient une erreur linguistique (\"involving\" au lieu d'un mot français)."
+        },
+        {
+          "phrase": "Leur taille laisse penser à une portée de quelques dizaines de kilomètres, possiblement supérieure à 100 km, selon Samuel Bendett du Center for Naval Analyses",
+          "ecart": ""
+        },
+        {
+          "phrase": "insuffisante pour atteindre directement le sol américain depuis l'île, qui se trouve à 150 km de la Floride",
+          "ecart": "L'article omet la réserve de la source selon laquelle une attaque directe du continent serait possible depuis un bateau en mer, et simplifie \"l'extrémité sud de la Floride\" en \"la Floride\"."
+        },
+        {
+          "phrase": "Ces appareils pourraient cibler la base de Guantanamo, sur le sol cubain.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le chef de la diplomatie cubaine Bruno Rodriguez a affirmé l'absence de matériel militaire à caractère offensif dans les installations visées.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "insuffisante pour atteindre directement le sol américain depuis l'île, qui se trouve à 150 km de la Floride.",
+          "explication": "La source [1] précise que ces appareils pourraient difficilement frapper le continent américain « à moins d'être lancés depuis un bateau en mer », réserve que l'article omet, présentant la portée comme catégoriquement insuffisante."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "citation_non_attribuee",
+          "phrase_exacte": "Fabian Hinz, de l'Institut international d'études stratégiques de Londres, a relevé une fabrication sommaire involving un outil GPS commercial et des têtes explosives soviétiques recyclées.",
+          "explication": "La source [1] met entre guillemets la formulation de Hinz (« apparaît assez sommaire ») ; l'article la reformule sans guillemets, ce qui constitue une citation indirecte non marquée. La phrase contient en outre une erreur linguistique (« involving » au lieu d'un mot français)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les drones cubains visés par Washington jugés rudimentaires par des spécialistes",
+    "n_sources": 3,
+    "n_mots": 196,
+    "titre_rss": "Les drones cubains visés par Trump, potentiellement dangereux mais pas si sophistiqués",
+    "matiere_faits_distincts": 1865,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "cote-ivoire-deploie-700-soldats-haiti",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T22:50:03",
+    "problemes_initiaux": 5,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "La Côte d'Ivoire a commencé le 29 décembre à déployer plus de 700 militaires en Haïti au sein de la Force de répression des gangs supervisée par les Nations unies, un premier pour les armées ivoiriennes hors du continent africain.",
+          "ecart": "Le résumé attribue le fait à la fois à la GSF et aux Nations unies comme superviseurs, alors que la source [1] ne mentionne que la supervision par les Nations unies ; la source [2] ne mentionne pas la GSF. L'ajout de la GSF comme superviseur conjoint n'est étayé par aucun extrait."
+        },
+        "faits_1": {
+          "phrase": "Selon Le Devoir et Le Monde, les soldats, principalement issus du 2e bataillon d'infanterie mécanisé-projetable, ont reçu les drapeaux lors d'une cérémonie organisée le 24 décembre à Abidjan par le chef d'état-major des armées, le général Lassina Doumbia.",
+          "ecart": "La source [1] attribue la cérémonie à l'armée ivoirienne et mentionne le général Doumbia comme source des informations, pas comme organisateur de la cérémonie. L'article dit 'organisée [...] par le chef d'état-major des armées, le général Lassina Doumbia', ce qui n'est pas exactement ce que dit la source."
+        },
+        "faits_2": {
+          "phrase": "Leur mission consiste à soutenir la Police nationale haïtienne, à contribuer au rétablissement de la sécurité et à la protection des populations civiles.",
+          "ecart": "Vide — contenu conforme, mais l'article reformule la citation du général sans guillemets ni attribution."
+        },
+        "faits_3": {
+          "phrase": "Le déploiement s'effectue de manière progressive, a indiqué à l'AFP la responsable de communication du Bureau d'appui de l'ONU en Haïti (UNSOH), Lalla Sy.",
+          "ecart": "La source dit 'devrait se faire' (conditionnel/futur), l'article dit 's'effectue' (indicatif/présent) — transformation d'une prévision en fait accompli."
+        },
+        "faits_4": {
+          "phrase": "Le porte-parole de la GSF, Igor Rugwiza, a confirmé que les premières troupes devaient arriver avant la fin de l'année 2026.",
+          "ecart": "La source dit 'D'après lui, les premières troupes devraient arriver' — l'article dit 'a confirmé que les premières troupes devaient arriver'. 'D'après lui' + conditionnel ≠ 'a confirmé' + indicatif du passé composé. 'A confirmé' transforme une déclaration prévisionnelle en confirmation d'un fait."
+        }
+      },
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le déploiement s'effectue de manière progressive, a indiqué à l'AFP la responsable de communication du Bureau d'appui de l'ONU en Haïti (UNSOH), Lalla Sy.",
+          "explication": "La source [1] dit « Leur déploiement devrait se faire de manière progressive » (conditionnel, prévision), l'article écrit « s'effectue » (indicatif présent, fait accompli), transformant une projection en réalité établie."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le porte-parole de la GSF, Igor Rugwiza, a confirmé que les premières troupes devaient arriver avant la fin de l'année 2026.",
+          "explication": "La source [1] dit « D'après lui, les premières troupes devraient arriver en Haïti avant la fin de l'année 2026 » — une déclaration prévisionnelle. L'article écrit « a confirmé que les premières troupes devaient arriver », transformant une prévision attribuée en confirmation d'un fait."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Selon Le Devoir et Le Monde, les soldats, principalement issus du 2e bataillon d'infanterie mécanisé-projetable, ont reçu les drapeaux lors d'une cérémonie organisée le 24 décembre à Abidjan par le chef d'état-major des armées, le général Lassina Doumbia.",
+          "explication": "La source [1] dit « l'armée ivoirienne avait organisé à Abidjan une cérémonie de remise de drapeau [...] selon le chef d'état-major des armées, le général Lassina Doumbia » — Doumbia est la source d'information, pas l'organisateur de la cérémonie. L'article attribue l'organisation de la cérémonie à Doumbia personnellement."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Leur mission consiste à soutenir la Police nationale haïtienne, à contribuer au rétablissement de la sécurité et à la protection des populations civiles.",
+          "explication": "La source [1] contient la citation directe du général Doumbia : « contribuer au sein de la force de répression des gangs, en soutien à la police nationale d'Haïti, au rétablissement de la sécurité, à la protection des populations civiles […] » — l'article reprend la même structure et le même vocabulaire sans guillemets ni attribution à la citation d'origine."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Le porte-parole de la GSF, Igor Rugwiza, a confirmé que les premières troupes devaient arriver avant la fin de l'année 2026.",
+          "explication": "Cette phrase ne porte aucun renvoi [n] vers une source, alors que les autres phrases du corps en portent. Igor Rugwiza et ses déclarations apparaissent dans la source [1] (Le Devoir), mais le fait n'est pas rattaché à cette source par un numéro."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La Côte d'Ivoire déploie plus de 700 soldats en Haïti",
+    "n_sources": 3,
+    "n_mots": 146,
+    "titre_rss": "Côte d'Ivoire : plus de 700 soldats déployés en Haïti pour la lutte anti-gang",
+    "matiere_faits_distincts": 2850,
+    "matiere_redondance": 0.12,
+    "matiere_donnees_chiffrees": 11,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "operation-thunder-60000-specimens-saisis-trafic-especes-sauvages",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T23:03:19",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "l'opération THUNDER 2026, dixième édition, a été organisée par l'Organisation mondiale des douanes et Interpol entre le 14 septembre et le 14 octobre",
+          "ecart": "La source dit 'ont participé… par l'OMD et Interpol' (participé à une opération organisée par), l'article dit 'a été organisée par' — sens équivalent, pas d'écart."
+        },
+        {
+          "phrase": "En France, 1 207 spécimens ont été saisis, parmi lesquels des perroquets, des reptiles et des plantes rares.",
+          "ecart": "La source mentionne 'ivoire' dans la liste des prises en même temps que les perroquets, reptiles et plantes rares, sans distinguer si l'ivoire fait partie des 1 207 spécimens français ou des 60 000 mondiaux. L'article sépare les 1 207 (perroquets, reptiles, plantes) et place l'ivoire dans une phrase distincte sans lien chiffré — pas d'écart factuel strict mais ambiguïté héritée de la source."
+        },
+        {
+          "phrase": "Les produits saisis incluent également de l'ivoire et des coraux.",
+          "ecart": "La source mentionne ivoire et coraux comme faisant partie des trafics en expansion, et la source [1] mentionne 'ivoire' parmi les prises. Les coraux apparaissent dans les titres et le chapeau des sources mais pas explicitement dans la liste des prises de l'opération THUNDER dans les extraits. Léger écart possible : les coraux sont-ils confirmés comme saisis dans THUNDER ou simplement mentionnés comme type de trafic ?"
+        },
+        {
+          "phrase": "Le Sénat, dans un rapport d'information adopté le 24 septembre 2025, avait estimé que le trafic d'espèces sauvages concernait plus de 160 pays et affectait au moins 4 000 espèces animales et végétales.",
+          "ecart": "La source attribue ces chiffres à la commission du Sénat (qui les cite de l'UNODC), l'article dit 'le Sénat… avait estimé' — léger raccourci mais acceptable pour une brève."
+        }
+      ],
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Les produits saisis incluent également de l'ivoire et des coraux.",
+          "explication": "Les coraux sont mentionnés dans les titres et chapeaux des sources [2] et [3] comme type de trafic en expansion, mais aucun extrait ne les confirme explicitement parmi les produits saisis lors de l'opération THUNDER. La source [1] liste 'Perroquets, reptiles, ivoire et plantes rares' sans mentionner les coraux parmi les prises. L'article présente les coraux comme saisis dans le cadre de THUNDER alors que les sources ne les mentionnent que comme type de trafic général."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Europe 1, TF1 Info et France 24, l'opération THUNDER 2026, dixième édition, a été organisée par l'Organisation mondiale des douanes et Interpol entre le 14 septembre et le 14 octobre.",
+          "explication": "Les sources [1], [2] et [3] (Europe 1, TF1 Info, France 24) reprennent toutes le même communiqué de l'OMD (la source [1] le dit explicitement : 'selon un communiqué de l'OMD'). Elles ne sont pas des sources indépendantes mais trois reprises d'un même document primaire. Le classement en 'secondaire: 2' dans qualite_sources surestime le nombre de sources indépendantes réelles."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Les produits saisis incluent également de l'ivoire et des coraux.",
+          "explication": "la phrase fait croire que des coraux ont été saisis dans l'opération, alors que la source ne dit que les coraux sont au cœur de trafics en expansion ; les prises énumérées sont perroquets, reptiles, ivoire et plantes rares Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Plus de 60 000 spécimens saisis dans l'opération douanière internationale THUNDER",
+    "n_sources": 4,
+    "n_mots": 150,
+    "titre_rss": "Animaux sauvages, coraux, ivoire : les trafics explosent, selon les douanes françaises",
+    "matiere_faits_distincts": 1330,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "courrier-raciste-erstein-bas-rhin-justice-saisie",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T23:09:08",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "À Erstein, Aurore Bergé saisit la justice après un courrier raciste",
+    "n_sources": 4,
+    "n_mots": 138,
+    "titre_rss": "Menaces racistes dans un courrier reçu par un habitant en Alsace : la justice saisie par Aurore Bergé",
+    "matiere_faits_distincts": 973,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "budget-2027-adoption-assemblee-nationale-censure-rejetee",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T23:13:01",
+    "article_type": "breve",
+    "titre": "Le budget 2027 adopté à l'Assemblée après le rejet de quatorze motions de censure",
+    "n_sources": 3,
+    "n_mots": 169,
+    "titre_rss": "Budget 2027: adoption définitive en vue, quatre motions de censure pour une journée décisive à l’Assemblée nationale",
+    "matiere_faits_distincts": 694,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 11,
+    "sens": [
+      0
+    ]
   }
 ]
