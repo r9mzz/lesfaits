@@ -3449,3 +3449,17 @@ peu décourageant. Nous, c'est des petites brèves. »
 la refonte entière reste dans le commit 1ed02d35. À retenir avant d'y revenir : pas
 d'icônes de rubrique, pas de cartons teintés numérotés, une page d'accueil qui montre
 plus qu'une photo et cinq titres, et les pages montrées en image avant toute mise en ligne.
+
+## 29/12 — Six brèves dans la mauvaise rubrique
+
+« Cellule de régularisation fiscale » en Science, « septennat renouvelable » en
+Environnement, les frappes sur Cuba et des drones russes en Tech, le bilan des morts à
+Gaza en Santé, des explosions à Beyrouth en Environnement : chaque fois un seul mot, pris
+dans un autre sens, dans le titre (où il compte triple).
+
+- Ces emplois sont ôtés avant de compter (`_AUTRE_SENS`) ; une action militaire va en
+  Société, avec ou sans victimes (`_ACTION_MILITAIRE`).
+- Mesuré sur les 280 textes publiés, ancien et nouveau classement côte à côte : sept
+  changements, sept corrections, aucun texte déplacé à tort.
+- Reste connu : « neuf morts dans une bousculade » (Yaoundé) sort encore en Santé quand on
+  le recalcule ; sa rubrique publiée est la bonne.

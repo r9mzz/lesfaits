@@ -520,6 +520,22 @@ def test_phrases_copiees_et_incendie_de_logement():
     assert f("Incendie de forêt dans l'Aude : 300 hectares brûlés, un mort") == "environnement"
 
 
+def test_un_mot_pris_dans_un_autre_sens_ne_choisit_pas_la_rubrique():
+    """29/12 : six brèves mal rangées en deux jours, chacune pour un seul mot."""
+    f = P.detect_category
+    assert f("Une cellule de régularisation fiscale ouvre le 1er janvier sur impots.gouv.fr") == "economie"
+    assert f("David Lisnard propose le retour du septennat renouvelable une fois") == "societe"
+    assert f("Le bilan des morts à Gaza atteint 75 000 selon le ministère de la Santé") == "societe"
+    assert f("Macron déplore les frappes américaines contre Cuba, un programme de drones visé") == "societe"
+    assert f("Trois drones détectés en Moldavie, fragments attribués à des appareils russes") == "societe"
+    assert f("Trois explosions provoquées par un incendie dans la banlieue sud de Beyrouth") == "societe"
+    # les vrais sujets restent à leur place
+    assert f("Des cellules souches réparent un neurone, selon des chercheurs du CNRS") == "science"
+    assert f("La part de l'énergie renouvelable et de l'éolien progresse en France") == "environnement"
+    assert f("Grippe : le ministère de la Santé ouvre la campagne de vaccination") == "sante"
+    assert f("Un nouveau drone de livraison piloté par intelligence artificielle") == "tech"
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_") and callable(f):

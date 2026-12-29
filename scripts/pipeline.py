@@ -2164,7 +2164,7 @@ CATEGORIES_MAP = {
         "entreprise", "licenciement", "levée de fonds", "investissement",
         "commerce", "export", "industrie", "usine", "immobilier", "consommation",
         "pouvoir d'achat", "récession", "actionnaire", "fusion-acquisition",
-        "faillite", "milliard", "chiffre d'affaires",
+        "faillite", "milliard", "chiffre d'affaires", "fiscal", "contribuable",
         "droits de douane", "douanier", "douanière",
     ],
     "environnement": [
@@ -2251,6 +2251,23 @@ _PARTI_ECOLOGISTE = re.compile(r"\b[ÉE]cologistes\b|\bEurope [ÉE]cologie\b|\bE
 # 25/12 : une frappe de drone sur le CICR à Kyiv, six morts, est sortie en Tech.
 _FRAPPE = re.compile(r"\bdrones? \w+ (?:frappe|touche|vise|tue)|\bfrappes\b|"
                      r"\bmissiles?\b|\bbombardements?\b")
+# 29/12 : quatre brèves mal rangées en une nuit, chaque fois pour un mot pris dans
+# un autre sens. « cellule de régularisation fiscale » (Science), « septennat
+# renouvelable » (Environnement), « le ministère de la Santé » qui donne un bilan
+# de guerre (Santé) : ces emplois sont ôtés avant de compter les mots.
+_AUTRE_SENS = re.compile(
+    r"\bcellules? (?:de (?:r[ée]gularisation|crise|veille|suivi|coordination|reclassement|prison)|"
+    r"d['’](?:[ée]coute|urgence|appui|enqu[êe]te)|psychologique|familiale|interminist[ée]rielle)|"
+    r"\b(?:septennat|quinquennat|mandat|contrat|bail|visa)s? (?:\w+ )?renouvelables?|"
+    r"\brenouvelables? (?:une|deux|trois) fois|"
+    r"\bminist[èe]re (?:\w+ )?de la sant[ée]\b")
+# Et une action militaire va en Société, qu'elle ait fait des victimes ou non :
+# « Macron déplore les frappes américaines », « Trois drones détectés en Moldavie »
+# sortaient en Tech, une explosion dans un quartier de Beyrouth en Environnement.
+_ACTION_MILITAIRE = re.compile(
+    r"\bfrappes? (?:a[ée]riennes?|militaires?|am[ée]ricaines?|isra[ée]liennes?|russes?|ukrainiennes?|iraniennes?)|"
+    r"\bdrones? (?:d[ée]tect[ée]s?|abattus?|intercept[ée]s?|russes?|ukrainiens?|iraniens?|kamikazes?)|"
+    r"\bexplosions?\b.{0,60}\b(?:incendie|immeuble|b[âa]timent|usine|quartier|banlieue)\b")
 # 25/12 : « refusée » contient « fusée », et Harry Potter est sorti en Science.
 # Un mot-clé se cherche donc au début d'un mot (la fin reste libre : pluriels).
 _MOTS_CLES_RE = {kw: re.compile((r"(?<![a-zà-öø-ÿœ])" if kw[0] != " " else "") + re.escape(kw))
@@ -2263,6 +2280,7 @@ def _scores_categories(text: str, faibles: bool = True) -> dict:
     pouvoir discriminant (_MOTS_FAIBLES) ne comptent que dans le titre, pour 2,
     et pour rien si `faibles` est faux."""
     text_l = _DEPRESSION_METEO.sub("cyclone", _PARTI_ECOLOGISTE.sub("parti", text).lower())
+    text_l = _AUTRE_SENS.sub(" ", text_l)
     head   = text_l[:120]
     scores = {}
     for cat, kws in CATEGORIES_MAP.items():
@@ -2274,7 +2292,8 @@ def _scores_categories(text: str, faibles: bool = True) -> dict:
             elif not faible and _MOTS_CLES_RE[kw].search(text_l):
                 s += 1
         scores[cat] = s
-    if (_DRAME.search(head) or _FRAPPE.search(head)) and _VICTIMES.search(head):
+    if (_ACTION_MILITAIRE.search(head)
+            or (_DRAME.search(head) or _FRAPPE.search(head)) and _VICTIMES.search(head)):
         scores["societe"] = max(scores.values()) + 1
     return scores
 
