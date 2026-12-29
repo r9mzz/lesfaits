@@ -113589,5 +113589,272 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "conseil-securite-onu-reunion-urgence-cuba",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-29T08:03:38",
+    "article_type": "breve",
+    "titre": "Le Conseil de sécurité de l'ONU se réunit en urgence sur Cuba",
+    "n_sources": 4,
+    "n_mots": 170,
+    "titre_rss": "Cuba en direct : le Conseil de sécurité de l'ONU va se réunir en urgence",
+    "matiere_faits_distincts": 1133,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 11,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "gaza-bilan-morts-75000-ministere-sante",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T08:08:12",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le ministère de la Santé de Gaza a annoncé le 28 décembre que le nombre de personnes tuées dans le territoire palestinien depuis octobre 2023 avait atteint 75 000, un an et demi après le début du conflit.",
+          "ecart": "Le résumé dit « un an et demi après le début du conflit » alors que les sources (TV5 Monde, La Croix) disent « un peu plus d'un an après l'entrée en vigueur, en octobre 2025, d'un cessez-le-feu » — le « un peu plus d'un an » se rapporte au cessez-le-feu, pas au début du conflit (qui dure depuis plus de 3 ans). Le résumé attribue à tort cette durée au début du conflit."
+        },
+        {
+          "phrase": "Selon La Croix, TV5 Monde, RFI et France 24, le seuil des 75 000 morts a été franchi avec le décès d'un soignant, Anwar Abou Riyala, dont l'armée israélienne a indiqué que l'incident faisait l'objet d'un examen.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Zaher al-Wahidi, porte-parole du ministère, a précisé que ce bilan ne comptait pas les décès liés au froid, à la malnutrition ou à l'effondrement de bâtiments.",
+          "ecart": "L'article omet « aux maladies, aux intempéries » de l'énumération, mais il utilise « ou » pour une énumération non exhaustive — acceptable dans un format court."
+        },
+        {
+          "phrase": "Les données du ministère, dont les chiffres sont jugés fiables par l'ONU, ne peuvent pas être vérifiées de manière indépendante en raison des restrictions d'accès au territoire.",
+          "ecart": "La source dit que les restrictions imposées AUX MÉDIAS ET à l'accès empêchent la vérification ; l'article ne mentionne que les restrictions d'accès, omettant la dimension médiatique. Écart mineur."
+        },
+        {
+          "phrase": "La Défense civile rapporte que des milliers de personnes restent portées disparues sous les décombres, faute d'engins lourds adaptés pour les fouilles.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Au moins 1 849 Palestiniens ont été tués depuis l'entrée en vigueur du cessez-le-feu négocié par les États-Unis en octobre 2025, dont 86 depuis l'arrivée au pouvoir du Premier ministre Gadi Eisenkot le 10 décembre, selon un décompte fondé sur les données du ministère.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le ministère de la Santé de Gaza a annoncé le 28 décembre que le nombre de personnes tuées dans le territoire palestinien depuis octobre 2023 avait atteint 75 000, un an et demi après le début du conflit.",
+          "explication": "L'expression « un an et demi après le début du conflit » est ambiguë et trompeuse : le conflit a débuté le 7 octobre 2023, soit plus de trois ans avant décembre 2026. Les sources disent « un peu plus d'un an après l'entrée en vigueur, en octobre 2025, d'un cessez-le-feu » — la durée d'un an et demi se rapporte au cessez-le-feu, pas au début du conflit. Le résumé rattache cette durée au mauvais événement."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, TV5 Monde, RFI et France 24, le seuil des 75 000 morts a été franchi avec le décès d'un soignant, Anwar Abou Riyala, dont l'armée israélienne a indiqué que l'incident faisait l'objet d'un examen.",
+          "explication": "Les quatre médias cités (La Croix, TV5 Monde, RFI, France 24) reprennent tous la même dépêche AFP du même communiqué du ministère de la Santé de Gaza. Ils ne sont pas des sources indépendantes mais quatre reprises d'une seule dépêche. Le compteur de sources indépendantes est surévalué : il n'y a qu'une source primaire (le communiqué du ministère via l'AFP), pas quatre sources distinctes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le bilan des morts à Gaza atteint 75 000 selon le ministère de la Santé",
+    "n_sources": 4,
+    "n_mots": 195,
+    "titre_rss": "Gaza : le bilan des morts atteint 75 000, selon le ministère de la santé",
+    "matiere_faits_distincts": 1826,
+    "matiere_redondance": 0.15,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 11,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "cuba-refuse-dialogue-etats-unis-diaz-canel",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T08:14:50",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le président cubain Miguel Diaz-Canel a déclaré le 28 décembre à La Havane que son pays ne dialoguerait pas avec les États-Unis sous pression ou intimidation, après les frappes américaines menées ce jour-là sur des installations militaires dans le port.",
+          "ecart": "Le résumé omet « la contrainte » de l'énumération source (trois éléments au lieu de deux), mais ce n'est pas un chiffre erroné, c'est une paraphrase abrégée."
+        },
+        {
+          "phrase": "Selon La Libre Belgique et France Info, le rassemblement devant l'ambassade américaine a réuni plusieurs milliers de personnes.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Diaz-Canel a démenti toute reprise du dialogue avec Washington, qualifiant cette éventualité de « totalement faux ».",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le chef de la diplomatie cubain Bruno Rodriguez avait catégoriquement nié tout contact avec le Département d'État « avant, pendant ou après » les frappes, selon La Libre Belgique.",
+          "ecart": "La source dit « démenti tout contact avec Washington » et cite une déclaration incluant « le Département d'État », mais l'article résume en « nié tout contact avec le Département d'État », ce qui est fidèle à l'esprit de la citation source."
+        },
+        {
+          "phrase": "Donald Trump avait de son côté affirmé que le secrétaire d'État Marco Rubio, fils d'immigrés cubains, devait s'entretenir avec des responsables cubains lundi, après en avoir déjà fait « la nuit dernière », rapporte La Libre Belgique.",
+          "ecart": "L'article attribue cette déclaration à La Libre Belgique, or le passage correspondant figure dans un article La Libre Belgique marqué [fournie, non citée] (URL différente, non présente dans les sources autorisées). L'extrait de la source [1] (URL autorisée) ne contient pas cette information."
+        },
+        {
+          "phrase": "Le Conseil de sécurité de l'ONU doit se réunir en urgence le 29 décembre à 15h00 GMT, à la demande de la Russie et de la Chine, selon la mission russe auprès des Nations unies.",
+          "ecart": "10h00 New York = 15h00 GMT (UTC-5 en décembre), conversion correcte."
+        },
+        {
+          "phrase": "La Chine a condamné les bombardements sans annoncer de mesures de représailles, indique RTS.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Donald Trump avait de son côté affirmé que le secrétaire d'État Marco Rubio, fils d'immigrés cubains, devait s'entretenir avec des responsables cubains lundi, après en avoir déjà fait « la nuit dernière », rapporte La Libre Belgique.",
+          "explication": "Ce fait est attribué à La Libre Belgique mais ne figure dans aucun des extraits des sources autorisées [1], [2], [3] ou [4] ; il provient d'un article La Libre Belgique distinct (URL …E5VBWCULKRHWJG2SDYQLZOZHFI) marqué [fournie, non citée] et absent de la liste des sources autorisées."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Libre Belgique et France Info, le rassemblement devant l'ambassade américaine a réuni plusieurs milliers de personnes.",
+          "explication": "Les sources [1] et [2] (La Libre Belgique) et [3] (France Info) reprennent toutes trois la dépêche Belga (copyright Belga Newsbriefing visible dans [2]) ; elles ne constituent qu'une seule source primaire relayée par trois médias, et non deux sources secondaires indépendantes comme l'indique qualite_sources."
+        },
+        {
+          "bloc": 2,
+          "section": "positions",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ qualite_sources indique 2 sources secondaires indépendantes, mais les sources [1], [2] et [3] dérivent toutes de la dépêche Belga ; le nombre réel de sources secondaires indépendantes est 1 (La Libre Belgique/Belga) plus 1 tertiaire (RTS), soit au total 2 sources indépendantes et non 3."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Cuba refuse tout dialogue avec Washington sous pression militaire",
+    "n_sources": 4,
+    "n_mots": 185,
+    "titre_rss": "Cuba ne dialoguera pas avec les Etats-Unis sous la \"pression, la contrainte ou des actes d'intimidation\", affirme le président Diaz-Canel",
+    "matiere_faits_distincts": 2156,
+    "matiere_redondance": 0.28,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "rassemblements-france-frappes-cuba-28-decembre-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-29T08:25:28",
+    "problemes_initiaux": 3,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-28",
+        "phrases": [
+          {
+            "phrase": "Des rassemblements ont eu lieu lundi soir dans plusieurs villes de France, à l'appel du PCF, de La France insoumise et de la CGT, pour protester contre les frappes américaines menées ce jour-là contre Cuba.",
+            "ecart": "Le résumé omet les socialistes parmi les appelants, mais c'est une sélection légitime, pas une erreur factuelle."
+          },
+          {
+            "phrase": "À Saint-Nazaire, la CGT a appelé à un rassemblement devant la mairie à 18 heures.",
+            "ecart": ""
+          },
+          {
+            "phrase": "À Alençon, dans l'Orne, plusieurs organisations dont le Nouveau Parti anticapitaliste ont tenu une manifestation devant la préfecture le 29 décembre.",
+            "ecart": "La source [3] décrit un rassemblement « prévu » pour le 29 décembre ; l'article utilise le passé composé « ont tenu », confirmant l'événement comme accompli. Nous sommes le 29/12, la source est du 28/12 (avant l'événement). Sans confirmation postérieure dans les extraits, le passé composé n'est pas étayé."
+          },
+          {
+            "phrase": "Le Figaro rapporte que des milliers de personnes ont également défilé dans les capitales européennes en soutien à Cuba.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Ces mobilisations interviennent après que l'armée américaine a mené dans la nuit de dimanche à lundi des frappes contre des installations militaires dans le port de La Havane, selon La Libre Belgique et ONU Info.",
+            "ecart": "La source [5] dit « ce lundi », la source [6] dit « tôt lundi ». L'article ajoute « dans la nuit de dimanche à lundi », précision non présente dans les extraits."
+          },
+          {
+            "phrase": "Le président américain Donald Trump a affirmé avoir détruit un important programme de drones et de missiles.",
+            "ecart": "La source dit « missiles offensifs », l'article omet « offensifs »."
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "À Alençon, dans l'Orne, plusieurs organisations dont le Nouveau Parti anticapitaliste ont tenu une manifestation devant la préfecture le 29 décembre.",
+          "explication": "La source [3] (publiée le 28/12) décrit un rassemblement « prévu » pour le 29 décembre ; l'article utilise le passé composé « ont tenu », présentant l'événement comme accompli sans qu'aucun extrait postérieur ne confirme que la manifestation a bien eu lieu."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Ces mobilisations interviennent après que l'armée américaine a mené dans la nuit de dimanche à lundi des frappes contre des installations militaires dans le port de La Havane, selon La Libre Belgique et ONU Info.",
+          "explication": "Les sources [5] et [6] indiquent respectivement « ce lundi » et « tôt lundi » ; la précision « dans la nuit de dimanche à lundi » n'apparaît dans aucun extrait fourni."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le président américain Donald Trump a affirmé avoir détruit un important programme de drones et de missiles.",
+          "explication": "La source [5] dit « un important programme de drones et de missiles offensifs » ; l'omission du mot « offensifs » élargit la portée de la déclaration de Trump."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Des rassemblements en France contre les frappes américaines sur Cuba",
+    "n_sources": 6,
+    "n_mots": 142,
+    "titre_rss": "Plusieurs rassemblements en France pour dénoncer l'attaque américaine à Cuba",
+    "matiere_faits_distincts": 1621,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
   }
 ]
