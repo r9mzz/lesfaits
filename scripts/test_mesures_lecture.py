@@ -464,6 +464,10 @@ def test_defauts_du_garde_final_vus_avant_et_redite_retiree():
     assert P.defauts_garde_final({}) == {}
 
 
+def test_l_article_s_elide_devant_ia():
+    assert P._typo_fr("Cinq patrons de la IA, le IA Act et la IAE") == "Cinq patrons de l’IA, l’IA Act et la IAE"
+
+
 def test_source_origine_ancienne_et_texte_sans_accents():
     """16/12 : UrBaCS (page du 28 avril) publiée comme une actualité ; brève
     Copernicus revenue de la correction sans aucun accent."""
@@ -498,7 +502,7 @@ def test_source_origine_ancienne_et_texte_sans_accents():
         h = p.read_text(encoding="utf-8")
         m = _re.search(r'<p class="art__resume">.*?<div class="art__share', h, _re.S)
         if m:
-            t = html.unescape(_re.sub(r"<[^>]+>", " ", m[0].replace("« prejuge »", "")))
+            t = html.unescape(_re.sub(r"<[^>]+>", " ", m[0].replace("\u00a0", " ").replace("« prejuge »", "")))
             assert not P._SANS_ACCENT_FAUX & set(_re.findall(r"\b[a-zà-ÿœ]+\b", t)), p
 
 

@@ -30,6 +30,12 @@ _INTRUS = {
 }
 # Lieu nommé par la photo (anglais) → racines françaises cherchées dans la brève.
 _INCONNU = r"\b(?:in|of|near|at) ((?:[A-ZÀ-Ý][\wÀ-ÿ'-]+,? ?)+)"  # « in Baku, Azerbaijan »
+# 30/12 : l'Assemblée nationale piratée était illustrée par celle de Hanoï, les Intercités par
+# une gare de Melbourne. Un lieu qu'on ne connaît pas détonne même sans virgule : 5 photos
+# sur 65 dans les journaux des derniers runs, toutes les cinq prises ailleurs.
+_SITUE = r"\b(?:in|near|at) (?:the )?((?:[A-ZÀ-Ý][\wÀ-ÿ'-]+ ?)+)(?!\w|,? ?[A-ZÀ-Ý])"  # « Colmar, France » : la règle de la virgule
+_PAS_UN_LIEU = {"january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+                "november", "december", "spring", "summer", "autumn", "winter", "christmas", "victorian", "gothic", "art"}
 _FRANCE = (r"france|french|paris|marseille|lyon|normandy|brittany|bordeaux|nice", r"\bfranç|\bfrance|paris")
 _LIEUX = [
     (r"german\w*|berlin|munich|hamburg", "allem|berlin"), (r"ital\w+|rome|venice|milan", "itali|rome"),
@@ -49,7 +55,7 @@ _LIEUX = [
     (r"cuba\w*|havana", "cub"), (r"haiti\w*|congo\w*|monusco|goma", "haït|congo"),
     (r"chin(?:a|ese)|beijing|shanghai|taiwan\w*", "chin|pékin|taïwan"), (r"japan\w*|tokyo", "japon|tokyo"), (r"korea\w*|seoul", "corée|coréen"),
     (r"india\w*|delhi|mumbai", "\\binde|indien"), (r"pakistan\w*|karachi|swat valley", "pakist"), (r"thai\w*|phuket|bangkok", "thaï"),
-    (r"vietnam\w*", "viet|viêt"), (r"indonesia\w*|bali", "indonés"), (r"bangladesh\w*", "bangladesh|bangladais"),
+    (r"vietnam\w*|hanoi", "viet|viêt|hanoï"), (r"indonesia\w*|bali", "indonés"), (r"bangladesh\w*", "bangladesh|bangladais"),
     (r"singapore", "singapour"), (r"hong kong", "hong kong"), (r"australia\w*|sydney", "austral"),
     (r"israel\w*|jerusalem|tel aviv", "israél|israël|jérusalem"), (r"gaza|palestin\w+", "gaza|palestin"),
     (r"leban\w+|beirut", "liban|beyrouth"), (r"iran\w*|tehran", "iran|téhéran"), (r"iraq\w*|syria\w*", "irak|syri"),
@@ -145,9 +151,12 @@ def note(alt: str, requete: str, contexte: str = "") -> int:
     etranger = _lieu_etranger(alt_l, req_l, ctx)
     # Lieu absent de la table (« in Baku, Azerbaijan ») : la virgule le trahit.
     if not etranger:
-        for lieu in re.findall(_INCONNU, alt or ""):
+        longs = [m for m in re.findall(r"[^\W\d_]{4,}", alt or "")]
+        titre = sum(m[0].isupper() for m in longs) > len(longs) * .6  # « Man Standing In Front » : tout en capitales
+        situes = [] if titre else re.findall(_SITUE, alt or "")
+        for lieu in re.findall(_INCONNU, alt or "") + situes:
             mots = [m.lower() for m in re.findall(r"[\wÀ-ÿ'-]+", lieu)]
-            if "," in lieu.strip(" ,") and not any(m[:4] in ctx or m in req_l for m in mots) \
+            if ("," in lieu.strip(" ,") or lieu in situes and mots[0] not in _PAS_UN_LIEU) and not any(m[:4] in ctx or m in req_l for m in mots) \
                     and not any(re.search(rf"\b(?:{x})\b", lieu.lower()) for x, _ in [*_LIEUX, _FRANCE]):
                 etranger = True
     for nom, (malus, motif) in _INTRUS.items():

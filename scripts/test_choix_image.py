@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """La photo choisie montre le sujet (23/12 : passants parisiens pour Macron au
 Liban, soldats pour une usine serbe, tours de la City pour le fonds chaleur)."""
+import re
 import sys
 from pathlib import Path
 
@@ -62,6 +63,16 @@ assert n >= ci.NOTE_MIN
 # Rien qui convienne : la note le dit, au lieu de prendre la première venue.
 assert premier("tax office paperwork", "Impôts", "Woman portrait outdoors")[0] < ci.NOTE_PASSABLE
 assert ci.classer([], "x") == []
+# 30/12 : un lieu nommé sans virgule, que la brève ne cite pas, compte comme ailleurs.
+for q, ctx, alt in (("assembly national building", "Le site de l'Assemblée nationale piraté", "View of the National Assembly Building in Hanoi with lush green trees"),
+                    ("train station platform", "Les tarifs Intercités Paris-Clermont gelés", "A view of Flinders Street Station platforms in Melbourne with trains"),
+                    ("collapsed building debris", "Un immeuble s'effondre à Leverkusen", "Collapsed building and debris in Antakya, showing destruction")):
+    assert ci.note(alt, q, ctx) < ci.NOTE_MIN, alt
+for q, ctx, alt in (("town street snow", "Fortes chutes de neige", "Snow on a town street in December"),
+                    ("alsace town street", "À Erstein, un courrier raciste", "Colorful town street in Alsace"),
+                    ("alsace town street", "À Erstein, un courrier raciste", "Colorful town street in Colmar, France"),
+                    ("man office building", "Le chômage recule", "Man Standing In Front Of Office Building At Night")):
+    assert ci.note(alt, q, ctx) == ci.note(re.sub(r" (?:in|In|At) .*", "", alt) if "December" in alt else alt.lower(), q, ctx), alt
 # 29/12 : pas de photo de fête pour un décès, même demandée par la recherche.
 fete = "Elderly woman smiling holding a birthday cake"
 assert premier("elderly woman birthday", "La doyenne des Français est morte à 114 ans", fete)[0] < ci.NOTE_PASSABLE

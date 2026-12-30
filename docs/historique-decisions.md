@@ -3478,3 +3478,12 @@ l'avait fait retirer.
 - Photos en grand : la mort de la doyenne des Français était illustrée par une femme
   souriante avec un gâteau d'anniversaire. Photo remplacée ; une image de fête est
   maintenant écartée dès que la brève parle d'un décès (`_DEUIL`, `_FETE`).
+
+## 30/12 — Des photos prises ailleurs
+
+- L'Assemblée nationale piratée montrait celle de Hanoï ; Leverkusen, Antakya ; les Intercités,
+  Melbourne ; le TGV, Jerez. Quatre photos remplacées, notées dans le journal des corrections.
+- Cause : un lieu absent de la table n'était repéré que suivi d'une virgule. Un lieu nommé après
+  « in », « near » ou « at », que ni la brève ni la recherche ne citent, compte maintenant comme
+  ailleurs (`_SITUE`). Mesuré sur 60 photos retenues : 5 changements, tous justes.
+- « de la IA » dans un titre : `_typo_fr` élide l'article devant IA.

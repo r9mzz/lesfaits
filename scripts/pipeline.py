@@ -8031,6 +8031,8 @@ def _typo_fr(text: str) -> str:
     import re
     # Apostrophe droite → typographique (entre deux caractères non-espaces)
     text = re.sub(r"(?<=[^\s])'(?=[^\s])", "’", text)
+    # « cinq patrons de la IA » (titre du 29/12) : l'article s'élide devant IA.
+    text = re.sub(r"\b([Ll])[ae] (?=IA\b)", r"\1’", text)
     # Guillemets droits " ... " → « ... » avec espaces insécables
     text = re.sub(r'"([^"]+)"', r"« \1 »", text)
     # Trois points → ellipse
