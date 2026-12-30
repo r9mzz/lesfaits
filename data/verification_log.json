@@ -115390,5 +115390,814 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "joseph-menconi-abattu-cannes-reglement-comptes",
+    "statut": "rejete_sensible",
+    "date": "2026-12-30T07:16:37",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire en cours (fusillade, tireur interpellé, enquête en cours) visant des personnes nommément identifiées (Joseph Menconi, Yohan Carta, le tireur).",
+    "article_type": "breve",
+    "titre": "Joseph Menconi, figure du banditisme corse, abattu à Cannes",
+    "n_sources": 6,
+    "n_mots": 227,
+    "titre_rss": "Joseph Menconi, figure du grand banditisme corse, assassiné à Cannes",
+    "matiere_faits_distincts": 2355,
+    "matiere_redondance": 0.24,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 12,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "iss-reparation-systeme-refroidissement-trois-sorties",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-30T07:20:01",
+    "article_type": "breve",
+    "titre": "Menon et Kutryk achèvent la réparation du refroidissement de l'ISS en trois sorties",
+    "n_sources": 3,
+    "n_mots": 143,
+    "titre_rss": "Deux astronautes ont réussi une réparation à l'extérieur de l'ISS après cinq heures d'intervention",
+    "matiere_faits_distincts": 1036,
+    "matiere_redondance": 0.28,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "piratage-google-code-gemini-4-carbon-hydrogen",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T07:23:09",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "date_evenement": "2026-12-24",
+      "controle": [
+        {
+          "phrase": "Un pirate a accédé les 24 et 25 décembre 2026 à l'environnement de test cloud de Google",
+          "ecart": ""
+        },
+        {
+          "phrase": "et copié du code de deux modèles d'intelligence artificielle, Gemini 4 Hydrogen et Gemini 4 Carbon",
+          "ecart": ""
+        },
+        {
+          "phrase": "a annoncé l'entreprise.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Google a confirmé l'intrusion via un billet publié le 29 décembre par Heather Adkins, vice-présidente chargée de l'ingénierie de sécurité, et Chris Betz, responsable de la sécurité de Google Cloud.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'attaque a été repérée par un système automatisé.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Google ne précise pas si les poids des modèles — les paramètres numériques qui concentrent le savoir acquis lors de l'entraînement — figuraient parmi les éléments copiés.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La maison mère Alphabet a classé l'intrusion dans la catégorie boursière des incidents de cybersécurité «importants», sans en chiffrer le coût.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Son action a perdu 1,6 % à Wall Street le 30 décembre, contre -0,6 % pour le Nasdaq.",
+          "ecart": "L'article dit '1,6 % à Wall Street' et '-0,6 % pour le Nasdaq' alors que la source dit 'davantage que le Nasdaq (-0,6%)' — le Nasdaq est cité comme référence comparative, pas comme un indice parallèle. La formulation de l'article est compatible avec la source."
+        },
+        {
+          "phrase": "Le FBI collabore avec Google pour identifier l'assaillant.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Gemini 4 Carbon, présenté fin octobre comme le plus puissant de la gamme avec des capacités en cybersécurité, est ouvert aux développeurs depuis le 10 novembre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Gemini 4 Hydrogen, lancé le 12 novembre pour les tâches quotidiennes, reste proposé aux développeurs.",
+          "ecart": ""
+        }
+      ],
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Son action a perdu 1,6 % à Wall Street le 30 décembre, contre -0,6 % pour le Nasdaq.",
+          "explication": "La phrase fait croire que la baisse de 1,6 % a eu lieu le 30 décembre, alors que la source dit «mardi», soit le 29 décembre (l'article est publié le mercredi 30 décembre à 04h29 et le billet de Google est daté du 29 décembre). Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Un pirate a copié du code des modèles d'IA de Google pendant Noël",
+    "n_sources": 3,
+    "n_mots": 194,
+    "titre_rss": "Piratage chez Google : l’entreprise annonce s’être fait voler « du code » de Gemini 4 Carbon, son modèle d’IA le plus puissant",
+    "matiere_faits_distincts": 2435,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 6,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "cyberattaque-cadastre-35-millions-identifiants-proprietaires",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T07:29:58",
+    "problemes_initiaux": 3,
+    "tentatives": 3,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-29",
+        "phrases": [
+          {
+            "phrase": "Le service de consultation du plan cadastral a été victime d'une cyberattaque dans la nuit du 23 au 24 décembre",
+            "ecart": ""
+          },
+          {
+            "phrase": "et plus de 35 millions d'identifiants de propriétaires particuliers seraient potentiellement compromis",
+            "ecart": ""
+          },
+          {
+            "phrase": "selon une révélation du 29 décembre",
+            "ecart": ""
+          },
+          {
+            "phrase": "le volume total d'enregistrements soustraits s'élèverait à 81 millions",
+            "ecart": "L'article dit 'soustraits' (fait accompli) alors que les sources disent 'un pirate revendique le vol' (revendication non confirmée). L'article omet que c'est une revendication du pirate."
+          },
+          {
+            "phrase": "parmi lesquels 35 millions d'identifiants liés à des personnes physiques et environ 3,5 millions liés à des personnes morales",
+            "ecart": ""
+          },
+          {
+            "phrase": "Cette estimation repose sur un document technique consulté par le site spécialisé FrenchBreaches.",
+            "ecart": "'consulté' vs 'obtenu par' — différence mineure de verbe, sens proche."
+          },
+          {
+            "phrase": "L'accès au site cadastre.gouv.fr a été coupé par les services du ministère de l'Économie depuis le 24 décembre",
+            "ecart": ""
+          },
+          {
+            "phrase": "date à laquelle l'intrusion a été révélée, selon Le Monde",
+            "ecart": "La source [2] ne mentionne pas que l'intrusion a été révélée le 24 décembre. Elle dit que l'accès est interrompu depuis le 24 décembre. La source [1] dit 'révélée lundi' (28 décembre). L'article attribue à Le Monde une information (révélation le 24) absente de l'extrait."
+          },
+          {
+            "phrase": "Toute personne disposant d'un compte sur ce portail figure dans le périmètre potentiellement concerné, indique 20 Minutes.",
+            "ecart": "L'article attribue ce fait à la source [3] (20 Minutes, 4272655) mais l'extrait de cette source ne contient que le titre et 'Le fisc alerte les contribuables sur les risques d'escroquerie'. Le contenu sur 'toute personne disposant d'un compte' provient d'un autre article 20 Minutes (4272544) fourni mais non listé dans les sources."
+          },
+          {
+            "phrase": "L'ampleur des informations dérobées et le nombre exact de personnes touchées restent en cours d'analyse selon Le Monde.",
+            "ecart": ""
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "le volume total d'enregistrements soustraits s'élèverait à 81 millions",
+          "explication": "Les sources [1] et [4] indiquent que c'est un pirate qui 'revendique le vol de 81 millions d'enregistrements' — il s'agit d'une revendication non confirmée, pas d'un fait établi de soustraction. Le conditionnel 's'élèverait' atténue mais le participe 'soustraits' présente le vol comme un fait acquis."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "date à laquelle l'intrusion a été révélée, selon Le Monde",
+          "explication": "L'extrait de la source [2] (Le Monde) ne mentionne pas que l'intrusion a été révélée le 24 décembre ; il dit uniquement que l'accès est interrompu depuis cette date. La source [1] indique que l'intrusion a été 'révélée lundi' (28 décembre). L'attribution à Le Monde d'une information absente de son extrait est un problème."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Toute personne disposant d'un compte sur ce portail figure dans le périmètre potentiellement concerné, indique 20 Minutes.",
+          "explication": "L'extrait de la source [3] (20 Minutes, article 4272655) ne contient pas cette information ; elle provient d'un autre article 20 Minutes (4272544) fourni mais absent de la liste des sources autorisées. Le renvoi vers la source [3] ne peut donc pas confirmer ce fait."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Cyberattaque du cadastre : 35 millions d'identifiants de propriétaires potentiellement volés",
+    "n_sources": 4,
+    "n_mots": 153,
+    "titre_rss": "Cyberattaque du cadastre : les données de 35 millions de propriétaires potentiellement piratées",
+    "matiere_faits_distincts": 967,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 6,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "paul-jorion-economiste-anticipe-crise-2008-mort",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-30T07:35:48",
+    "article_type": "breve",
+    "titre": "Paul Jorion, économiste qui avait anticipé la crise de 2008, est mort à 80 ans",
+    "n_sources": 3,
+    "n_mots": 164,
+    "titre_rss": "L'économiste Paul Jorion, qui avait anticipé la crise de 2008, est mort",
+    "matiere_faits_distincts": 575,
+    "matiere_redondance": 0.38,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "drones-cubains-trump-frappes-havane-experts",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T07:43:32",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "les images publiées par le gouvernement américain après les frappes montrent des drones de fabrication sommaire",
+          "ecart": ""
+        },
+        {
+          "phrase": "dont certains ressemblent au modèle chinois Skywalker X8, vendu en ligne pour quelques centaines d'euros",
+          "ecart": ""
+        },
+        {
+          "phrase": "Fabian Hinz, analyste à l'Institut international d'études stratégiques, a identifié deux types d'appareils sur ces photos",
+          "ecart": "L'article attribue à Fabian Hinz l'affiliation IISS (source [1]), mais la source [3] le qualifie d'analyste pour Conflict Armament Research. Deux affiliations différentes selon les sources ; l'article choisit l'une sans signaler l'autre."
+        },
+        {
+          "phrase": "l'un piloté par un GPS commercial, facilement brouillable, l'autre équipé d'une caméra bon marché",
+          "ecart": ""
+        },
+        {
+          "phrase": "Leur rayon d'action, estimé à quelques dizaines de kilomètres, ne permettrait pas de frapper directement le sol américain depuis Cuba",
+          "ecart": "L'article ne mentionne que l'estimation « quelques dizaines de kilomètres » de la source [1] mais omet la fourchette plus basse de la source [2] (quelques centaines de mètres à 1-2 miles nautiques). Les deux estimations coexistent dans les sources sans être réconciliées."
+        },
+        {
+          "phrase": "située à 150 km de la Floride",
+          "ecart": ""
+        },
+        {
+          "phrase": "Danny Gagné, du Collège militaire royal de Saint-Jean, a précisé que ces drones atteignent tout au plus 75 km/h",
+          "ecart": ""
+        },
+        {
+          "phrase": "ne peuvent emporter qu'une charge explosive d'environ 1 kg",
+          "ecart": "La source [3] formule l'idée comme une hypothèse (« Disons qu'on est capable de monter »), l'article la reformule en capacité maximale (« ne peuvent emporter qu' »), ce qui est plus tranché."
+        },
+        {
+          "phrase": "Le chef de la diplomatie cubaine Bruno Rodriguez a affirmé que les installations visées ne contenaient aucun matériel à caractère offensif",
+          "ecart": ""
+        },
+        {
+          "phrase": "Des sources proches du renseignement américain ont de leur côté indiqué que La Havane cherchait à renforcer ses capacités de drones dans une perspective défensive",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Fabian Hinz, analyste à l'Institut international d'études stratégiques, a identifié deux types d'appareils sur ces photos",
+          "explication": "La source [1] décrit Fabian Hinz comme « expert de l'Institut international d'études stratégiques (IISS) de Londres », mais la source [3] le qualifie d'« analyste pour Conflict Armament Research ». L'article attribue l'affiliation IISS sans signaler que la source [3] mentionne une autre institution. Deux sources autorisées donnent des affiliations différentes pour le même expert."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Leur rayon d'action, estimé à quelques dizaines de kilomètres, ne permettrait pas de frapper directement le sol américain depuis Cuba, située à 150 km de la Floride.",
+          "explication": "La source [1] donne « une portée dans les dizaines de kilomètres, peut-être dépassant les 100 km » tandis que la source [2] (Cyrille Bret, Institut Montaigne) donne « des rayons d'action qui sont limités à quelques centaines de mètres, voire à 1 ou 2 miles nautiques ». Ces deux estimations sont très éloignées (dizaines de km vs quelques centaines de mètres). L'article retient la plus haute sans mentionner l'écart ni l'existence d'une estimation bien inférieure."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "ne peuvent emporter qu'une charge explosive d'environ 1 kg",
+          "explication": "La source [3] formule cette idée comme une hypothèse (« Disons qu'on est capable de monter une charge explosive de 1 kg sur un drone »), ce qui laisse ouverte la possibilité de charges différentes. L'article la reformule en limite maximale (« ne peuvent emporter qu' »), transformant une hypothèse illustrative en capacité définitive."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon RTS, RTBF et Le Devoir",
+          "explication": "Les trois sources sont des médias qui reprennent les mêmes analyses d'experts (Fabian Hinz, Skywalker X8, portée limitée) probablement issues des mêmes déclarations ou dépêches (AFP pour [1], interviews communes pour [2] et [3]). Le compteur de 3 sources indépendantes est trompeur : il s'agit possiblement de 2-3 reprises d'un même corpus de déclarations, pas de 3 confirmations indépendantes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Les drones cubains visés par Trump jugés rudimentaires par des experts",
+    "n_sources": 3,
+    "n_mots": 209,
+    "titre_rss": "Les drones cubains visés par Trump, potentiellement dangereux mais pas si sophistiqués",
+    "matiere_faits_distincts": 2599,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "coree-nord-7-milliards-cryptomonnaies-vol-record-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T07:48:08",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le FBI a attribué ce vol à la Corée du Nord",
+          "ecart": "L'article nomme spécifiquement le FBI ; la source [1] dit 'les autorités américaines'. Le FBI est mentionné dans un extrait non autorisé (Le Monde, fourni non citée), mais pas dans les 5 sources autorisées."
+        },
+        {
+          "phrase": "Le Figaro rapporte que, selon la firme TRM Labs, les pertes totales liées aux vols de cryptomonnaies ont atteint 9 milliards de dollars en 2026, en hausse de 210 % par rapport à l'année précédente.",
+          "ecart": ""
+        },
+        {
+          "phrase": "6,3 milliards de dollars avaient été dérobés en quatre heures",
+          "ecart": ""
+        },
+        {
+          "phrase": "La somme provient en grande partie d'une attaque contre la plateforme Binance, survenue le 29 octobre",
+          "ecart": "L'article dit 'en grande partie', la source [4] dit 'la majorité'. Différence mineure de formulation, sens globalement conservé."
+        },
+        {
+          "phrase": "Le rapport met en garde contre de nouvelles attaques en 2027, soulignant que l'usage croissant de l'intelligence artificielle dans les cyberattaques et la cyberdéfense pourrait accentuer le risque de dommages en cascade à grande échelle.",
+          "ecart": "La source [1] utilise le futur ('accentuera') alors que l'article utilise le conditionnel ('pourrait accentuer'). L'article est plus prudent que la source, ce qui n'est pas un problème."
+        }
+      ],
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Les services de renseignement sud-coréens ont estimé le 29 décembre que la Corée du Nord a volé 7 milliards de dollars en cryptomonnaies en 2026, un montant record attribué majoritairement au piratage de Binance en octobre.",
+          "explication": "Le résumé reprend l'affirmation du NIS comme un fait acquis ('a volé') alors que les sources elles-mêmes utilisent le conditionnel ('aurait volé' dans le titre de [1], 'seraient parvenus à voler' dans [2]) et que la Corée du Nord a rejeté l'accusation en la qualifiant d'« absurde ». Le conditionnel du résumé aurait été plus fidèle au statut de l'information (estimation de renseignement non reconnue)."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Le FBI a attribué ce vol à la Corée du Nord, qui a rejeté cette accusation en la qualifiant d'« absurde ».",
+          "explication": "La source [1] dit 'Les autorités américaines ont attribué ce vol record à la Corée du Nord' sans nommer le FBI. La mention spécifique du FBI n'apparaît dans aucun des 5 extraits de sources autorisées ; elle figure dans un extrait non autorisé (Le Monde, marqué '[fournie, non citée]')."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La Corée du Nord a volé 7 milliards de dollars en cryptomonnaies en 2026",
+    "n_sources": 5,
+    "n_mots": 211,
+    "titre_rss": "L'année 2026 marquée par un record de vols de cryptomonnaies par des hackers nord-coréens",
+    "matiere_faits_distincts": 1040,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "tgv-panne-paris-toulon-retards-ligne-sud-est",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T07:51:23",
+    "problemes_initiaux": 5,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Europe 1, Le Monde et TF1 Info, la SNCF a signalé une perturbation durable du trafic sur la ligne à grande vitesse Sud-Est ce mardi 29 décembre, en raison de la panne du train de la veille.",
+          "ecart": "L'expression « perturbation durable » n'apparaît dans aucun extrait ; les sources parlent de « retards » et de « circulation perturbée », ce qui ne signifie pas nécessairement « durable »."
+        },
+        {
+          "phrase": "Aucun train n'a été supprimé, mais des retards de 20 minutes à deux heures et demie sont à prévoir toute la journée, particulièrement dans le sens Paris vers la province.",
+          "ecart": "La fourchette « 20 minutes à deux heures et demie » combine le minimum de TF1 Info (20 min) et le maximum de France 24 (2h30), sans que TF1 Info (source [3]) confirme le maximum de 2h30 ; Europe 1 (source [1]) donne « une à deux heures »."
+        },
+        {
+          "phrase": "SNCF Réseau a confirmé que la circulation restait perturbée sur l'ensemble de la ligne.",
+          "ecart": "La source dit « perturbée sur la ligne à grande vitesse Sud-Est », pas « sur l'ensemble de la ligne » ; l'ajout de « l'ensemble de la ligne » élargit le périmètre."
+        },
+        {
+          "phrase": "Les passagers du TGV en panne, parti de la gare de Lyon lundi, ont dû descendre du train et prendre un autre convoi pour poursuivre leur trajet vers Toulon.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "des retards de 20 minutes à deux heures et demie sont à prévoir toute la journée",
+          "explication": "La fourchette « 20 minutes à deux heures et demie » combine le minimum de TF1 Info (source [3], « 20 minutes à 2 heures ») et le maximum de France 24 (source [4], « jusqu'à deux heures et demie »), mais la source [3] citée dans le texte donne une fourchette de « 20 minutes à 2 heures » et non « 20 minutes à deux heures et demie ». Le rédacteur fusionne deux sources en une seule fourchette sans l'indiquer, et Europe 1 (source [1]) donne même une autre fourchette (« une à deux heures »)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "la SNCF a signalé une perturbation durable du trafic",
+          "explication": "L'expression « perturbation durable » n'apparaît dans aucun extrait ; les sources qualifient la situation de « circulation perturbée » ou de retards attendus, ce qui ne vaut pas « durable »."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "SNCF Réseau a confirmé que la circulation restait perturbée sur l'ensemble de la ligne.",
+          "explication": "La source [1] rapporte que SNCF Réseau a déclaré la circulation « perturbée sur la ligne à grande vitesse Sud-Est », et non « sur l'ensemble de la ligne » ; l'article élargit le périmètre sans justification dans les extraits."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Europe 1, Le Monde et TF1 Info",
+          "explication": "Les quatre sources (Europe 1, Le Monde, TF1 Info, France 24) reprennent très probablement la même dépêche AFP/communiqué SNCF ; elles sont comptées comme 4 sources indépendantes (nb_sources: 4) alors qu'elles constituent vraisemblablement une seule source primaire relayée."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 4, mais la source [4] (France 24) figure dans la liste sans être citée dans le corps de l'article (seuls Europe 1, Le Monde et TF1 Info sont mentionnés), ce qui rend le compteur incohérent avec les sources effectivement utilisées."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Un TGV Paris-Toulon en panne, 500 passagers arrivés avec huit heures de retard",
+    "n_sources": 4,
+    "n_mots": 144,
+    "titre_rss": "SNCF : des retards de TGV vers le Sud-Est en raison de la panne d’un train entre Le Creusot et Mâcon",
+    "matiere_faits_distincts": 1912,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 2,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "californie-tempetes-violentes-pluies-neige-vents",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T08:00:45",
+    "problemes_initiaux": 3,
+    "tentatives": 2,
+    "problemes_residuels_style": 4,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Le Temps, France 24 et Le Figaro, la Californie doit affronter à partir du 30 décembre une semaine de tempêtes apportant pluies, vents violents et chutes de neige, dans un contexte de pic d'El Niño.",
+          "ecart": "Le résumé attribue le contenu à Le Temps, France 24 et Le Figaro, mais la formulation quasi mot pour mot provient de Le Soir [3] et la date du 30 décembre d'Ouest-France [4]. Le Figaro [5] ne mentionne ni date de début ni El Niño. Attributions indirectes mais tous les éléments sont présents dans les sources citées."
+        },
+        {
+          "phrase": "les effets les plus intenses sont attendus mardi et mercredi",
+          "ecart": "Source dit « les plus importants », article dit « les plus intenses » — synonyme acceptable."
+        },
+        {
+          "phrase": "les systèmes dépressionnaires devraient se prolonger jusqu'aux fêtes du Nouvel An",
+          "ecart": ""
+        },
+        {
+          "phrase": "les rafales de vent pourraient atteindre environ 113 km/h",
+          "ecart": ""
+        },
+        {
+          "phrase": "plus de 3 mètres de neige sont attendus par endroits",
+          "ecart": "Source utilise le conditionnel « pourrait tomber », article utilise l'indicatif « sont attendus ». Nuance de certitude atténuée."
+        },
+        {
+          "phrase": "le risque d'avalanche est qualifié d'extrême",
+          "ecart": "Source place « extrême » entre guillemets (citation du NWS), article n'utilise pas de guillemets mais dit « est qualifié d'extrême » ce qui indique une attribution implicite. Acceptable."
+        },
+        {
+          "phrase": "Le bureau des services d'urgence du gouverneur de Californie déconseille les déplacements non indispensables et évoque des inondations, coulées de débris, glissements de terrain et coupures de courant.",
+          "ecart": "La source dit que ces risques sont conditionnels (« de fortes pluies POURRAIENT entraîner ») et que les coupures de courant sont « éventuelles ». L'article présente ces risques comme des certités (« évoque des inondations, coulées de débris, glissements de terrain et coupures de courant »), perdant la conditionnalité."
+        },
+        {
+          "phrase": "Ces systèmes sont alimentés par des rivières atmosphériques, des bandes d'humidité étroites circulant en haute altitude et déversant d'importantes précipitations.",
+          "ecart": "Source dit « de très importantes précipitations », article dit « d'importantes précipitations » — atténuation mineure."
+        }
+      ],
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Ces systèmes sont alimentés par des rivières atmosphériques, des bandes d'humidité étroites circulant en haute altitude et déversant d'importantes précipitations.",
+          "explication": "La phrase reprend la structure et l'essentiel du vocabulaire de la source [1] (« Ces systèmes dépressionnaires sont alimentés par un phénomène de rivières atmosphériques, lorsque d'étroites bandes d'humidité circulent en haute altitude, déversant de très importantes précipitations ») sans guillemets ni reformulation substantielle."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le bureau des services d'urgence du gouverneur de Californie déconseille les déplacements non indispensables et évoque des inondations, coulées de débris, glissements de terrain et coupures de courant.",
+          "explication": "La source [1] présente ces risques de manière conditionnelle (« de fortes pluies pourraient entraîner des inondations, des coulées de débris, des glissements de terrain, des conditions de circulation dangereuses et d'éventuelles coupures de courant »), alors que l'article les présente comme des menaces établies sans la conditionnalité."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "plus de 3 mètres de neige sont attendus par endroits",
+          "explication": "La source [1] utilise le conditionnel (« il pourrait tomber par endroits plus de 3 mètres de neige »), l'article passe à l'indicatif (« sont attendus »), réduisant la marge d'incertitude météorologique."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Des tempêtes violentes frappent la Californie avec pluies, neige et vents",
+    "n_sources": 5,
+    "n_mots": 153,
+    "titre_rss": "Pluies, rafales de vent et chutes de neige : la Californie s'attend à essuyer de violentes tempêtes",
+    "matiere_faits_distincts": 1224,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "gaza-75000-morts-bilan-ministere-sante-palestinien",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T08:05:38",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon RFI, le ministère palestinien de la Santé a fait état le 29 décembre 2026 de 75 000 personnes tuées dans la bande de Gaza depuis le 7 octobre 2023, un chiffre jugé fiable par les Nations unies.",
+          "ecart": "La source attribue les décès à l'armée israélienne ; le résumé ne mentionne pas cette attribution. La date du 29/12/2026 est la date de publication de l'article RFI, pas nécessairement la date du bilan lui-même, mais c'est la seule date disponible."
+        },
+        {
+          "phrase": "Selon RFI, Zaher al-Wahidi, porte-parole du ministère, a indiqué que ce décompte exclut les morts provoquées par le froid, la famine, les maladies, les intempéries et l'effondrement de constructions.",
+          "ecart": "La source dit « malnutrition », l'article dit « famine » ; la source dit « bâtiments », l'article dit « constructions ». Ces substitutions de vocabulaire modifient légèrement le sens."
+        },
+        {
+          "phrase": "Le cessez-le-feu, censé être entré en vigueur en octobre 2026, n'a pas permis d'enrayer la progression du bilan.",
+          "ecart": "La source dit « ne cesse de s'alourdir » (le décompte continue d'augmenter) ; l'article reformule en « n'a pas permis d'enrayer la progression du bilan », ce qui est un paraphrase structurelle proche."
+        },
+        {
+          "phrase": "Amande Bazerolle, responsable adjointe des opérations d'urgence en Palestine pour Médecins sans frontières, a indiqué sur RFI que le blocus empêche les humanitaires de faire entrer du matériel destiné à la population.",
+          "ecart": "La source présente Amande Bazerolle comme invitée de RFI mais ne rapporte pas textuellement cette citation exacte. Le titre de la source reprend « Le blocus empêche les humanitaires de faire entrer du matériel pour aider à la population »."
+        },
+        {
+          "phrase": "D'après ONU Info, les stocks humanitaires étaient presque épuisés dans l'enclave et plus de 150 000 tentes achetées par les organisations humanitaires et des États donateurs attendaient à l'extérieur de Gaza, sans pouvoir y être acheminées.",
+          "ecart": "La source dit « prêtes à être acheminées » ; l'article dit « sans pouvoir y être acheminées ». Le sens est globalement cohérent avec le contexte de restrictions, mais la formulation diffère."
+        },
+        {
+          "phrase": "Environ 1,4 million de personnes, soit près de 65 % des habitants, vivaient sous des tentes ou dans des abris de fortune.",
+          "ecart": "La source dit « environ 65 % », l'article dit « près de 65 % ». Synonymes acceptables."
+        }
+      ],
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "ce décompte exclut les morts provoquées par le froid, la famine, les maladies, les intempéries et l'effondrement de constructions",
+          "explication": "La source dit « au froid, à la malnutrition, aux maladies, aux intempéries ou à l'effondrement de bâtiments ». L'article remplace « malnutrition » par « famine » (concept différent : la famine est un stade extrême de la malnutrition) et « bâtiments » par « constructions »."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Le cessez-le-feu, censé être entré en vigueur en octobre 2026, n'a pas permis d'enrayer la progression du bilan.",
+          "explication": "La source dit « Un décompte qui ne cesse de s'alourdir malgré le cessez-le-feu censé être entré en vigueur en octobre 2026 ». La structure et le vocabulaire (« censé être entré en vigueur en octobre 2026 ») sont repris sans guillemets."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "75 000 personnes tuées dans la bande de Gaza depuis le 7 octobre 2023",
+          "explication": "La source précise que ces 75 000 personnes ont été « tuées par l'armée israélienne ». Le résumé omet cette attribution, présentant le bilan de manière neutre alors que la source le rattache explicitement à un acteur."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Gaza : 75 000 morts selon le bilan du ministère palestinien de la Santé",
+    "n_sources": 2,
+    "n_mots": 175,
+    "titre_rss": "Gaza: «Le blocus empêche les humanitaires de faire entrer du matériel pour aider à la population»",
+    "matiere_faits_distincts": 3529,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "site-assemblee-nationale-pirate-cyberattaque-decembre-2026",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-30T08:09:06",
+    "article_type": "breve",
+    "titre": "Le site de l'Assemblée nationale piraté dans la nuit du 29 au 30 décembre",
+    "n_sources": 4,
+    "n_mots": 135,
+    "titre_rss": "Le site Internet de l’Assemblée nationale victime d’une cyberattaque",
+    "matiere_faits_distincts": 155,
+    "matiere_redondance": 0.15,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "cyberattaques-plan-protection-administrations-france",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T08:25:40",
+    "problemes_initiaux": 3,
+    "tentatives": 2,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Le Figaro et La Dépêche du Midi, le plan comprend un investissement dédié, un projet de loi spécifique et la création d'une unité de cyberdéfense.",
+          "ecart": "L'article dit 'investissement dédié' alors que la source [1] dit 'Plan d'investissement'. 'Dédié' vs 'plan' est une différence de forme mineure, pas un changement de sens."
+        },
+        {
+          "phrase": "Le dispositif a été présenté avec des budgets obligatoires pour les ministères, une protection renforcée des infrastructures sensibles, une assistance aux victimes et 200 millions d'euros consacrés à l'innovation.",
+          "ecart": "Vide — les éléments correspondent exactement à la source [2]."
+        },
+        {
+          "phrase": "Ce plan s'appuie sur le dispositif REACTIV, lancé par cyber.gouv.fr en septembre 2026, qui permet à l'ANSSI de mobiliser immédiatement ses compétences au côtés des ministères concernés.",
+          "ecart": "Vide — contenu conforme. Faute de frappe 'au côtés' (au lieu de 'aux côtés') mais ce n'est pas un problème factuel."
+        },
+        {
+          "phrase": "Le dispositif confère à l'Agence la possibilité d'imposer des mesures de protection dans des délais contraints et de centraliser la communication technique de crise.",
+          "ecart": "Vide — contenu conforme."
+        },
+        {
+          "phrase": "Il complète la feuille de route 2026-2027 pour la sécurité numérique de l'État, dont le Premier ministre a demandé l'accélération.",
+          "ecart": "Vide — contenu conforme."
+        },
+        {
+          "phrase": "Le Sénat a par ailleurs relevé, dans une question publiée le 25 juin 2026, que 1 366 incidents de sécurité ont été traités ou signalés par l'ANSSI en 2025",
+          "ecart": "Vide — le chiffre et la date correspondent. L'article dit 'Le Sénat a relevé' alors que c'est un parlementaire (M. Pellevat) qui pose une question au Sénat ; c'est une légère simplification mais le Sénat est bien le cadre institutionnel."
+        },
+        {
+          "phrase": "les administrations de l'État, les collectivités territoriales et les établissements de santé figurant parmi les secteurs les plus touchés.",
+          "ecart": "L'article omet 'les organismes d'enseignement' de l'énumération. Cela change le périmètre des secteurs les plus touchés en n'en citant que trois sur quatre."
+        }
+      ],
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "les administrations de l'État, les collectivités territoriales et les établissements de santé figurant parmi les secteurs les plus touchés.",
+          "explication": "La source [4] énumère quatre secteurs les plus touchés : « les administrations de l'État, les collectivités territoriales, les établissements de santé et les organismes d'enseignement ». L'article en omet un (les organismes d'enseignement), ce qui réduit artificiellement le périmètre du constat."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Le dispositif a été présenté avec des budgets obligatoires pour les ministères, une protection renforcée des infrastructures sensibles, une assistance aux victimes et 200 millions d'euros consacrés à l'innovation.",
+          "explication": "La phrase reprend mot pour mot la structure et l'essentiel du vocabulaire de la source [2] (« Budgets obligatoires pour les ministères, protection renforcée des infrastructures sensibles, assistance aux victimes et 200 millions d'euros pour l'innovation ») sans guillemets ni reformulation substantielle."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Il complète la feuille de route 2026-2027 pour la sécurité numérique de l'État, dont le Premier ministre a demandé l'accélération.",
+          "explication": "La phrase reprend très largement la formulation de la source [3] (« Il complète les mesures de la Feuille de route des efforts prioritaires en matière de sécurité numérique de l'État 2026-2027, dont le Premier ministre a demandé l'accélération de la mise en œuvre ») sans reformulation suffisante."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Cyberattaques : 200 millions d'euros pour la protection des administrations françaises",
+    "n_sources": 4,
+    "n_mots": 193,
+    "titre_rss": "L’État à la peine pour protéger ses administrations contre les cyberattaques",
+    "matiere_faits_distincts": 1940,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      2,
+      0
+    ]
   }
 ]
