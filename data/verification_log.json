@@ -116199,5 +116199,793 @@
       2,
       0
     ]
+  },
+  {
+    "slug": "trump-pourparlers-cuba-apres-frappes-havane",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T17:07:01",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-29",
+        "phrases": [
+          {
+            "phrase": "Donald Trump a affirmé le 29 décembre à Mar-a-Lago que les États-Unis menaient des discussions avec Cuba après les frappes américaines sur La Havane, tandis que plusieurs pays demandaient Washington de s'abstenir de toute nouvelle action militaire.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Trump s'exprimait lors d'un dîner du « Bouclier des Amériques », une coalition sécuritaire qu'il a constituée en mars avec des dirigeants latino-américains proches idéologiquement.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Il a indiqué que le secrétaire d'État Marco Rubio, Américain d'origine cubaine, s'entretenait quotidiennement, voire toutes les heures, avec des responsables cubains non identifiés.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le New York Times et CNN rapportent que Rubio a parlé avec Raul Guillermo Rodriguez Castro, petit-fils de l'ancien dirigeant Raúl Castro.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Trump a de nouveau accusé Cuba de produire des armes « très puissantes » dans ses chantiers navals, évoquant une technologie susceptible d'avoir une origine iranienne.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les présidents argentin Javier Milei et salvadorien Nayib Bukele figuraient parmi les convives et ont signé une déclaration commune appelant le régime cubain à ne pas « aggraver la violence contre son propre peuple ».",
+            "ecart": ""
+          },
+          {
+            "phrase": "Aux Nations unies, le secrétaire général António Guterres a condamné les frappes, qualifiant l'intervention de violation du droit international, selon ONU Info.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le représentant cubain Ernesto Soberón Guzmán a démenti l'existence de tout pourparler avec Washington avant, pendant ou après les frappes.",
+            "ecart": ""
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Le New York Times et CNN rapportent que Rubio a parlé avec Raul Guillermo Rodriguez Castro, petit-fils de l'ancien dirigeant Raúl Castro.",
+          "explication": "Le New York Times et CNN ne figurent pas dans la liste des sources autorisées ; ils sont cités comme médias interposés (via RTBF et Radio-Canada) mais nommés nommément dans le texte comme source d'information, ce qui les présente comme des références éditoriales indépendantes de l'article alors qu'elles ne sont pas dans la liste."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Trump a de nouveau accusé Cuba de produire des armes « très puissantes » dans ses chantiers navals, évoquant une technologie susceptible d'avoir une origine iranienne.",
+          "explication": "L'article rapporte le démenti de Soberón Guzmán sur les pourparlers mais ne rapporte pas la réponse cubaine à l'accusation de production d'armes ; or la source ONU Info indique que Soberón Guzmán a 'catégoriquement démenti les accusations formulées par le président américain' — l'article aurait pu intégrer ce démenti global plutôt que de ne rapporter que le démenti sur les pourparlers."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Euronews, RTBF, Radio-Canada et Libération, Trump s'exprimait lors d'un dîner du « Bouclier des Amériques »",
+          "explication": "Euronews, RTBF, Radio-Canada et Libération reprennent tous les mêmes déclarations d'AFP/AP lors du même dîner à Mar-a-Lago ; ce sont quatre reprises d'un même fil de dépêche, pas quatre sources indépendantes. Le compteur de sources indépendantes est surévalué."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 5, mais les sources [1] Euronews, [2] RTBF, [3] Radio-Canada et [4] Libération dérivent toutes du même fil de dépêche (AFP/AP) couvrant le même événement au Mar-a-Lago ; le nombre réel de sources indépendantes est de 2 (le fil de dépêche + ONU Info)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Trump évoque des pourparlers avec Cuba après les frappes sur La Havane",
+    "n_sources": 5,
+    "n_mots": 211,
+    "titre_rss": "Donald Trump salue des pourparlers \"extrêmement positifs\" avec Cuba",
+    "matiere_faits_distincts": 2175,
+    "matiere_redondance": 0.11,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "alain-jerome-animateur-dossiers-ecran-mort-90-ans",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T17:10:28",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Le journaliste Alain Jérôme, animateur des Dossiers de l'Écran de 1967 à 1991, est décédé dans la nuit du 29 décembre 2026 à l'âge de 90 ans, a annoncé sa famille.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon La Croix, Europe 1 et ICI, le journaliste est mort des suites d'un cancer.",
+          "ecart": "Les sources attribuent la mention du cancer à Béatrice Jérôme (l'un de ses enfants) ; l'article reformule en fait de la rédaction sans réattribuer la source de cette information."
+        },
+        "faits_2": {
+          "phrase": "Il était né le 17 mars 1936 à Paris et diplômé de l'École supérieure de journalisme.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "Avant de rejoindre la télévision, il avait travaillé à l'Agence France-Presse, à Radio-Luxembourg, Europe 1 et France Inter.",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "L'émission de débats, créée par Armand Jammot et diffusée le mardi soir, avait été lancée sur l'ORTF en 1967 puis s'était poursuivie sur Antenne 2.",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "Elle avait couvert des sujets rares à l'époque, dont l'homosexualité en 1975 et le témoignage d'une victime d'inceste en 1986.",
+          "ecart": ""
+        },
+        "faits_6": {
+          "phrase": "Sa fille Béatrice Jérôme, journaliste, l'avait décrit comme un passeur d'histoires et de vies.",
+          "ecart": "La citation originale est plus complète (« de vies, d'événements ») ; l'article tronque mais ne dénature pas."
+        }
+      },
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "accusation_presentee_comme_fait",
+          "phrase_exacte": "Selon La Croix, Europe 1 et ICI, le journaliste est mort des suites d'un cancer.",
+          "explication": "Les trois sources attribuent l'information sur le cancer à Béatrice Jérôme (« en précisant que son père souffrait d'un cancer », déclaration d'un enfant). L'article reformule en fait établi de la rédaction en attribuant la mention aux médias, effaçant la source réelle (la famille)."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Avant de rejoindre la télévision, il avait travaillé à l'Agence France-Presse, à Radio-Luxembourg, Europe 1 et France Inter.",
+          "explication": "Reprend la liste exacte et l'ordre de La Croix (« était passé par l'Agence France-Presse, Radio-Luxembourg, Europe 1 et France Inter avant d'être journaliste à la télévision ») sans reformulation substantielle."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Sa fille Béatrice Jérôme, journaliste, l'avait décrit comme un passeur d'histoires et de vies.",
+          "explication": "Reprend la citation de Béatrice Jérôme (« Mon père se voyait comme un passeur : un passeur d'histoires, de vies, d'événements ») en la reformulant en paraphrase sans guillemets, en tronquant la citation originale."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Alain Jérôme, animateur des Dossiers de l'Écran, est mort à 90 ans",
+    "n_sources": 3,
+    "n_mots": 139,
+    "titre_rss": "Mort d’Alain Jérôme, figure emblématique des « Dossiers de l’Écran »",
+    "matiere_faits_distincts": 1354,
+    "matiere_redondance": 0.12,
+    "matiere_donnees_chiffrees": 7,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "reglement-europeen-contre-la-deforestation-en-vigueur",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T17:19:00",
+    "problemes_initiaux": 1,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Europe 1, Novethic et le ministère de la Transition écologique, le RDUE interdit la mise sur le marché européen de sept matières premières — café, cacao, huile de palme, soja, bœuf, bois et caoutchouc",
+          "ecart": ""
+        },
+        {
+          "phrase": "ainsi que certains produits dérivés comme le charbon de bois ou le beurre de cacao",
+          "ecart": ""
+        },
+        {
+          "phrase": "lorsqu'elles proviennent de terres déboisées après le 31 décembre 2020",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les entreprises concernées devront fournir des coordonnées GPS et des images satellites attestant de la conformité de leurs chaînes d'approvisionnement.",
+          "ecart": ""
+        },
+        {
+          "phrase": "les micro et petites entreprises hors filière bois disposent d'un sursis jusqu'au 30 juin 2027",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Parlement européen avait approuvé le 26 novembre 2025 un report d'un an de l'entrée en vigueur, selon Vie publique.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Commission européenne a de son côté annoncé une réduction de 75 % des coûts annuels de conformité pour les entreprises soumises au règlement.",
+          "ecart": "La source [5] utilise le conditionnel ('devraient permettre') et décrit des mesures attendues ; l'article les présente comme un acquis ('a annoncé une réduction')."
+        }
+      ],
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "La Commission européenne a de son côté annoncé une réduction de 75 % des coûts annuels de conformité pour les entreprises soumises au règlement.",
+          "explication": "La source [5] utilise le conditionnel (« Ces mesures… devraient permettre une réduction massive de 75% des coûts annuels de conformité »), indiquant une réduction attendue et non un acquis ; l'article reformule en fait accompli (« a annoncé une réduction »), ce qui durcit le niveau de certitude de la source."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le règlement européen contre la déforestation entre en vigueur ce 30 décembre",
+    "n_sources": 5,
+    "n_mots": 173,
+    "titre_rss": "Le règlement européen contre la déforestation entre en vigueur, une première mondiale",
+    "matiere_faits_distincts": 1815,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "cinema-francais-190-millions-entrees-record-2026",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-30T17:22:46",
+    "article_type": "breve",
+    "titre": "Les cinémas français enregistrent 190 millions d'entrées, meilleur bilan depuis 2019",
+    "n_sources": 4,
+    "n_mots": 145,
+    "titre_rss": "Les cinémas français ont enregistré la meilleure fréquentation depuis le Covid en 2026",
+    "matiere_faits_distincts": 1652,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "alexandr-wang-meta-ia-excuses-propos-attardes",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T17:27:49",
+    "problemes_initiaux": 0,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Alexandr Wang, directeur de l'IA de Meta, s'est excusé le 29 décembre sur X après la publication par le New York Times d'un enregistrement privé où il qualifiait les humains d'« attardés » face à l'essor de l'intelligence artificielle."
+        }
+      }
+    },
+    "article_type": "breve",
+    "titre": "Alexandr Wang, patron de l'IA chez Meta, s'excuse après des propos sur les humains",
+    "n_sources": 6,
+    "n_mots": 188,
+    "titre_rss": "Le patron de l’IA de Meta, Alexandr Wang, s’excuse après avoir qualifié les humains d’« attardés »",
+    "matiere_faits_distincts": 3292,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "turquie-retire-systemes-defense-aerienne-s400",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-30T17:29:52",
+    "article_type": "breve",
+    "titre": "La Turquie retire ses systèmes de défense aérienne russes S-400 du territoire",
+    "n_sources": 4,
+    "n_mots": 160,
+    "titre_rss": "Turquie : les systèmes russes de défense aérienne S-400 ont quitté le territoire",
+    "matiere_faits_distincts": 1086,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "un-an-apres-incendie-crans-montana-ceremonie-hommage",
+    "statut": "rejete_sensible",
+    "date": "2026-12-30T17:32:05",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire en cours : dix-sept personnes sont inculpées par la justice suisse dans le cadre d'une enquête criminelle toujours active.",
+    "article_type": "breve",
+    "titre": "Un an après l'incendie de Crans-Montana, une cérémonie est prévue à Grône",
+    "n_sources": 4,
+    "n_mots": 120,
+    "titre_rss": "Incendie de Crans-Montana : ce que le drame a changé en France pour les établissements de nuit",
+    "matiere_faits_distincts": 1109,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "secheresse-2026-fonds-allegement-charges-agriculteurs",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T17:36:04",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Europe 1, Terre-net et Le Parisien, le dispositif prend en charge tout ou partie des intérêts des prêts de trésorerie « sécheresse » contractés à des conditions de taux préférentielles entre septembre 2026 et février 2027, afin de les rapprocher de prêts à taux zéro.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Pour les jeunes agriculteurs, l'État couvre en outre le surcoût lié au rééchelonnement de leur dette.",
+          "ecart": "L'article dit « le surcoût » (totalité) alors que la source dit « tout ou partie du surcoût financier » — la source laisse ouverte la possibilité d'une prise en charge partielle."
+        },
+        {
+          "phrase": "Les demandes peuvent être déposées jusqu'au 30 avril auprès du fonds, dont l'activation était conditionnée par l'adoption du budget 2027 par le Parlement, intervenue le 18 décembre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La ministre de l'Agriculture Annie Genevard avait présenté ce fonds en octobre au Sommet de l'élevage de Cournon-d'Auvergne, dans le cadre d'un plan d'urgence sectoriel.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Terre-net indique que la FNSEA a évalué à 50 millions d'euros la charge que représente pour l'État la composante « prêt à taux zéro », plusieurs banques ayant ramené leurs taux à 2,5 %.",
+          "ecart": "L'article omet la précision temporelle « A l'annonce en octobre » qui situe l'évaluation de la FNSEA dans le temps."
+        },
+        {
+          "phrase": "Le budget agricole 2027 affiche une hausse de 250 millions d'euros en crédits de paiement par rapport à 2026.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "decision_officielle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Pour les jeunes agriculteurs, l'État couvre en outre le surcoût lié au rééchelonnement de leur dette.",
+          "explication": "La source [2] dit « tout ou partie du surcoût financier », l'article dit « le surcoût » (totalité implicite), éliminant la possibilité d'une prise en charge partielle que la source maintient explicitement."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Europe 1, Terre-net et Le Parisien",
+          "explication": "Les trois médias (Europe 1, Terre-net, Le Parisien) portent le même titre et couvrent le même communiqué du ministère du 30 décembre ; ils ne sont pas des sources indépendantes mais des reprises d'une même annonce officielle, ce qui est confirmé par la propre classification de l'article (primaire : 0)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Sécheresse 2026 : un fonds de 110 millions d'euros ouvert aux agriculteurs",
+    "n_sources": 3,
+    "n_mots": 192,
+    "titre_rss": "Sécheresse de l’été 2026 : un fonds d’allégement des charges désormais ouvert pour les agriculteurs",
+    "matiere_faits_distincts": 1726,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "decision_officielle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "paul-jorion-economiste-belge-anticipe-crise-subprimes-mort",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-30T17:39:49",
+    "article_type": "breve",
+    "titre": "Paul Jorion, économiste belge qui avait anticipé la crise de 2008, est mort",
+    "n_sources": 5,
+    "n_mots": 159,
+    "titre_rss": "Mort de Paul Jorion, anthropologue et économiste belge qui avait anticipé la crise des subprimes",
+    "matiere_faits_distincts": 802,
+    "matiere_redondance": 0.28,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "iss-reparation-systeme-refroidissement-terminee",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T17:43:42",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Les astronautes Anil Menon et Joshua Kutryk ont achevé mardi la réparation du système de refroidissement de l'ISS, après trois sorties extravéhiculaires en une semaine et plus de cinq heures d'intervention.",
+          "ecart": "L'article dit 'en une semaine' alors que la source dit 'en quelques jours'. Les trois sorties ont eu lieu du 24 au 29 décembre, soit 5 jours, pas une semaine pleine. Écart mineur mais inexact."
+        },
+        "faits_1": {
+          "phrase": "Selon RTS, Sciences et Avenir et Le Parisien, la panne avait été détectée le 21 décembre sur une pompe de l'un des deux circuits de refroidissement du laboratoire spatial.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Elle n'avait pas mis en danger l'équipage mais avait déclenché une réparation d'urgence.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "Les deux astronautes de la Nasa et de l'Agence spatiale canadienne avaient effectué leur première sortie le 24 décembre, après environ six heures d'efforts, puis une seconde le 27 décembre pour dégager la pompe défaillante.",
+          "ecart": "Le 'six heures' est attribué par Le Parisien à la sortie du 24 décembre (veille de Noël), ce que l'article reprend correctement. La source RTS ne mentionne pas la durée de la première sortie mais dit 'plus de cinq heures' pour l'ensemble des trois sorties. L'article dit 'après environ six heures d'efforts' pour la première sortie, ce qui est cohérent avec Le Parisien."
+        },
+        "faits_4": {
+          "phrase": "La troisième intervention, mardi, a permis de remettre en marche le second circuit.",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "Un responsable de la mission a confirmé que la station dispose désormais de deux boucles de refroidissement fonctionnelles.",
+          "ecart": ""
+        },
+        "faits_6": {
+          "phrase": "Le directeur de la Nasa Jared Isaacman a salué un « travail exceptionnel ».",
+          "ecart": "L'article dit 'directeur de la Nasa' alors que la source dit 'patron de la Nasa'. Synonyme acceptable."
+        },
+        "faits_7": {
+          "phrase": "Sept astronautes se trouvent actuellement à bord : trois Américains, trois Russes et un Canadien.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les astronautes Anil Menon et Joshua Kutryk ont achevé mardi la réparation du système de refroidissement de l'ISS, après trois sorties extravéhiculaires en une semaine et plus de cinq heures d'intervention.",
+          "explication": "Le résumé (section 'resume') indique 'en une semaine' alors que la source RTS dit 'en quelques jours'. Les trois sorties ont eu lieu du 24 au 29 décembre, soit 5 jours, ce qui ne constitue pas 'une semaine'. La source ne dit jamais 'une semaine'."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les deux astronautes de la Nasa et de l'Agence spatiale canadienne avaient effectué leur première sortie le 24 décembre, après environ six heures d'efforts, puis une seconde le 27 décembre pour dégager la pompe défaillante.",
+          "explication": "La source RTS dit 'Après plus de cinq heures de plomberie' pour l'ensemble des trois sorties combinées, pas pour la première sortie uniquement. Le Parisien mentionne 'Après six heures d'efforts la veille de Noël' mais ce passage est ambigu sur le périmètre (première sortie ou total). L'article attribue sans ambiguïté les 'environ six heures' à la seule première sortie du 24 décembre, ce qui va au-delà de ce que dit clairement la source RTS."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "La panne avait été détectée le 21 décembre sur une pompe de l'un des deux circuits de refroidissement du laboratoire spatial. Elle n'avait pas mis en danger l'équipage mais avait déclenché une réparation d'urgence.",
+          "explication": "Ces deux phrases reprennent très étroitement la structure et le vocabulaire de la source RTS : 'La panne rencontrée le 21 décembre par une pompe sur l'un des deux systèmes de refroidissement du laboratoire spatial n'a pas mis en danger l'équipage de l'ISS, mais déclenché une réparation d'urgence'. La reformulation est minimale (changement de temps et de quelques mots de liaison)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La Station spatiale internationale de nouveau dotée de deux circuits de refroidissement",
+    "n_sources": 3,
+    "n_mots": 165,
+    "titre_rss": "Deux astronautes ont réussi une réparation à l'extérieur de l'ISS après cinq heures d'intervention",
+    "matiere_faits_distincts": 1077,
+    "matiere_redondance": 0.25,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "lecornu-cybersecurite-etat-cyberattaques-anssi",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T17:50:08",
+    "problemes_initiaux": 0,
+    "tentatives": 2,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Le Premier ministre Sébastien Lecornu a annoncé le 30 décembre un renforcement de la cybersécurité de l'État, après une cyberattaque ayant visé les sites de l'Assemblée nationale dans la nuit.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Le chef du gouvernement a par ailleurs évoqué une salve d'attaques numériques dont l'ampleur et l'intensité sont qualifiées de sans précédent."
+        },
+        "faits_2": {
+          "phrase": "France 24 rapporte que les portails internet de l'Assemblée nationale et des élections législatives ont été piratés dans la nuit.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "Dès janvier, Matignon fixera à chaque ministre ses priorités en matière de cybersécurité.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-30"
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite",
+      "article_sans_date"
+    ],
+    "titre": "Lecornu saisit l'Anssi après le piratage des sites de l'Assemblée nationale",
+    "n_sources": 5,
+    "n_mots": 84,
+    "titre_rss": "Après « une vague de cyberattaques d’une intensité sans précédent », le gouvernement veut « accélérer » la sécurisation des systèmes informatiques",
+    "matiere_faits_distincts": 846,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "incendie-eglise-notre-dame-bellecombe-lyon-enquete",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T17:55:24",
+    "problemes_initiaux": 4,
+    "tentatives": 2,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Europe 1, Mediapart, Libération et Le Parisien, le feu s'est déclenché vers 20h30 et a été éteint par les pompiers.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les flammes ont légèrement léché l'église, mais aucun dégât significatif n'est à signaler selon une source proche du dossier.",
+          "ecart": "La source met 'légèrement léché l'église' entre guillemets (citation directe) ; l'article reformule sans guillemets — paraphrase_structurelle."
+        },
+        {
+          "phrase": "Plusieurs témoins ont déclaré avoir vu deux personnes forcer la grille extérieure du site avant de mettre le feu au local et de s'enfuir.",
+          "ecart": "L'article fusionne deux formulations sources (Europe 1 : 'des personnes' sans nombre ; Libération : 'deux personnes') en une seule phrase attribuant 'deux personnes' à l'ensemble des témoignages, alors que la source [1] ne précise pas le nombre."
+        },
+        {
+          "phrase": "L'enquête a été ouverte le mercredi 30 décembre.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-29",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Les flammes ont légèrement léché l'église, mais aucun dégât significatif n'est à signaler selon une source proche du dossier.",
+          "explication": "La source [1] met « légèrement léché l'église » entre guillemets (citation directe d'une source proche du dossier) ; l'article reprend mot pour mot cette formulation sans guillemets ni guillemets de citation, ce qui constitue une citation directe non attribuée comme telle."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Plusieurs témoins ont déclaré avoir vu deux personnes forcer la grille extérieure du site avant de mettre le feu au local et de s'enfuir.",
+          "explication": "La phrase reprend très étroitement la structure de la source [1] (« des témoins ont rapporté avoir vu des personnes forcer la grille extérieure et mettre le feu au local avant de s'enfuir ») avec seulement « déclaré » pour « rapporté » et « site » pour « grille extérieure du site », sans guillemets."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Europe 1, Mediapart, Libération et Le Parisien",
+          "explication": "Les sources [1] et [2] sont toutes deux des dépêches AFP au contenu quasi identique (Mediapart l'indique explicitement : « Dépêche Agence France-Presse ») ; les compter comme deux sources indépendantes gonfle artificiellement le nombre de sources distinctes (réellement 3 sources indépendantes et non 4)."
+        },
+        {
+          "bloc": 2,
+          "section": "positions",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 4",
+          "explication": "Les sources [1] (Europe 1) et [2] (Mediapart) reproduisent la même dépêche AFP ; le compteur de 4 sources distinctes est trompeur car il n'y a en réalité que 3 sources indépendantes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Incendie dans un local attenant à une église de Lyon, enquête ouverte",
+    "n_sources": 4,
+    "n_mots": 103,
+    "titre_rss": "Départ de feu près d’une église de Lyon, la police sur la piste de deux incendiaires",
+    "matiere_faits_distincts": 596,
+    "matiere_redondance": 0.11,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "netanyahu-refuse-quitter-residence-officielle-jerusalem",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T18:01:02",
+    "problemes_initiaux": 5,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-29",
+        "phrases": [
+          {
+            "phrase": "L'ancien Premier ministre invoque des travaux de sécurité non achevés dans sa résidence privée comme motif de départ différé.",
+            "ecart": "L'expression « travaux non achevés » est ambiguë : RTBF précise que « les travaux n'y ont pas encore commencé » (résidence privée), ce qui est plus fort que « non achevés ». Le Figaro parle de « travaux destinés à renforcer sa sécurité personnelle ». L'article ne dit pas clairement que les travaux n'ont pas commencé."
+          },
+          {
+            "phrase": "Un accord avait initialement été conclu pour un départ avant le 10 janvier, mais Netanyahu se dit en mesure de quitter les lieux uniquement une fois son domicile personnel équipé des dispositifs de sécurité nécessaires, indique la RTBF.",
+            "ecart": "L'attribution « indique la RTBF » couvre l'ensemble de la phrase, mais l'accord du 10 janvier est attribué par RTBF à i24News, pas directement à RTBF. Attribution imprécise mais mineure."
+          },
+          {
+            "phrase": "Le Figaro précise que l'ancien chef du gouvernement, battu aux élections, met en avant des travaux destinés à renforcer la sécurité du site.",
+            "ecart": "Le Figaro dit « sa sécurité personnelle dans sa résidence privée » ; l'article dit « la sécurité du site », ce qui est plus vague et pourrait laisser entendre la résidence officielle plutôt que la résidence privée."
+          },
+          {
+            "phrase": "Gadi Eisenkot, contraint de loger à l'hôtel face à ce blocage, peine à déloger son prédécesseur, rapporte Sud Ouest.",
+            "ecart": "Vide — conforme."
+          },
+          {
+            "phrase": "En 2021, lors de sa défaite électorale face à Naftali Bennet, une situation de tensions similaires avait déjà été observée autour du départ de la résidence officielle.",
+            "ecart": "Vide — conforme, mais aucune source [n] citée pour cette phrase."
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'ancien Premier ministre invoque des travaux de sécurité non achevés dans sa résidence privée comme motif de départ différé.",
+          "explication": "L'expression « travaux non achevés » suggère des travaux en cours d'exécution, alors que la source RTBF précise que « les travaux n'y ont pas encore commencé » dans la résidence privée de Netanyahu. La nuance entre « pas encore commencé » et « non achevés » change le sens : un travail non achevé est en cours, un travail non commencé ne l'est pas."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le Figaro précise que l'ancien chef du gouvernement, battu aux élections, met en avant des travaux destinés à renforcer la sécurité du site.",
+          "explication": "Le Figaro dit « des travaux destinés à renforcer sa sécurité personnelle dans sa résidence privée » ; l'article reformule en « la sécurité du site », formulation ambiguë qui pourrait renvoyer à la résidence officielle (rue Balfour) plutôt qu'à la résidence privée de Netanyahu."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Gadi Eisenkot, contraint de loger à l'hôtel face à ce blocage, peine à déloger son prédécesseur, rapporte Sud Ouest.",
+          "explication": "Benjamin Netanyahu est mis en cause pour son refus de quitter la résidence officielle, mais aucune réponse de son entourage ou de lui-même au-delà du motif invoqué (travaux de sécurité) n'est rapportée, et le champ « positions » est entièrement vide sans qu'aucune position ne lui soit attribuée."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Gadi Eisenkot, contraint de loger à l'hôtel face à ce blocage, peine à déloger son prédécesseur, rapporte Sud Ouest.",
+          "explication": "La phrase reprend très étroitement le titre de Sud Ouest : « Le nouveau Premier ministre israélien Gadi Eisenkot est contraint de loger à l'hôtel face au refus de son prédécesseur Benyamin Netanyahou de quitter la résidence officielle » — la structure et le vocabulaire (« contraint de loger à l'hôtel », « déloger », « prédécesseur ») sont repris sans reformulation substantielle."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "L'ancien Premier ministre invoque des travaux de sécurité non achevés dans sa résidence privée comme motif de départ différé.",
+          "explication": "La phrase reprend la structure du chapeau du Figaro : « L'ancien chef du gouvernement battu aux élections invoque des travaux destinés à renforcer sa sécurité personnelle dans sa résidence privée » — « invoque des travaux » et la structure sujet-verbe-complément sont conservés sans reformulation suffisante."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Netanyahu refuse de quitter la résidence officielle du Premier ministre à Jérusalem",
+    "n_sources": 4,
+    "n_mots": 162,
+    "titre_rss": "En Israël, Benyamin Netanyahu refuse de quitter la résidence du Premier ministre à Jérusalem",
+    "matiere_faits_distincts": 554,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "russie-deploiement-4000-soldats-kaliningrad",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-30T18:05:19",
+    "article_type": "breve",
+    "titre": "La Russie déploie jusqu'à 4 000 soldats supplémentaires à Kaliningrad",
+    "n_sources": 3,
+    "n_mots": 148,
+    "titre_rss": "Guerre en Ukraine : Moscou souhaite envoyer jusqu’à 4 000 soldats supplémentaires dans l’exclave russe de Kaliningrad",
+    "matiere_faits_distincts": 805,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
   }
 ]
