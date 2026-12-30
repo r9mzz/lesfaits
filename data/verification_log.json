@@ -116987,5 +116987,587 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "luca-de-meo-excuses-propos-vaches-clients-kering",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T20:29:30",
+    "problemes_initiaux": 0,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "phrase_resume": "Le directeur général de Kering Luca de Meo a présenté ses excuses le 30 décembre après la diffusion d'une vidéo où il qualifiait les clients très importants du groupe de « fous » et de « vaches » à lait.",
+        "passage_resume": "[3] « Le directeur général de Kering Luca de Meo a présenté ses excuses après la diffusion d'une vidéo où il qualifiait les clients du groupe de « fous » et de « vaches » à lait » ; [1] « Luca de Meo a fini par présenter ses excuses mercredi » (30/12/2026 = mercredi) ; [1] « les clients très importants «sont des fous…» »",
+        "ecart": ""
+      },
+      "controle_faits_1": {
+        "phrase": "Selon Le Temps, Europe 1, Sud Ouest, Le Monde, AFP et France Info, un ancien cadre de Kering a publié sur Instagram une vidéo tournée lors d'une réunion interne.",
+        "ecart": "L'article dit « ancien cadre », les sources disent « ancien responsable » ; nuance mineure, pas un changement de fait. La vidéo est bien « tournée lors d'une réunion interne » selon la source Le Monde FR (non dans la liste des 6 sources citées mais dans les extraits fournis)."
+      },
+      "controle_faits_2": {
+        "phrase": "Luca de Meo y compare les clients les plus dépensiers du groupe à des « vaches » à lait et les qualifie de « fous ».",
+        "ecart": ""
+      },
+      "controle_faits_3": {
+        "phrase": "Le dirigeant, arrivé fin 2025 pour relancer les ventes du groupe en difficulté, a reconnu dans une vidéo publiée quelques heures plus tard être « allé trop loin », tout en affirmant avoir toujours fait preuve de franchise.",
+        "ecart": ""
+      },
+      "controle_faits_4": {
+        "phrase": "Un porte-parole de la famille Pinault, qui contrôle le groupe, a indiqué à l'AFP que le directeur général conservait « la confiance de la famille ».",
+        "ecart": ""
+      },
+      "controle_faits_5": {
+        "phrase": "L'action Kering a chuté en Bourse le jour de la révélation de ces propos.",
+        "ecart": ""
+      },
+      "date_evenement": "2026-12-30"
+    },
+    "article_type": "breve",
+    "titre": "Luca de Meo s'excuse après avoir comparé ses clients à des vaches",
+    "n_sources": 6,
+    "n_mots": 161,
+    "titre_rss": "Luca de Meo, DG de Kering, filmé en traitant ses clients importants de « vaches » à lait, la famille Pinault lui renouvelle sa confiance",
+    "matiere_faits_distincts": 1592,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 9,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "echange-prisonniers-guerre-russie-ukraine-decembre-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T20:35:22",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "phrases_controlees": [
+          {
+            "phrase": "Le 16 décembre, un premier transfert avait déjà réuni 502 personnes de chaque côté au point de passage de Novaïa Gouta, au Bélarus, sous la supervision des émissaires américains Jared Kushner et Steve Witkoff.",
+            "ecart": "L'article dit « sous la supervision », la source dit « en présence ». Différence de nuance sémantique : « en présence » n'implique pas un rôle de supervision."
+          },
+          {
+            "phrase": "Selon La Croix et Le Temps, un nouvel échange de 500 prisonniers de chaque camp est prévu aux alentours du 7 janvier, en plus de l'accord initial qui porte au total sur 3 404 personnes.",
+            "ecart": "L'article attribue l'info à « La Croix et Le Temps » alors que Le Temps n'est pas cité pour ce fait dans le corps (seulement La Croix). De plus, l'article dit « en plus de l'accord initial qui porte au total sur 3 404 personnes », ce qui est ambigu : la source dit que le nouvel échange n'était PAS prévu dans l'accord de 3 404, ce qui pourrait laisser croire à tort que les 500 s'ajoutent aux 3 404 alors que la source ne le précise pas explicitement."
+          },
+          {
+            "phrase": "Le négociateur ukrainien Davyd Arakhamia a annoncé cette supplémentaire.",
+            "ecart": "Vide — conforme."
+          },
+          {
+            "phrase": "Les précédentes négociations sous médiation américaine s'étaient tenues en novembre à Abou Dhabi.",
+            "ecart": "Vide — conforme."
+          }
+        ],
+        "date_evenement": "2026-12-30"
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "sous la supervision des émissaires américains Jared Kushner et Steve Witkoff",
+          "explication": "La source [2] dit « en présence des émissaires américains », ce qui est moins engageant que « sous la supervision » : la présence de témoins n'implique pas un rôle de supervision active de l'échange."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Selon La Croix et Le Temps, un nouvel échange de 500 prisonniers de chaque camp est prévu aux alentours du 7 janvier",
+          "explication": "L'attribution à « Le Temps » pour ce fait précis n'est pas fondée : les extraits de Le Temps ne mentionnent pas le nouvel échange de 500 prisonniers prévu autour du 7 janvier — seule La Croix le rapporte, via l'annonce de Davyd Arakhamia."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Le 16 décembre, un premier transfert avait déjà réuni 502 personnes de chaque côté au point de passage de Novaïa Gouta, au Bélarus, sous la supervision des émissaires américains Jared Kushner et Steve Witkoff.",
+          "explication": "la phrase fait croire que les émissaires américains supervisaient l'échange et qu'il s'agissait du tout premier transfert, alors que la source dit qu'ils n'en étaient que présents et qu'un autre échange (500 de chaque camp) avait déjà eu lieu la veille Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Russie et Ukraine échangent 700 prisonniers de guerre avant la trêve du Nouvel An",
+    "n_sources": 4,
+    "n_mots": 180,
+    "titre_rss": "Guerre en Ukraine : 350 prisonniers échangés dans chaque camp... Le bilan du mercredi 30 décembre",
+    "matiere_faits_distincts": 1848,
+    "matiere_redondance": 0.11,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "alain-jerome-animateur-dossiers-ecran-mort-90-ans",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-30T20:39:25",
+    "article_type": "breve",
+    "titre": "Alain Jérôme, animateur des Dossiers de l'Écran, est mort à 90 ans",
+    "n_sources": 7,
+    "n_mots": 154,
+    "titre_rss": "Mort d’Alain Jérôme, figure emblématique des « Dossiers de l’Écran »",
+    "matiere_faits_distincts": 664,
+    "matiere_redondance": 0.1,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "rasonque-cancer-pancreas-remboursement-has-janvier",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T20:47:50",
+    "problemes_initiaux": 3,
+    "tentatives": 3,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "La Haute Autorité de santé a rendu le 30 décembre un avis favorable",
+          "ecart": ""
+        },
+        {
+          "phrase": "la commission de la transparence de la HAS, réunie exceptionnellement, a émis un avis favorable en délais resserrés",
+          "ecart": ""
+        },
+        {
+          "phrase": "pour le daraxonrasib, commercialisé sous le nom de Rasonque par le laboratoire américain Revolution Medicines",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'avis définitif sera publié début janvier.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le traitement, administré par voie orale, sera remboursé à 100 % par l'Assurance maladie si le gouvernement en décide ainsi.",
+          "ecart": "La source [1] mentionne 'le gouvernement ET l'Assurance maladie' comme devant décider ensemble ; l'article ne mentionne que le gouvernement."
+        },
+        {
+          "phrase": "Cette décision fait suite à une mobilisation de patients ayant réuni des dizaines de milliers de signatures via deux pétitions, ainsi qu'à une intervention du président de la République.",
+          "ecart": "La source [2] dit 'jusqu'à une intervention' (élément parmi d'autres) ; l'article transforme en 'fait suite à... ainsi qu'à une intervention', ce qui est cohérent."
+        },
+        {
+          "phrase": "RFI rapporte que le chef de l'État a indiqué que tout était réuni pour que ce traitement soit accessible dès janvier.",
+          "ecart": "La source [5] (25 décembre) place la déclaration AVANT l'avis de la HAS ('après avis... attendu dans quelques jours'). L'article ne précise pas cette antériorité, ce qui pourrait laisser croire que le président s'est exprimé après l'avis du 30 décembre."
+        }
+      ],
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "titre",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le Rasonque, traitement contre le cancer du pancréas, remboursé dès janvier",
+          "explication": "Le titre affirme que le traitement est 'remboursé dès janvier' comme un fait acquis, alors que les sources [1] et [2] conditionnent le remboursement à une décision du gouvernement ('si le gouvernement et l'Assurance maladie en décident ainsi'). L'avis de la HAS est favorable mais le remboursement n'est pas acté."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chronologie_confuse",
+          "phrase_exacte": "RFI rapporte que le chef de l'État a indiqué que tout était réuni pour que ce traitement soit accessible dès janvier.",
+          "explication": "La déclaration du président (source [5], publiée le 25 décembre) a été prononcée AVANT l'avis de la HAS du 30 décembre — la source [5] dit explicitement 'après avis de la Haute Autorité de santé attendu dans quelques jours'. L'article place cette déclaration après avoir décrit l'avis du 30 décembre sans indiquer qu'elle est antérieure, créant une confusion chronologique."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "sera remboursé à 100 % par l'Assurance maladie si le gouvernement en décide ainsi.",
+          "explication": "La source [1] indique 'si le gouvernement ET l'Assurance maladie en décident ainsi' — deux entités doivent décider. L'article ne mentionne que le gouvernement, omettant l'Assurance maladie comme co-décideur."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Rasonque, traitement contre le cancer du pancréas, remboursé dès janvier",
+    "n_sources": 5,
+    "n_mots": 149,
+    "titre_rss": "Prix, disponibilité, espérance de vie... Quatre questions sur le Rasonque, ce traitement contre le cancer du pancréas qui vient d'obtenir le feu vert de la Haute Autorité de santé",
+    "matiere_faits_distincts": 1757,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "tempete-eric-suspension-trains-france-1er-janvier",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-30T20:50:30",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "La tempête Éric interrompt le trafic ferroviaire dans plusieurs régions vendredi",
+    "n_sources": 3,
+    "n_mots": 148,
+    "titre_rss": "Tempête Eric : la circulation des trains interrompue en Normandie vendredi et le trafic perturbé dans d’autres régions",
+    "matiere_faits_distincts": 1537,
+    "matiere_redondance": 0.13,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": -2,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "paiement-amendes-antai-rouvert-cyberattaque",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T21:06:29",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "phrases": [
+          {
+            "phrase": "Le service de télépaiement des amendes en ligne a rouvert dans la nuit du 29 au 30 décembre 2026, après une suspension décidée le 24 décembre à la suite d'une suspicion de cyberattaque.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon La Croix, Les Numériques et Sud Ouest, le ministère de l'Intérieur a annoncé la réouverture des portails amendes.gouv.fr et stationnement.gouv.fr à 00h00, après six jours de fermeture.",
+            "ecart": ""
+          },
+          {
+            "phrase": "La suspension avait été prononcée le 24 décembre à titre conservatoire sur le site de l'Agence nationale de traitement automatisé des infractions (Antai).",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les Numériques rapportent que la diffusion par un pirate de fichiers portant sur 2,7 millions d'amendes avait déclenché la fermeture.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le ministère a affirmé qu'aucune donnée personnelle des usagers n'avait été compromise et que seules les informations figurant sur les quittances de paiement habituelles étaient concernées.",
+            "ecart": ""
+          },
+          {
+            "phrase": "D'après Les Numériques, l'analyse de l'archive publiée par FrenchBreaches a révélé la présence de numéros de carte tronqués, avec dates d'expiration, dans plus de 1,1 million de dossiers, sans que le numéro complet soit exposé.",
+            "ecart": "L'article omet la réserve explicite de la source [2] selon laquelle le décompte « n'a rien d'officiel », présentant le chiffre de 1,1 million comme un fait établi."
+          },
+          {
+            "phrase": "Un délai supplémentaire de 12 jours a été accordé aux usagers dont la date limite de paiement tombait pendant la période de suspension.",
+            "ecart": ""
+          }
+        ]
+      },
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "D'après Les Numériques, l'analyse de l'archive publiée par FrenchBreaches a révélé la présence de numéros de carte tronqués, avec dates d'expiration, dans plus de 1,1 million de dossiers, sans que le numéro complet soit exposé.",
+          "explication": "La source [2] précise explicitement que « son décompte n'a rien d'officiel » ; l'article présente ce chiffre comme un fait établi sans reprendre cette réserve, ce qui en fait un fait incertain tranche arbitrairement."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le service de paiement en ligne des amendes Antai a rouvert après une cyberattaque",
+    "n_sources": 3,
+    "n_mots": 194,
+    "titre_rss": "Le service de paiement en ligne des amendes Antai a rouvert après une cyberattaque",
+    "matiere_faits_distincts": 1277,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "paula-jacques-morte-france-inter-77-ans",
+    "statut": "rejete_qualite",
+    "date": "2026-12-30T21:14:34",
+    "problemes_initiaux": 2,
+    "tentatives": 3,
+    "problemes_restants": 1,
+    "bloquants_restants": 1,
+    "bloquants_types": [
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [1] indique qu'elle s'est éteinte 'mardi après-midi' (29 décembre 2026) et que le 30 décembre est la date à laquelle l'entourage l'a annoncé ('a-t-on appris, mercredi 30 décembre'). Le résumé confond la date du",
+        "phrase": "Paula Jacques, écrivaine et ancienne animatrice de l'émission « Cosmopolitaine » sur France Inter, est décédée le 30 décembre à l'âge de 77 ans, a-t-on appris auprès de son entourage."
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone"
+    ],
+    "article_type": "breve",
+    "titre": "Paula Jacques, voix de France Inter, est morte à 77 ans",
+    "n_sources": 5,
+    "n_mots": 163,
+    "titre_rss": "Paula Jacques, l’écrivaine et ancienne voix de « Cosmopolitaine » sur France Inter, est décédée à 77 ans",
+    "matiere_faits_distincts": 1298,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0
+  },
+  {
+    "slug": "congo-brazzaville-liberation-deux-opposants-sassou-nguesso",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-30T21:18:28",
+    "article_type": "breve",
+    "titre": "Deux opposants congolais libérés après dix ans de détention à Brazzaville",
+    "n_sources": 3,
+    "n_mots": 143,
+    "titre_rss": "Au Congo-Brazzaville, deux opposants libérés par Sassou-Nguesso après dix ans de détention",
+    "matiere_faits_distincts": 1390,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "crans-montana-affichage-securite-establishments-festifs",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T21:25:35",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le ministère de l'Intérieur a annoncé le 28 décembre l'expérimentation d'un affichage de sécurité en façade des établissements festifs en France, un an après l'incendie du bar Le Constellation à Crans-Montana qui avait fait 41 morts.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon Euronews et le ministère de l'Intérieur, cette signalisation visuelle informera le public sur le niveau de sécurité du lieu avant même d'en franchir la porte.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Quatre départements sont pressentis pour cette première opération : l'Ille-et-Vilaine, le Bas-Rhin, le Rhône et le Var.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le communiqué publié ce jour-là rappelle que les prescriptions en matière de résistance au feu des matériaux, de désenfumage, d'éclairage de sécurité et de formation du personnel s'appliquent déjà aux discothèques et salles de danse, notamment celles situées en sous-sol.",
+          "ecart": "L'article omet 'les systèmes de sécurité incendie' dans l'énumération, mais utilise 'notamment' ce qui rend l'omission acceptable."
+        },
+        {
+          "phrase": "Des contrôles ciblés avaient été demandés aux préfets en janvier 2026.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Dans le Loiret, deux établissements ont été fermés administrativement pour « péril imminent », tandis que quatre inspections à Lille ont conduit à une fermeture immédiate, une fermeture partielle et des mises en demeure.",
+          "ecart": "L'article dit 'quatre inspections' alors que la source dit 'des inspections menées à Lille dans quatre établissements' — ce sont quatre établissements inspectés, pas quatre inspections. L'article omet aussi 'des restrictions d'exploitation' du bilan lillois."
+        },
+        {
+          "phrase": "Un bilan global des contrôles réalisés en 2026 est attendu pour janvier 2027.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "tandis que quatre inspections à Lille ont conduit à une fermeture immédiate, une fermeture partielle et des mises en demeure",
+          "explication": "La source [1] dit « des inspections menées à Lille dans quatre établissements », c'est-à-dire quatre établissements inspectés (le nombre d'inspections n'est pas précisé). L'article transforme « quatre établissements » en « quatre inspections », ce qui est un rattachage erroné du chiffre."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "tandis que quatre inspections à Lille ont conduit à une fermeture immédiate, une fermeture partielle et des mises en demeure",
+          "explication": "La source [1] mentionne trois types de mesures pour Lille : « une fermeture immédiate pour danger grave et imminent, une fermeture partielle pour non-respect des règles d'évacuation, ainsi que des restrictions d'exploitation et des mises en demeure de mise en conformité ». L'article omet les « restrictions d'exploitation », presenting un bilan incomplet des mesures."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Euronews et le ministère de l'Intérieur",
+          "explication": "L'article Euronews rapporte le communiqué du ministère de l'Intérieur ; les deux sources ne sont pas indépendantes. Euronews est une reprise journalistique du communiqué ministériel, qui constitue la source primaire. Le compteur de sources indépendantes est donc surestimé."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 2 et qualite_sources indique 1 primaire + 1 tertiaire, mais Euronews [1] rapporte le communiqué du ministère [2] : il s'agit en réalité d'une seule source primaire (le communiqué) et d'une reprise journalistique, soit une source indépendante, pas deux."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Crans-Montana : la France expérimente un affichage de sécurité dans les bars",
+    "n_sources": 2,
+    "n_mots": 174,
+    "titre_rss": "Incendie de Crans-Montana : ce que le drame a changé en France pour les établissements de nuit",
+    "matiere_faits_distincts": 996,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 2,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "trump-pourparlers-cuba-apres-frappes-aeriennes",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-30T21:38:36",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Donald Trump a déclaré le 30 décembre à Mar-a-Lago que des pourparlers étaient en cours avec Cuba, après les frappes aériennes américaines menées dans la nuit du 27 au 28 décembre sur un chantier naval de La Havane."
+        },
+        "faits_1": {
+          "phrase": "Selon Euronews, RTBF et TV5 Monde, le secrétaire d'État Marco Rubio, Américain d'origine cubaine, s'entretenait quotidiennement, voire toutes les heures, avec des responsables cubains non identifiés."
+        },
+        "faits_2": {
+          "phrase": "Le New York Times rapporte que Rubio a parlé avec Raul Guillermo Rodriguez Castro, petit-fils de l'ancien dirigeant Raúl Castro.",
+          "ecart": "Le New York Times est cité comme source dans le texte mais n'est pas dans la liste des sources autorisées. De plus, RTBF attribue cette info au NYT ET à CNN, l'article ne mentionne que le NYT."
+        },
+        "faits_3": {
+          "phrase": "Six présidents latino-américains assistaient au dîner : Javier Milei (Argentine), Rodrigo Paz Pereira (Bolivie), Luis Rodolfo Abinader (République dominicaine), Nayib Bukele (Salvador), Mohamed Irfaan Ali (Guyana) et José Raúl Mulino (Panama).",
+          "ecart": "Conforme. L'article omet le mot « alliés » et l'attribution à Demócrata, mais les noms correspondent."
+        },
+        "faits_4": {
+          "phrase": "Trump a réitéré ses accusations selon lesquelles l'arsenal cubain comprendrait des armements d'une puissance considérable, certains équipements pouvant être d'origine iranienne."
+        },
+        "faits_5": {
+          "phrase": "D'après ONU Info, le secrétaire général de l'ONU António Guterres a condamné les frappes, qualifiant l'intervention de violation du droit international.",
+          "ecart": ""
+        },
+        "faits_6": {
+          "phrase": "Le représentant cubain à l'ONU, Ernesto Soberón Guzmán, a démenti la tenue de tout pourparler avec Washington avant, pendant ou après les frappes, et confirmé la rupture des relations diplomatiques avec les États-Unis.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Donald Trump a déclaré le 30 décembre à Mar-a-Lago que des pourparlers étaient en cours avec Cuba, après les frappes aériennes américaines menées dans la nuit du 27 au 28 décembre sur un chantier naval de La Havane.",
+          "explication": "Le résumé place la déclaration de Trump le 30 décembre à Mar-a-Lago, alors que les sources situent le dîner à Mar-a-Lago le mardi 29 décembre (TV5 Monde : « Ce mardi 29 décembre, Donald Trump a réuni ses alliés latino-américains pour un dîner dans sa résidence de Mar-a-Lago » ; Euronews : « Trump a salué mardi des discussions extrêmement positives »). Le 30 décembre est la date de publication des articles, pas la date de la déclaration."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Le New York Times rapporte que Rubio a parlé avec Raul Guillermo Rodriguez Castro, petit-fils de l'ancien dirigeant Raúl Castro.",
+          "explication": "Le New York Times est cité comme source dans le texte mais ne figure pas dans la liste des sources autorisées. Les extraits de RTBF et Euronews mentionnent effectivement que le NYT a rapporté cette info, mais l'article devrait attribuer ce fait à une source de la liste (RTBF ou Euronews) qui relaie l'information du NYT, et non au NYT directement."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Trump a réitéré ses accusations selon lesquelles l'arsenal cubain comprendrait des armements d'une puissance considérable, certains équipements pouvant être d'origine iranienne.",
+          "explication": "L'article mentionne les accusations de Trump sur les armements cubains et le démenti de Cuba sur les pourparlers, mais ne rapporte pas la réaction du gouvernement cubain face à l'accusation spécifique d'armements « d'une puissance considérable » et d'origine iranienne. La source ONU Info indique que Soberón Guzmán a démenti les accusations de Trump en général (« jamais il n'a élaboré de plans pour attaquer les États-Unis »), ce qui pourrait être lié mais n'est pas explicitement relié à cette accusation précise dans l'article."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 4, mais la source « New York Times » est citée dans le texte sans être dans la liste des sources autorisées. Soit elle devrait être ajoutée aux sources, soit le fait devrait être réattribué à une source de la liste (RTBF ou Euronews qui le rapportent). Le compteur de 4 sources autorisées est correct pour la liste fournie, mais le texte en mobilise une cinquième non autorisée."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Trump salué des pourparlers avec Cuba après les frappes aériennes",
+    "n_sources": 4,
+    "n_mots": 190,
+    "titre_rss": "Donald Trump salue des pourparlers \"extrêmement positifs\" avec Cuba",
+    "matiere_faits_distincts": 1978,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
   }
 ]
