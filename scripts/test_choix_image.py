@@ -63,6 +63,15 @@ assert n >= ci.NOTE_MIN
 # Rien qui convienne : la note le dit, au lieu de prendre la première venue.
 assert premier("tax office paperwork", "Impôts", "Woman portrait outdoors")[0] < ci.NOTE_PASSABLE
 assert ci.classer([], "x") == []
+# 31/12 : une route d'İzmir pour le Liban, Alcatraz pour des opposants congolais.
+_liban = "Israël frappe un car près de Tripoli, au nord du Liban"
+assert ci.note("Traffic flows along a highway in İzmir with a bus", "burned bus highway", _liban) < ci.NOTE_MIN
+assert ci.note("Traffic flows along a highway with a bus", "burned bus highway", _liban) >= ci.NOTE_MIN
+_congo = "Deux opposants congolais libérés après dix ans de détention à Brazzaville"
+_cellule = "Moody black and white photo of a prison building with an open barred door"
+assert ci.note(_cellule, "prison building africa", _congo) >= ci.NOTE_MIN
+assert ci.note(_cellule, "prison building africa", _congo,
+               "https://www.pexels.com/photo/grille-in-alcatraz-prison-17765365/") < ci.NOTE_MIN
 # 30/12 : un lieu nommé sans virgule, que la brève ne cite pas, compte comme ailleurs.
 for q, ctx, alt in (("assembly national building", "Le site de l'Assemblée nationale piraté", "View of the National Assembly Building in Hanoi with lush green trees"),
                     ("train station platform", "Les tarifs Intercités Paris-Clermont gelés", "A view of Flinders Street Station platforms in Melbourne with trains"),

@@ -3487,3 +3487,13 @@ l'avait fait retirer.
   « in », « near » ou « at », que ni la brève ni la recherche ne citent, compte maintenant comme
   ailleurs (`_SITUE`). Mesuré sur 60 photos retenues : 5 changements, tous justes.
 - « de la IA » dans un titre : `_typo_fr` élide l'article devant IA.
+
+## 31/12 — Le lieu caché dans l'adresse de la photo
+
+- Une route d'İzmir illustrait une frappe au Liban ; Alcatraz, des opposants congolais libérés.
+  Cinq photos remplacées, notées dans le journal des corrections.
+- Deux causes : « İ » n'était pas reconnu comme une majuscule, et la banque d'images tait parfois
+  le lieu dans la description alors que l'adresse le donne (« grille-in-alcatraz-prison »).
+  L'adresse est maintenant lue elle aussi.
+- Deux essais de mise en page montrés, aucun en ligne : une info par écran en couleurs pleines
+  (refusé : « trop IA, trop de couleur »), puis un « juste milieu » sur fond blanc (avis attendu).

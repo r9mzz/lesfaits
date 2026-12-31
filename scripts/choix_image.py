@@ -33,7 +33,7 @@ _INCONNU = r"\b(?:in|of|near|at) ((?:[A-ZÀ-Ý][\wÀ-ÿ'-]+,? ?)+)"  # « in Bak
 # 30/12 : l'Assemblée nationale piratée était illustrée par celle de Hanoï, les Intercités par
 # une gare de Melbourne. Un lieu qu'on ne connaît pas détonne même sans virgule : 5 photos
 # sur 65 dans les journaux des derniers runs, toutes les cinq prises ailleurs.
-_SITUE = r"\b(?:in|near|at) (?:the )?((?:[A-ZÀ-Ý][\wÀ-ÿ'-]+ ?)+)(?!\w|,? ?[A-ZÀ-Ý])"  # « Colmar, France » : la règle de la virgule
+_SITUE = r"\b(?:in|near|at) (?:the )?((?:[A-ZÀ-ÝĀ-ſ][\wÀ-ſ'-]+ ?)+)(?!\w|,? ?[A-ZÀ-Ý])"  # « Colmar, France » : la règle de la virgule
 _PAS_UN_LIEU = {"january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
                 "november", "december", "spring", "summer", "autumn", "winter", "christmas", "victorian", "gothic", "art"}
 _FRANCE = (r"france|french|paris|marseille|lyon|normandy|brittany|bordeaux|nice", r"\bfranç|\bfrance|paris")
@@ -46,12 +46,12 @@ _LIEUX = [
     (r"europe\w*|eu", "europ|\\bue\\b"), (r"pol(?:and|ish)|warsaw", "polog|polon"), (r"ukrain\w+|kyiv", "ukrain|kiev"),
     (r"russia\w*|moscow|soviet|vostok|soyuz", "russ|moscou"), (r"serbia\w*|belgrade", "serb|belgrade"),
     (r"croatia\w*|zagreb|hırvatistan", "croat"), (r"hungar\w+|budapest", "hongr|budapest"), (r"greece|greek|athens", "grèce|grec"),
-    (r"turk\w+|istanbul|ankara", "turqu|turc|istanbul"), (r"sweden|swedish|norw\w+|denmark|danish|finland|iceland\w*",
+    (r"turk\w+|türkiye|istanbul|ankara|[iİ]\u0307?zmir", "turqu|turc|istanbul"), (r"sweden|swedish|norw\w+|denmark|danish|finland|iceland\w*",
      "suède|suédois|norv|danemark|danois|finland|island"), (r"austria\w*|vienna|czech|prague|romania\w*", "autrich|vienne|tchè|prague|rouman"),
-    (r"usa|us|united states|america\w*|washington|new york|manhattan|california\w*|texas|florida|chicago|los angeles|hawaii",
+    (r"usa|us|united states|america\w*|washington|new york|manhattan|california\w*|texas|florida|chicago|los angeles|hawaii|san francisco|alcatraz",
      "états-unis|améric|washington|new york|califor|texas|florid|trump"), (r"canad\w+|toronto|quebec", "canad|québec"),
     (r"mexic\w+", "mexi"), (r"brazil\w*|rio de janeiro|são paulo", "brés"), (r"peru\w*|cusco|lima", "pérou|péruv"),
-    (r"bolivia\w*|la paz", "boliv"), (r"colombia\w*", "colomb"), (r"argentin\w+", "argentin"), (r"chile\w*", "chili"),
+    (r"bolivia\w*|la paz", "boliv"), (r"colombia\w*", "colomb"), (r"argentin\w+|mar del plata", "argentin"), (r"chile\w*", "chili"),
     (r"cuba\w*|havana", "cub"), (r"haiti\w*|congo\w*|monusco|goma", "haït|congo"),
     (r"chin(?:a|ese)|beijing|shanghai|taiwan\w*", "chin|pékin|taïwan"), (r"japan\w*|tokyo", "japon|tokyo"), (r"korea\w*|seoul", "corée|coréen"),
     (r"india\w*|delhi|mumbai", "\\binde|indien"), (r"pakistan\w*|karachi|swat valley", "pakist"), (r"thai\w*|phuket|bangkok", "thaï"),
@@ -143,12 +143,15 @@ _FETE = re.compile(r"\b(?:birthday|cakes?|cupcakes?|part(?:y|ies)|celebrat\w+|ba
                    r"smil(?:e|es|ing)|laugh\w*|cheerful\w*|happy|joyful\w*|festive)\b")
 
 
-def note(alt: str, requete: str, contexte: str = "") -> int:
-    """Points gagnés par la description `alt`. `contexte` : titre et résumé français."""
+def note(alt: str, requete: str, contexte: str = "", adresse: str = "") -> int:
+    """Points gagnés par la description `alt`. `contexte` : titre et résumé français.
+    `adresse` : page de la photo, qui nomme parfois le lieu que la description tait
+    (31/12 : « Moody photo of a prison cell » à l'adresse « grille-in-alcatraz-prison »)."""
     alt_l, req_l, ctx = (alt or "").lower(), (requete or "").lower(), (contexte or "").lower()
     points = 2 * len(_racines(alt_l) & _racines(req_l))
     points += 3 * sum(bool(re.search(rf"\b{re.escape(m)}\b", alt_l)) for m in _marques(contexte) if m not in req_l)
-    etranger = _lieu_etranger(alt_l, req_l, ctx)
+    mots_adresse = re.sub(r"[-/]+", " ", (adresse or "").lower().split("/photo/")[-1])
+    etranger = _lieu_etranger(alt_l, req_l, ctx) or _lieu_etranger(mots_adresse, req_l, ctx)
     # Lieu absent de la table (« in Baku, Azerbaijan ») : la virgule le trahit.
     if not etranger:
         longs = [m for m in re.findall(r"[^\W\d_]{4,}", alt or "")]
@@ -182,7 +185,7 @@ NOTE_PASSABLE = 2
 def classer(photos: list, requete: str, contexte: str = "") -> list[tuple[int, dict]]:
     """Photos de la meilleure à la moins bonne ; à égalité, l'ordre de la banque."""
     uniques = {p.get("id", i): p for i, p in reversed(list(enumerate(photos)))}
-    notes = [(note(p.get("alt", ""), requete, contexte), p) for p in reversed(list(uniques.values()))]
+    notes = [(note(p.get("alt", ""), requete, contexte, p.get("url", "")), p) for p in reversed(list(uniques.values()))]
     return sorted(notes, key=lambda x: -x[0])
 
 
