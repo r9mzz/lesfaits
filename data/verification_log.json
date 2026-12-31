@@ -118310,5 +118310,586 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "frappes-drones-russes-kharkiv-treve-nouvel-an",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-31T17:20:25",
+    "article_type": "breve",
+    "titre": "Deux frappes de drones russes à Kharkiv pendant la trêve du Nouvel An",
+    "n_sources": 4,
+    "n_mots": 168,
+    "titre_rss": "Guerre en Ukraine : accusations de Moscou ; frappes russes sur Kharkiv pendant la trêve",
+    "matiere_faits_distincts": 2053,
+    "matiere_redondance": 0.26,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 13,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "cyberattaque-site-france-titres-suspendu-vol-donnees",
+    "statut": "rejete_sensible",
+    "date": "2026-12-31T17:31:22",
+    "tentative": 2,
+    "sujet_sensible": true,
+    "raison": "L'article mentionne un mineur de 15 ans impliqué dans une affaire pénale (arrêté, placé en détention provisoire), même s'il n'est pas identifié nommément.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Le site France Titres suspendu après une compromission de données personnelles",
+    "n_sources": 6,
+    "n_mots": 181,
+    "titre_rss": "Cyberattaque : le site France Titres suspendu à la suite d’un vol de données",
+    "matiere_faits_distincts": 828,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 11,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1
+    ]
+  },
+  {
+    "slug": "iran-trump-nouvelles-frappes-pret-guerre",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-31T17:39:27",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Donald Trump a réuni de hauts responsables de la sécurité nationale dans sa résidence de Mar-a-Lago, en Floride, pour discuter d'une éventuelle reprise des opérations militaires contre l'Iran.",
+          "ecart": "La source [1] attribue l'info au New York Times et Axios ; l'article la présente comme un fait établi sans mentionner la source primaire."
+        },
+        {
+          "phrase": "Le vice-président J.D. Vance, le secrétaire d'État Marco Rubio et le secrétaire à la Défense Pete Hegseth ont assisté à cette rencontre, selon Radio-Canada.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le président américain n'aurait pas encore pris de décision.",
+          "ecart": ""
+        },
+        {
+          "phrase": "touchée par une frappe ayant fait au moins 155 morts, pour la plupart des élèves, lors du premier jour des hostilités engagées le 28 février par les États-Unis et Israël.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les cours du pétrole ont bondi de 5,56 % jeudi, le baril de Brent atteignant 89,01 dollars US, selon Radio-Canada.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Maison-Blanche n'a pas répondu aux sollicitations de l'AFP à ce sujet.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Selon Radio-Canada, L'Express, Radio France, RFI, France 24 et Le Soir, Donald Trump a réuni de hauts responsables de la sécurité nationale dans sa résidence de Mar-a-Lago, en Floride, pour discuter d'une éventuelle reprise des opérations militaires contre l'Iran.",
+          "explication": "La source [1] (Radio-Canada) attribue cette information au New York Times et à Axios (« Le New York Times et Axios ont affirmé mercredi que le président américain, Donald Trump, avait tenu une réunion sur le sujet ») ; l'article la présente comme un fait établi en ne citant que les médias qui l'ont relayée, sans remonter à la source primaire, ce qui donne un degré de certitude supérieur à celui des sources."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Radio-Canada, L'Express, Radio France, RFI, France 24 et Le Soir",
+          "explication": "Les six médias listés (Radio-Canada, L'Express, Radio France, RFI, France 24, Le Soir) reprennent tous la même information issue du New York Times et d'Axios ; ils ne constituent pas six sources indépendantes mais six reprises d'une même dépêche primaire, ce qui fausse le comptage de sources indépendantes."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 6 et qualite_sources indique 0 primaire, 5 secondaires et 1 tertiaire, mais la source primaire réelle (New York Times / Axios) n'est ni dans la liste ni comptée ; les 6 médias listés sont tous des secondaires qui reprennent la même dépêche, le comptage est donc incohérent."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "L'Iran se dit prêt à la guerre alors que Trump envisage de nouvelles frappes",
+    "n_sources": 6,
+    "n_mots": 211,
+    "titre_rss": "Iran : Donald Trump envisage de nouvelles frappes, selon plusieurs médias",
+    "matiere_faits_distincts": 2177,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "avalanche-cachemire-indien-gurez-65-morts",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-31T18:05:44",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon La Croix, Radio-Canada, Le Monde et France 24, le bilan officiel communiqué par le chef adjoint de l'exécutif régional, Surinder Kumar Choudhary, fait état de 28 corps retrouvés et de 60 disparus",
+          "ecart": ""
+        },
+        {
+          "phrase": "mais le ministre fédéral des Sciences, Jitendra Singh, a avancé un chiffre supérieur à 65 victimes",
+          "ecart": "L'article dit « supérieur à 65 » alors que les sources [3] et [4] disent « au moins 65 » — formulations légèrement différentes mais non contradictoires"
+        },
+        {
+          "phrase": "L'avalanche, survenue le 28 décembre, a été signalée quatre jours plus tard en raison d'une coupure des communications.",
+          "ecart": "La source [2] indique que l'avalanche s'est produite le 27 décembre, alors que la source [1] dit « dimanche » (28 décembre). L'article tranche pour le 28 décembre sans signaler l'écart entre les sources. Radio-Canada [2] dit explicitement « le 27 décembre »."
+        },
+        {
+          "phrase": "La vallée de Gurez, près de la frontière avec le Pakistan, subit depuis le 25 décembre sa pire tempête hivernale en 56 ans",
+          "ecart": ""
+        },
+        {
+          "phrase": "avec plus de 370 millimètres de neige et de pluie et des accumulations atteignant près de 4 mètres par endroits",
+          "ecart": ""
+        },
+        {
+          "phrase": "Avant cette avalanche, les autorités recensaient déjà au moins 30 décès liés à la tempête.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'armée de l'air indienne a évacué 195 personnes à la suite d'avalanches et de glissements de terrain dans la région.",
+          "ecart": "L'article dit « dans la région » alors que la source précise « au Cachemire et dans la région voisine du Ladakh » — simplification mineure mais pas erronée"
+        },
+        {
+          "phrase": "Un enfant a été secouru vivant jeudi.",
+          "ecart": "Ce fait n'apparaît dans aucun des 4 extraits des sources autorisées [1]-[4]. Il provient d'une source non listée dans le tableau sources."
+        },
+        {
+          "phrase": "De nouvelles chutes de neige sont attendues à partir du 4 janvier selon le service météorologique local.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-28",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'avalanche, survenue le 28 décembre, a été signalée quatre jours plus tard en raison d'une coupure des communications.",
+          "explication": "La source [2] (Radio-Canada) indique que l'avalanche « s'est produite le 27 décembre », tandis que la source [1] (La Croix) dit « dimanche » (28 décembre). L'article tranche pour le 28 décembre en citant les deux sources sans signaler ni réconcilier l'écart de date entre elles."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Un enfant a été secouru vivant jeudi.",
+          "explication": "Ce fait n'apparaît dans aucun des 4 extraits des sources autorisées [1]-[4]. Il provient d'une source non listée dans le tableau sources (TV5Monde, marquée « [fournie, non citée] »). L'article ne peut pas utiliser un fait absent des sources autorisées."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Avalanche dans le Cachemire indien : au moins 65 morts selon les autorités",
+    "n_sources": 4,
+    "n_mots": 200,
+    "titre_rss": "Cachemire indien : au moins 28 morts et 60 disparus dans une avalanche (autorités)",
+    "matiere_faits_distincts": 1951,
+    "matiere_redondance": 0.2,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      "non joué"
+    ]
+  },
+  {
+    "slug": "turquie-autocar-tourisme-chute-ravin-23-morts",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-31T18:12:47",
+    "article_type": "breve",
+    "titre": "Un autocar de tourisme chute dans un ravin en Turquie, 23 morts",
+    "n_sources": 3,
+    "n_mots": 129,
+    "titre_rss": "Turquie : un autocar de tourisme chute dans un ravin, 23 morts",
+    "matiere_faits_distincts": 1414,
+    "matiere_redondance": 0.08,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "didier-lallement-expert-commission-qualification-emeutes",
+    "statut": "erreur_verification",
+    "date": "2026-12-31T18:35:54",
+    "etape": "detection",
+    "erreur": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=180)",
+    "article_type": "breve",
+    "titre": "Didier Lallement nommé expert à la commission de qualification des émeutes",
+    "n_sources": 5,
+    "n_mots": 199,
+    "titre_rss": "Pourtant très critiqué, l’ex-préfet de police de Paris Didier Lallement nommé expert des émeutes pour l’État",
+    "matiere_faits_distincts": 2120,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6
+  },
+  {
+    "slug": "didier-lallement-expert-commission-qualification-emeutes",
+    "statut": "rejete_qualite",
+    "date": "2026-12-31T18:35:54",
+    "raison": "verification_indisponible",
+    "statut_verification_initial": "erreur_verification"
+  },
+  {
+    "slug": "trump-loi-interdiction-voitures-chinoises-2042",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-31T18:54:35",
+    "article_type": "breve",
+    "titre": "Trump signe une loi interdisant les voitures chinoises jusqu'en 2042",
+    "n_sources": 4,
+    "n_mots": 166,
+    "titre_rss": "Donald Trump ferme la porte aux voitures chinoises jusqu’en 2042, mais la Chine tient les clés des batteries",
+    "matiere_faits_distincts": 2000,
+    "matiere_redondance": 0.12,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "guterres-quitte-onu-dix-ans-mandat",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-31T19:12:02",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Antonio Guterres a quitté ses fonctions de secrétaire général de l'ONU le 31 décembre 2026, mettant fin à dix années de mandat à la tête de l'organisation.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Il a quitté le siège new-yorkais mercredi sous les applaudissements de ses collaborateurs, indique ONU Info.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "RFI rapporte que, lors de sa dernière allocution publique le 16 décembre, il s'est dit profondément préoccupé par l'état du monde.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "La Croix rappelle qu'il avait multiplié les mises en garde sur le climat dès 2019, dénonçant une « planète qui sombre », puis qualifiant en 2022 la trajectoire mondiale d'« autoroute vers l'enfer climatique ».",
+          "planète qui sombre": " […] ",
+          "autoroute vers l'enfer climatique": " »",
+          "ecart": "La source dit « Nous sommes sur une autoroute vers l'enfer climatique » (déclaration à la COP27 en 2022) ; l'article reformule en « qualifiant […] la trajectoire mondiale d'« autoroute vers l'enfer climatique » » — sens fidèle, pas d'écart substantiel."
+        },
+        "faits_4": {
+          "phrase": "Le Monde indique que certains États ne souhaitaient plus un secrétaire général aussi offensif sur la question climatique.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Le Monde indique que certains États ne souhaitaient plus un secrétaire général aussi offensif sur la question climatique.",
+          "explication": "la phrase fait croire que Le Monde rapporte le mécontentement de certains États, qui ne voulaient plus d'un secrétaire général offensif sur le climat, alors que l'extrait dit seulement qu'il n'a cessé d'alerter sur le réchauffement climatique, sans mentionner aucune position d'États Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Antonio Guterres quitte l'ONU après dix ans de mandat",
+    "n_sources": 5,
+    "n_mots": 114,
+    "titre_rss": "Antonio Guterres, le secrétaire général de l’ONU qui tentait d’alerter sur « l’enfer climatique »",
+    "matiere_faits_distincts": 577,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "depistage-neonatal-deux-maladies-rares-septembre-2027",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-31T19:16:33",
+    "article_type": "breve",
+    "titre": "Deux maladies rares ajoutées au dépistage néonatal à partir de septembre 2027",
+    "n_sources": 4,
+    "n_mots": 177,
+    "titre_rss": "Dépistage à la naissance : deux nouvelles maladies rares recherchées à partir de septembre 2027",
+    "matiere_faits_distincts": 1892,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 4,
+    "nature_contenu": "decision_officielle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "tempete-eric-savoie-80-cm-neige-stations-ski",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-31T19:27:47",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Europe 1, 20 Minutes et RTS, la préfecture de Savoie a alerté jeudi sur des conditions de circulation particulièrement difficiles et un fort risque d'avalanches.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La préfète Vanina Nicoli a indiqué lors d'un point de presse que de fortes chutes de neige accompagnées de vent sont attendues pendant les trois prochains jours, avec en altitude du brouillard et du verglas.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les vacanciers jugés peu ou mal équipés sont invités soit à partir vendredi matin, soit à reporter leur départ dimanche, en évitant le vendredi après-midi et le samedi.",
+          "ecart": "L'information est absente des trois sources autorisées [1][2][3] ; elle provient d'une source non listée (Le Monde, fournie mais non citée)."
+        },
+        {
+          "phrase": "En Suisse, MétéoSuisse prévoit des rafales pouvant atteindre 160 km/h au-dessus de 1 000 mètres d'altitude et jusqu'à 140 cm de neige fraîche localement au-dessus de 2 000 mètres d'ici samedi soir.",
+          "ecart": "L'article fusionne deux prévisions distinctes (vent au-dessus de 1000 m, neige au-dessus de 2000 m dans le Bas-Valais uniquement) en une seule phrase implicite où les deux s'appliqueraient au même périmètre géographique (la Suisse entière)."
+        },
+        {
+          "phrase": "Plusieurs domaines skiables suisses ont déjà fermé des remontées mécaniques, notamment à Adelboden-Lenk et Engelberg.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Les vacanciers jugés peu ou mal équipés sont invités soit à partir vendredi matin, soit à reporter leur départ dimanche, en évitant le vendredi après-midi et le samedi.",
+          "explication": "Cette information ne figure dans aucun des trois extraits des sources autorisées [1] Europe 1, [2] 20 Minutes, [3] RTS ; elle provient d'un article du Monde fourni mais absent de la liste des sources autorisées."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "En Suisse, MétéoSuisse prévoit des rafales pouvant atteindre 160 km/h au-dessus de 1 000 mètres d'altitude et jusqu'à 140 cm de neige fraîche localement au-dessus de 2 000 mètres d'ici samedi soir.",
+          "explication": "La source [3] distingue deux prévisions séparées : les vents à 120-160 km/h s'appliquent au-dessus de 1000 m sur l'ensemble du nord des Alpes, tandis que les 140 cm de neige sont limités au Bas-Valais au-dessus de 2000 m ; la formulation de l'article fusionne les deux en une seule prévision implicite pour toute la Suisse, élargissant indûment la zone d'accumulation de neige."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Tempête Éric : jusqu'à 80 cm de neige attendus en Savoie ce week-end",
+    "n_sources": 3,
+    "n_mots": 171,
+    "titre_rss": "Tempête Eric : en Savoie, l’accès aux stations de ski rendu difficile par de fortes chutes de neige",
+    "matiere_faits_distincts": 1322,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "auckland-sydney-nouvel-an-2027-feux-artifice",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-31T19:32:18",
+    "article_type": "breve",
+    "titre": "Auckland et Sydney ouvrent les célébrations du Nouvel An 2027",
+    "n_sources": 3,
+    "n_mots": 164,
+    "titre_rss": "Les célébrations du Nouvel An 2027 à travers le monde",
+    "matiere_faits_distincts": 1581,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": -1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "niger-expulsion-mahamid-plus-30000-deplaces",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-31T19:47:55",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Radio France et la BBC, environ 27 000 Mahamid ont rejoint des camps précaires dans l'État de Yobe",
+          "ecart": ""
+        },
+        {
+          "phrase": "et quelque 10 000 personnes ont franchi la frontière vers le Tchad",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Nigeria a ordonné la fermeture de certains points de passage frontaliers après l'arrivée de ces personnes.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le ministre de l'Intérieur Olubunmi Tunji-Ojo a annoncé des discussions avec le Niger et le Tchad avant toute décision finale.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le président Bola Tinubu a chargé une task force, dirigée par le Nigeria Immigration Service et coordonnée par le conseiller à la sécurité nationale Nuhu Ribadu, de gérer la situation.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La BBC rapporte que le service d'immigration nigérian a indiqué que les arrivants bénéficiaient d'enregistrements et de contrôles de sécurité dans des centres désignés",
+          "ecart": "L'article attribue cette information au 'service d'immigration nigérian' alors que la source l'attribue à des responsables gouvernementaux et au ministre Tunji-Ojo."
+        },
+        {
+          "phrase": "et que le Nigeria respectait ses obligations au titre de la Convention de 1951 sur les réfugiés",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les représentants de la communauté Mahamid démentent les liens avec des groupes armés, selon la BBC.",
+          "ecart": ""
+        },
+        {
+          "phrase": "plus de 30 000 membres de la communauté arabe Mahamid ont fui le Niger",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La BBC rapporte que le service d'immigration nigérian a indiqué que les arrivants bénéficiaient d'enregistrements et de contrôles de sécurité dans des centres désignés",
+          "explication": "La source [2] attribue cette information à des responsables gouvernementaux ('State officials said') et au ministre Tunji-Ojo ('Tunji-Ojo said people who had undergone security checks were being accommodated at designated centres'), et non au 'service d'immigration nigérian' comme le dit l'article."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Les autorités locales accusent également cette communauté d'être impliquée dans des conflits fonciers, d'avoir acquis illégalement des réserves foncières au Niger et de détenir des faux papiers.",
+          "explication": "La source [3] mentionne que les autorités nigériennes accusent les Mahamid de trafics d'armes au profit de groupes djihadistes, mais l'article ne rapporte pas la position des autorités nigériennes justifiant l'expulsion, se limitant à la démentie des représentants Mahamid. L'absence de la version des autorités expulsantes prive l'article d'un équilibre minimal."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Plus de 30 000 Mahamid chassés du Niger avant l'échéance du 31 décembre",
+    "n_sources": 3,
+    "n_mots": 200,
+    "titre_rss": "Au Niger, la communauté pastorale des Mahamids poussée brutalement à l’exil",
+    "matiere_faits_distincts": 2280,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "pirate-assemblee-nationale-cyberattaque-parcoursup",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-31T20:10:05",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Le pirate de l'Assemblée nationale revendique une attaque contre Parcoursup",
+    "n_sources": 4,
+    "n_mots": 146,
+    "titre_rss": "Le pirate du site de l’Assemblée nationale revendique une cyberattaque de Parcoursup",
+    "matiere_faits_distincts": 867,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      "non joué"
+    ]
   }
 ]
