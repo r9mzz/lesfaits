@@ -117569,5 +117569,746 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "treve-48h-nouvel-an-ukraine-russie",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-31T07:40:36",
+    "problemes_initiaux": 6,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Une trêve de 48 heures négociée sous médiation américaine est entrée en vigueur à 22h00 le 30 décembre entre l'Ukraine et la Russie pour le Nouvel An, deuxième pause dans les combats d'une série de trois.",
+          "ecart": "L'article indique 22h00 alors que les sources [1], [2] et [3] indiquent 22h01 (heure suisse) / 21h01 GMT."
+        },
+        {
+          "phrase": "Selon RTS, Le Temps, TV5 Monde et Radio France, cette suspension des hostilités a duré jusqu'à 22h00 le 1er janvier et s'est inscrite dans une série de trois pauses convenues pour Noël, le Nouvel An et le Noël orthodoxe, prévu du 6 au 8 janvier.",
+          "ecart": "Même écart horaire (22h00 vs 22h01). De plus, les sources disent 'doit durer' (futur/projection) alors que l'article écrit 'a duré' (fait accompli), ce qui est acceptable si la trêve est bien terminée au moment de publication."
+        },
+        {
+          "phrase": "La veille du cessez-le-feu, la Russie a lancé plus de 50 missiles, dont 15 balistiques et des missiles nord-coréens, ainsi qu'environ 350 drones contre l'Ukraine, selon le président ukrainien Volodymyr Zelensky.",
+          "ecart": ""
+        },
+        {
+          "phrase": "En Ukraine, plus de 400 000 ménages se sont retrouvés sans électricité, et trois régions, dont celle de Kiev, ont vu leur approvisionnement en eau interrompu.",
+          "ecart": "La source dit 'familles' et 'distribution d'eau a été perturbée' ; l'article dit 'ménages' (synonyme acceptable) et 'approvisionnement en eau interrompu' (légèrement plus fort que 'perturbée')."
+        },
+        {
+          "phrase": "À Lgov, dans la région russe de Koursk, 18 personnes ont été tuées et 40 blessées dans des frappes ukrainiennes ayant visé un magasin d'alimentation et un poste de police.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le conseiller diplomatique du Kremlin, Iouri Ouchakov, a indiqué que de nouvelles négociations sous médiation américaine pourraient se tenir dès janvier à Abou Dhabi.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Une trêve de 48 heures négociée sous médiation américaine est entrée en vigueur à 22h00 le 30 décembre entre l'Ukraine et la Russie pour le Nouvel An, deuxième pause dans les combats d'une série de trois.",
+          "explication": "Les sources [1], [2] et [3] indiquent toutes 22h01 (heure suisse, soit 21h01 GMT), et non 22h00. L'écart d'une minute est un chiffre erroné par rapport aux sources."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "cette suspension des hostilités a duré jusqu'à 22h00 le 1er janvier",
+          "explication": "Les sources [1], [2] et [3] indiquent 21h01 GMT (22h01 heure suisse) pour la fin de la trêve, et non 22h00."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "et trois régions, dont celle de Kiev, ont vu leur approvisionnement en eau interrompu",
+          "explication": "Les sources [1] et [3] disent que la distribution d'eau a été « perturbée » dans trois régions, ce qui est moins catégorique que « interrompu »."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "À Lgov, dans la région russe de Koursk, 18 personnes ont été tuées et 40 blessées dans des frappes ukrainiennes ayant visé un magasin d'alimentation et un poste de police.",
+          "explication": "La Russie est mise en cause pour les frappes sur l'Ukraine et l'Ukraine pour les frappes sur Lgov, mais aucune réaction officielle russe ou ukrainienne n'est rapportée sur ces frappes spécifiques, ni aucune mention qu'elles n'étaient pas disponibles."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "À Lgov, dans la région russe de Koursk, 18 personnes ont été tuées et 40 blessées dans des frappes ukrainiennes ayant visé un magasin d'alimentation et un poste de police.",
+          "explication": "La phrase reprend très étroitement la structure et le vocabulaire de la source [1] : « A Lgov, dans la région frontalière russe de Koursk, 18 personnes sont mortes et 40 ont été blessées dans des frappes ukrainiennes qui ont notamment touché un magasin d'alimentation [...] et un poste de police »."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Le conseiller diplomatique du Kremlin, Iouri Ouchakov, a indiqué que de nouvelles négociations sous médiation américaine pourraient se tenir dès janvier à Abou Dhabi.",
+          "explication": "La phrase reprend la structure et l'essentiel du vocabulaire des sources [1] et [3] : « De nouvelles négociations sous médiation américaine pourraient cependant avoir lieu dès janvier à Abou Dhabi, a indiqué [...] le conseiller diplomatique du Kremlin, Iouri Ouchakov »."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Une trêve de 48 heures entre la Russie et l'Ukraine pour le Nouvel An",
+    "n_sources": 4,
+    "n_mots": 192,
+    "titre_rss": "🔴 Début de la trêve du Nouvel An après des frappes meurtrières entre l'Ukraine et la Russie",
+    "matiere_faits_distincts": 1914,
+    "matiere_redondance": 0.21,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 12,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "tempete-eric-six-departements-vigilance-orange-vendredi",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-31T07:50:13",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Mediapart, Europe 1, ICI, France Info et Ouest-France, la vigilance orange vent concerne le Finistère, les Côtes-d'Armor et la Manche dès 6 heures, tandis que la vigilance orange pluie-inondation vise la Gironde, la Dordogne et la Corrèze à partir de midi.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Météo-France décrit une « cyclogenèse de type explosif » encore localisée vers Terre-Neuve qui devrait gagner rapidement le proche Atlantique dans la nuit.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les rafales sont attendues entre 90 et 110 km/h dans les terres, avec des pointes jusqu'à 130 km/h sur les côtes bretonnes et normandes, selon France Info.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'arrivée de l'系统 sur le sol français est prévue dans la nuit du réveillon, avec des perturbations sur les réseaux ferroviaires et l'annulation des bains traditionnels du Nouvel An, indique ICI.",
+          "ecart": "L'expression « l'系统 » (caractères chinois pour « système ») apparaît en lieu et place d'un mot français — probable artefact de génération."
+        },
+        {
+          "phrase": "Les vents les plus violents devraient atteindre le littoral occidental dès les premières heures de vendredi.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Mediapart, Europe 1, ICI, France Info et Ouest-France, la vigilance orange vent concerne le Finistère, les Côtes-d'Armor et la Manche dès 6 heures, tandis que la vigilance orange pluie-inondation vise la Gironde, la Dordogne et la Corrèze à partir de midi.",
+          "explication": "Les cinq médias reprennent la même dépêche AFP (le texte de Mediapart l'indique explicitement : « Agence France-Presse ») et le même bulletin Météo-France ; ils ne constituent qu'une source primaire (AFP/Météo-France) relayée cinq fois, et non cinq sources indépendantes."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 5 et qualite_sources décompte 4 secondaires + 1 tertiaire, mais les cinq médias ne sont que des reprises de la dépêche AFP (source primaire identifiée dans l'extrait Mediapart) ; le nombre réel de sources indépendantes est 1, pas 5."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Tempête Éric : six départements en vigilance orange vendredi 1er janvier",
+    "n_sources": 5,
+    "n_mots": 167,
+    "titre_rss": "Tempête Eric : six départements placés en vigilance orange vendredi pour vent ou pluie-inondation",
+    "matiere_faits_distincts": 1143,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "google-piratage-vol-secrets-modeles-gemini-ia",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-31T07:57:03",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Google piraté, des secrets de fabrication de ses modèles Gemini volés",
+    "n_sources": 3,
+    "n_mots": 121,
+    "titre_rss": "Cyberattaques: des secrets de l'IA de Google piratés, l'ampleur du vol encore inconnue",
+    "matiere_faits_distincts": 2595,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "cameraman-al-jazeera-tue-frappe-drone-gedaref-soudan",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-31T08:03:04",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le caméraman d'Al Jazeera Al-Tayeb Hassan a été tué jeudi 31 décembre dans une attaque de drones contre un hôtel à Gedaref, dans l'est du Soudan près de la frontière éthiopienne.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon Le Temps, TV5 Monde, la BBC et RFI, l'attaque a visé l'hôtel Al-Rabwa, où l'équipe d'Al Jazeera séjournait depuis plus de deux semaines.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Un premier drone a touché la chambre d'Al-Tayeb Hassan, puis un second engin a frappé le bâtiment après sa mort.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Une source proche de l'armée soudanaise a affirmé que l'équipe de la chaîne avait été prise pour cible et que neuf attaques de drones avaient visé la ville avant le lever du jour.",
+          "ecart": "L'article dit «avait été prise pour cible» (fait) alors que la source dit «des éléments montrant que… avait été prise pour cible» (éléments indiciaires). L'article omet la réserve «des éléments montrant que» et le conditionnel «auraient lancé»."
+        },
+        {
+          "phrase": "Al Jazeera a imputé la frappe aux Forces de soutien rapide (FSR), qui n'ont pas réagi.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Al Jazeera indique qu'Al-Tayeb Hassan est le 25e journaliste de la chaîne tué en service depuis 1996.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Une source proche de l'armée soudanaise a affirmé que l'équipe de la chaîne avait été prise pour cible et que neuf attaques de drones avaient visé la ville avant le lever du jour.",
+          "explication": "La source [1] dit «des éléments montrant que l'équipe d'Al Jazeera avait été prise pour cible» et «les paramilitaires AURAIENT lancé neuf attaques de drones» (conditionnel). L'article reformule en indicatif affirmatif («avait été prise pour cible», «avaient visé»), supprimant la réserve «des éléments montrant que» et le conditionnel qui indiquent un niveau de preuve plus faible."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Al Jazeera a imputé la frappe aux Forces de soutien rapide (FSR), qui n'ont pas réagi.",
+          "explication": "La source [2] indique que «The BBC has contacted the RSF for a response», ce qui suggère que la BBC a sollicité une réponse. L'article se contente de «qui n'ont pas réagi» sans préciser que la BBC a tenté d'obtenir une réponse, ni que l'attribution repose sur des «soudanese military sources» selon la BBC."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Le Temps, TV5 Monde, la BBC et RFI, l'attaque a visé l'hôtel Al-Rabwa",
+          "explication": "Les sources [1] (Le Temps), [3] (TV5 Monde) et [4] (RFI) sont toutes des dépêches AFP reprenant le même texte quasi identique. Seule la BBC apporte un reportage distinct. Le compteur de 4 sources indépendantes est trompeur : il s'agit en réalité de 2 sources distinctes (AFP et BBC)."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 4, mais Le Temps, TV5 Monde et RFI reprennent la même dépêche AFP. Le nombre réel de sources indépendantes est 2 (AFP via trois médias + BBC), ce qui affecte l'évaluation de la fiabilité du sourcing."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Un caméraman d'Al Jazeera tué dans une frappe de drone à Gedaref",
+    "n_sources": 4,
+    "n_mots": 141,
+    "titre_rss": "Soudan : une attaque de drones vise Gedaref, un caméraman d'Al Jazeera tué",
+    "matiere_faits_distincts": 1781,
+    "matiere_redondance": 0.23,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "grippe-ralentit-bronchiolite-progresse-bilan-hebdomadaire",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-31T08:08:27",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "entre le 21 et le 27 décembre, les consultations pour syndrome grippal ont reculé en ville",
+          "ecart": ""
+        },
+        {
+          "phrase": "tandis qu'à l'hôpital l'activité s'est maintenue à un niveau modeste",
+          "ecart": "L'article attribue le qualificatif « modeste » à l'activité hospitalière ; la source [3] attribue « faible à modérée » à l'intensité, pas à l'activité. Écart de rattachement."
+        },
+        {
+          "phrase": "l'intensité épidémique demeure plus basse qu'aux mêmes semaines des deux saisons grippales précédentes",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'amélioration reste moins marquée chez les 65 ans et plus, dont l'activité grippale est stable en ville et en légère hausse à l'hôpital",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le virus A(H1N1)pdm09 est nettement majoritaire dans les prélèvements positifs",
+          "ecart": "L'article omet « pour la grippe » ; la source précise que c'est parmi les prélèvements positifs pour la grippe. Écart mineur de périmètre."
+        },
+        {
+          "phrase": "La couverture vaccinale antigrippale s'établit à 46,5 % chez les 65 ans et plus au 30 novembre, contre 22,4 % chez les moins de 65 ans à risque",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Corse, qui vient de passer en épidémie de bronchiolite, est la dernière région hexagonale à échapper à la grippe",
+          "ecart": "L'article dit que la Corse échappe à la GRIPPE (correct selon [1] et [3]). Mais il ajoute « qui vient de passer en épidémie de bronchiolite » : les extraits ne disent pas que la Corse vient de passer en épidémie de bronchiolite. [3] dit que l'Occitanie est passée en épidémie de bronchiolite et que la Corse est la dernière à y échapper — ce qui implique que la Corse n'y est PAS encore passée. L'article inverse le sens : la Corse vient de passer en épidémie de bronchiolite, alors que la source dit qu'elle échappe encore à la bronchiolite (dernière région à y échapper)."
+        },
+        {
+          "phrase": "Selon le bilan hebdomadaire publié le 30 décembre par Santé publique France",
+          "ecart": "La date du 30 décembre est confirmée par les sources [2] et [3] (publié mercredi 30 décembre 2026)."
+        }
+      ],
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La Corse, qui vient de passer en épidémie de bronchiolite, est la dernière région hexagonale à échapper à la grippe.",
+          "explication": "La source [3] dit « L'Occitanie étant passée en épidémie, la Corse est la dernière région hexagonale à y échapper » — c'est-à-dire que la Corse échappe encore à la bronchiolite (elle n'y est pas encore passée). L'article affirme le contraire : que la Corse « vient de passer en épidémie de bronchiolite », ce qui inverse le sens de l'information. La source [1] (16 décembre) confirme que la Corse échappe à la grippe, pas qu'elle vient de passer en bronchiolite."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "tandis qu'à l'hôpital l'activité s'est maintenue à un niveau modeste",
+          "explication": "La source [3] attribue le qualificatif « faible à modérée » à l'intensité épidémique, pas à l'activité hospitalière. L'article déplace le qualificatif de l'intensité vers l'activité, ce qui est un rattachement erroné : la source dit que le niveau n'a pas bougé à l'hôpital et que l'intensité est faible à modérée, deux informations distinctes."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Santé publique France, Europe 1 et ICI",
+          "explication": "Europe 1 [2] et ICI [3] reprennent tous deux le même bilan hebdomadaire de Santé publique France [1] sans apporter d'information distincte. Les trois sources ne sont pas indépendantes : ce sont trois reprises d'un même document primaire. Le compteur de sources indépendantes est surévalué."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 3",
+          "explication": "Le champ indique 3 sources avec une répartition primaire/secondaire/tertiaire, mais les sources [2] et [3] dérivent directement du bilan de Santé publique France [1] sans information distincte. Le nombre réel de sources indépendantes est 1 (le bilan SpF), pas 3."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La grippe ralentit en France, la bronchiolite progresse selon le bilan hebdomadaire",
+    "n_sources": 3,
+    "n_mots": 167,
+    "titre_rss": "Grippe, Covid-19, bronchiolite : à l'approche des fêtes, restons vigilants et adoptons les gestes barrières",
+    "matiere_faits_distincts": 3316,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "mouez-kattoursi-libere-erreur-darmanin-inspection-justice",
+    "statut": "rejete_sensible",
+    "date": "2026-12-31T08:11:01",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire en cours (condamnation, évasion, contrôle judiciaire) visant une personne nommée, Mouez Kattoursi, dont l'affaire n'est pas définitivement jugée sur le volet évasion.",
+    "article_type": "breve",
+    "titre": "Mouez Kattoursi libéré par erreur, Darmanin saisit l'Inspection générale de la justice",
+    "n_sources": 4,
+    "n_mots": 150,
+    "titre_rss": "Après la libération par erreur d’un narcotrafiquant, la Chancellerie évoque des faits « incompréhensibles »",
+    "matiere_faits_distincts": 968,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "israel-frappe-car-armes-hezbollah-tripoli-liban",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-31T08:16:33",
+    "article_type": "breve",
+    "titre": "Israël frappe un car près de Tripoli, le Hezbollah dément le transport d'armes",
+    "n_sources": 3,
+    "n_mots": 173,
+    "titre_rss": "Israël frappe un car transportant des armes du Hezbollah dans le nord du Liban, le mouvement dément",
+    "matiere_faits_distincts": 1742,
+    "matiere_redondance": 0.27,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "snapchat-accord-350-millions-protection-adolescents",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-31T08:22:20",
+    "article_type": "breve",
+    "titre": "Snapchat verse 350 millions de dollars et limite Snapchat pour les adolescents",
+    "n_sources": 3,
+    "n_mots": 163,
+    "titre_rss": "Réseaux sociaux : après Meta, Snapchat conclut un accord avec des États américains",
+    "matiere_faits_distincts": 2344,
+    "matiere_redondance": 0.17,
+    "matiere_donnees_chiffrees": 12,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "didier-lallement-expert-commission-qualification-emeutes",
+    "statut": "conforme_du_premier_coup",
+    "date": "2026-12-31T08:26:09",
+    "article_type": "breve",
+    "titre": "Didier Lallement nommé expert à la commission de qualification des émeutes",
+    "n_sources": 3,
+    "n_mots": 189,
+    "titre_rss": "Didier Lallement, ancien préfet de police de Paris, siégera en tant qu’expert à la commission de qualification des émeutes",
+    "matiere_faits_distincts": 1089,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "argentine-vague-chaleur-37-morts-nord-ouest",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-31T08:30:18",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "La semaine de Noël a fait au moins 37 victimes dans le nord-ouest argentin, où les températures ont grimpé jusqu'à 55 °C, selon les autorités sanitaires locales.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon Le Temps, RTS et Europe 1, le bilan se décompose en 34 décès dans la province de Jujuy et trois dans la province voisine de Salta.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le ministre de la Santé de Jujuy, Jose Manzur, a précisé que la plupart des victimes vivaient seules et souffraient de pathologies préexistantes aggravées par la chaleur.",
+          "ecart": "L'article dit «la plupart des victimes» pour les deux critères (vivre seules ET pathologies), alors que la source dit «beaucoup» pour les pathologies et «surtout» pour les personnes seules — ce sont deux qualifications distinctes et plus faibles que «la plupart» appliqué aux deux critères cumulés."
+        },
+        {
+          "phrase": "Le système d'assistance médicale d'urgence de Jujuy a indiqué que la mortalité habituelle sur cette période se situe entre 6 et 10 décès, contre 34 cette année.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Une alerte rouge pour températures extrêmes avait été émise par le Service météo national entre le 23 et le 26 décembre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Dans certaines zones de Jujuy où la température moyenne estivale tourne autour de 38 à 40 degrés, le thermomètre a atteint 55 degrés par endroits.",
+          "ecart": "L'article dit «la température moyenne estivale» alors que la source dit «les jours de grande chaleur en été» — ce n'est pas la même notion (moyenne estivale générale vs moyenne des jours de forte chaleur)."
+        },
+        {
+          "phrase": "Le Figaro rapporte que les autorités de santé locales ont communiqué ce bilan mercredi.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le ministre de la Santé de Jujuy, Jose Manzur, a précisé que la plupart des victimes vivaient seules et souffraient de pathologies préexistantes aggravées par la chaleur.",
+          "explication": "La source [1] dit «Beaucoup de ces personnes souffraient d'une pathologie préexistante» et «Il s'agissait surtout de personnes qui vivaient seules» — deux qualifications distinctes («beaucoup» et «surtout»). L'article les fusionne en «la plupart des victimes» appliquée aux deux critères cumulés, ce qui renforce indûment les proportions rapportées par la source."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Dans certaines zones de Jujuy où la température moyenne estivale tourne autour de 38 à 40 degrés, le thermomètre a atteint 55 degrés par endroits.",
+          "explication": "La source [1] dit «les jours de grande chaleur en été, la température moyenne tournait autour de 38 à 40 degrés» — il s'agit de la moyenne des jours de forte chaleur, non de la température moyenne estivale générale. L'article simplifie en «température moyenne estivale», ce qui est une notion différente et moins précise."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Le Temps, RTS et Europe 1, le bilan se décompose en 34 décès dans la province de Jujuy et trois dans la province voisine de Salta.",
+          "explication": "Les quatre sources (Le Temps, RTS, Europe 1, Le Figaro) reprennent toutes la même dépêche de l'ATS relayée par les autorités sanitaires locales. Le champ qualite_sources les classe comme 4 sources secondaires indépendantes, alors qu'elles ne sont que des reprises d'un même fil (ATS) et du même communiqué. Le nombre réel de sources indépendantes est 1 (l'ATS), pas 4."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Au moins 37 morts liés à une vague de chaleur dans le nord-ouest argentin",
+    "n_sources": 4,
+    "n_mots": 168,
+    "titre_rss": "Au moins 37 morts en lien avec une vague de chaleur extrême dans le nord-ouest de l’Argentine ; jusqu’à 55 °C relevés",
+    "matiere_faits_distincts": 1234,
+    "matiere_redondance": 0.2,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "gael-perdriau-remis-liberte-controle-judiciaire",
+    "statut": "rejete_sensible",
+    "date": "2026-12-31T08:37:42",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire en cours visant une personne nommée (Gaël Perdriau), avec un pourvoi en cassation en attente devant la Cour de cassation — la décision définitive n'est pas rendue.",
+    "article_type": "breve",
+    "titre": "Gaël Perdriau remis en liberté sous contrôle judiciaire à Saint-Étienne",
+    "n_sources": 4,
+    "n_mots": 139,
+    "titre_rss": "Remboursement du Rasonque, tempête Eric, Gaël Perdriau remis en liberté… L’actu de ce mercredi 30 décembre",
+    "matiere_faits_distincts": 333,
+    "matiere_redondance": 0.08,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "4400-migrants-morts-disparus-en-mer-2026-hcr",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-31T08:40:44",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon La Croix, Le Monde et France Info, ce chiffre correspond à près de 90 personnes par semaine",
+          "ecart": ""
+        },
+        {
+          "phrase": "et constitue une estimation minimale, le HCR indiquant qu'il sous-estime probablement le bilan humain réel",
+          "ecart": ""
+        },
+        {
+          "phrase": "Entre janvier et septembre, les arrivées par les routes méditerranéenne et atlantique ouest-africaine ont baissé de 32 % par rapport à 2025, avec environ 78 500 personnes, soit leur plus bas niveau depuis 2020.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les routes méditerranéennes ont néanmoins enregistré 2 233 morts et disparus entre janvier et novembre, en hausse de 15 % sur un an.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Méditerranée centrale reste la route la plus meurtrière avec 1 133 personnes signalées",
+          "ecart": ""
+        },
+        {
+          "phrase": "tandis que les décès ont augmenté de 45 % en Méditerranée occidentale et de 87 % en Méditerranée orientale",
+          "ecart": "L'article dit 'les décès ont augmenté' alors que la source dit 'les décès et disparitions ont augmenté' — les disparitions sont exclues du premier périmètre mais incluses dans le second (Méditerranée orientale), ce qui est incohérent dans la même phrase."
+        },
+        {
+          "phrase": "où le bilan est le plus élevé depuis le début du suivi en 2014",
+          "ecart": ""
+        },
+        {
+          "phrase": "En Asie du Sud et du Sud-Est, 820 personnes, pour la plupart des réfugiés rohingyas, ont péri ou disparu en mer en 2026.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "tandis que les décès ont augmenté de 45 % en Méditerranée occidentale et de 87 % en Méditerranée orientale",
+          "explication": "La source [1] dit « les décès et disparitions ont augmenté de 45 % en Méditerranée occidentale […] et de 87 % en Méditerranée orientale » ; l'article omet « et disparitions » pour la Méditerranée occidentale, ce qui restreint à tort le périmètre du chiffre à 45 % aux seuls décès alors que la source inclut les disparitions. L'incohérence est d'autant plus visible que la mention « morts et disparus » est bien présente dans la phrase précédente de l'article pour le même type de données."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, Le Monde et France Info",
+          "explication": "Les trois médias (La Croix, Le Monde, France Info) relayent le même communiqué du HCR du 30 décembre 2026 ; ils ne sont pas des sources indépendantes mais trois reprises d'un document unique. Le compteur de sources secondaires (3) surestime le nombre de sources réellement distinctes — la source primaire est le communiqué HCR, qui ne figure pas dans la liste."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Au moins 4 400 migrants morts ou disparus en mer selon le HCR",
+    "n_sources": 3,
+    "n_mots": 188,
+    "titre_rss": "Migrants : 4 400 disparus ou morts en mer en 2026, malgré moins de traversées",
+    "matiere_faits_distincts": 273,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "enquete-ebola-bukavu-confiance-faible-autorites-rdc",
+    "statut": "corrige_automatiquement",
+    "date": "2026-12-31T08:48:41",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2026-12-28",
+        "phrases": [
+          {
+            "phrase": "Une enquête menée entre juin et juillet 2026 auprès de 4 460 personnes à Bukavu, en République démocratique du Congo, a constaté une confiance très faible envers les autorités publiques dans le contexte de l'épidémie d'Ebola Bundibugyo.",
+            "ecart": ""
+          },
+          {
+            "phrase": "seuls 2 % des répondants déclaraient avoir une grande confiance dans les autorités municipales, 5 % dans le gouvernement national et 9 % dans les ONG internationales",
+            "ecart": "L'article dit « autorités municipales » là où la source précise « autorités municipales actuelles », nuance importante selon la source (ces autorités actuelles étant les rebelles soutenus par le Rwanda)."
+          },
+          {
+            "phrase": "Le personnel des centres de santé arrivait en tête des sources jugées crédibles pour s'informer sur la maladie, cité par 37 % des personnes interrogées, devant le ministère de la Santé (17 %) et les agents de santé communautaires (14 %).",
+            "ecart": "L'article omet « et des hôpitaux » mais les chiffres correspondent."
+          },
+          {
+            "phrase": "17 % des répondants pensaient qu'Ebola n'existe pas et 37 % qu'il s'agissait d'une maladie inventée à des fins lucratives.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Quarante-cinq pour cent estimaient qu'ils auraient d'énormes difficultés, ou seraient dans l'impossibilité, de cesser de travailler pendant les 21 jours d'incubation maximale du virus.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le World Health Organization (WHO) a confirmé en mai 2026 l'absence de vaccin ou de traitement spécifique contre l'espèce Bundibugyo.",
+            "ecart": "La source [2] indique que l'épidémie a été confirmée en mai 2026 et décrit l'absence de vaccin, mais ne dit pas que la WHO a « confirmé en mai 2026 » cette absence de vaccin — la formulation de l'article rattache la date de mai 2026 à une confirmation spécifique de l'absence de vaccin/tremblement, alors que la source lie mai 2026 à la confirmation de l'épidémie. Le fait d'absence de vaccin est bien dans la source mais la datation « en mai 2026 » comme moment de cette confirmation est une reconstruction de l'article."
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "seuls 2 % des répondants déclaraient avoir une grande confiance dans les autorités municipales",
+          "explication": "La source [1] précise « autorités municipales actuelles » et explique que cette expression « a sans doute été comprise comme désignant les rebelles soutenus par le Rwanda qui contrôlent aujourd'hui Bukavu ». L'article simplifie en « autorités municipales », supprimant une nuance essentielle sur l'identité de l'entité visée par la question de l'enquête."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le World Health Organization (WHO) a confirmé en mai 2026 l'absence de vaccin ou de traitement spécifique contre l'espèce Bundibugyo.",
+          "explication": "La source [2] indique que l'épidémie a été confirmée en mai 2026 et décrit l'absence de vaccin/tremblement pour l'espèce Bundibugyo, mais ne dit pas que la WHO a « confirmé en mai 2026 » cette absence. L'article rattache la date de mai 2026 à une confirmation de l'absence de vaccin, alors que la source la relie à la confirmation de l'épidémie elle-même."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "À Bukavu, une enquête révèle une faible confiance envers les autorités face à Ebola",
+    "n_sources": 2,
+    "n_mots": 166,
+    "titre_rss": "Ebola en RDC : comment la maladie est-elle perçue, à qui les habitants font-ils confiance ? Une enquête de terrain apporte des réponses",
+    "matiere_faits_distincts": 2464,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 9,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
   }
 ]
