@@ -1,8 +1,8 @@
 """Accueil du site : les faits du jour (27/12, maquette validée par Nahil).
 
 Tout vient de data/articles.json et des pages d'articles : la dernière brève en grand,
-le sommaire du jour avec le nom des médias, les deux jours d'avant, puis les six
-rubriques. Aucun texte d'exemple, aucune rubrique mise en avant.
+le sommaire du jour avec le nom des médias, notre méthode, puis six brèves en photo.
+Aucune rubrique mise en avant.
 
 `pipeline.build_accueil_premium` appelle `accueil()`. Lancé seul, le script écrit la
 même page dans test/h4t8wq2n/ (noindex, liée de nulle part), pour l'essayer.
@@ -69,19 +69,8 @@ def _vignette(a: dict, sous: str) -> str:
             f'sizes="(max-width:640px) 92vw, 390px" alt="" loading="lazy"><span class="t">{e(pages.soude(a["titre"]))}</span><span class="s">{sous}</span></a>')
 
 
-def _sujets(articles: list, deja: set) -> str:
-    """Les six rubriques, même place et même forme : une photo et deux titres, avec leur date."""
-    o = ""
-    for c, nom in pages._NOMS_RUB.items():
-        l = [a for a in articles if a.get("categorie") == c and a["slug"] not in deja and a.get("format") == "breve" and _photo(a)][:3]
-        quand = lambda a: f'{pages._nom_jour(pages.jour_de(a)).split(" ", 1)[1]} · {e(", ".join(medias(a["slug"])[:2]))}'
-        o += (f'<section class="su"><h3><a class="r--{c}" href="/categories/{c}.html">{nom}</a></h3>'
-              + (_vignette(l[0], quand(l[0])) if l else "")
-              + "".join(f'<a class="li" href="/articles/{e(a["slug"])}.html"><span class="t">{e(pages.soude(a["titre"]))}</span><span class="s">{quand(a)}</span></a>' for a in l[1:]) + "</section>")
-    return o
-
-
-def _panneau(k: int, jour, du_jour: list, tous: list) -> str:
+def _panneau(k: int, jour, du_jour: list, tous: list) -> tuple[str, str]:
+    """La une et son sommaire, puis les brèves en photo : notre méthode passe entre les deux."""
     une = next((a for a in du_jour if _photo(a)), du_jour[0])
     reste = [a for a in du_jour if a is not une]
     lignes = "".join(map(_ligne, reste[:LIGNES]))
@@ -97,15 +86,19 @@ def _panneau(k: int, jour, du_jour: list, tous: list) -> str:
             vu = j
         lignes += _ligne(a)
     vus = {a["slug"] for a in [une] + reste[:LIGNES] + avant}
-    apres = [a for a in tous if a["slug"] not in vus and pages.jour_de(a) and pages.jour_de(a) <= jour and _photo(a)][:SUITE]
-    grille, vu = "", None
-    for a in apres:
-        j = pages.jour_de(a)
-        if j != vu:
-            grille += ("</div>" if vu else "") + f'<h2 class="titre">{"Les autres brèves du jour" if j == jour else pages._nom_jour(j)}</h2><div class="gr">'
-            vu = j
-        grille += _vignette(a, _sous(a, 2))
-    grille += "</div>" if vu else ""
+    # Par trois, pour ne jamais laisser de trou dans la grille (01/01) : les brèves du jour qui
+    # restent sont derrière « Voir les N brèves du jour ».
+    par_jour = {}
+    for a in tous:
+        if a["slug"] not in vus and pages.jour_de(a) and pages.jour_de(a) <= jour and _photo(a):
+            par_jour.setdefault(pages.jour_de(a), []).append(a)
+    grille, place = "", SUITE
+    for j, du_j in par_jour.items():
+        n = min(len(du_j), place) // 3 * 3
+        if n:
+            grille += (f'<h2 class="titre">{"Les autres brèves du jour" if j == jour else pages._nom_jour(j)}</h2><div class="gr">'
+                       + "".join(_vignette(a, _sous(a, 2)) for a in du_j[:n]) + "</div>")
+            place -= n
     s = e(une["slug"])
     charge = 'fetchpriority="high"' if k == 0 else 'loading="lazy"'
     return (f'<div class="pan p{k}"><a class="une" href="/articles/{s}.html"><span class="ph">'
@@ -114,7 +107,21 @@ def _panneau(k: int, jour, du_jour: list, tous: list) -> str:
             f'<h2 class="titre">{e(pages.soude(une["titre"]))}</h2><p class="ch">{e(pages._chapeau(une))}</p><span class="s">{_sous(une, 3)}</span></a>'
             f'<div class="som"><h2 class="tete-som">{"Au sommaire" if reste else "Juste avant"}</h2>{lignes}'
             f'<a class="li tout" href="/breves.html#j-{jour.isoformat()}">'
-            f'{"Voir les " + str(len(du_jour)) + " brèves du jour" if len(du_jour) > 1 else "Voir toutes les brèves"} →</a></div><div class="suite">{grille}</div></div>')
+            f'{"Voir les " + str(len(du_jour)) + " brèves du jour" if len(du_jour) > 1 else "Voir toutes les brèves"} →</a></div></div>', f'<div class="suite p{k}">{grille}</div>')
+
+
+# Notre méthode, montrée sur un vrai titre (01/01, Nahil : « un adjectif que tu barres », « mets la
+# source de la phrase »). Le titre est cité mot pour mot, avec son média, sa date et son lien ; le
+# nôtre est celui de la brève. test_build_test_premium.py vérifie chaque ligne.
+BREVE_MONTREE = "tgv-panne-paris-toulon-retards-ligne-sud-est"
+REGLES = """<section class="regles" aria-labelledby="regles-t">
+<h2 class="titre" id="regles-t">Comment on écrit une info</h2>
+<p class="rg-i">Une IA lit ce que plusieurs médias en disent et ne garde que les faits. Sans publicité, sans actionnaire, sans parti pris.</p>
+<div class="rg-c rg-non"><h3>Un titre lu ailleurs</h3><blockquote>« TGV Paris-Toulon: Panne <del>massive</del> provoque 8 heures de retard pour 500 passagers »</blockquote><p>« Massive » est un avis. On l’enlève.</p><a href="https://www.lematin.ch/story/galere-dans-un-tgv-passagers-au-milieu-de-nulle-part-les-pieds-dans-la-boue-103693478" target="_blank" rel="noopener nofollow">Le Matin, 29 décembre 2026 ↗</a></div>
+<div class="rg-c rg-oui"><h3>Le même fait, chez nous</h3><blockquote>« Un TGV Paris-Toulon en panne, <mark>500 passagers</mark> arrivés avec <mark>huit heures de retard</mark> »</blockquote><p>Des chiffres vérifiables. On les garde.</p><a href="/articles/tgv-panne-paris-toulon-retards-ligne-sud-est.html">Lire la brève →</a></div>
+<div class="rg-l"><h3>Nos sources</h3><ul><li>Le Monde, La Croix, RFI, Europe 1…</li><li>Les documents officiels</li><li>Au moins deux sources par info</li></ul></div>
+<div class="rg-l"><h3>Ce qu’on refuse</h3><ul><li>Une info vue dans un seul média</li><li>Les réseaux sociaux</li><li>Les sites de vente</li></ul></div>
+<a class="rg-m" href="/methode.html">Lire notre méthode →</a></section>"""
 
 
 def valeurs() -> dict:
@@ -127,12 +134,14 @@ def valeurs() -> dict:
         if j:
             par_jour.setdefault(j, []).append(a)
     jours = list(par_jour)[:JOURS_MONTRES]
+    pans = [_panneau(k, j, par_jour[j], articles) for k, j in enumerate(jours)]
     return dict(
         choix="".join(f'<input type="radio" name="jour" id="j{k}"{" checked" if k == 0 else ""}>' for k in range(len(jours))),
         dates="".join(f'<span class="d{k}">{pages._nom_jour(j)}</span>' for k, j in enumerate(jours)),
         onglets="".join(f'<label for="j{k}" data-j="{j.isoformat()}">{pages._JOURS[j.weekday()]}</label>' for k, j in enumerate(jours)),
-        panneaux="".join(_panneau(k, j, par_jour[j], articles) for k, j in enumerate(jours)),
-        tuiles=_sujets(articles, set(re.findall(r'articles/([^"]+)\.html', _panneau(0, jours[0], par_jour[jours[0]], articles)))),
+        regles=REGLES,
+        panneaux="".join(p[0] for p in pans),
+        suites="".join(p[1] for p in pans),
     )
 
 
@@ -164,7 +173,8 @@ main.page *{box-sizing:border-box}
 .seg label{display:grid;place-items:center;min-height:44px;padding:0 20px;border-radius:12px;font-size:15px;font-weight:500;color:var(--gris);white-space:nowrap;cursor:pointer}
 .pan{display:none;grid-template-columns:minmax(0,1fr) 372px;gap:72px}
 .jour span{display:none}
-#j0:checked~.p0,#j1:checked~.p1,#j2:checked~.p2{display:grid}
+#j0:checked~.pan.p0,#j1:checked~.pan.p1,#j2:checked~.pan.p2{display:grid}
+#j0:checked~.suite.p0,#j1:checked~.suite.p1,#j2:checked~.suite.p2{display:block}
 #j0:checked~.tete .d0,#j1:checked~.tete .d1,#j2:checked~.tete .d2{display:block}
 #j0:checked~.tete [for=j0],#j1:checked~.tete [for=j1],#j2:checked~.tete [for=j2]{background:#fff;color:var(--v4-ink);box-shadow:0 1px 3px #0000001f}
 #j0:focus-visible~.tete [for=j0],#j1:focus-visible~.tete [for=j1],#j2:focus-visible~.tete [for=j2]{outline:2px solid var(--v4-ink)}
@@ -177,43 +187,73 @@ main.page *{box-sizing:border-box}
 .s b{font-weight:500;color:var(--r)}
 .une .s{margin-top:9px;font-size:15px}
 .ch{margin-top:10px!important;max-width:640px;font-size:17px;line-height:1.5;color:#3B3C41;text-wrap:pretty}
-.suite{grid-column:1/-1}
-.suite h2,.sujets>h2{margin:0 0 20px!important;font-size:24px}
+.suite{display:none;margin-top:64px}
+.suite h2{margin:0 0 20px!important;font-size:24px}
 .suite h2~h2{margin-top:52px!important}
 .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
 .vi{display:block}
 .vi img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;background:#F2F2F3}
 .vi .t{display:block;margin-top:14px;font-size:18px;font-weight:600;line-height:1.28;letter-spacing:-.025em;text-wrap:pretty}
-.su h3{margin-bottom:14px!important;font-size:17px;font-weight:600;letter-spacing:-.02em}
-.su h3 a{color:var(--r)}
-.su .vi{padding-bottom:18px}
-.su .li:last-child{padding-bottom:0}
 .som .tete-som,.som .veille{padding-bottom:14px;font-size:15.5px;font-weight:600;letter-spacing:-.02em}
 .som .veille{padding-top:22px;border-top:1px solid #EDEDED}
 .li{display:block;padding:14px 0 15px;border-top:1px solid #EDEDED}
 .li .t{display:block;font-size:16.5px;font-weight:500;line-height:1.3;letter-spacing:-.02em;text-wrap:pretty}
 .page .tout{font-size:16px;font-weight:500}
-.sujets{margin-top:72px}
-.sujets h2{margin-bottom:18px;font-size:22px}
-.savoir{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;padding-top:26px;border-top:1px solid #EDEDED;font-size:15.5px}
-.savoir a{display:block;min-height:44px}
-.savoir b{display:block;font-weight:600}
-.savoir span{display:block;margin-top:3px;font-size:14.5px;color:var(--gris)}
+.promesse{margin-top:8px!important;font-size:17.5px;line-height:1.45;color:#3B3C41}
+/* Notre méthode (01/01, Nahil : « il faut qu'on comprenne notre plus-value direct ») */
+.regles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:64px;padding:40px 44px 28px;border-radius:28px;background:#F4F4F5}
+.regles h2{font-size:27px;line-height:1.2}
+.rg-i{font-size:16.5px;line-height:1.5;color:#3B3C41;text-wrap:pretty}
+.regles h3{font-size:15px;font-weight:600;letter-spacing:-.015em}
+/* deux cadres jumeaux : titre, phrase, explication et lien tombent sur les mêmes lignes */
+.rg-c{display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:0;margin-top:10px;padding:22px 24px 10px;border-radius:20px;background:#fff}
+.regles blockquote{margin:10px 0 0;font-size:21px;font-weight:600;line-height:1.42;letter-spacing:-.025em;text-wrap:pretty}
+.rg-c p{margin-top:12px;font-size:16px;line-height:1.45}
+.page .regles a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--gris)}
+.rg-non h3,.rg-non p{color:#B3261E}
+.rg-oui h3,.rg-oui p{color:#1B7045}
+.regles del{padding:1px 7px;border-radius:7px;background:#FBE4E1;color:#B3261E;text-decoration:line-through;text-decoration-thickness:2.5px}
+.regles mark{padding:1px 7px;border-radius:7px;background:#DDF1E5;color:#14593A;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rg-l{padding-top:16px}
+.regles ul{margin:6px 0 0;padding:0;list-style:none}
+.regles li{font-size:16.5px;line-height:1.7;color:#3B3C41}
+.page .regles .rg-m{justify-self:start;font-size:16px;font-weight:500;color:var(--v4-ink)}
 @media(hover:hover){.li:hover .t,.une:hover h2{color:#55575D}}
-@media(hover:none){.une:active,.li:active,.savoir a:active{opacity:.6}}
-@media(max-width:1000px){.pan{grid-template-columns:minmax(0,1fr);gap:30px}}
+@media(hover:none){.une:active,.li:active,.regles a:active{opacity:.6}}
+@media(max-width:1000px){.pan{grid-template-columns:minmax(0,1fr)}.pan{gap:30px}}
 @media(max-width:640px){
 main.page{padding:0 20px}
 .tete{display:block;margin:4px 0 18px}
 .jour{font-size:14.5px}
-.tete h1{margin:4px 0 18px;font-size:min(28px,7.3vw);white-space:nowrap}
+.tete h1{margin:4px 0 0;font-size:min(28px,7.3vw);white-space:nowrap}
+.promesse{margin:6px 0 18px!important;font-size:16px}
 .seg label{flex:1;padding:0 6px;font-size:14.5px}
 .pan{gap:26px}
 .ch{margin-top:8px!important;font-size:16.5px}
-.suite{margin-top:18px}
-.suite h2,.sujets>h2{margin-bottom:14px!important;font-size:21px}
-.gr{grid-template-columns:minmax(0,1fr);gap:30px}
-.sujets .gr{gap:44px}
+.suite{margin-top:40px}
+.suite h2{margin-bottom:14px!important;font-size:21px}
+.suite h2~h2{margin-top:36px!important}
+/* six photos l'une sous l'autre faisaient quatre écrans : elles se font glisser du doigt */
+.gr{display:flex;gap:14px;margin:0 -20px;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px;scrollbar-width:none}
+.gr::-webkit-scrollbar{display:none}
+.vi{flex:0 0 78%;scroll-snap-align:start}
+.vi:only-child{flex-basis:100%}
+/* l'encadré arrive dès le deuxième écran, avant le sommaire */
+.edition{display:flex;flex-direction:column}
+#j0:checked~.pan.p0,#j1:checked~.pan.p1,#j2:checked~.pan.p2{display:contents}
+.regles{order:1}
+.som{order:2;margin-top:34px}
+.suite{order:3}
+.regles{margin:30px -8px 0;padding:24px 12px 10px;border-radius:24px;grid-template-columns:minmax(0,1fr);gap:0}
+.regles h2{padding:0 8px;font-size:21px}
+.rg-i{margin-top:8px!important;padding:0 8px;font-size:16px}
+.rg-c{display:block;margin-top:12px;padding:16px 16px 4px;border-radius:16px}
+.regles blockquote{margin-top:6px;font-size:18px}
+.rg-c p{margin-top:8px;font-size:15.5px}
+.rg-l{padding:18px 8px 0}
+.regles ul{margin-top:2px}
+.regles li{font-size:16px;line-height:1.6}
+.page .regles .rg-m{margin:8px 0 0 8px}
 .vi .t{margin-top:12px}
 .ph img{height:min(62vw,320px);border-radius:18px}
 .une h2{margin-top:16px;font-size:20.5px;line-height:1.22}
@@ -221,20 +261,16 @@ main.page{padding:0 20px}
 .som .tete-som{padding-bottom:12px}
 .li{padding:13px 0 14px}
 .li .t{font-size:16px}
-.sujets{margin-top:44px}
-.sujets h2{margin-bottom:14px;font-size:19px}
-.savoir{grid-template-columns:1fr;gap:0;margin-top:36px;padding-top:0;border:0}
-.savoir a{padding:15px 0;border-top:1px solid #EDEDED}
 }
 """
 
 MAIN = """<main class="page">
  <section class="edition" aria-label="Les faits du jour">{choix}
-  <div class="tete"><div><p class="jour">{dates}</p><h1 class="titre">Les faits, sans notre avis.</h1></div><div class="seg">{onglets}</div></div>
+  <div class="tete"><div><p class="jour">{dates}</p><h1 class="titre">Les faits, sans notre avis.</h1><p class="promesse">Chaque info est comparée dans plusieurs médias, puis écrite sans opinion.</p></div><div class="seg">{onglets}</div></div>
   {panneaux}
+  {regles}
+  {suites}
  </section>
- <section class="sujets" aria-labelledby="sujets-t"><h2 class="titre" id="sujets-t">Par sujet</h2><div class="gr">{tuiles}</div></section>
- <section class="savoir" aria-label="Le journal"><a href="/methode.html"><b>Notre méthode</b><span>Chaque chiffre comparé à sa source</span></a><a href="/corrections.html"><b>Corrections</b><span>Publiées et datées</span></a><a href="/#newsletter"><b>Newsletter</b><span>Le matin, le soir, ou les deux</span></a></section>
 </main>"""
 
 

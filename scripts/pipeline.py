@@ -5051,7 +5051,9 @@ def sources_non_fusionnees(art: dict) -> list[str]:
 # reformuler le fait de façon factuelle et neutre.
 _TITRE_SENSATIONNALISTE_RE = re.compile(
     r"\b(?:bizarre|insolite|incroyable|improbable|hallucinant|dingue|choc|"
-    r"stupéfiant|ahurissant|hallucinante|surprenant[e]?|inattendu[e]?)\b",
+    r"stupéfiant|ahurissant|hallucinante|surprenant[e]?|inattendu[e]?|"
+    # 01/01 : l'accueil montre « massive » barré dans un titre de presse ; nous ne l'écrivons pas non plus.
+    r"(?<!destruction )massives?|gigantesques?|colossale?s?|spectaculaires?)\b",
     re.IGNORECASE,
 )
 # Cadrage NARRATIF : le titre raconte un match (vainqueur / perdant / duel)

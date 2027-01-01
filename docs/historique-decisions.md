@@ -3506,3 +3506,14 @@ l'avait fait retirer.
   compte comme un intrus.
 - Deux essais d'accueil de plus refusés, aucun en ligne : le « juste milieu » (trop de texte), puis
   une seule carte par écran (« aucun rapport avec nos attentes de dépasser tous les journaux »).
+
+## 01/01 — Accueil plus court, notre plus-value montrée
+
+- Le site actuel est gardé ; l'essai « grand média » est mis de côté (trop gras, trop d'espace, fin trop rapide).
+- « Par sujet » retiré de l'accueil (« troisième page, c'est trop »), encadré « Comment on écrit une info » ajouté.
+  Première version en quatre petits textes : « pas aligné », « pas assez parlant ». Il montre maintenant un vrai
+  titre de presse avec l'adjectif barré (« massive », pour un seul train en panne) et le nôtre sur le même fait.
+- Ce que l'encadré promet, le robot le tient : « massive », « gigantesque », « colossal » et « spectaculaire »
+  sont refusés dans les titres (0 titre publié concerné sur 349).
+- La barre garde Brèves, Rubriques, Méthode et la recherche. Six rubriques dans la barre : refusé. Un volet de six
+  photos sous « Rubriques » : refusé aussi (« dégueulasse »).
