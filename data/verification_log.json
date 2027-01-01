@@ -120158,5 +120158,508 @@
       2,
       0
     ]
+  },
+  {
+    "slug": "tempete-eric-france-400000-foyers-sans-electricite",
+    "statut": "rejete_qualite",
+    "date": "2027-01-01T20:48:28",
+    "problemes_initiaux": 2,
+    "tentatives": 3,
+    "problemes_restants": 2,
+    "bloquants_restants": 1,
+    "bloquants_types": [
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "La source [2] (La Croix) attribue ces chiffres régionaux au bilan global de 400 000 foyers à 15h00 ; l'article les place dans une phrase distincte du chiffre de 550 000 (phrase suivante), ce qui laisse croire à un lecteu",
+        "phrase": "Selon La Croix, la Bretagne concentre les coupures les plus nombreuses avec 90 000 foyers sans courant à 15 heures, suivis de la Bourgogne-Franche-Comté (62 000), des Pays de la Loire (44 000), de la Normandie (36 000) e"
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "La tempête Éric frappe la France, 400 000 foyers privés d'électricité",
+    "n_sources": 4,
+    "n_mots": 189,
+    "titre_rss": "La tempête Éric balaie la France, 400 000 foyers sans électricité",
+    "matiere_faits_distincts": 1443,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 16,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "crans-montana-hommage-41-victimes-incendie-constellation",
+    "statut": "rejete_sensible",
+    "date": "2027-01-01T20:51:16",
+    "sujet_sensible": true,
+    "raison": "L'article nomme des personnes mises en cause dans une enquête pénale en cours (Jessica et Jacques Moretti, gérants du bar, ainsi que le maire de Crans-Montana mentionné dans la source TV5 Monde comme « visé par l'enquête pénale »). L'affaire n'est pas jugée.",
+    "article_type": "breve",
+    "titre": "Crans-Montana commémore un an après l'incendie du bar Le Constellation",
+    "n_sources": 3,
+    "n_mots": 202,
+    "titre_rss": "Crans-Montana commémore les 41 victimes de l'incendie du bar Le Constellation",
+    "matiere_faits_distincts": 1469,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 16,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cuba-admet-20-30-drones-fabrication-la-havane-frappes",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T20:56:14",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Europe 1, 24 Heures et L'Orient-Le Jour, le capitaine Lázaro Hernández Gómez, directeur de l'entreprise militaire industrielle Granma, a détaillé lors d'une visite ouverte à la presse la présence d'entre 20 et 30 drones aériens en cours de fabrication, ainsi qu'une cinquantaine de drones navals sur le site.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les États-Unis avaient justifié leurs frappes, survenues lundi, en affirmant que Cuba développait un programme de drones et de missiles capables d'atteindre leur territoire.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le capitaine Hernández Gómez a affirmé que les appareils étaient destinés à la défense du pays et que Cuba ne travaillait pas avec un armement offensif.",
+          "ecart": ""
+        },
+        {
+          "phrase": "D'après 24 Heures, la CIA avait conclu que les appareils cubains ne pouvaient pas atteindre le sol américain.",
+          "ecart": "L'article dit «conclu» (certitude) alors que la source dit «estimé» (évaluation) ; l'article dit «sol américain» alors que la source dit «territoire américain»."
+        }
+      ],
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "D'après 24 Heures, la CIA avait conclu que les appareils cubains ne pouvaient pas atteindre le sol américain.",
+          "explication": "La source [2] indique que la CIA a « estimé » (évaluation) que les drones n'étaient pas en mesure d'atteindre le territoire américain ; l'article transforme cette évaluation en « conclusion » (certitude), renforçant le niveau de preuve au-delà de ce que dit la source."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Europe 1, 24 Heures et L'Orient-Le Jour, le capitaine Lázaro Hernández Gómez, directeur de l'entreprise militaire industrielle Granma, a détaillé lors d'une visite ouverte à la presse la présence d'entre 20 et 30 drones aériens en cours de fabrication, ainsi qu'une cinquantaine de drones navals sur le site.",
+          "explication": "Les sources [1], [2] et [3] reproduisent toutes la même dépêche AFP (l'extrait [3] l'indique explicitement : « AFP / le 01 janvier 2027 ») ; elles ne constituent qu'une seule source primaire relayée par trois médias, et non trois sources indépendantes."
+        },
+        {
+          "bloc": 2,
+          "section": "positions",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ nb_sources indique 4 et qualite_sources compte 4 sources (2 secondaires + 2 tertiaires), mais la source [4] (France Info) n'est citée dans aucun renvoi du corps de l'article ; le compteur reflète le nombre de sources fournies et non le nombre de sources effectivement utilisées."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Cuba admet 20 à 30 drones en fabrication à La Havane, site frappé par Washington",
+    "n_sources": 4,
+    "n_mots": 149,
+    "titre_rss": "Cuba reconnaît avoir fabriqué des drones \"défensifs\" sur les installations bombardées par les Etats-Unis",
+    "matiere_faits_distincts": 1747,
+    "matiere_redondance": 0.11,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 9,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "royaume-uni-interdiction-vie-tabac-nez-2009",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T21:02:20",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le 1er janvier 2027, le Royaume-Uni a interdit la vente de tabac à toute personne née à partir du 1er janvier 2009, devenant le premier pays européen à instaurer une telle interdiction générationnelle à vie.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon L'Express, Europe 1, RTBF et la WHO, la Tobacco and Vapes Bill, devenue loi en mai 2026, interdit aux commerces britanniques de vendre des produits à base de tabac à quiconque est né le 1er janvier 2009 ou après cette date, et ce sans limite d'âge.",
+          "ecart": "L'article dit 'devenue loi en mai 2026' alors que la source [4] précise le Royal Assent le 29 avril 2026 (avril, pas mai). La date de publication de la page WHO est le 13 mai 2026, ce qui a pu induire en erreur."
+        },
+        {
+          "phrase": "L'interdiction s'applique même après la majorité des concernés, afin de former la première génération sans tabac en Europe.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Royaume-Uni devient le deuxième pays au monde à adopter une telle mesure, après les Maldives.",
+          "ecart": ""
+        },
+        {
+          "phrase": "En 2025, le pays comptait 4,9 millions de fumeurs adultes, soit 9,8 % de la population.",
+          "ecart": "Ces chiffres (4,9 millions, 9,8 %) n'apparaissent dans AUCUN des quatre extraits de sources autorisées [1]-[4]. Ils proviennent d'une source non autorisée (TV5Monde)."
+        }
+      ],
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "decision_officielle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "En 2025, le pays comptait 4,9 millions de fumeurs adultes, soit 9,8 % de la population.",
+          "explication": "Ces chiffres (4,9 millions de fumeurs, 9,8 % de la population) n'apparaissent dans aucun des quatre extraits de sources autorisées [1]-[4]. Ils proviennent d'une source non listée (TV5Monde, non autorisée). Le rédacteur ne peut pas utiliser de fait absent des sources fournies."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "la Tobacco and Vapes Bill, devenue loi en mai 2026",
+          "explication": "La source [4] (WHO) précise que le Royal Assent a été accordé le 29 avril 2026 ('received Royal Assent on 29 April 2026'), soit en avril, pas en mai. La date de publication de la page WHO (13 mai 2026) a probablement été confondue avec la date d'adoption de la loi."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Royaume-Uni interdit à vie la vente de tabac aux nés après 2008",
+    "n_sources": 4,
+    "n_mots": 134,
+    "titre_rss": "Royaume-Uni: la vente de tabac interdite à vie aux générations nées à partir du 1er janvier 2009 et au-delà",
+    "matiere_faits_distincts": 2138,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "decision_officielle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "ventes-voitures-neuves-rebond-655-2026-france",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T21:06:53",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Les hybrides ont représenté 47,2 % des immatriculations sur l'année, devant l'électrique (34,9 %).",
+          "ecart": ""
+        },
+        {
+          "phrase": "En décembre, les immatriculations mensuelles ont atteint 204 597 unités, en progression de 18,3 % sur un mois.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La part du tout électrique s'est établie à 43 % pour ce mois de décembre, après un pic à 47 % en novembre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "D'après ICI, Flavien Neuvy, économiste et directeur de l'observatoire Cetelem, a jugé auprès de l'AFP qu'« un cap a été franchi » pour les immatriculations de voitures électriques.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les constructeurs chinois ont atteint une part de marché de 12 % en France, selon la porte-parole de la Plateforme automobile (PFA) citée par La Croix et Europe 1.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Ce rebond profite davantage aux marques étrangères, a-t-elle ajouté.",
+          "ecart": "L'article dit « marques étrangères » alors que la source dit « constructeurs étrangers » par opposition aux « constructeurs européens » ; la source précise « certains » constructeurs étrangers, l'article généralise."
+        },
+        {
+          "phrase": "1 739 059 voitures particulières ont été immatriculées en France en 2026, soit une hausse de 6,55 % par rapport à 2025, portée par l'essor des véhicules électriques.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Ce rebond profite davantage aux marques étrangères, a-t-elle ajouté.",
+          "explication": "La source [1] dit que le rebond profite à « certains constructeurs étrangers » (par opposition aux constructeurs européens), l'article généralise en « marques étrangères » sans la restriction « certains » ni la précision du contraste avec les constructeurs européens."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "",
+          "explication": "Les trois sources (La Croix, Europe 1, ICI) reprennent les mêmes chiffres de la PFA relayés par l'AFP ; elles ne sont pas des sources indépendantes mais trois reprises d'un même communiqué. Le compteur de 3 sources surestime le nombre de sources réellement distinctes."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "nb_sources indique 3, mais les trois médias (La Croix, Europe 1, ICI) reprennent la même dépêche AFP basée sur les chiffres PFA ; ils ne constituent qu'une seule source primaire (PFA/AFP) relayée trois fois, ce qui ne devrait pas compter comme 3 sources indépendantes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les ventes de voitures neuves rebondissent de 6,55 % en 2026 en France",
+    "n_sources": 3,
+    "n_mots": 152,
+    "titre_rss": "Automobile : les ventes de voitures neuves ont rebondi de 6,55 % en 2026",
+    "matiere_faits_distincts": 1224,
+    "matiere_redondance": 0.09,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "gardes-a-vue-levees-cris-allah-akbar-eglises-strasbourg",
+    "statut": "rejete_sensible",
+    "date": "2027-01-01T21:14:30",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire en cours (garde à vue, suite d'enquête) visant des personnes nommément mises en cause dans une procédure pénale, non définitivement jugée.",
+    "article_type": "breve",
+    "titre": "Gardes à vue levées après les cris « Allah Akbar » à Strasbourg",
+    "n_sources": 4,
+    "n_mots": 136,
+    "titre_rss": "Cris « Allah Akbar » dans des églises à Strasbourg : gardes à vue levées, aucun lien entre les deux affaires",
+    "matiere_faits_distincts": 1155,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cyberattaque-ville-bourges-hacker-0xruby-nunez",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T21:19:10",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Le site internet de la ville de Bourges a été piraté dans la nuit du 31 décembre au 1er janvier, dans une action revendiquée par le hacker 0xRuby, déjà responsable d'attaques contre des sites gouvernementaux.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon ICI, Le Monde, Libération et 20 Minutes, le pirate a affiché un message adressé au ministre de l'Intérieur Laurent Nuñez, né à Bourges en 1964, sur la page d'accueil du site municipal.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Le parquet de Paris soupçonne le même acteur malveillant d'être derrière les attaques revendiquées sur les sites de l'Assemblée nationale, du cadastre, de Parcoursup et de l'ANTS.",
+          "ecart": "L'article attribue au parquet la suspicion couvrant les quatre sites (Assemblée nationale, cadastre, Parcoursup, ANTS), alors que la source [1] attribue au parquet la suspicion générale sur les « sites informatiques gouvernementaux » et énumère les attaques revendiquées (y compris les élections législatives) séparément. L'omission des « élections législatives » dans l'énumération est un écart mineur."
+        },
+        "faits_3": {
+          "phrase": "Contacté par France Info via le darkweb, 0xRuby a affirmé avoir agi « pour l'argent » et « pour le fun » lors de ses précédentes intrusions.",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "Le pirate assure ne pas vouloir divulguer ni vendre les données de la ville.",
+          "ecart": "L'article omet l'attribution intermédiaire à French Breaches, site spécialisé cité par ICI comme source de cette déclaration du pirate."
+        },
+        "faits_5": {
+          "phrase": "Le maire Yann Galut a annoncé l'attaque à 2 heures du matin et qualifié la situation de « première urgence de 2027 », indiquant que les services communaux étaient mobilisés via l'astreinte de la Ville.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le pirate assure ne pas vouloir divulguer ni vendre les données de la ville.",
+          "explication": "La source [1] attribue cette déclaration au pirate « selon le site spécialisé French Breaches » ; l'article présente l'assurance du pirate comme un fait direct sans relayer cette attribution intermédiaire, ce qui donne à la déclaration du pirate une authenticité directe que la source n'établit pas."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le parquet de Paris soupçonne le même acteur malveillant d'être derrière les attaques revendiquées sur les sites de l'Assemblée nationale, du cadastre, de Parcoursup et de l'ANTS.",
+          "explication": "Plusieurs acteurs institutionnels sont mis en cause par le pirate (Assemblée nationale, cadastre, Parcoursup, ANTS) et nommément visés dans le message (Laurent Nuñez), mais l'article ne rapporte la réaction d'aucun d'entre eux et n'indique pas qu'ils étaient injoignables."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le site de Bourges piraté par le hacker 0xRuby, qui interpelle Nuñez",
+    "n_sources": 5,
+    "n_mots": 165,
+    "titre_rss": "Cyberattaque : Le site de la ville de Bourges piraté, le hacker « 0xRuby » interpelle Laurent Nuñez",
+    "matiere_faits_distincts": 903,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "louie-perez-cofondateur-los-lobos-mort-73-ans",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T21:22:53",
+    "problemes_initiaux": 1,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Louie Pérez, cofondateur du groupe Los Lobos, est mort le 31 décembre 2026 à l'âge de 73 ans des suites d'un accident vasculaire cérébral, ont annoncé les membres du groupe.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon la BBC, ICI et France Info, né en 1953 à Los Angeles, Pérez avait appris la guitare seul à l'âge de 11 ans avant de fonder Los Lobos en 1973 avec son camarade de lycée David Hidalgo.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Le groupe, qui mêlait rock, musiques latines, blues et country, avait connu un succès mondial en 1987 avec sa reprise de « La Bamba », chanson traditionnelle mexicaine qui avait atteint la première place des classements américains et britanniques.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "Los Lobos a publié plusieurs albums au cours de sa carrière et remporté quatre Grammy Awards.",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "Le dernier concert du groupe avec Pérez s'est tenu le 19 décembre 2026 dans l'Iowa, selon ICI.",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "Les membres restants ont publié un hommage sur les réseaux sociaux en écrivant que son esprit, ses mots et sa musique vivraient à jamais.",
+          "ecart": "L'article utilise le conditionnel 'vivraient' alors que les sources citent la citation directe au futur 'vivront'."
+        }
+      },
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les membres restants ont publié un hommage sur les réseaux sociaux en écrivant que son esprit, ses mots et sa musique vivraient à jamais.",
+          "explication": "Les sources [2] et [3] citent la déclaration au futur : « His spirit, his words and his music will live on forever » / « Son esprit, ses mots et sa musique vivront à jamais. » L'article utilise le conditionnel « vivraient » au lieu du futur « vivront », modifiant le sens de la citation directe du groupe."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Louie Pérez, cofondateur de Los Lobos, est mort à 73 ans",
+    "n_sources": 6,
+    "n_mots": 162,
+    "titre_rss": "Mort de Louie Pérez, cofondateur de Los Lobos",
+    "matiere_faits_distincts": 2053,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "the-who-nouvel-album-printemps-2027",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-01T21:25:16",
+    "article_type": "breve",
+    "titre": "The Who annonce un nouvel album pour le printemps 2027",
+    "n_sources": 3,
+    "n_mots": 150,
+    "titre_rss": "Le groupe britannique The Who annonce la sortie d'un album en 2027",
+    "matiere_faits_distincts": 1436,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "rer-b-reprise-trafic-sud-paris-janvier-2027",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-01T21:27:42",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Le RER B rouvre samedi au sud de Paris après deux semaines de fermeture",
+    "n_sources": 6,
+    "n_mots": 102,
+    "titre_rss": "Le trafic du RER B reprend samedi au sud de Paris après deux semaines d’interruption à la suite d’un incendie",
+    "matiere_faits_distincts": 2220,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
   }
 ]
