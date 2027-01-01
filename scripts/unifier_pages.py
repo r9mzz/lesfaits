@@ -46,7 +46,7 @@ if(memo.lent)document.head.appendChild(document.createElement("style")).textCont
 var vue=function(m){var b=m&&m.getBoundingClientRect();return b&&b.width&&b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth?m:null},
 tete=function(){return vue(document.querySelector(".art__hero"))},
 photo=function(u){var l=document.querySelectorAll('a[href$="'+u+'"]'),i,m;if(u.indexOf("/articles/"))return null;for(i=0;i<l.length;i++)if(m=vue(l[i].querySelector("img:not(.halo)")))return m;return null},
-vole=function(t,m){if(!m)return t.skipTransition();m.classList.add("vole");var f=function(){m.classList.remove("vole")};t.finished.then(f,f)},
+vole=function(t,m){if(!m)return t.skipTransition();var r=document.documentElement.classList;m.classList.add("vole");r.toggle("revient",!m.matches(".art__hero"));var f=function(){m.classList.remove("vole");r.remove("revient")};t.finished.then(f,f)},
 chemin=function(e){return new URL(e.url).pathname};
 addEventListener("pageswap",function(e){var t=e.viewTransition,a=e.activation;if(!t)return;if(!a||!a.entry)return t.skipTransition();
 var c=photo(chemin(a.entry));memo.vole=c?chemin(a.entry)+" "+c.currentSrc:"";vole(t,a.navigationType==="traverse"?tete()||c:c||tete())});

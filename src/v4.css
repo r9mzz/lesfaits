@@ -885,6 +885,7 @@ body{letter-spacing:-.008em}
 ::view-transition-image-pair(photo){overflow:clip;border-radius:20px;animation:rayon .22s var(--vif)}
 @media(max-width:640px){::view-transition-image-pair(photo){border-radius:0}}
 @keyframes rayon{from{border-radius:16px}}
+.revient::view-transition-image-pair(photo){border-radius:16px;animation:none}
 /* l'ancienne photo reste dessous tant que la grande n'est pas chargée ; sans « clip », elle dépasse du cadre */
 ::view-transition-old(photo),::view-transition-new(photo){animation:none;mix-blend-mode:normal;width:100%;height:100%;object-fit:cover;overflow:clip}
 .f-im{transition:transform .2s var(--vif),box-shadow .2s}
