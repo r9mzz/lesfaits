@@ -119138,5 +119138,459 @@
     "n_sources_pertinentes": 6,
     "couverture": 3,
     "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "montataire-explosion-feu-joie-nouvel-an-blesses",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T07:53:44",
+    "problemes_initiaux": 2,
+    "tentatives": 3,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "controle": {
+        "phrases_controlees": [
+          {
+            "phrase": "Vingt-trois personnes ont été blessées, dont six grièvement, dans l'explosion d'un feu de joie allumé pour le Nouvel An à Montataire, près de Creil, dans la nuit du 31 décembre 2026.",
+            "ecart": ""
+          },
+          {
+            "phrase": "l'explosion s'est produite peu avant minuit au city-stade du quartier des Martinets, lors de l'allumage du feu de joie.",
+            "ecart": ""
+          },
+          {
+            "phrase": "La préfecture de l'Oise a indiqué qu'aucun décès n'était à déplorer et qu'aucun pronostic vital n'était engagé.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Six personnes se trouvaient en urgence absolue à 3 heures du matin, souffrant de brûlures ou de traumatismes, et ont été évacuées vers des hôpitaux de Lille et de Paris.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Dix-sept autres blessés présentaient des blessures légères.",
+            "ecart": ""
+          },
+          {
+            "phrase": "environ une centaine de policiers, 80 pompiers, des équipages du Samu et un hélicoptère.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le plan ORSEC nombreuses victimes a été activé et une cellule de crise ouverte.",
+            "ecart": ""
+          },
+          {
+            "phrase": "L'origine de l'explosion restait inconnue selon la préfecture, et le bilan était encore en cours d'évaluation.",
+            "ecart": ""
+          }
+        ],
+        "incoherence_interne": "Le titre et le chapeau annoncent 23 blessés (6+17=23, cohérent avec Le Monde [1] et ICI [3]), mais la phrase 'Dix-sept autres blessés présentaient des blessures légères' provient d'ICI [3] qui parlait d'« une vingtaine de blessés » (20 au total), pas de 23. L'article combine le chiffre de 23 du Monde avec le détail de 17 d'ICI sans signaler que ces deux sources donnent un total différent (23 vs 20).",
+        "probleme_potentiel": "L'incohérence entre le total de 23 (Monde) et la décomposition 6+17=23 (ICI donne 20 au total avec 6+17=23 ce qui est incohérent dans ICI lui-même, mais l'article ne signale pas l'écart entre les sources sur le total)."
+      },
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Dix-sept autres blessés présentaient des blessures légères.",
+          "explication": "Le titre et le chapeau annoncent 23 blessés (donnée du Monde [1]), mais le chiffre de 17 blessés légers provient d'ICI [3] qui donnait un total d'« une vingtaine de blessés » (soit 20, pas 23). L'article combine le total de 23 du Monde avec la décomposition d'ICI (6+17=23) sans signaler que les sources ne s'accordent pas sur le total : Europe 1 [2] mentionne 14 blessés légers (pas 17), et ICI [3] parlait d'une vingtaine au total. Le chiffre de 17 n'est donc pas compatible avec le total de 23 sans que l'écart entre les sources soit signalé."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Dix-sept autres blessés présentaient des blessures légères.",
+          "explication": "Le chiffre de 17 blessés légers provient d'ICI [3] (« pour 17 autres victimes, ce sont des blessés légers »), mais Europe 1 [2] indique « Pour 14 autres victimes, ce sont des blessés légers ». L'article présente le chiffre de 17 comme un fait établi sans signaler que les sources divergent (14 vs 17) sur ce nombre, ni que le total de 23 combiné à 6+17=23 ne correspond pas au « une vingtaine » d'ICI qui parlait de 20 blessés au total."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Vingt-trois blessés dont six graves dans l'explosion d'un feu de joie à Montataire",
+    "n_sources": 6,
+    "n_mots": 168,
+    "titre_rss": "Oise : au moins une vingtaine de blessés dont six graves dans une explosion lors de l’allumage d’un feu de joie à Montataire",
+    "matiere_faits_distincts": 1357,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 9,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "paris-regroupe-quatre-cyberattaques-sites-publics",
+    "statut": "rejete_sensible",
+    "date": "2027-01-01T07:58:15",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire pénale en cours visant une personne identifiée sous le pseudonyme « 0xRuby », non définitivement jugée (mise en cause, enquête en cours par l'Ofac).",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Le parquet de Paris relie quatre cyberattaques contre des sites publics",
+    "n_sources": 3,
+    "n_mots": 172,
+    "titre_rss": "Cyberattaques : un « même acteur malveillant » derrière les piratages contre Parcoursup, l’Assemblée, l’ANTS et du cadastre",
+    "matiere_faits_distincts": 681,
+    "matiere_redondance": 0.18,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "sabrina-roubache-demission-gouvernement-apprentissage",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T08:01:02",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "phrases_controlees": [
+          {
+            "phrase": "Sabrina Roubache, 50 ans, a remis sa lettre de démission au président de la République, qui l'a acceptée.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Ancienne députée marseillaise, elle avait intégré le gouvernement en février 2026, après un passage préalable comme secrétaire d'État chargée de la Ville et de la Citoyenneté entre juillet 2023 et septembre 2024.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Dans sa lettre, elle évoque une mission accomplie et cite l'instauration d'une année de formation de niveau bac +1 pour les bacheliers professionnels ainsi que le maintien de l'aide aux employeurs d'apprentis en 2027.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Un remaniement gouvernemental évoqué pour début janvier devrait finalement intervenir plutôt fin février, selon LCP.",
+            "ecart": ""
+          },
+          {
+            "phrase": "La ministre déléguée à l'Enseignement professionnel et à l'Apprentissage, Sabrina Roubache, a démissionné le 30 décembre 2026, une sortie effective dès le 31 décembre selon le Journal officiel.",
+            "ecart": ""
+          }
+        ]
+      },
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Un remaniement gouvernemental évoqué pour début janvier devrait finalement intervenir plutôt fin février, selon LCP.",
+          "explication": "L'extrait de LCP attribue la date de « plutôt fin février » à une « source » (officieuse) et non à LCP elle-même ; l'article présente cette information comme provenant directement de LCP, ce qui est une attribution approximative mais non erronée dans la mesure où LCP rapporte l'info. En revanche, l'extrait dit que le remaniement « arrivera finalement "
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La ministre Sabrina Roubache quitte le gouvernement après dix mois",
+    "n_sources": 5,
+    "n_mots": 137,
+    "titre_rss": "La ministre Sabrina Roubache a démissionné du gouvernement",
+    "matiere_faits_distincts": 226,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 2,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "dpe-2027-nouveau-calcul-294-000-logements-classe-f-g",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-01T08:11:52",
+    "article_type": "breve",
+    "titre": "Le nouveau calcul du DPE devrait améliorer 294 000 logements classés F ou G",
+    "n_sources": 3,
+    "n_mots": 170,
+    "titre_rss": "Pensions de retraite, prix du gaz et des timbres, calcul du DPE… Ce qui change au 1er janvier 2027",
+    "matiere_faits_distincts": 1535,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "finul-mandat-liban-fin-depart-31-decembre-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T08:17:59",
+    "problemes_initiaux": 2,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon Mediapart, RFI et RTS, plus de 7 500 soldats internationaux, dont 700 Français, patrouillaient encore dans le sud du Liban au moment du terme du mandat.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Israël contrôle une bande frontalière de dix kilomètres de profondeur dans le sud du pays, correspondant à 6 % du territoire libanais, d'après Le Monde.",
+          "ecart": "L'attribution [4] Le Monde ne couvre que le 6 % ; le détail des 'dix kilomètres de profondeur' n'apparaît que dans la vidéo Le Monde non listée dans les sources autorisées."
+        },
+        {
+          "phrase": "Le Conseil de sécurité s'est donné jusqu'à fin mars 2027 pour décider d'une éventuelle force de remplacement, indique RTS.",
+          "ecart": "L'ajout de '2027' est une inférence raisonnable (article daté du 31/12/2026) mais absente de l'extrait."
+        },
+        {
+          "phrase": "Beyrouth souhaite que l'armée libanaise prenne le relais, mais craint que ce retrait progressif ne facilite une reprise des hostilités.",
+          "ecart": "L'article simplifie en supprimant 'ne renforce l'occupation israélienne dans le sud du Liban, voire' et en fondant le souhait de remplacement sur 'ce que souhaite Beyrouth' (la force de remplacement), ce qui est un raccourci acceptable."
+        },
+        {
+          "phrase": "La FINUL conservera certaines missions temporaires, comme la liaison entre les armées libanaise et israélienne, jusqu'à sa liquidation prévue fin 2027.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_inventee",
+          "phrase_exacte": "Israël contrôle une bande frontalière de dix kilomètres de profondeur dans le sud du pays, correspondant à 6 % du territoire libanais, d'après Le Monde.",
+          "explication": "Le détail « dix kilomètres de profondeur » n'apparaît pas dans l'extrait de Le Monde [4] fourni (qui ne mentionne que le retrait de la FINUL et le vide sécuritaire) ; il figure dans une vidéo Le Monde non listée dans les sources autorisées. L'attribution à [4] d'un fait que cette source ne confirme pas dans les extraits disponibles constitue une attribution erronée."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le Conseil de sécurité s'est donné jusqu'à fin mars 2027 pour décider d'une éventuelle force de remplacement, indique RTS.",
+          "explication": "L'extrait RTS dit « jusqu'à fin mars » sans mentionner l'année 2027 ; l'ajout est une inférence plausible (article daté du 31/12/2026) mais le chiffre tel quel ne figure pas dans la source citée."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le mandat de la FINUL au Liban s'achève après 48 ans de déploiement",
+    "n_sources": 4,
+    "n_mots": 146,
+    "titre_rss": "Liban: «Se réveiller un matin et se dire que la Finul n’est plus là, c’est inimaginable»",
+    "matiere_faits_distincts": 2697,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "trump-droits-douane-15-pourcent-cuivre-raffine",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-01T08:23:03",
+    "article_type": "breve",
+    "titre": "Trump impose 15 % de droits de douane sur le cuivre raffiné importé",
+    "n_sources": 4,
+    "n_mots": 170,
+    "titre_rss": "États-Unis: Donald Trump impose des droits de douane de 15% sur le cuivre raffiné et affole les marchés",
+    "matiere_faits_distincts": 1544,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 2,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "turquie-autocar-tourisme-chute-ravin-23-morts",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T08:28:38",
+    "problemes_initiaux": 3,
+    "tentatives": 2,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon RTBF, Euronews, France 24 et 20 Minutes, l'accident s'est produit vers 2h24 du matin sur la route Erzurum-Tortum, dans le district de Tortum.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'autocar, qui transportait 45 passagers et trois membres du personnel, faisait partie d'un convoi touristique de sept véhicules organisé par l'agence Ahura Tours, basé à Diyarbakir, pour un séjour du Nouvel An en Géorgie.",
+          "ecart": "L'article dit 'convoi de sept véhicules organisé par Ahura Tours' alors que les sources indiquent que seuls quatre véhicules étaient d'Ahura Tours et que trois autres ont été rejoints depuis d'autres villes, avec incertitude sur leur appartenance à la même compagnie."
+        },
+        {
+          "phrase": "Environ 250 secouristes et policiers ont été mobilisés dans la neige.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Vingt personnes ont été déclarées mortes sur place et trois autres à l'hôpital.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Sept blessés, dont un enfant, ont été intubés et trois se trouvaient en état critique.",
+          "ecart": "L'article attribue ces chiffres sans distinction de source ; les sources primaires (RTBF, Euronews) ne mentionnent qu'une personne en état critique selon le gouverneur, tandis que le ministre de la Santé en citait trois. L'article fusionne deux bilans sans le préciser."
+        },
+        {
+          "phrase": "Le gouverneur d'Erzurum, Aydin Barus, a indiqué que la conduite du véhicule n'était pas adaptée aux conditions météorologiques.",
+          "ecart": "La source dit 'conditions routières et météorologiques', l'article ne retient que 'météorologiques'."
+        },
+        {
+          "phrase": "Le ministre de l'Intérieur, Mustafa Ciftci, a annoncé l'ouverture d'une enquête administrative.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'autocar, qui transportait 45 passagers et trois membres du personnel, faisait partie d'un convoi touristique de sept véhicules organisé par l'agence Ahura Tours, basé à Diyarbakir, pour un séjour du Nouvel An en Géorgie.",
+          "explication": "Les sources (RTBF, Euronews) indiquent que seuls quatre véhicules étaient partis de Diyarbakir avec Ahura Tours et que trois autres ont été rejoints depuis d'autres villes, sans que l'on sache s'ils appartenaient tous à Ahura Tours. L'article affirme que le convoi de sept véhicules était 'organisé par l'agence Ahura Tours', ce qui va au-delà de ce que les sources établissent."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Sept blessés, dont un enfant, ont été intubés et trois se trouvaient en état critique.",
+          "explication": "Les sources autorisées (RTBF, Euronews) ne mentionnent qu'une seule personne en état critique selon le gouverneur Aydin Barus. Le chiffre de trois blessés en état critique provient du ministre de la Santé Kemal Memisoglu dans une source non autorisée (TV5Monde). L'article fusionne des bilants de sources différentes sans distinguer les responsables ni signaler l'écart."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le gouverneur d'Erzurum, Aydin Barus, a indiqué que la conduite du véhicule n'était pas adaptée aux conditions météorologiques.",
+          "explication": "Les sources (RTBF, Euronews) citent le gouverneur disant que la conduite n'était pas adaptée aux 'conditions routières et météorologiques'. L'article omet 'routières', ce qui modifie le sens en ne retenant que la dimension météo."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Un autocar de tourisme chute dans un ravin en Turquie, 23 morts",
+    "n_sources": 4,
+    "n_mots": 149,
+    "titre_rss": "Turquie : un autocar de tourisme chute dans un ravin, 23 morts",
+    "matiere_faits_distincts": 2008,
+    "matiere_redondance": 0.06,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "guterres-quitte-onu-pollard-interim",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T08:47:44",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Antonio Guterres a quitté ses fonctions de secrétaire général de l'ONU le 31 décembre, après dix années de mandat marquées par une mobilisation continue sur le climat.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon La Croix, Le Monde et BFM TV, le Portugais a fait de la question climatique un axe structurant de ses deux mandats, multipliant les alertes publiques sur le réchauffement.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Avant de rendre la charge, il avait organisé un dernier sommet sur le climat à New York le 23 septembre 2026, selon Ouest-France.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "En l'absence d'accord sur son successeur, l'Assemblée générale de l'ONU a nommé Catherine Pollard secrétaire générale par intérim, du 1er janvier au 28 février 2027, sur recommandation du Conseil de sécurité, indique Vie publique.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "le Portugais a fait de la question climatique un axe structurant de ses deux mandats",
+          "explication": "Reprise mot pour mot de l'extrait du Monde [2] : « a fait de la question climatique un axe structurant de ses deux mandats » — même structure, même vocabulaire, sans guillemets."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_non_editoriale",
+          "phrase_exacte": "En l'absence d'accord sur son successeur, l'Assemblée générale de l'ONU a nommé Catherine Pollard secrétaire générale par intérim, du 1er janvier au 28 février 2027, sur recommandation du Conseil de sécurité, indique Vie publique.",
+          "explication": "La source [5] est une page d'index de rubrique (« Actualités - Relations internationales - Page 1 »), pas un article éditorial ; c'est un annuaire/agrégateur, pas une source journalistique ou institutionnelle au sens où elle apporte une information éditorialisée."
+        },
+        {
+          "bloc": 2,
+          "section": "positions",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "nb_sources indique 6 mais la source [6] (Banque mondiale, page biographique de Guterres) n'est citée dans aucune phrase du corps de l'article ; le nombre de sources effectivement utilisées est 5."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Antonio Guterres quitte l'ONU, Catherine Pollard assure l'intérim",
+    "n_sources": 6,
+    "n_mots": 114,
+    "titre_rss": "« Il a tenté » : le départ d'António Guterres laisse l'Onu sans boussole pour le climat",
+    "matiere_faits_distincts": 1139,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
   }
 ]
