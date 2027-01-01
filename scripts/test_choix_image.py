@@ -82,6 +82,14 @@ for q, ctx, alt in (("town street snow", "Fortes chutes de neige", "Snow on a to
                     ("alsace town street", "À Erstein, un courrier raciste", "Colorful town street in Colmar, France"),
                     ("man office building", "Le chômage recule", "Man Standing In Front Of Office Building At Night")):
     assert ci.note(alt, q, ctx) == ci.note(re.sub(r" (?:in|In|At) .*", "", alt) if "December" in alt else alt.lower(), q, ctx), alt
+# 01/01 : un feu d'artifice illustrait une explosion qui a fait 23 blessés ; des bouteilles, une loi sur les voitures.
+feu = "Colorful fireworks lighting up the night sky"
+assert ci.note(feu, "fireworks night sky", "Vingt-trois blessés dans l’explosion d’un feu de joie") < ci.NOTE_PASSABLE
+assert ci.note(feu, "fireworks night sky", "Auckland et Sydney ouvrent les célébrations du Nouvel An") >= ci.NOTE_MIN
+chaine = "Green glass bottles on an assembly line in a factory"
+assert ci.note(chaine, "car factory assembly line", "Trump signe une loi interdisant les voitures chinoises") < ci.NOTE_MIN
+assert ci.note(chaine, "glass bottles factory", "La consigne du verre revient") >= ci.NOTE_MIN
+
 # 29/12 : pas de photo de fête pour un décès, même demandée par la recherche.
 fete = "Elderly woman smiling holding a birthday cake"
 assert premier("elderly woman birthday", "La doyenne des Français est morte à 114 ans", fete)[0] < ci.NOTE_PASSABLE

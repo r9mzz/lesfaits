@@ -26,6 +26,8 @@ _INTRUS = {
                     r"adventur\w*|sunbath\w*|smiling|festive|party"),
     "personne": (2, r"man|men|woman|women|people|person|girl|boy|child|children|couple|portrait|"
                     r"businessm[ae]n|businesswom[ae]n|crowd|friends|tourists?|protest\w*|worker|workers"),
+    # 01/01 : « car factory assembly line » rendait une chaîne d'embouteillage.
+    "boisson": (3, r"bottles?|bottling|beers?|wines?|brewery"),
     "fiction": (3, r"toys?|figurines?|miniature|lego|illustration|render\w*|3d|cartoon"),
 }
 # Lieu nommé par la photo (anglais) → racines françaises cherchées dans la brève.
@@ -138,9 +140,10 @@ def _racines(texte: str) -> set[str]:
 # 29/12 : la mort de la doyenne des Français illustrée par une femme souriante qui tient
 # un gâteau d'anniversaire. Une photo de fête n'accompagne jamais un décès, même si la
 # recherche la demandait (« elderly woman birthday »).
-_DEUIL = re.compile(r"\b(?:morte?s?|d[ée]c[èe]s|d[ée]c[ée]d[ée]e?s?|tu[ée]e?s?|obs[èe]ques|deuil)\b")
+_DEUIL = re.compile(r"\b(?:morte?s?|d[ée]c[èe]s|d[ée]c[ée]d[ée]e?s?|tu[ée]e?s?|obs[èe]ques|deuil|"
+                    r"bless[ée]e?s?)\b")  # 01/01 : un feu d'artifice pour une explosion, 23 blessés
 _FETE = re.compile(r"\b(?:birthday|cakes?|cupcakes?|part(?:y|ies)|celebrat\w+|balloons?|wedding|bride|"
-                   r"smil(?:e|es|ing)|laugh\w*|cheerful\w*|happy|joyful\w*|festive)\b")
+                   r"smil(?:e|es|ing)|laugh\w*|cheerful\w*|happy|joyful\w*|festive|fireworks?)\b")
 
 
 def note(alt: str, requete: str, contexte: str = "", adresse: str = "") -> int:

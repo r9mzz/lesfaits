@@ -3497,3 +3497,12 @@ l'avait fait retirer.
   L'adresse est maintenant lue elle aussi.
 - Deux essais de mise en page montrés, aucun en ligne : une info par écran en couleurs pleines
   (refusé : « trop IA, trop de couleur »), puis un « juste milieu » sur fond blanc (avis attendu).
+
+## 01/01 — Une photo de fête pour des blessés
+
+- Un feu d'artifice illustrait l'explosion de Montataire (23 blessés) et une chaîne d'embouteillage
+  la loi sur les voitures chinoises. Cinq photos remplacées, notées dans le journal des corrections.
+- `_DEUIL` couvre aussi les blessés, `_FETE` les feux d'artifice, et une bouteille non demandée
+  compte comme un intrus.
+- Deux essais d'accueil de plus refusés, aucun en ligne : le « juste milieu » (trop de texte), puis
+  une seule carte par écran (« aucun rapport avec nos attentes de dépasser tous les journaux »).
