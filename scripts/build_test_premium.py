@@ -110,17 +110,15 @@ def _panneau(k: int, jour, du_jour: list, tous: list) -> tuple[str, str]:
             f'{"Voir les " + str(len(du_jour)) + " brèves du jour" if len(du_jour) > 1 else "Voir toutes les brèves"} →</a></div></div>', f'<div class="suite p{k}">{grille}</div>')
 
 
-# Notre méthode, montrée sur un vrai titre (01/01, Nahil : « un adjectif que tu barres », « mets la
-# source de la phrase »). Le titre est cité mot pour mot, avec son média, sa date et son lien ; le
-# nôtre est celui de la brève. test_build_test_premium.py vérifie chaque ligne.
-BREVE_MONTREE = "tgv-panne-paris-toulon-retards-ligne-sud-est"
+# Notre méthode, montrée sur un vrai titre (01/01, Nahil : « le choc pour les Français, par rapport à
+# les prix augmentent », « mets la source de la phrase »). Une seule phrase : on barre l'avis, il reste
+# l'info. Deux cadres et un mot barré (« massive ») : « pas le meilleur exemple et trop gros ».
+# Le titre est cité mot pour mot, avec son média, sa date et son lien ; un test vérifie chaque ligne.
 REGLES = """<section class="regles" aria-labelledby="regles-t">
 <h2 class="titre" id="regles-t">Comment on écrit une info</h2>
-<p class="rg-i">Une IA lit ce que plusieurs médias en disent et ne garde que les faits. Sans publicité, sans actionnaire, sans parti pris.</p>
-<div class="rg-c rg-non"><h3>Un titre lu ailleurs</h3><blockquote>« TGV Paris-Toulon: Panne <del>massive</del> provoque 8 heures de retard pour 500 passagers »</blockquote><p>« Massive » est un avis. On l’enlève.</p><a href="https://www.lematin.ch/story/galere-dans-un-tgv-passagers-au-milieu-de-nulle-part-les-pieds-dans-la-boue-103693478" target="_blank" rel="noopener nofollow">Le Matin, 29 décembre 2026 ↗</a></div>
-<div class="rg-c rg-oui"><h3>Le même fait, chez nous</h3><blockquote>« Un TGV Paris-Toulon en panne, <mark>500 passagers</mark> arrivés avec <mark>huit heures de retard</mark> »</blockquote><p>Des chiffres vérifiables. On les garde.</p><a href="/articles/tgv-panne-paris-toulon-retards-ligne-sud-est.html">Lire la brève →</a></div>
-<div class="rg-l"><h3>Nos sources</h3><ul><li>Le Monde, La Croix, RFI, Europe 1…</li><li>Les documents officiels</li><li>Au moins deux sources par info</li></ul></div>
-<div class="rg-l"><h3>Ce qu’on refuse</h3><ul><li>Une info vue dans un seul média</li><li>Les réseaux sociaux</li><li>Les sites de vente</li></ul></div>
+<blockquote>« <del>Mauvaise nouvelle pour des millions de Français :</del> le prix du gaz va augmenter de <mark>3,9 %</mark>… »</blockquote>
+<p class="rg-i">On barre l’avis, on garde le fait. <a href="https://www.lindependant.fr/2026/12/10/mauvaise-nouvelle-pour-des-millions-de-francais-le-prix-du-gaz-va-augmenter-de-39-au-1er-janvier-2027-13695638.php" target="_blank" rel="noopener nofollow">Titre de L’Indépendant, 10 décembre 2026 ↗</a></p>
+<dl><div><dt>Qui écrit</dt><dd>Une IA, sans publicité ni actionnaire</dd></div><div><dt>Nos sources</dt><dd>Deux au moins : Le Monde, La Croix, RFI…</dd></div><div><dt>Ce qu’on refuse</dt><dd>Les réseaux sociaux, les sites de vente</dd></div></dl>
 <a class="rg-m" href="/methode.html">Lire notre méthode →</a></section>"""
 
 
@@ -201,23 +199,19 @@ main.page *{box-sizing:border-box}
 .page .tout{font-size:16px;font-weight:500}
 .promesse{margin-top:8px!important;font-size:17.5px;line-height:1.45;color:#3B3C41}
 /* Notre méthode (01/01, Nahil : « il faut qu'on comprenne notre plus-value direct ») */
-.regles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:64px;padding:40px 44px 28px;border-radius:28px;background:#F4F4F5}
-.regles h2{font-size:27px;line-height:1.2}
-.rg-i{font-size:16.5px;line-height:1.5;color:#3B3C41;text-wrap:pretty}
-.regles h3{font-size:15px;font-weight:600;letter-spacing:-.015em}
-/* deux cadres jumeaux : titre, phrase, explication et lien tombent sur les mêmes lignes */
-.rg-c{display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:0;margin-top:10px;padding:22px 24px 10px;border-radius:20px;background:#fff}
-.regles blockquote{margin:10px 0 0;font-size:21px;font-weight:600;line-height:1.42;letter-spacing:-.025em;text-wrap:pretty}
-.rg-c p{margin-top:12px;font-size:16px;line-height:1.45}
+.regles{position:relative;margin-top:56px;padding:26px 32px 24px;border-radius:24px;background:#F4F4F5}
+.regles h2{font-size:19px;line-height:1.3}
+.regles blockquote{margin:14px 0 0;font-size:20px;font-weight:600;line-height:1.6;letter-spacing:-.022em;text-wrap:pretty}
+.regles :is(del,mark){padding:2px 7px;border-radius:7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.regles del{margin-right:3px;background:#FBE4E1;color:#B3261E;text-decoration:line-through;text-decoration-thickness:2px}
+.regles mark{background:#DDF1E5;color:#14593A}
+.rg-i{font-size:15px;color:#3B3C41}
 .page .regles a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--gris)}
-.rg-non h3,.rg-non p{color:#B3261E}
-.rg-oui h3,.rg-oui p{color:#1B7045}
-.regles del{padding:1px 7px;border-radius:7px;background:#FBE4E1;color:#B3261E;text-decoration:line-through;text-decoration-thickness:2.5px}
-.regles mark{padding:1px 7px;border-radius:7px;background:#DDF1E5;color:#14593A;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.rg-l{padding-top:16px}
-.regles ul{margin:6px 0 0;padding:0;list-style:none}
-.regles li{font-size:16.5px;line-height:1.7;color:#3B3C41}
-.page .regles .rg-m{justify-self:start;font-size:16px;font-weight:500;color:var(--v4-ink)}
+.page .rg-i a{margin-left:6px;text-decoration:none}
+.regles dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:10px 0 0}
+.regles dt{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.regles dd{margin:3px 0 0;font-size:15px;line-height:1.45;color:#3B3C41}
+.page .regles .rg-m{position:absolute;top:17px;right:32px;font-weight:500;color:var(--v4-ink)}
 @media(hover:hover){.li:hover .t,.une:hover h2{color:#55575D}}
 @media(hover:none){.une:active,.li:active,.regles a:active{opacity:.6}}
 @media(max-width:1000px){.pan{grid-template-columns:minmax(0,1fr)}.pan{gap:30px}}
@@ -244,16 +238,14 @@ main.page{padding:0 20px}
 .regles{order:1}
 .som{order:2;margin-top:34px}
 .suite{order:3}
-.regles{margin:30px -8px 0;padding:24px 12px 10px;border-radius:24px;grid-template-columns:minmax(0,1fr);gap:0}
-.regles h2{padding:0 8px;font-size:21px}
-.rg-i{margin-top:8px!important;padding:0 8px;font-size:16px}
-.rg-c{display:block;margin-top:12px;padding:16px 16px 4px;border-radius:16px}
-.regles blockquote{margin-top:6px;font-size:18px}
-.rg-c p{margin-top:8px;font-size:15.5px}
-.rg-l{padding:18px 8px 0}
-.regles ul{margin-top:2px}
-.regles li{font-size:16px;line-height:1.6}
-.page .regles .rg-m{margin:8px 0 0 8px}
+.regles{margin:28px -8px 0;padding:18px 18px 8px;border-radius:22px}
+.regles h2{font-size:18px}
+.regles blockquote{margin-top:8px;font-size:17px;line-height:1.62}
+.rg-i{margin-top:8px!important}
+.page .rg-i a{margin:-6px 0 0}
+.regles dl{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:4px}
+.regles dd{margin-top:1px}
+.page .regles .rg-m{position:static;margin-top:4px}
 .vi .t{margin-top:12px}
 .ph img{height:min(62vw,320px);border-radius:18px}
 .une h2{margin-top:16px;font-size:20.5px;line-height:1.22}

@@ -13,7 +13,7 @@ for faux in ("Maison-Blanche", "Washington Post", "Maquette", "votre@adresse"):
     assert faux not in page, f"texte d'exemple de la maquette resté : {faux}"
 assert "<script" not in page, "la page d'essai n'a aucun script : les jours s'ouvrent sans lui"
 assert not re.search(r'src="https?://|<link[^>]*https?://', page), "aucune ressource tierce"
-assert [u.split("/")[2] for u in re.findall(r'href="(https?://[^"]+)', page)] == ["www.lematin.ch"], "un seul lien sortant : le titre de presse cité"
+assert [u.split("/")[2] for u in re.findall(r'href="(https?://[^"]+)', page)] == ["www.lindependant.fr"], "un seul lien sortant : le titre de presse cité"
 for chemin in re.findall(r'(?:src|href)="/([^"#?]+)', page):
     assert (ROOT / chemin).exists(), f"lien interne cassé : /{chemin}"
 assert "plus fiable" not in page, "aucun classement de fiabilité affiché (21/12)"
@@ -52,23 +52,21 @@ assert 'class="promesse"' in b.MAIN and "sujets" not in b.MAIN, "« Par sujet »
 assert "overflow-x:auto" in b.STYLE, "sur téléphone les six photos se glissent, elles ne s'empilent pas"
 import collections
 import pipeline as pl
-gauche, droite = re.findall(r"<blockquote>(.*?)</blockquote>", b.REGLES)
+phrase, = re.findall(r"<blockquote>(.*?)</blockquote>", b.REGLES)
 texte = lambda x: re.sub(r"<[^>]+>", "", x).replace("\u00a0", " ").strip("« »").strip()
-# Le titre de presse : cité avec son média, sa date et son lien, un seul mot barré, que nos titres évitent aussi.
-assert re.search(r'href="https://www\.lematin\.ch/[^"]+"[^>]*>Le Matin, 29 décembre 2026', b.REGLES) and len(texte(gauche).split()) < 20
-mot, = re.findall(r"<del>(\w+)</del>", gauche)
-assert pl._TITRE_SENSATIONNALISTE_RE.search(mot) and not pl._TITRE_SENSATIONNALISTE_RE.search(texte(droite))
+# Le titre de presse : cité avec son média, sa date et son lien ; ce qu'on y barre, nos titres l'évitent aussi.
+assert re.search(r'href="https://www\.lindependant\.fr/2026/12/10/[^"]+"[^>]*>Titre de L’Indépendant, 10.décembre 2026', b.REGLES) and len(texte(phrase).split()) < 20
+barre, = re.findall(r"<del>(.*?)</del>", phrase)
+assert pl._TITRE_SENSATIONNALISTE_RE.search(barre) and not pl._TITRE_SENSATIONNALISTE_RE.search(texte(phrase.split("</del>")[1]))
 assert not [a["titre"] for a in publies if a.get("format") == "breve" and pl._TITRE_SENSATIONNALISTE_RE.search(a["titre"])]
 assert not pl._TITRE_SENSATIONNALISTE_RE.search("Un traité interdit les armes de destruction massive")
-# Le nôtre : mot pour mot le titre de la brève liée.
-droit = lambda x: x.replace("’", "'")
-assert droit(texte(droite)) == droit(next(a["titre"] for a in publies if a["slug"] == b.BREVE_MONTREE)) and f"/articles/{b.BREVE_MONTREE}.html" in b.REGLES
-# Deux listes jumelles, même nombre de lignes (« c'est pas aligné »).
-sources, refus = (re.findall(r"<li>(.*?)</li>", x) for x in re.findall(r"<ul>(.*?)</ul>", b.REGLES))
-assert len(sources) == len(refus) == 3
+# Trois lignes jumelles, presque de la même longueur (« c'est pas aligné »).
+trois = re.findall(r"<dd>(.*?)</dd>", b.REGLES)
+assert len(trois) == 3 and max(map(len, trois)) - min(map(len, trois)) <= 6, [len(x) for x in trois]
+sources = trois[1].split(":")[1].strip()
 cites = collections.Counter(m for a in publies if a.get("format") == "breve" for m in b.medias(a["slug"]))
-nommes = sources[0].rstrip("…").split(", ")
-assert len(nommes) == 4 and all(cites[m] >= 10 for m in nommes), {m: cites[m] for m in nommes}
+nommes = sources.rstrip("…").split(", ")
+assert len(nommes) == 3 and all(cites[m] >= 10 for m in nommes), {m: cites[m] for m in nommes}
 for site in ("x.com", "facebook.com", "tiktok.com", "amazon.fr", "fnac.com"):
     assert not pl._est_source_citables(f"https://www.{site}/a"), f"source refusée en vitrine mais admise : {site}"
 

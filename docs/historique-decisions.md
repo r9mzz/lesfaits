@@ -3513,7 +3513,9 @@ l'avait fait retirer.
 - « Par sujet » retiré de l'accueil (« troisième page, c'est trop »), encadré « Comment on écrit une info » ajouté.
   Première version en quatre petits textes : « pas aligné », « pas assez parlant ». Il montre maintenant un vrai
   titre de presse avec l'adjectif barré (« massive », pour un seul train en panne) et le nôtre sur le même fait.
-- Ce que l'encadré promet, le robot le tient : « massive », « gigantesque », « colossal » et « spectaculaire »
+  Puis : « pas le meilleur exemple et trop gros ». Une seule phrase, « Mauvaise nouvelle pour des millions de
+  Français » barré devant la hausse du prix du gaz ; 554 px de haut → 223.
+- Ce que l'encadré promet, le robot le tient : « mauvaise nouvelle », « coup dur », « massive », « gigantesque », « colossal » et « spectaculaire »
   sont refusés dans les titres (0 titre publié concerné sur 349).
 - La barre garde Brèves, Rubriques, Méthode et la recherche. Six rubriques dans la barre : refusé. Un volet de six
   photos sous « Rubriques » : refusé aussi (« dégueulasse »).

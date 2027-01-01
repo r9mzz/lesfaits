@@ -5052,7 +5052,8 @@ def sources_non_fusionnees(art: dict) -> list[str]:
 _TITRE_SENSATIONNALISTE_RE = re.compile(
     r"\b(?:bizarre|insolite|incroyable|improbable|hallucinant|dingue|choc|"
     r"stupéfiant|ahurissant|hallucinante|surprenant[e]?|inattendu[e]?|"
-    # 01/01 : l'accueil montre « massive » barré dans un titre de presse ; nous ne l'écrivons pas non plus.
+    # 01/01 : l'accueil barre « Mauvaise nouvelle » dans un titre de presse ; nous ne l'écrivons pas non plus.
+    r"mauvaise nouvelle|bonne nouvelle|mauvaise surprise|douche froide|coup dur|coup de massue|"
     r"(?<!destruction )massives?|gigantesques?|colossale?s?|spectaculaires?)\b",
     re.IGNORECASE,
 )
