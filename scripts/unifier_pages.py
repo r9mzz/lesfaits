@@ -9,21 +9,29 @@ SOC = [("https://www.instagram.com/lesfaits.info/","Instagram"),("https://vm.tik
 L = lambda h,t: f'<a href="/{h}.html">{t}</a>'
 S = lambda h,t: f'<a href="{h}" target="_blank" rel="noopener">{t}</a>'
 JS = r"""(function(){var $=function(i){return document.getElementById(i)},C={societe:"Société",science:"Science",economie:"Économie",tech:"Tech",sante:"Santé",environnement:"Environnement"},D=null;
-function ouvre(o){o.classList.add("o");o.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden"}
-function ferme(){document.querySelectorAll(".pg3-ov.o").forEach(function(o){o.classList.remove("o");o.setAttribute("aria-hidden","true")});document.documentElement.style.overflow=""}
+/* Menu et recherche : deux petits panneaux accrochés à la barre, qui ne bouge pas (01/01). */
+function ouvert(){return document.querySelector(".pg3-pn.o")}
+function ferme(){var o=ouvert();if(o)o.classList.remove("o");["pg3b","pg3c","pg3s"].forEach(function(i){$(i).setAttribute("aria-expanded","false")})}
+function ouvre(i,b){var o=$(i),d=o.classList.contains("o");ferme();if(d)return;
+if(i==="pg3m"&&$("pg3c").offsetWidth){var c=$("pg3c").getBoundingClientRect();o.style.left=c.left-o.parentNode.getBoundingClientRect().left+(c.width-o.offsetWidth)/2+"px"}else o.style.left="";
+o.classList.add("o");b.setAttribute("aria-expanded","true")}
 function data(cb){if(D)return cb(D);fetch("/data/articles.json").then(function(r){return r.json()}).then(function(d){D=(Array.isArray(d)?d:d.articles||[]);cb(D)})}
 window.pg3Carte=function(a){var c=C[a.categorie]||"",e=function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")};return '<a class="f-c r--'+a.categorie+'" href="/articles/'+a.slug+'.html"><span class="f-im"><img loading="lazy" src="/assets/images/'+a.slug+'-480.webp" alt="" onerror="this.remove()"></span><span class="f-tx"><span class="f-m"><b>'+c+'</b> · '+(a.nb_sources?a.nb_sources+' sources':(a.date||"").split(",")[0])+'</span><h3>'+e(a.titre)+'</h3></span></a>'};
 window.pg3Data=data;
-$("pg3b").onclick=function(){ouvre($("pg3m"))};$("pg3c").onclick=function(e){e.preventDefault();ouvre($("pg3m"))};
+["pg3b","pg3c"].forEach(function(i){$(i).onclick=function(e){e.preventDefault();ouvre("pg3m",this)}});
+document.addEventListener("click",function(e){if(ouvert()&&!e.target.closest(".pg3-pn,#pg3b,#pg3c,#pg3s"))ferme()});
+var large=innerWidth;addEventListener("resize",function(){if(innerWidth!==large){large=innerWidth;ferme()}});
 $("pg3a").onclick=function(e){if(history.length>1&&document.referrer.indexOf(location.origin+"/")===0){e.preventDefault();history.back()}};
-$("pg3s").onclick=function(){ouvre($("pg3r"));setTimeout(function(){$("pg3q").focus()},60);if(n($("pg3q").value.trim()).length<2)recents()};
-/* Champ vide : les derniers titres, plutôt qu'un écran blanc (22/12). */
-function recents(){data(function(d){if(n($("pg3q").value.trim()).length>1)return;$("pg3qn").textContent="Les plus récents";$("pg3qr").innerHTML=d.slice(0,4).map(function(a){return pg3Carte(a)}).join("")})}
-$("pg3q").onkeydown=function(e){if(e.key==="Enter"&&matchMedia("(pointer:coarse)").matches)this.blur()};
-document.querySelectorAll(".pg3-x").forEach(function(b){b.onclick=ferme});document.addEventListener("keydown",function(e){if(e.key==="Escape")ferme()});
+$("pg3s").onclick=function(){ouvre("pg3r",this);data(function(){});$("pg3q").focus()};
+$("pg3q").onkeydown=function(e){if(e.key!=="Enter")return;if(matchMedia("(pointer:coarse)").matches)return this.blur();var a=$("pg3qr").querySelector("a");if(a)a.click()};
+$("pg3x").onclick=ferme;document.addEventListener("keydown",function(e){var o=ouvert();if(e.key!=="Escape"||!o)return;ferme();(o.id==="pg3r"?$("pg3s"):$("pg3c").offsetWidth?$("pg3c"):$("pg3b")).focus()});
 var n=function(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")};
-$("pg3q").oninput=function(){var q=n(this.value.trim());data(function(d){if(q.length<2)return recents();var r=d.filter(function(a){return n(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||"")).indexOf(q)>=0});$("pg3qn").textContent=r.length?r.length+" résultat"+(r.length>1?"s":""):"Aucun article trouvé. Essayez un seul mot.";$("pg3qr").innerHTML=r.slice(0,24).map(function(a){return pg3Carte(a)}).join("")})};
-document.querySelectorAll(".pg3-nav a:not([id]),.pg3-pages a").forEach(function(a){if(a.pathname===location.pathname&&!a.hash)a.setAttribute("aria-current","page")});
+/* Rien tant qu'on n'a rien écrit, puis des titres, sans photo (01/01). */
+$("pg3q").oninput=function(){var q=n(this.value.trim()),c=$("pg3r").classList;if(q.length<2){c.remove("r");return}data(function(d){if(n($("pg3q").value.trim())!==q)return;
+var r=d.filter(function(a){return n(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||"")).indexOf(q)>=0}),z=function(a){return n(a.titre).indexOf(q)<0},e=function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")};
+r=r.filter(function(a){return !z(a)}).concat(r.filter(z));$("pg3qn").textContent=r.length?"":"Rien trouvé. Essayez un seul mot.";
+$("pg3qr").innerHTML=r.slice(0,20).map(function(a){return '<a href="/articles/'+a.slug+'.html">'+e(a.titre)+'<small><b class="r--'+a.categorie+'">'+(C[a.categorie]||"")+'</b> · '+e((a.date||"").split(",")[0].replace(/^1 /,"1er "))+'</small></a>'}).join("");$("pg3qr").scrollTop=0;c.add("r")})};
+document.querySelectorAll(".pg3-nav a:not([id]),.pg3-me a").forEach(function(a){if(a.pathname===location.pathname&&!a.hash)a.setAttribute("aria-current","page")});
 /* Safari et Firefox : la page visée est chargée dès qu'on pose le doigt (26/12). */
 if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))){var vus={};["touchstart","mouseover"].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest("a[href]");if(!a||a.origin!==location.origin||a.hash||a.target||!/(\/|\.html)$/.test(a.pathname)||vus[a.href])return;vus[a.href]=1;fetch(a.href).catch(function(){})},{passive:true})})}
 })();"""
@@ -31,7 +39,7 @@ def _svg(d, trait=2):
     return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
             f'stroke-width="{trait}" aria-hidden="true">{d}</svg>')
 # Six rubriques, même taille et même force : aucune n'est mise en avant. Des mots, pas
-# d'icônes (28/12, Nahil : « ça fait trop IA avec les logos »).
+# d'icônes (28/12 : « ça fait trop IA avec les logos ») ni de photos (01/01 : « dégueulasse »).
 def tuiles():
     return ('<nav class="tuiles" aria-label="Rubriques">'
             + "".join(f'<a class="rub r--{h.split("/")[-1]}" href="/{h}.html">{n}</a>' for h, n in RUB[1:])
@@ -39,19 +47,18 @@ def tuiles():
 _MARQUE = '<a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a>'
 _LOUPE = _svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>')
 BARRE = ('<!--pg3-barre--><div class="pg3-bar"><div class="pg3-in"><a href="/breves.html" class="pg3-ret" id="pg3a" aria-label="Retour">'+_svg('<path d="M19 12H5m6-6-6 6 6 6"/>')+'</a>'+_MARQUE
-  +'<nav class="pg3-nav" aria-label="Le journal">'+L("breves","Brèves")+'<a href="/breves.html" id="pg3c">Rubriques</a>'+L("methode","Méthode")+'</nav>'
-  '<span class="pg3-r"><button class="pg3-t" id="pg3s" aria-label="Chercher un sujet">'+_LOUPE+'Chercher un sujet</button>'
-  '<button class="pg3-t" id="pg3b" aria-label="Menu">'+_svg('<path d="M4 9h16M4 15h16"/>')+'</button></span></div></div>'
-  '<div class="pg3-ov" id="pg3m" aria-hidden="true"><div class="pg3-in pg3-ovh">'+_MARQUE+'<button class="pg3-t pg3-x">Fermer</button></div>'
-  '<div class="pg3-in pg3-ovc"><p>Rubriques</p>'+tuiles()
-  +'<nav class="pg3-pages" aria-label="Pages du journal"><a href="/">Aujourd’hui</a>'+L("breves","Toutes les brèves")+L("archive","Articles longs")+L("favoris","Mes favoris")
-  +'<a href="/#newsletter">Newsletter</a>'+L("methode","Notre méthode")+L("corrections","Corrections")+L("a-propos","À propos")+L("contact","Nous écrire")+'</nav></div></div>'
-  '<div class="pg3-ov" id="pg3r" aria-hidden="true"><div class="pg3-in pg3-ovh">'+_MARQUE+'<button class="pg3-t pg3-x">Fermer</button></div>'
-  '<div class="pg3-in"><label class="pg3-qb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pg3q" class="pg3-q" type="search" placeholder="Un sujet, un lieu, un nom…" aria-label="Rechercher" enterkeyhint="search" autocomplete="off"></label><p class="pg3-qn" id="pg3qn"></p><div class="f-grid" id="pg3qr"></div></div></div>'
+  +'<nav class="pg3-nav" aria-label="Le journal">'+L("breves","Brèves")+'<a href="/breves.html" id="pg3c" role="button" aria-expanded="false" aria-controls="pg3m">Rubriques</a>'+L("methode","Méthode")+'</nav>'
+  '<span class="pg3-r"><button class="pg3-t" id="pg3s" aria-label="Chercher un sujet" aria-expanded="false" aria-controls="pg3r">'+_LOUPE+'Chercher un sujet</button>'
+  '<button class="pg3-t" id="pg3b" aria-label="Menu" aria-expanded="false" aria-controls="pg3m">'+_svg('<path d="M4 9h16"/><path d="M4 15h16"/>')+'</button></span>'
+  # Les pages du journal ne sont dans le menu que sur téléphone, où la barre n'a pas la place.
+  '<div class="pg3-pn pg3-me" id="pg3m"><nav class="pg3-pages" aria-label="Pages du journal">'+L("breves","Brèves")+L("methode","Méthode")+'</nav>'+tuiles()+'</div>'
+  '<div class="pg3-pn pg3-sr" id="pg3r"><label class="pg3-qb">'+_LOUPE+'<input id="pg3q" class="pg3-q" type="search" placeholder="Chercher un sujet" aria-label="Chercher un sujet" enterkeyhint="search" autocomplete="off"></label>'
+  '<button class="pg3-t" id="pg3x" aria-label="Fermer">'+_svg('<path d="M7 7l10 10M17 7 7 17"/>', 1.7)+'</button>'
+  '<div class="pg3-res"><p class="pg3-qn" id="pg3qn" role="status"></p><div id="pg3qr"></div></div></div></div></div>'
   '<script>'+JS+'</script><!--/pg3-barre-->')
 PIED = ('<!--pg3-pied--><footer class="pg3-foot"><div class="pg3-in"><div class="pg3-fb"><a href="/" class="pg3-brand">'+LOGO+'<span><b>les</b>faits</span></a><p>Journal français rédigé par IA, vérifié en trois passes. Sans publicité, sans actionnaires, sans cookie de pistage.</p></div>'
   '<div><h4>Rubriques</h4>'+"".join(L(h,t) for h,t in RUB)+'</div>'
-  '<div><h4>Le journal</h4>'+L("archive","Tous les articles")+L("methode","Notre méthode")+L("corrections","Corrections publiques")+L("a-propos","À propos")+'<a href="/feed.xml">Flux RSS</a><a href="/#newsletter">Newsletter</a></div>'
+  '<div><h4>Le journal</h4>'+L("archive","Tous les articles")+L("favoris","Mes favoris")+L("methode","Notre méthode")+L("corrections","Corrections publiques")+L("a-propos","À propos")+'<a href="/feed.xml">Flux RSS</a><a href="/#newsletter">Newsletter</a></div>'
   '<div><h4>Réseaux</h4>'+"".join(S(h,t) for h,t in SOC)+'</div>'
   '<div><h4>Contact</h4>'+L("contact","Nous écrire")+'<a href="/contact.html#erreur">Signaler une erreur</a>'+L("mentions-legales","Mentions légales")+L("confidentialite","Confidentialité")+L("cgu","CGU")+'</div></div>'
   '<div class="pg3-in pg3-bas"><span>© Les Faits · CC BY-NC-ND 4.0</span><span>Protocole éditorial v1.2</span></div></footer><!--/pg3-pied-->')
@@ -338,7 +345,7 @@ def _remplacer_div(t, debut, nouveau):
             return t[:i] + nouveau + t[i + m.end():]
     return t
 
-V4 = '<link rel="stylesheet" href="/src/v4.css?v=15"/>'
+V4 = '<link rel="stylesheet" href="/src/v4.css?v=16"/>'
 def v4(t):
     """Feuille v4 après style.css, et retrait des emoji d'interface (15/12)."""
     t = re.sub(r'<link rel="stylesheet" href="/src/v4\.css[^"]*"/>', '', t)

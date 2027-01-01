@@ -31,7 +31,6 @@ body.pg3 h1,body.pg3 h2,body.pg3 h3,body.pg3 h4{font-family:var(--v4-sans)}
 .pg3-brand span b{font-weight:800!important;color:var(--v4-ink)!important}
 .pg3-brand span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--v4-accent);margin-left:2px}
 .pg3-t{font-size:15px!important;color:var(--v4-ink2)!important}
-.pg3-ov{background:#fff!important}
 .pg3-q{font-weight:700!important}
 
 /* ── pied ──────────────────────────────────────────────────────────────── */
@@ -399,22 +398,10 @@ body{letter-spacing:0}
 /* 14. TÉLÉPHONE (22/12) — pas de carré bleu quand on touche un élément */
 html,a,button,label,input,select,textarea,summary,[role=button]{-webkit-tap-highlight-color:transparent}
 @media(hover:none){.card3:active,.premium main.page .carte:active{transform:scale(.985)}.premium main.page .fil a:active{opacity:.6}}
-.pg3-ovh .pg3-x{height:44px;margin:0;padding:0 18px!important;border-radius:15px!important;background:#F4F4F5!important;font-size:15px!important;font-weight:500!important}
-.pg3-qb{display:block;position:relative;max-width:640px;margin-top:20px}
-.pg3-qb svg{display:block;position:absolute;left:20px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--v4-muted);pointer-events:none}
-.pg3-ov input.pg3-q{display:block;width:100%;height:56px;padding:0 20px 0 50px!important;font:400 17px var(--v4-sans)!important;letter-spacing:0!important;border:0!important;border-radius:18px!important;background:#F4F4F5!important;outline:0}
-.pg3-ov input.pg3-q:focus{box-shadow:0 0 0 1.5px var(--v4-ink)!important}
 .art__reading-time{font-size:inherit!important}
 .art__related-card div[style*="font-size:10px"]{font-size:13px!important}
 @media(max-width:640px){
  .pg3-in{padding-left:20px!important;padding-right:20px!important}
-
- /* écran de recherche. Sélecteurs SANS .pg3 : l'accueil (body.a3.premium) ne
-    l'a pas, et son champ restait à 32 px, coupé au bord (22/12). */
- .pg3-ov{background:var(--v4-bg)!important}
- .pg3-ovh{position:sticky;top:0;z-index:2;height:56px;background:var(--v4-bg)}
- .pg3-qb{margin-top:8px}
- .pg3-ov .pg3-qn{font-size:14px;margin:18px 0 12px}
 
  /* filtres sur une ligne, qui glisse sous le doigt */
  .pg3 main nav[style*="gap:24px"]{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:8px!important;margin:0 -20px 8px!important;padding:12px 20px}
@@ -527,14 +514,52 @@ body{letter-spacing:-.008em}
 }
 @media(hover:none){.pg3-r .pg3-t:active,.pg3-ret:active{transform:scale(.92)}}
 
-/* menu : les rubriques en couleur, puis les pages du journal */
-.pg3-ov{overflow-y:auto}
-.pg3-ovh{height:88px}
-.pg3-ovc{display:block;flex:none;padding-top:20px;padding-bottom:56px}
-.pg3-ovc>p{margin:0 0 14px;font-size:15px;font-weight:600}
-.pg3-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));column-gap:24px;margin-top:36px}
-.pg3-pages a{opacity:1;display:flex;align-items:center;min-height:52px;border-top:1px solid #EDEDED;font-size:16.5px;font-weight:500;color:var(--v4-ink);text-decoration:none}
-@media(max-width:860px){.pg3-ovh{height:64px}.pg3-ovc{padding-top:8px}.pg3-pages{grid-template-columns:1fr 1fr;margin-top:28px}}
+/* Rubriques et recherche (01/01, Nahil : « le menu rubrique, il est pas beau », « la recherche, elle
+   est bizarre ») : plus d'écran qui s'ouvre. Un petit panneau sous le mot, et le champ de la barre où
+   l'on écrit directement. La barre ne change pas. */
+.pg3-bar>.pg3-in{position:relative}
+.pg3-pn{position:absolute;z-index:2;opacity:0;visibility:hidden;transition:opacity .12s,visibility 0s .12s}
+.pg3-pn.o{opacity:1;visibility:visible;transition:opacity .12s}
+.pg3-me,.pg3-res{border-radius:20px;background:#fff;box-shadow:0 0 0 1px #0E0F120D,0 18px 50px -8px #0E0F1230}
+.pg3-me{top:74px;width:216px;padding:8px}
+.pg3-me a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;opacity:1;font-size:16px;font-weight:500;letter-spacing:-.015em;color:var(--v4-ink);text-decoration:none}
+.tuiles{display:block}
+.pg3-me .rub{color:var(--r)}
+.pg3-me a[aria-current]{background:var(--t,#F4F4F5)}
+.pg3-pages{display:none}
+.pg3-nav a[aria-expanded=true]{color:var(--v4-ink);background:#F4F4F5}
+.pg3-sr{top:22px;right:28px;width:226px}
+.pg3-qb{display:block;position:relative}
+.pg3-qb svg{position:absolute;left:15px;top:50%;width:21px;height:21px;margin-top:-10.5px;color:var(--v4-ink);pointer-events:none}
+.pg3-sr input.pg3-q{display:block;width:100%;height:44px;margin:0;padding:0 40px 0 46px!important;font:400 15px var(--v4-sans)!important;letter-spacing:0!important;color:var(--v4-ink)!important;border:0!important;border-radius:14px!important;background:#F4F4F5!important;outline:0;box-shadow:none!important;-webkit-appearance:none;appearance:none}
+.pg3-sr input.pg3-q::placeholder{color:#8A8C92;opacity:1}
+.pg3-sr input.pg3-q::-webkit-search-cancel-button{display:none}
+#pg3x{position:absolute;right:0;top:0;display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;color:var(--gris)!important}
+#pg3x svg{width:20px;height:20px}
+.pg3-res{display:none;position:absolute;right:0;top:52px;width:400px;padding:8px}
+.pg3-sr.r .pg3-res{display:block}
+.pg3-res>div{max-height:min(62vh,470px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.pg3-res a{display:block;padding:10px 14px 11px;border-radius:12px;opacity:1;font-size:15.5px;font-weight:500;line-height:1.32;letter-spacing:-.015em;color:var(--v4-ink);text-decoration:none;text-wrap:pretty}
+.pg3-res small{display:block;margin-top:3px;font-size:13.5px;font-weight:400;letter-spacing:0;color:var(--gris)}
+.pg3-res small b{font-weight:500;color:var(--r)}
+.pg3-res .pg3-qn{margin:0;padding:12px 14px;font-size:15px;color:var(--gris)}
+.pg3-res .pg3-qn:empty{display:none}
+#pg3b path{transform-origin:12px 12px;transition:transform .15s}
+#pg3b[aria-expanded=true] path{transform:translateY(3px) rotate(45deg)}
+#pg3b[aria-expanded=true] path+path{transform:translateY(-3px) rotate(-45deg)}
+@media(hover:hover){.pg3-me a:hover,.pg3-res a:hover{background:var(--t,#F4F4F5)}}
+@media(hover:none){.pg3-me a:active,.pg3-res a:active{background:var(--t,#F4F4F5)}}
+@media(max-width:860px){
+ .pg3-me{top:60px;right:12px;width:232px}
+ .pg3-me a{font-size:17px;min-height:46px}
+ .pg3-pages{display:block;padding-bottom:8px}
+ /* sur téléphone, le champ prend la place de la barre, sans rien couvrir d'autre */
+ .pg3-sr{inset:0 0 auto;width:auto;padding:10px 12px;background:#fff}
+ .pg3-sr input.pg3-q{font-size:16px!important}
+ #pg3x{right:12px;top:10px}
+ .pg3-res{left:12px;right:12px;top:62px;width:auto}
+ .pg3-res a{font-size:16px}
+}
 
 /* carte : la photo d'abord, un titre court dessous */
 .f-c{display:flex;flex-direction:column;padding:8px;border-radius:26px;background:var(--t,#F4F4F5);color:var(--v4-ink);text-decoration:none;transition:transform .15s}
@@ -718,15 +743,11 @@ body{letter-spacing:-.008em}
  :is(.pg3,.premium) .nl-compact__inner{padding:26px 20px!important;border-radius:28px!important}
 }
 
-.pg3-ov{transition-duration:.15s,.15s,0s;transition-delay:0s,0s,.15s}
-.pg3-ov.o{transition-duration:.15s;transition-delay:0s}
 @media(prefers-reduced-motion:reduce){.f-c{transition:none}}
 
 /* ═══ 16. VERSION VALIDÉE EN IMAGES LE 29/12 (Nahil, sur celle du 27 : « ça fait trop IA
    avec les logos et tout, et c'est trop court »). Ni icône, ni carton pastel, ni numéro :
    la photo, le texte, et la couleur sur le nom de la rubrique. Passe après le § 15. */
-.tuiles{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 56px}
-.rub{display:flex;align-items:center;min-height:52px;opacity:1;color:var(--r)!important;font-size:26px;font-weight:600;letter-spacing:-.035em;text-decoration:none}
 /* cartes : la photo, puis le titre, sur la page */
 .f-c{padding:0;border-radius:0;background:none}
 .f-im{aspect-ratio:3/2;border-radius:16px;background:#F2F2F3}
@@ -799,7 +820,7 @@ body{letter-spacing:-.008em}
  .breve .art>.sources{grid-column:1;grid-row:2}
  .breve .art>.br-col{grid-column:2;grid-row:1/span 2}
 }
-@media(max-width:860px){.tuiles{grid-template-columns:repeat(2,auto);gap:0 44px}.rub{font-size:23px}.f-grid{gap:30px}}
+@media(max-width:860px){.f-grid{gap:30px}}
 @media(max-width:640px){
  .article__hero{margin:0 -20px!important}
  .breve .art__hero,.art__hero{aspect-ratio:4/3!important;border-radius:0!important}

@@ -3517,3 +3517,5 @@ l'avait fait retirer.
   sont refusés dans les titres (0 titre publié concerné sur 349).
 - La barre garde Brèves, Rubriques, Méthode et la recherche. Six rubriques dans la barre : refusé. Un volet de six
   photos sous « Rubriques » : refusé aussi (« dégueulasse »).
+- À la place : un petit panneau de six mots en couleur sous « Rubriques », et la recherche s'écrit dans le champ de la
+  barre, titres dessous, rien tant qu'on n'a rien écrit (« plus récents, moi j'aime pas du tout »). Plus d'écran plein.

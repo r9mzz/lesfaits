@@ -22,7 +22,7 @@ def regles(selecteur, feuille=css):
 
 
 # Les menus sont des <nav> : ils héritent de « nav a{opacity:.6} » (style.css), sous 3:1.
-for menu in (".pg3-nav a", ".rub", ".pg3-pages a"):
+for menu in (".pg3-nav a", ".pg3-me a", ".pg3-res a"):
     assert re.search(r"opacity:1", regles(menu)), f"{menu} redevient gris pâle"
 # Une seule colonne de grandes cartes sur téléphone (27/12 : « petites images, grand texte »).
 telephone = "".join(re.findall(r"@media\(max-width:640px\)\{(.*?)\n\}", tel, re.S))
@@ -38,9 +38,14 @@ assert "@media(max-width:640px)" in b.STYLE and ".pan{grid-template-columns:minm
 
 # Demande de Nahil (22/12) : pas de carré bleu quand on touche un élément.
 assert re.search(r"html,a,button[^{]*\{-webkit-tap-highlight-color:transparent\}", tel)
-# Recherche : l'accueil n'a pas la classe .pg3, la règle ne doit pas en dépendre.
-assert re.search(r"^\.pg3-ov input\.pg3-q\{[^}]*font:400 17px", tel, re.M), "le champ de recherche redevient géant sur l'accueil"
-assert 'id="pg3q"' in u.BARRE and "recents()" in u.JS
+# Recherche : l'accueil n'a pas la classe .pg3, la règle ne doit pas en dépendre. 16 px sur
+# téléphone, sinon l'iPhone zoome dans la page dès qu'on touche le champ.
+assert re.search(r"^\.pg3-sr input\.pg3-q\{[^}]*font:400 15px", css, re.M) and re.search(r"^ \.pg3-sr input\.pg3-q\{font-size:16px", css, re.M), "le champ de recherche redevient géant sur l'accueil"
+assert 'id="pg3q"' in u.BARRE
+# 01/01, Nahil : « plus récents, moi j'aime pas du tout » ; les six photos, « dégueulasse » ; plus d'écran plein.
+assert "récents" not in u.JS and "recents" not in u.JS and "pg3-ov" not in u.BARRE + u.JS + css
+assert "<img" not in u.BARRE.split("<script>")[0], "pas de photo dans le menu"
+assert re.search(r"\.pg3-pn\{position:absolute", css) and u.BARRE.count('aria-expanded="false"') == 3
 
 # Crédit photo lisible sous l'image : obligation des licences libres, et le lecteur
 # doit savoir qu'une photo de banque d'images n'est pas une photo de l'événement.
