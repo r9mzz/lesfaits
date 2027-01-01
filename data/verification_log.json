@@ -119592,5 +119592,571 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "macron-derniers-voeux-bilan-deux-quinquennats",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T17:12:18",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Emmanuel Macron a présenté le 31 décembre ses derniers vœux aux Français, à l'issue de ses deux quinquennats, reconnaissant ne pas avoir « tout réussi » tout en défendant le bilan de dix années de présidence.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Il a regretté de ne pas avoir réussi à convaincre les Français de la nécessité de reculer l'âge de la retraite.",
+          "ecart": "L'article dit 'reculer l'âge de la retraite' alors que les sources disent 'travailler plus longtemps' et 'préserver le système de retraite'. Ce n'est pas exactement la même affirmation : 'travailler plus longtemps' peut impliquer d'autres leviers que le seul recul de l'âge légal."
+        },
+        {
+          "phrase": "Trois vœux ont été formulés pour 2027 : unité, paix et esprit de résistance.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le chef de l'État a appelé à préserver le scrutin « des ingérences et manipulations », affirmant que « le vote est un acte de résistance ».",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les deux tours de la présidentielle sont fixés aux 11 et 25 avril 2027, selon Radio France.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Il a regretté de ne pas avoir réussi à convaincre les Français de la nécessité de reculer l'âge de la retraite.",
+          "explication": "Les sources [1] et [2] disent que Macron a regretté de ne pas avoir réussi à convaincre qu'il fallait « travailler plus longtemps » et « préserver le système de retraite », ce qui n'est pas strictement équivalent à « reculer l'âge de la retraite » — la réforme de 2023 a effectivement reculé l'âge légal, mais le regret formulé par Macron porte sur l'ensemble de la réforme (allongement de la durée de cotisation, etc.), pas uniquement sur l'âge."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le chef de l'État a appelé à préserver le scrutin « des ingérences et manipulations », affirmant que « le vote est un acte de résistance ».",
+          "explication": "La source [1] mentionne des réactions de Jean-Luc Mélenchon et Fabien Roussel aux vœux de Macron ; l'article ne rapporte aucune de ces réactions ni n'indique qu'elles n'étaient pas disponibles."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Les deux tours de la présidentielle sont fixés aux 11 et 25 avril 2027, selon Radio France.",
+          "explication": "La source [3] indique qu'il s'agit d'une « décision du gouvernement d'avancer les dates », ce qui suggère une décision récente (potentiellement soumise à validation constitutionnelle ou au Conseil constitutionnel) ; l'article la présente comme un fait acquis et définitif sans préciser la nature exacte de cette décision ni son statut juridique."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Emmanuel Macron présente ses derniers vœux et dresse le bilan de dix ans",
+    "n_sources": 4,
+    "n_mots": 108,
+    "titre_rss": "Pour ses derniers vœux aux Français, Emmanuel Macron dresse le bilan de sa présidence",
+    "matiere_faits_distincts": 1690,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "avalanche-cachemire-indien-31-morts-26-disparus",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T17:17:45",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Une avalanche survenue le 27 décembre dans le village de Gurez Sheikh, au Cachemire indien, a fait au moins 31 morts et 26 disparus, ont annoncé les autorités le 1er janvier.",
+          "ecart": "Le nom du village est donné comme « Gurez Sheikh » alors que la source dit « GG Sheikh […] à l'extrémité orientale de celle de Gurez ». Gurez est le nom de la vallée, pas une partie du nom du village."
+        },
+        "faits_1": {
+          "phrase": "Selon La Croix, Libération et Radio-Canada, environ 163 personnes se trouvaient dans la zone au moment de l'avalanche, dont 107 ont été secourues.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Des hélicoptères transportant des secouristes et du matériel de première nécessité restaient en attente à Bandipore, à environ 120 kilomètres du village.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "En raison de l'impraticabilité des routes, les équipes de secours ont progressé à pied pendant la nuit avant d'ouvrir un accès au village sinistré.",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "Le ministère indien de la Défense a déployé l'armée de l'air, l'armée de terre et des équipes locales, et des opérations sont en cours pour dégager une piste d'atterrissage à l'aéroport militaire de Kargil, dans le Ladakh voisin.",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "Plusieurs autres villages de la vallée de Gurez restent coupés du reste du monde.",
+          "ecart": ""
+        },
+        "faits_6": {
+          "phrase": "La tempête qui frappe le Cachemire depuis le 25 décembre a apporté plus de 370 millimètres de neige et de pluie, un niveau sans précédent depuis 56 ans, selon le service météorologique local cité par Radio-Canada.",
+          "ecart": ""
+        },
+        "faits_7": {
+          "phrase": "De nouveaux épisodes de neige et de pluie sont attendus à partir du 4 janvier.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Une avalanche survenue le 27 décembre dans le village de Gurez Sheikh, au Cachemire indien, a fait au moins 31 morts et 26 disparus, ont annoncé les autorités le 1er janvier.",
+          "explication": "La source [1] nomme le village « GG Sheikh, située dans la vallée de Tulail, à l'extrémité orientale de celle de Gurez ». L'article fusionne le nom du village (GG Sheikh) avec celui de la vallée (Gurez) pour produire un toponyme inexistant, « Gurez Sheikh », ce qui est une déformation factuelle du lieu."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, Libération et Radio-Canada, environ 163 personnes se trouvaient dans la zone au moment de l'avalanche, dont 107 ont été secourues.",
+          "explication": "La source [1] (La Croix) et la dépêche non citée de TV5Monde sont deux reprises mot pour mot de la même dépêche AFP (mêmes citations du communiqué de l'armée indienne, du parlementaire Nazir Ahmad Khan, d'Omar Abdullah, etc.). Libération [2] et Radio-Canada [3] relayent également des dépêches AFP. Les trois sources listées ne sont donc pas trois sources indépendantes mais des reprises d'un même fil, ce qui affecte la qualification « secondaire : 2, tertiaire : 1 » et le seuil de publication."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Avalanche dans le Cachemire indien : 31 morts et 26 disparus recensés",
+    "n_sources": 3,
+    "n_mots": 203,
+    "titre_rss": "Avalanche dans le Cachemire indien : le bilan passe à 31 morts et 26 disparus",
+    "matiere_faits_distincts": 1835,
+    "matiere_redondance": 0.08,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "ue-arret-importations-gnl-russe-janvier-2027",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-01T17:28:41",
+    "article_type": "breve",
+    "titre": "L'UE cesse ses importations de gaz naturel liquéfié russe depuis le 1er janvier 2027",
+    "n_sources": 4,
+    "n_mots": 167,
+    "titre_rss": "L'Union européenne met fin à ses importations de gaz naturel liquéfié russe",
+    "matiere_faits_distincts": 1436,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 6,
+    "nature_contenu": "decision_officielle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "cyberattaques-lecornu-cellule-crise-lundi",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T17:32:29",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Le Premier ministre Sébastien Lecornu a annoncé le 31 décembre la convocation d'une cellule interministérielle de crise lundi, face à une vague de cyberattaques visant plusieurs services publics français.",
+          "ecart": ""
+        },
+        {
+          "phrase": "plusieurs services numériques publics ont été suspendus par précaution, dont le site des impôts et l'ensemble des sites ouverts au public du ministère de l'Intérieur, fermés pour trois jours.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le parquet de Paris a réuni dans une même enquête les intrusions ayant visé l'Assemblée nationale, le site du cadastre, celui des permis de conduire et le site d'information de Parcoursup, un même acteur malveillant étant soupçonné.",
+          "ecart": "La source utilise le conditionnel « pourrait se cacher » et met « même acteur malveillant » entre guillemets ; l'article reformule en fait établi avec « étant soupçonné », durcissant le niveau de preuve."
+        },
+        {
+          "phrase": "Lecornu a demandé à l'ANSSI de réévaluer son appréciation sur le vote électronique avant la présidentielle et les législatives.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Environ 1,5 million d'électeurs sont concernés, soit une soixantaine de communes disposant de machines à voter, ainsi que les Français de l'étranger pour le scrutin législatif.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le chef du gouvernement a indiqué vouloir faire la transparence sur les incidents survenus ces derniers jours.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le parquet de Paris a réuni dans une même enquête les intrusions ayant visé l'Assemblée nationale, le site du cadastre, celui des permis de conduire et le site d'information de Parcoursup, un même acteur malveillant étant soupçonné.",
+          "explication": "La source [1] utilise le conditionnel (« Un « même acteur malveillant » pourrait se cacher derrière les récentes cyberattaques ») et met l'expression entre guillemets, indiquant une hypothèse ; l'article reformule en fait établi avec « étant soupçonné », durcissant le niveau de preuve de la source."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, France Info et Le Monde, plusieurs services numériques publics ont été suspendus par précaution",
+          "explication": "Les trois sources (La Croix, France Info, Le Monde) rapportent le même événement (annonce de Lecornu le 31 décembre) et les extraits montrent qu'elles recoupent largement les mêmes faits ; elles sont comptées comme trois sources secondaires indépendantes alors qu'elles dérivent vraisemblablement d'une même déclaration gouvernementale, ce qui ne constitue qu'une seule source primaire (l'annonce du Premier ministre)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Cyberattaques : Lecornu annonce une cellule interministérielle de crise lundi",
+    "n_sources": 3,
+    "n_mots": 166,
+    "titre_rss": "Cyberattaques : Lecornu annonce qu’il présidera lundi matin une cellule interministérielle de crise",
+    "matiere_faits_distincts": 447,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "ventes-voitures-neuves-france-rebond-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T17:39:01",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Les hybrides ont représenté 47,2 % des immatriculations sur l'année, devant l'électrique (34,9 %).",
+          "ecart": ""
+        },
+        {
+          "phrase": "Au mois de décembre, les immatriculations ont progressé de 18,3 % pour atteindre 204 597 unités, mais la part de l'électrique y est retombée à 43 %, après un pic à 47 % en novembre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La porte-parole de la Plateforme automobile (PFA) a souligné que ce rebond profite davantage aux constructeurs étrangers, notamment chinois, dont la part de marché atteint 12 %.",
+          "ecart": "La source attribue la dynamique de décembre spécifiquement ; l'article généralise à l'ensemble du rebond annuel."
+        },
+        {
+          "phrase": "Flavien Neuvy, économiste et directeur de l'observatoire Cetelem, a jugé auprès de l'AFP qu'« un cap a été franchi » pour les immatriculations de voitures électriques.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon ICI, la part de marché des constructeurs chinois a triplé en deux ans au niveau européen, passant de 3 à 10 %, d'après l'ACEA.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon La Croix, Europe 1 et ICI, 1 739 059 voitures particulières ont été immatriculées en France en 2026, soit une hausse de 6,55 % par rapport à 2025, portée par l'essor des véhicules électriques.",
+          "explication": "Les trois sources (La Croix, Europe 1, ICI) reprennent la même dépêche AFP basée sur les chiffres de la PFA ; elles ne constituent qu'une seule source primaire relayée trois fois, et non trois sources indépendantes, ce qui fausse le comptage de sources et le champ nb_sources."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les ventes de voitures neuves rebondissent de 6,55 % en France en 2026",
+    "n_sources": 3,
+    "n_mots": 157,
+    "titre_rss": "Automobile : les ventes de voitures neuves ont rebondi de 6,55 % en 2026",
+    "matiere_faits_distincts": 1071,
+    "matiere_redondance": 0.13,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "iran-dement-fourniture-armes-cuba-accusations-etats-unis",
+    "statut": "rejete_qualite",
+    "date": "2027-01-01T17:56:01",
+    "problemes_initiaux": 2,
+    "tentatives": 3,
+    "problemes_restants": 1,
+    "bloquants_restants": 1,
+    "bloquants_types": [
+      "sens_different"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "sens_different",
+        "description": "la phrase fait croire que le démenti a été prononcé le 1er janvier, alors que la source dit qu'il l'a été « dans une interview télévisée jeudi soir » (le 1er janvier étant la date de publication de la dépêche, soit le le",
+        "phrase": "Le porte-parole du ministère iranien des Affaires étrangères a démenti le 1er janvier toute fourniture d'armes ou de drones à Cuba, qualifiant les accusations américaines de mensonge éhonté, quelques jours après les frap"
+      }
+    ],
+    "types_restants": [
+      "sens_different"
+    ],
+    "article_type": "breve",
+    "titre": "L'Iran dément toute fourniture d'armes à Cuba après les frappes américaines",
+    "n_sources": 5,
+    "n_mots": 195,
+    "titre_rss": "L'Iran dément avoir fourni des armes à Cuba après des accusations américaines",
+    "matiere_faits_distincts": 1378,
+    "matiere_redondance": 0.08,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      1,
+      1
+    ]
+  },
+  {
+    "slug": "conseil-constitutionnel-budget-2027-censure-taxe-lapin",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T18:06:26",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Le 30 décembre 2026, le Conseil constitutionnel a validé l'essentiel des budgets de l'État et de la Sécurité sociale pour 2027, censurant uniquement la « taxe lapin », pénalité destinée aux patients manquant leurs rendez-vous médicaux.",
+          "ecart": "Le résumé dit « censurant uniquement la taxe lapin » alors que la source [2] dit « ne repoussant que quelques dispositions, notamment la taxe lapin » et mentionne aussi les cavaliers budgétaires. Le résumé omet ces autres censures et restreint à tort la censure à la seule taxe lapin."
+        },
+        "fait1": {
+          "phrase": "Selon LCP, La Croix et Le Monde, les deux textes, adoptés le 18 décembre après de multiples recours au 49.3, pourront désormais être promulgués.",
+          "ecart": ""
+        },
+        "fait2": {
+          "phrase": "Le rendement du plafonnement des indemnités de licenciement exonérées d'impôt — fixé à 48 060 euros pour 2026 — est estimé à 800 millions d'euros en 2027.",
+          "ecart": ""
+        },
+        "fait3": {
+          "phrase": "La résiliation anticipée de contrats de rachat de l'électricité solaire, garantissant des tarifs avantageux sur 20 ans, a également été validée.",
+          "ecart": ""
+        },
+        "fait4": {
+          "phrase": "La « taxe lapin » a été intégralement censurée : les Sages ont jugé que le législateur n'avait pas précisé à qui la pénalité serait due, ni fixé les modalités d'information des patients ou les délais d'annulation.",
+          "ecart": ""
+        },
+        "fait5": {
+          "phrase": "La Croix indique que le Conseil a aussi censuré des « cavaliers budgétaires », des dispositions ne relevant pas des lois de finances.",
+          "ecart": ""
+        },
+        "fait6": {
+          "phrase": "Le Premier ministre Sébastien Lecornu s'est réjoui que la France dispose de ses deux budgets au 1er janvier, ce qui n'avait plus été le cas depuis la dissolution.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "decision_officielle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Le 30 décembre 2026, le Conseil constitutionnel a validé l'essentiel des budgets de l'État et de la Sécurité sociale pour 2027, censurant uniquement la « taxe lapin », pénalité destinée aux patients manquant leurs rendez-vous médicaux.",
+          "explication": "Le résumé affirme que le Conseil a censuré « uniquement » la taxe lapin, alors que la source [2] indique « ne repoussant que quelques dispositions, notamment la taxe lapin » et que l'article lui-même mentionne dans les faits la censure de « cavaliers budgétaires ». Le mot « uniquement » est donc faux : d'autres dispositions ont aussi été censurées."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "La « taxe lapin » a été intégralement censurée : les Sages ont jugé que le législateur n'avait pas précisé à qui la pénalité serait due, ni fixé les modalités d'information des patients ou les délais d'annulation.",
+          "explication": "La phrase reprend très étroitement la structure et le vocabulaire de la source [1] : « il n'a pas détaillé à qui la taxe lapin serait due (établissement, soignant, assurance maladie...), les modalités d'information du patient, ou les délais raisonnables pour annuler un rendez-vous ». La reformulation est minimale (synonymes et réorganisation légère), sans guillemets."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "La Croix indique que le Conseil a aussi censuré des « cavaliers budgétaires », des dispositions ne relevant pas des lois de finances.",
+          "explication": "La source [2] dit : « Le Conseil constitutionnel a surtout censuré des ",
+          "cavaliers budgétaires": " ,",
+          "c'est-à-dire des dispositions ne relevant pas des lois de finances": " .",
+          " La phrase de l'article reprend mot pour mot « des dispositions ne relevant pas des lois de finances » sans guillemets ni reformulation.": " bloc 1, section faits, type paraphrase_structurelle, phrase_exacte La résiliation anticipée de contrats de rachat de l'électricité solaire, garantissant des tarifs avantageux sur 20 ans, a également été validée., explication La source [1] dit : « la résiliation anticipée de contrats garantissant, pendant 20 ans, aux producteurs d'électricité solaire des tarifs de rachat avantageux ». L'article reprend la même structure et le même vocabulaire avec une réorganisation minimale (inversion du complément), sans guillemets."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Le Conseil constitutionnel valide les budgets 2027 et censure la taxe lapin",
+    "n_sources": 3,
+    "n_mots": 188,
+    "titre_rss": "Budgets de l'Etat et de la Sécu: le Conseil constitutionnel valide l'essentiel des deux textes, la \"taxe lapin\" censurée",
+    "matiere_faits_distincts": 2166,
+    "matiere_redondance": 0.05,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 3,
+    "nature_contenu": "decision_officielle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "incendie-ecole-maternelle-wittenheim-alsace-nouvel-an",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-01T18:11:41",
+    "article_type": "breve",
+    "titre": "Un incendie criminel détruit des locaux d'une école maternelle en Alsace",
+    "n_sources": 2,
+    "n_mots": 143,
+    "titre_rss": "Plusieurs personnes se sont introduites dans une école en Alsace, des locaux techniques incendiés",
+    "matiere_faits_distincts": 2706,
+    "matiere_redondance": 0.03,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "cyberattaque-assemblee-nationale-plainte-enquete-paris",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-01T18:26:43",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "L'Assemblée nationale a porté plainte le 31 décembre après une cyberattaque survenue dans la nuit du 29 au 30 décembre ayant rendu inaccessible son site internet, selon LCP, Le Monde et France 24.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon LCP, Le Monde et France 24, l'institution a annoncé dans un communiqué avoir déposé plainte contre le ou les auteurs de l'intrusion et qu'une enquête a été ouverte par le parquet de Paris."
+        },
+        "faits_2": {
+          "phrase": "Un signalement a également été effectué auprès de la Commission nationale de l'informatique et des libertés.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "L'attaque a visé le site principal de l'institution ainsi qu'un site consacré aux précédentes élections législatives.",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "Le système d'information nécessaire au travail parlementaire n'a pas été affecté, selon LCP.",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "La plupart des données extraites « étaient déjà publiques », indique Le Monde, mais certaines informations personnelles de visiteurs du Palais-Bourbon ont pu être compromises."
+        },
+        "faits_6": {
+          "phrase": "Le nombre de personnes potentiellement touchées n'est pas précisé.",
+          "ecart": ""
+        },
+        "faits_7": {
+          "phrase": "Aucun renseignement sensible concernant des députés n'aurait été dérobé."
+        },
+        "faits_8": {
+          "phrase": "La faille exploitée a été identifiée et, selon l'institution, le site devrait être de nouveau accessible « dans les plus brefs délais »."
+        }
+      },
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "Cyberattaque du site de l'Assemblée nationale : plainte déposée et enquête ouverte le 31 décembre",
+          "explication": "la phrase fait croire que la plainte a été déposée et l'enquête ouverte le 31 décembre, alors que la source dit que la plainte a été déposée « au lendemain du défaçage » (survenu dans la nuit du 29 au 30 décembre, donc le 30 décembre) et que seul l'annonce par communiqué est datée du jeudi 31 décembre Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "sens_different",
+          "phrase_exacte": "L'Assemblée nationale a porté plainte le 31 décembre après une cyberattaque survenue dans la nuit du 29 au 30 décembre ayant rendu inaccessible son site internet, selon LCP, Le Monde et France 24.",
+          "explication": "la phrase fait croire que l'Assemblée nationale a porté plainte le 31 décembre, alors que la source situe le dépôt de la plainte au lendemain du défaçage (nuit du 29 au 30 décembre, soit le 30 décembre) et ne place que l'annonce du communiqué ce jeudi 31 décembre Réécris cette phrase pour qu'elle dise exactement ce que dit le passage."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Cyberattaque du site de l'Assemblée nationale : plainte déposée et enquête ouverte le 31 décembre",
+    "n_sources": 3,
+    "n_mots": 174,
+    "titre_rss": "Cyberattaque du site de l’Assemblée nationale : des données personnelles de visiteurs potentiellement compromises ; pas d’informations volées sur les députés",
+    "matiere_faits_distincts": 1248,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 2,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      2,
+      0
+    ]
   }
 ]
