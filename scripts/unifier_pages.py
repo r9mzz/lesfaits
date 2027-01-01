@@ -38,6 +38,17 @@ var r=d.filter(function(a){return tous(a.titre+" "+[].concat(a.resume||[]).join(
 r=r.filter(function(a){return !z(a)}).concat(r.filter(z));$("pg3qn").textContent=r.length?"":"Rien trouvé. Essayez un autre mot.";
 $("pg3qr").innerHTML=r.slice(0,20).map(function(a){return '<a href="/articles/'+a.slug+'.html"><span class="pg3-im"><img loading="lazy" decoding="async" src="/assets/images/'+a.slug+'-480.webp" alt="" onerror="this.remove()"></span><span>'+e(a.titre)+'<small><b class="r--'+a.categorie+'">'+(C[a.categorie]||"")+'</b> · '+e((a.date||"").split(",")[0].replace(/^1 /,"1er "))+'</small></span></a>'}).join("");$("pg3qr").scrollTop=0;c.add("r");reste()})};
 document.querySelectorAll(".pg3-nav a:not([id]),.pg3-me a").forEach(function(a){if(a.pathname===location.pathname&&!a.hash)a.setAttribute("aria-current","page")});
+/* La photo touchée va à sa place dans la brève, et y revient au retour (01/01, avec Sablio). La page est
+   là et se clique dès la première image ; un navigateur qui ne sait pas faire l'ouvre comme avant. */
+var vue=function(m){var b=m&&m.getBoundingClientRect();return b&&b.width&&b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth?m:null},
+tete=function(){return vue(document.querySelector(".art__hero"))},
+photo=function(u){var l=document.querySelectorAll('a[href$="'+u+'"]'),i,m;if(u.indexOf("/articles/"))return null;for(i=0;i<l.length;i++)if(m=vue(l[i].querySelector("img:not(.halo)")))return m;return null},
+vole=function(t,m){if(!m)return t.skipTransition();m.style.viewTransitionName="photo";var f=function(){m.style.viewTransitionName=""};t.finished.then(f,f)},
+chemin=function(e){return new URL(e.url).pathname};
+addEventListener("pageswap",function(e){var t=e.viewTransition,a=e.activation;if(!t)return;if(!a||!a.entry)return t.skipTransition();
+var c=photo(chemin(a.entry));vole(t,a.navigationType==="traverse"?tete()||c:c||tete())});
+addEventListener("pagereveal",function(e){var t=e.viewTransition,a=window.navigation&&navigation.activation;if(!t)return;if(!a||!a.from)return t.skipTransition();
+var c=photo(chemin(a.from));vole(t,a.navigationType==="traverse"?c||tete():tete()||c)});
 /* Safari et Firefox : la page visée est chargée dès qu'on pose le doigt (26/12). */
 if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))){var vus={};["touchstart","mouseover"].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest("a[href]");if(!a||a.origin!==location.origin||a.hash||a.target||!/(\/|\.html)$/.test(a.pathname)||vus[a.href])return;vus[a.href]=1;fetch(a.href).catch(function(){})},{passive:true})})}
 })();"""
@@ -188,9 +199,15 @@ def partage(t, p):
 VITESSE = ('<!--vitesse--><link rel="preload" href="/src/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin/>'
   '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}},'
   '{"not":{"selector_matches":"a[href*=\'#\'],a[target],a[download]"}}]},"eagerness":"moderate"}]}</script><!--/vitesse-->')
-def vitesse(t):
+def vitesse(t, adresse=""):
     t = re.sub(r'<!--vitesse-->.*?<!--/vitesse-->', '', t, flags=re.S)
-    return t.replace('<link rel="stylesheet" href="/src/style.css', VITESSE + '<link rel="stylesheet" href="/src/style.css', 1)
+    # La photo touchée vole jusqu'à celle de la brève : la page ne s'affiche qu'une fois cette
+    # balise lue (pas l'image chargée), sinon le mouvement sautait deux fois sur cinq (01/01).
+    # Adresse complète : ces pages ont un <base href="/">, « #photo » seul viserait l'accueil.
+    t = re.sub(r'<img (?:id="photo" )?(?=[^>]*class="art__hero")', '<img id="photo" ', t, count=1)
+    v = VITESSE.replace('<!--/vitesse-->', f'<link rel="expect" href="{adresse}#photo" blocking="render"/><!--/vitesse-->') if 'id="photo"' in t else VITESSE
+    # Deux écritures de la même balise : 218 anciennes brèves étaient oubliées (vu le 01/01).
+    return re.sub(r'<link (?=[^>]*rel="stylesheet")[^>]*href="/src/style\.css', lambda m: v + m[0], t, count=1)
 
 def traiter(p):
     t = p.read_text(encoding="utf-8"); o = t
@@ -215,7 +232,7 @@ def traiter(p):
     t = breve(t, p.stem)
     if p.parent.name == "articles":
         t = article(t, p.stem)
-    t = vitesse(partage(t, p))
+    t = vitesse(partage(t, p), f"/{p.parent.name}/{p.name}")
     if t != o: p.write_text(t, encoding="utf-8")
 
 def une(p):
@@ -354,7 +371,7 @@ def _remplacer_div(t, debut, nouveau):
 # Une carte fait 390 px de large. On annonce 620 : sur un écran Windows réglé à 125 ou 150 %, le
 # navigateur gardait la photo de 480 px et l'étirait (floue, 01/01). À 100 %, il garde la petite.
 TAILLE_CARTE = "620px"
-V4 = '<link rel="stylesheet" href="/src/v4.css?v=16"/>'
+V4 = '<link rel="stylesheet" href="/src/v4.css?v=17"/>'
 def v4(t):
     """Feuille v4 après style.css, et retrait des emoji d'interface (15/12)."""
     t = re.sub(r'<link rel="stylesheet" href="/src/v4\.css[^"]*"/>', '', t)

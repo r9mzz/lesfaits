@@ -82,4 +82,7 @@ regles = (ROOT / "scripts/pipeline.py").read_text(encoding="utf-8").replace("’
 assert len(barres) >= 8
 for m in barres:
     assert m.replace("’", "'").lower() in regles, f"mot barré absent des règles du pipeline : {m}"
+# 01/01 : le trait rouge se trace avec un script ; sans lui, ou en mouvement réduit, l'avis est barré.
+assert ".regles del{margin-right:3px;background:#FBE4E1;color:#B3261E;text-decoration:line-through" in b.STYLE
+assert "attend" not in b.REGLES and "prefers-reduced-motion" in b.TRAIT and "prefers-reduced-motion" in b.STYLE
 print("OK test_build_test_premium")

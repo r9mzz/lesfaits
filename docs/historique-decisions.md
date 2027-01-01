@@ -3527,3 +3527,8 @@ l'avait fait retirer.
   « C'est mieux si on a l'image » : chaque résultat a sa photo.
 - Photos floues sur un écran Windows à 125 ou 150 % : la carte annonçait 390 px, le navigateur étirait le fichier de
   480. Elle annonce 620 (`TAILLE_CARTE`), il prend alors la grande.
+- « Pour Sablio, l'idée était pour ce qui est animation » : la photo touchée va à sa place dans la brève et y revient au
+  retour (`@view-transition`), la pastille des jours glisse, le trait rouge de l'encadré se trace une fois, les photos se
+  lèvent sous la souris. 0,2 s environ, rien ne fait attendre, rien chez qui demande moins de mouvement. La brève attend
+  que la balise de sa photo soit lue (`rel="expect"`, adresse complète à cause du `<base>`), sinon le mouvement sautait.
+  Trouvé au passage : 218 anciennes brèves n'avaient pas le chargement anticipé des pages (ordre des attributs).

@@ -137,6 +137,7 @@ def valeurs() -> dict:
         choix="".join(f'<input type="radio" name="jour" id="j{k}"{" checked" if k == 0 else ""}>' for k in range(len(jours))),
         dates="".join(f'<span class="d{k}">{pages._nom_jour(j)}</span>' for k, j in enumerate(jours)),
         onglets="".join(f'<label for="j{k}" data-j="{j.isoformat()}">{pages._JOURS[j.weekday()]}</label>' for k, j in enumerate(jours)),
+        n=len(jours),
         regles=REGLES,
         panneaux="".join(p[0] for p in pans),
         suites="".join(p[1] for p in pans),
@@ -149,10 +150,17 @@ ONGLETS = ('<script>(function(){var a=new Date(),j=function(n){var d=new Date(a.
            'return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)},h=j(0),v=j(1);'
            'document.querySelectorAll(".seg label").forEach(function(l){if(l.dataset.j===h)l.textContent="Aujourd’hui";if(l.dataset.j===v)l.textContent="Hier"})})()</script>')
 
+# Le trait rouge de « Comment on écrit une info » se trace quand l'encadré arrive à l'écran (01/01, Sablio).
+TRAIT = ('<script>(function(){var r=document.querySelector(".regles"),d=r&&r.querySelector("del");'
+         'if(!d||!window.IntersectionObserver||matchMedia("(prefers-reduced-motion:reduce)").matches)return;'
+         'var s=document.createElement("span");while(d.firstChild)s.appendChild(d.firstChild);d.appendChild(s);r.classList.add("trait","attend");'
+         'new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();r.classList.remove("attend")},'
+         '{threshold:.6,rootMargin:"0px 0px -18% 0px"}).observe(r.querySelector("blockquote"))})()</script>')
+
 
 def accueil(newsletter_html: str) -> tuple[str, str]:
     """La feuille et le corps. La barre et le pied sont posés par unifier_pages.py."""
-    corps = MAIN.format(**valeurs()) + ONGLETS + '\n<section class="lettre-site" id="lettre">' + newsletter_html + "</section>"
+    corps = MAIN.format(**valeurs()) + ONGLETS + TRAIT + '\n<section class="lettre-site" id="lettre">' + newsletter_html + "</section>"
     return STYLE, corps
 
 
@@ -167,14 +175,17 @@ main.page *{box-sizing:border-box}
 .tete{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:26px 0 32px}
 .jour{font-size:15.5px;color:var(--gris)}
 .tete h1{margin-top:6px;font-size:46px;line-height:1.1}
-.seg{display:flex;padding:4px;border-radius:16px;background:#F2F2F3}
-.seg label{display:grid;place-items:center;min-height:44px;padding:0 20px;border-radius:12px;font-size:15px;font-weight:500;color:var(--gris);white-space:nowrap;cursor:pointer}
+.seg{position:relative;flex:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:4px;border-radius:16px;background:#F2F2F3}
+.seg::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/var(--n));border-radius:12px;background:#fff;box-shadow:0 1px 3px #0000001f;transition:translate .28s var(--vif)}
+#j1:checked~.tete .seg::before{translate:100%}
+#j2:checked~.tete .seg::before{translate:200%}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 16px;transition:color .12s;border-radius:12px;font-size:15px;font-weight:500;color:var(--gris);white-space:nowrap;cursor:pointer}
 .pan{display:none;grid-template-columns:minmax(0,1fr) 372px;gap:72px}
 .jour span{display:none}
 #j0:checked~.pan.p0,#j1:checked~.pan.p1,#j2:checked~.pan.p2{display:grid}
 #j0:checked~.suite.p0,#j1:checked~.suite.p1,#j2:checked~.suite.p2{display:block}
 #j0:checked~.tete .d0,#j1:checked~.tete .d1,#j2:checked~.tete .d2{display:block}
-#j0:checked~.tete [for=j0],#j1:checked~.tete [for=j1],#j2:checked~.tete [for=j2]{background:#fff;color:var(--v4-ink);box-shadow:0 1px 3px #0000001f}
+#j0:checked~.tete [for=j0],#j1:checked~.tete [for=j1],#j2:checked~.tete [for=j2]{color:var(--v4-ink)}
 #j0:focus-visible~.tete [for=j0],#j1:focus-visible~.tete [for=j1],#j2:focus-visible~.tete [for=j2]{outline:2px solid var(--v4-ink)}
 .page .une{display:block;padding:0}
 .ph{position:relative;display:block}
@@ -213,15 +224,36 @@ main.page *{box-sizing:border-box}
 .regles dd{margin:3px 0 0;font-size:15px;line-height:1.45;color:#3B3C41}
 .page .regles .rg-m{position:absolute;top:17px;right:32px;font-weight:500;color:var(--v4-ink)}
 @media(hover:hover){.li:hover .t,.une:hover h2{color:#55575D}}
-@media(hover:none){.une:active,.li:active,.regles a:active{opacity:.6}}
-@media(max-width:1000px){.pan{grid-template-columns:minmax(0,1fr)}.pan{gap:30px}}
+@media(hover:none){.li:active,.regles a:active{opacity:.6}}
+/* Mouvements vus avec Sablio (01/01). Le trait rouge se trace quand l'encadré arrive, puis le chiffre
+   se surligne ; une seule fois. Sans script, à l'impression, en contraste forcé ou en mouvement réduit,
+   le mot est barré tout de suite. Les photos se lèvent sous la souris et s'enfoncent sous le doigt. */
+@media screen and (forced-colors:none){
+.regles.trait del{text-decoration:none}
+.regles.trait del span{background:linear-gradient(currentColor,currentColor) 0 56%/100% 2px no-repeat}
+.regles.trait mark{background:linear-gradient(#DDF1E5,#DDF1E5) 0 0/100% 100% no-repeat}
+.regles.attend del span{background-size:0 2px}
+.regles.attend mark{background-size:0 100%}
+.regles.trait:not(.attend) del span{transition:background-size .42s cubic-bezier(.5,0,.2,1) .15s}
+.regles.trait:not(.attend) mark{transition:background-size .2s var(--vif) .5s}
+}
+.vi img,.ph img:not(.halo){transition:transform .2s var(--vif),box-shadow .2s}
+.halo{transition:opacity .2s}
+@media(hover:hover){
+.vi:hover img{transform:translateY(-4px);box-shadow:0 20px 28px -22px #0E0F1280}
+.une:hover .ph img:not(.halo){transform:translateY(-4px)}
+.une:hover .halo{opacity:.48}
+}
+.vi:active img,.une:active .ph img:not(.halo){transform:scale(.985)}
+@media(prefers-reduced-motion:reduce){.seg::before{transition:none}.vi img,.ph img:not(.halo){transform:none!important}}
+@media(max-width:1000px){.seg label{padding:0 8px}.pan{grid-template-columns:minmax(0,1fr)}.pan{gap:30px}}
 @media(max-width:640px){
 main.page{padding:0 20px}
 .tete{display:block;margin:4px 0 18px}
 .jour{font-size:14.5px}
 .tete h1{margin:4px 0 0;font-size:min(28px,7.3vw);white-space:nowrap}
 .promesse{margin:6px 0 18px!important;font-size:16px}
-.seg label{flex:1;padding:0 6px;font-size:14.5px}
+.seg label{padding:0 2px;font-size:14.5px}
 .pan{gap:26px}
 .ch{margin-top:8px!important;font-size:16.5px}
 .suite{margin-top:40px}
@@ -258,7 +290,7 @@ main.page{padding:0 20px}
 
 MAIN = """<main class="page">
  <section class="edition" aria-label="Les faits du jour">{choix}
-  <div class="tete"><div><p class="jour">{dates}</p><h1 class="titre">Les faits, sans notre avis.</h1><p class="promesse">Chaque info est comparée dans plusieurs médias, puis écrite sans opinion.</p></div><div class="seg">{onglets}</div></div>
+  <div class="tete"><div><p class="jour">{dates}</p><h1 class="titre">Les faits, sans notre avis.</h1><p class="promesse">Chaque info est comparée dans plusieurs médias, puis écrite sans opinion.</p></div><div class="seg" style="--n:{n}">{onglets}</div></div>
   {panneaux}
   {regles}
   {suites}

@@ -148,7 +148,22 @@ def test_pas_d_animation_qui_fait_attendre():
     assert not any("animation:" in l for l in listes), "une carte qui apparaît en fondu se lit plus tard"
     durees = [float(d) for l in listes for d in re.findall(r"transition[^;}]*?(\.\d+)s", l)]
     assert durees and max(durees) <= .25, durees
-    assert int(re.search(r"v4\.css\?v=(\d+)", U.V4)[1]) >= 15
+    assert int(re.search(r"v4\.css\?v=(\d+)", U.V4)[1]) >= 17
+
+
+def test_mouvements_sans_attente():
+    # 01/01 : la photo touchée va à sa place dans la brève. La page reste cliquable pendant le
+    # mouvement, et rien ne bouge chez qui a demandé moins de mouvement.
+    assert "@view-transition{navigation:auto}" in CSS and "::view-transition{pointer-events:none}" in CSS
+    assert float(re.search(r"view-transition-group\(photo\)\{animation-duration:(\.\d+)s", CSS)[1]) <= .25
+    assert "@view-transition{navigation:none}" in CSS[CSS.rindex("prefers-reduced-motion"):]
+    h = '<link rel="stylesheet" href="/src/style.css?v=1"/><img alt="x" class="art__hero" src="a.jpg"/>'
+    une = U.vitesse(h, "/articles/x.html")
+    assert une == U.vitesse(une, "/articles/x.html") and une.count('id="photo"') == 1
+    assert 'rel="expect" href="/articles/x.html#photo"' in une, "« #photo » seul viserait l'accueil (<base href=/>)"
+    assert "speculationrules" in U.vitesse('<link href="/src/style.css?v=8" rel="stylesheet"/>'), "218 brèves oubliées"
+    assert "expect" not in U.vitesse('<link rel="stylesheet" href="/src/style.css?v=1"/>'), "sans photo, rien à attendre"
+    assert U.JS.count("skipTransition") >= 3, "sans photo à l'écran, la page change sans effet"
 
 
 if __name__ == "__main__":
