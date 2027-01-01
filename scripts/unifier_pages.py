@@ -12,25 +12,31 @@ JS = r"""(function(){var $=function(i){return document.getElementById(i)},C={soc
 /* Menu et recherche : deux petits panneaux accrochés à la barre, qui ne bouge pas (01/01). */
 function ouvert(){return document.querySelector(".pg3-pn.o")}
 function ferme(){var o=ouvert();if(o)o.classList.remove("o");["pg3b","pg3c","pg3s"].forEach(function(i){$(i).setAttribute("aria-expanded","false")})}
-function ouvre(i,b){var o=$(i),d=o.classList.contains("o");ferme();if(d)return;
-if(i==="pg3m"&&$("pg3c").offsetWidth){var c=$("pg3c").getBoundingClientRect();o.style.left=c.left-o.parentNode.getBoundingClientRect().left+(c.width-o.offsetWidth)/2+"px"}else o.style.left="";
-o.classList.add("o");b.setAttribute("aria-expanded","true")}
+function ouvre(i,b,e){var o=$(i),d=o.classList.contains("o");ferme();if(d)return;
+if(i==="pg3m"&&$("pg3c").offsetWidth){var c=$("pg3c").getBoundingClientRect();o.style.left=c.left-o.parentNode.getBoundingClientRect().left-6+"px"}else o.style.left="";
+o.classList.add("o");b.setAttribute("aria-expanded","true");
+/* ouvert au clavier : on entre tout de suite dans la liste */
+if(e&&!e.detail)[].some.call(o.querySelectorAll("a"),function(a){return a.offsetWidth&&(a.focus(),1)})}
 function data(cb){if(D)return cb(D);fetch("/data/articles.json").then(function(r){return r.json()}).then(function(d){D=(Array.isArray(d)?d:d.articles||[]);cb(D)})}
 window.pg3Carte=function(a){var c=C[a.categorie]||"",e=function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")};return '<a class="f-c r--'+a.categorie+'" href="/articles/'+a.slug+'.html"><span class="f-im"><img loading="lazy" src="/assets/images/'+a.slug+'-480.webp" alt="" onerror="this.remove()"></span><span class="f-tx"><span class="f-m"><b>'+c+'</b> · '+(a.nb_sources?a.nb_sources+' sources':(a.date||"").split(",")[0])+'</span><h3>'+e(a.titre)+'</h3></span></a>'};
 window.pg3Data=data;
-["pg3b","pg3c"].forEach(function(i){$(i).onclick=function(e){e.preventDefault();ouvre("pg3m",this)}});
+["pg3b","pg3c"].forEach(function(i){$(i).onclick=function(e){e.preventDefault();ouvre("pg3m",this,e)}});
 document.addEventListener("click",function(e){if(ouvert()&&!e.target.closest(".pg3-pn,#pg3b,#pg3c,#pg3s"))ferme()});
 var large=innerWidth;addEventListener("resize",function(){if(innerWidth!==large){large=innerWidth;ferme()}});
 $("pg3a").onclick=function(e){if(history.length>1&&document.referrer.indexOf(location.origin+"/")===0){e.preventDefault();history.back()}};
 $("pg3s").onclick=function(){ouvre("pg3r",this);data(function(){});$("pg3q").focus()};
 $("pg3q").onkeydown=function(e){if(e.key!=="Enter")return;if(matchMedia("(pointer:coarse)").matches)return this.blur();var a=$("pg3qr").querySelector("a");if(a)a.click()};
 $("pg3x").onclick=ferme;document.addEventListener("keydown",function(e){var o=ouvert();if(e.key!=="Escape"||!o)return;ferme();(o.id==="pg3r"?$("pg3s"):$("pg3c").offsetWidth?$("pg3c"):$("pg3b")).focus()});
-var n=function(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")};
+/* Mot par mot, au début des mots : « trump iran » trouve, « ia » ne trouve plus « confiance », « voeux » vaut « vœux ». */
+var n=function(t){return " "+(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe").replace(/æ/g,"ae").replace(/[^a-z0-9]+/g," ").trim()},
+tous=function(t,q){t=n(t);return q.split(" ").every(function(m){return t.indexOf(" "+m)>=0})},
+reste=function(){var r=$("pg3qr");r.classList.toggle("reste",r.scrollHeight-r.scrollTop-r.clientHeight>8)};
+$("pg3qr").onscroll=reste;
 /* Rien tant qu'on n'a rien écrit, puis des titres, sans photo (01/01). */
-$("pg3q").oninput=function(){var q=n(this.value.trim()),c=$("pg3r").classList;if(q.length<2){c.remove("r");return}data(function(d){if(n($("pg3q").value.trim())!==q)return;
-var r=d.filter(function(a){return n(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||"")).indexOf(q)>=0}),z=function(a){return n(a.titre).indexOf(q)<0},e=function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")};
-r=r.filter(function(a){return !z(a)}).concat(r.filter(z));$("pg3qn").textContent=r.length?"":"Rien trouvé. Essayez un seul mot.";
-$("pg3qr").innerHTML=r.slice(0,20).map(function(a){return '<a href="/articles/'+a.slug+'.html">'+e(a.titre)+'<small><b class="r--'+a.categorie+'">'+(C[a.categorie]||"")+'</b> · '+e((a.date||"").split(",")[0].replace(/^1 /,"1er "))+'</small></a>'}).join("");$("pg3qr").scrollTop=0;c.add("r")})};
+$("pg3q").oninput=function(){var q=n(this.value).trim(),c=$("pg3r").classList;if(q.length<2){c.remove("r");return}data(function(d){if(n($("pg3q").value).trim()!==q)return;
+var r=d.filter(function(a){return tous(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||""),q)}),z=function(a){return !tous(a.titre,q)},e=function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")};
+r=r.filter(function(a){return !z(a)}).concat(r.filter(z));$("pg3qn").textContent=r.length?"":"Rien trouvé. Essayez un autre mot.";
+$("pg3qr").innerHTML=r.slice(0,20).map(function(a){return '<a href="/articles/'+a.slug+'.html">'+e(a.titre)+'<small><b class="r--'+a.categorie+'">'+(C[a.categorie]||"")+'</b> · '+e((a.date||"").split(",")[0].replace(/^1 /,"1er "))+'</small></a>'}).join("");$("pg3qr").scrollTop=0;c.add("r");reste()})};
 document.querySelectorAll(".pg3-nav a:not([id]),.pg3-me a").forEach(function(a){if(a.pathname===location.pathname&&!a.hash)a.setAttribute("aria-current","page")});
 /* Safari et Firefox : la page visée est chargée dès qu'on pose le doigt (26/12). */
 if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))){var vus={};["touchstart","mouseover"].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest("a[href]");if(!a||a.origin!==location.origin||a.hash||a.target||!/(\/|\.html)$/.test(a.pathname)||vus[a.href])return;vus[a.href]=1;fetch(a.href).catch(function(){})},{passive:true})})}

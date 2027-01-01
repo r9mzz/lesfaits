@@ -520,11 +520,15 @@ body{letter-spacing:-.008em}
 .pg3-bar>.pg3-in{position:relative}
 .pg3-pn{position:absolute;z-index:2;opacity:0;visibility:hidden;transition:opacity .12s,visibility 0s .12s}
 .pg3-pn.o{opacity:1;visibility:visible;transition:opacity .12s}
-.pg3-me,.pg3-res{border-radius:20px;background:#fff;box-shadow:0 0 0 1px #0E0F120D,0 18px 50px -8px #0E0F1230}
-.pg3-me{top:74px;width:216px;padding:8px}
-.pg3-me a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;opacity:1;font-size:16px;font-weight:500;letter-spacing:-.015em;color:var(--v4-ink);text-decoration:none}
+.pg3-me,.pg3-res{border-radius:20px;background:#fff;box-shadow:0 0 0 1px #0E0F120D,0 24px 50px -24px #0E0F1266}
+/* Réglages vus avec la conversation Sablio (01/01) : la liste tombe sous le R de « Rubriques » (ouvre(),
+   -6 px), elle est plus petite que la barre, et au survol ce sont les autres mots qui s'effacent. */
+.pg3-me{top:74px;width:max-content;min-width:168px;padding:8px;transform:translateY(-4px) scale(.97);transform-origin:20px 0;transition:opacity .1s,transform .1s,visibility 0s .1s}
+.pg3-me.o{transform:none;transition:opacity .1s,transform .16s cubic-bezier(.2,.8,.2,1)}
+.pg3-me a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;opacity:1;font-size:15px;font-weight:500;letter-spacing:-.015em;color:var(--v4-ink);text-decoration:none;transition:opacity .12s}
 .tuiles{display:block}
 .pg3-me .rub{color:var(--r)}
+.pg3-me a:focus-visible,.pg3-res a:focus-visible{outline-offset:-2px!important}
 .pg3-me a[aria-current]{background:var(--t,#F4F4F5)}
 .pg3-pages{display:none}
 .pg3-nav a[aria-expanded=true]{color:var(--v4-ink);background:#F4F4F5}
@@ -538,8 +542,10 @@ body{letter-spacing:-.008em}
 #pg3x svg{width:20px;height:20px}
 .pg3-res{display:none;position:absolute;right:0;top:52px;width:400px;padding:8px}
 .pg3-sr.r .pg3-res{display:block}
-.pg3-res>div{max-height:min(62vh,470px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.pg3-res>div{max-height:min(62vh,470px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.pg3-res>div::-webkit-scrollbar{display:none}
 .pg3-res a{display:block;padding:10px 14px 11px;border-radius:12px;opacity:1;font-size:15.5px;font-weight:500;line-height:1.32;letter-spacing:-.015em;color:var(--v4-ink);text-decoration:none;text-wrap:pretty}
+.pg3-res>div.reste{-webkit-mask:linear-gradient(#000 calc(100% - 40px),#0000);mask:linear-gradient(#000 calc(100% - 40px),#0000)}
 .pg3-res small{display:block;margin-top:3px;font-size:13.5px;font-weight:400;letter-spacing:0;color:var(--gris)}
 .pg3-res small b{font-weight:500;color:var(--r)}
 .pg3-res .pg3-qn{margin:0;padding:12px 14px;font-size:15px;color:var(--gris)}
@@ -547,11 +553,16 @@ body{letter-spacing:-.008em}
 #pg3b path{transform-origin:12px 12px;transition:transform .15s}
 #pg3b[aria-expanded=true] path{transform:translateY(3px) rotate(45deg)}
 #pg3b[aria-expanded=true] path+path{transform:translateY(-3px) rotate(-45deg)}
-@media(hover:hover){.pg3-me a:hover,.pg3-res a:hover{background:var(--t,#F4F4F5)}}
+@media(hover:hover){.pg3-res a:hover{background:#F4F4F5}.pg3-me:has(a:hover) a:not(:hover){opacity:.4}}
+@media(hover:hover) and (min-width:861px){.pg3-me a{min-height:40px}}
 @media(hover:none){.pg3-me a:active,.pg3-res a:active{background:var(--t,#F4F4F5)}}
 @media(max-width:860px){
- .pg3-me{top:60px;right:12px;width:232px}
- .pg3-me a{font-size:17px;min-height:46px}
+ .pg3-me{top:60px;right:20px;width:200px;transform-origin:calc(100% - 11px) 0}
+ .pg3-me a{font-size:16px}
+ /* un voile reçoit le doigt : toucher à côté ferme, sans ouvrir la brève qui est dessous */
+ .pg3-bar::after{content:"";position:fixed;z-index:1;inset:64px 0 0;background:#FFFFFFB8;opacity:0;pointer-events:none;transition:opacity .12s}
+ .pg3-bar:has(.pg3-pn.o)::after{opacity:1;pointer-events:auto}
+ .pg3-bar:has(.pg3-pn.o){background:#fff!important;cursor:pointer}
  .pg3-pages{display:block;padding-bottom:8px}
  /* sur téléphone, le champ prend la place de la barre, sans rien couvrir d'autre */
  .pg3-sr{inset:0 0 auto;width:auto;padding:10px 12px;background:#fff}
@@ -583,7 +594,6 @@ body{letter-spacing:-.008em}
 .f-g{scroll-margin-top:96px}
 .pg3 .f-g>h2,.f-g>h2{margin:44px 0 18px;font:600 22px/1.2 var(--v4-sans)}
 .f-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-#pg3qr{padding-bottom:48px}
 @media(max-width:1000px){.f-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){
  .f-page{padding-top:8px}
