@@ -45,6 +45,7 @@ assert 'id="pg3q"' in u.BARRE
 # 01/01, Nahil : « plus récents, moi j'aime pas du tout » ; les six photos, « dégueulasse » ; plus d'écran plein.
 assert "récents" not in u.JS and "recents" not in u.JS and "pg3-ov" not in u.BARRE + u.JS + css
 assert "<img" not in u.BARRE.split("<script>")[0], "pas de photo dans le menu"
+assert 'class="pg3-im"' in u.JS, "la recherche montre la photo (01/01 : « c'est mieux si on a l'image »)"
 # Toucher à côté ferme le menu sans ouvrir la brève qui est dessous ; la recherche lit mot par mot.
 assert re.search(r"\.pg3-bar:has\(\.pg3-pn\.o\)::after\{opacity:1;pointer-events:auto\}", css)
 assert 'q.split(" ").every' in u.JS and 'replace(/œ/g,"oe")' in u.JS

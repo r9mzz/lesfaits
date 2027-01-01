@@ -32,11 +32,11 @@ var n=function(t){return " "+(t||"").toLowerCase().normalize("NFD").replace(/[\u
 tous=function(t,q){t=n(t);return q.split(" ").every(function(m){return t.indexOf(" "+m)>=0})},
 reste=function(){var r=$("pg3qr");r.classList.toggle("reste",r.scrollHeight-r.scrollTop-r.clientHeight>8)};
 $("pg3qr").onscroll=reste;
-/* Rien tant qu'on n'a rien écrit, puis des titres, sans photo (01/01). */
+/* Rien tant qu'on n'a rien écrit, puis la photo et le titre (01/01). */
 $("pg3q").oninput=function(){var q=n(this.value).trim(),c=$("pg3r").classList;if(q.length<2){c.remove("r");return}data(function(d){if(n($("pg3q").value).trim()!==q)return;
 var r=d.filter(function(a){return tous(a.titre+" "+[].concat(a.resume||[]).join(" ")+" "+(C[a.categorie]||""),q)}),z=function(a){return !tous(a.titre,q)},e=function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")};
 r=r.filter(function(a){return !z(a)}).concat(r.filter(z));$("pg3qn").textContent=r.length?"":"Rien trouvé. Essayez un autre mot.";
-$("pg3qr").innerHTML=r.slice(0,20).map(function(a){return '<a href="/articles/'+a.slug+'.html">'+e(a.titre)+'<small><b class="r--'+a.categorie+'">'+(C[a.categorie]||"")+'</b> · '+e((a.date||"").split(",")[0].replace(/^1 /,"1er "))+'</small></a>'}).join("");$("pg3qr").scrollTop=0;c.add("r");reste()})};
+$("pg3qr").innerHTML=r.slice(0,20).map(function(a){return '<a href="/articles/'+a.slug+'.html"><span class="pg3-im"><img loading="lazy" decoding="async" src="/assets/images/'+a.slug+'-480.webp" alt="" onerror="this.remove()"></span><span>'+e(a.titre)+'<small><b class="r--'+a.categorie+'">'+(C[a.categorie]||"")+'</b> · '+e((a.date||"").split(",")[0].replace(/^1 /,"1er "))+'</small></span></a>'}).join("");$("pg3qr").scrollTop=0;c.add("r");reste()})};
 document.querySelectorAll(".pg3-nav a:not([id]),.pg3-me a").forEach(function(a){if(a.pathname===location.pathname&&!a.hash)a.setAttribute("aria-current","page")});
 /* Safari et Firefox : la page visée est chargée dès qu'on pose le doigt (26/12). */
 if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))){var vus={};["touchstart","mouseover"].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest("a[href]");if(!a||a.origin!==location.origin||a.hash||a.target||!/(\/|\.html)$/.test(a.pathname)||vus[a.href])return;vus[a.href]=1;fetch(a.href).catch(function(){})},{passive:true})})}
@@ -106,7 +106,7 @@ def carte(a, vite=False, grand=False, date_vue=False):
     infos = ([f"{n} sources"] if n else []) + (["Article"] if a.get("format") != "breve" else [])
     return (f'<a class="f-c{" f-1" if grand else ""} r--{e(c)}" data-c="{e(c)}" href="/articles/{s}.html"><span class="f-im">'
             f'<img {"fetchpriority=" + chr(34) + "high" + chr(34) if vite else "loading=" + chr(34) + "lazy" + chr(34)} decoding="async" src="/assets/images/{s}-480.webp" '
-            f'srcset="/assets/images/{s}-480.webp 480w, /assets/images/{s}.webp 1200w" sizes="(max-width:640px) 92vw, {"800px" if grand else "390px"}" alt="" onerror="this.remove()"></span>'
+            f'srcset="/assets/images/{s}-480.webp 480w, /assets/images/{s}.webp 1200w" sizes="(max-width:640px) 92vw, {"800px" if grand else TAILLE_CARTE}" alt="" onerror="this.remove()"></span>'
             f'<span class="f-tx"><span class="f-m"><b>{_NOMS_RUB.get(c, "Société")}</b>{" · " + _nom_jour(jour_de(a)).split(" ", 1)[1] if date_vue and jour_de(a) else ""}{"".join(" · " + i for i in infos)}</span>'
             f'<h3>{e(soude(str(a.get("titre") or "")), quote=False)}</h3>{"<p>" + e(_chapeau(a), quote=False) + "</p>" if grand else ""}</span></a>')
 
@@ -351,6 +351,9 @@ def _remplacer_div(t, debut, nouveau):
             return t[:i] + nouveau + t[i + m.end():]
     return t
 
+# Une carte fait 390 px de large. On annonce 620 : sur un écran Windows réglé à 125 ou 150 %, le
+# navigateur gardait la photo de 480 px et l'étirait (floue, 01/01). À 100 %, il garde la petite.
+TAILLE_CARTE = "620px"
 V4 = '<link rel="stylesheet" href="/src/v4.css?v=16"/>'
 def v4(t):
     """Feuille v4 après style.css, et retrait des emoji d'interface (15/12)."""

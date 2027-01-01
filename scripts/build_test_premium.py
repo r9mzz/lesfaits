@@ -66,7 +66,7 @@ def _ligne(a: dict) -> str:
 def _vignette(a: dict, sous: str) -> str:
     s = e(a["slug"])
     return (f'<a class="vi" href="/articles/{s}.html"><img src="/assets/images/{s}-480.webp" srcset="/assets/images/{s}-480.webp 480w, /assets/images/{s}.webp 1200w" '
-            f'sizes="(max-width:640px) 92vw, 390px" alt="" loading="lazy"><span class="t">{e(pages.soude(a["titre"]))}</span><span class="s">{sous}</span></a>')
+            f'sizes="(max-width:640px) 92vw, {pages.TAILLE_CARTE}" alt="" loading="lazy"><span class="t">{e(pages.soude(a["titre"]))}</span><span class="s">{sous}</span></a>')
 
 
 def _panneau(k: int, jour, du_jour: list, tous: list) -> tuple[str, str]:

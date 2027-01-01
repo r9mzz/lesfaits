@@ -3524,3 +3524,6 @@ l'avait fait retirer.
   « C'est déjà mieux, mais vois avec Sablio » : liste alignée sous le R, plus petite que la barre, les autres mots
   s'effacent au survol, un voile sur téléphone (toucher à côté ouvrait la brève du dessous). La recherche lit mot par
   mot, au début des mots : « trump iran » 0 → 2 résultats, « ia » 119 → 16, « voeux » 0 → 2.
+  « C'est mieux si on a l'image » : chaque résultat a sa photo.
+- Photos floues sur un écran Windows à 125 ou 150 % : la carte annonçait 390 px, le navigateur étirait le fichier de
+  480. Elle annonce 620 (`TAILLE_CARTE`), il prend alors la grande.
