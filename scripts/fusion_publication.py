@@ -95,6 +95,11 @@ def fusionner(racine: Path = ROOT, amont: str = "origin/main",
         if r.returncode:
             # Les données sont justes ; le déploiement reconstruit de toute façon.
             print("::warning::Reconstruction en échec après fusion, données conservées.")
+        # La reconstruction remet des dates artificielles dans le flux et le plan du site. Le run normal les
+        # corrige à la fin (run_pipeline_v3) ; la fusion l'oubliait, et deux tests passaient au rouge (01/01).
+        for s in ("normalize_sitemap_lastmod.py", "normalize_feed_pubdates.py"):
+            if subprocess.run([sys.executable, f"scripts/{s}"], cwd=racine).returncode:
+                print(f"::warning::{s} en échec après fusion ; le déploiement le refait.")
     _git("add", "-A", racine=racine)
     if _git("diff", "--cached", "--name-only", racine=racine).strip():
         _git("commit", "-m", message, racine=racine)
