@@ -121229,5 +121229,936 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "etats-unis-bombe-moab-ile-iranienne",
+    "statut": "rejete_qualite",
+    "date": "2027-01-02T17:08:32",
+    "problemes_initiaux": 6,
+    "tentatives": 3,
+    "problemes_restants": 3,
+    "bloquants_restants": 1,
+    "bloquants_types": [
+      "chiffre_errone"
+    ],
+    "bloquants_detail": [
+      {
+        "bloc": 1,
+        "type": "chiffre_errone",
+        "description": "Les sources [1][2][3][4] disent que l'île était « utilisée par les Gardiens de la révolution pour menacer les pays voisins ainsi que les navires commerciaux transitant par le détroit d'Ormuz ». L'article ajoute « des ins",
+        "phrase": "Le Centcom a expliqué que l'île abritait des installations servant aux Gardiens de la révolution à intimider les États riverains et à faire obstacle au trafic maritime commercial dans le détroit d'Ormuz, sans en préciser"
+      }
+    ],
+    "types_restants": [
+      "chiffre_errone",
+      "source_derivee_comptee_comme_primaire",
+      "compteur_incoherent"
+    ],
+    "article_type": "breve",
+    "titre": "Les États-Unis larguent la bombe MOAB sur une île iranienne",
+    "n_sources": 5,
+    "n_mots": 228,
+    "titre_rss": "Les États-Unis larguent leur \"mère de toutes les bombes\" sur une île iranienne",
+    "matiere_faits_distincts": 3607,
+    "matiere_redondance": 0.1,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 15,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1
+    ]
+  },
+  {
+    "slug": "israel-frappes-mojtaba-khamenei-guide-supreme-iran",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T17:13:54",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon L'Express, Ouest-France, France Info et Sud Ouest, des frappes massives américaines et israéliennes ont visé des dizaines de sites militaires et nucléaires en Iran dans la nuit du 1er au 2 janvier, faisant état de plusieurs hauts responsables tués.",
+          "ecart": "L'article dit 'faisant état de plusieurs hauts responsables tués' sans préciser qui fait état ; la source L'Express dit 'ont coûté la vie à plusieurs hauts responsables iraniens' (fait affirmé), France Info dit 'Les autorités iraniennes font état de dizaines de morts' (chiffre différent : 'plusieurs' vs 'dizaines', et attribution aux autorités iraniennes). L'article mélange les deux formulations sans attribution claire du fait des tués."
+        },
+        {
+          "phrase": "Le guide suprême Mojtaba Khamenei figure parmi les cibles, a confirmé Israël.",
+          "ecart": "L'attribution 'a confirmé Israël' est cohérente avec Ouest-France ('L'État hébreu a affirmé avoir ciblé'). Pas d'écart majeur."
+        },
+        {
+          "phrase": "Son prédécesseur et père, Ali Khamenei, avait été tué le 28 février 2026, premier jour du conflit.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Téhéran a riposté en frappant plusieurs cibles à travers le Moyen-Orient et a juré de « mettre à genoux » ses ennemis.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Donald Trump a déclaré que les frappes « se poursuivront longtemps, quoi qu'il en coûte » et affirmé ne plus vouloir discuter avec l'Iran, qu'il soupçonne de chercher à se doter de l'arme nucléaire, ce que Téhéran dément.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le Premier ministre israélien Gadi Eisenkot a indiqué que la campagne pourrait être prolongée.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2027-01-02",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le guide suprême Mojtaba Khamenei figure parmi les cibles, a confirmé Israël.",
+          "explication": "L'Iran, dont le guide suprême est visé, est mis en scène comme cible d'une attaque sans qu'aucune réaction officielle iranienne ne soit rapportée sur ce point précis (la riposte est mentionnée globalement mais pas en lien avec le ciblage de Khamenei). Le champ 'positions' est vide (acteurs: []), ce qui simule un équilibre inexistant."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "des frappes massives américaines et israéliennes ont visé des dizaines de sites militaires et nucléaires en Iran dans la nuit du 1er au 2 janvier, faisant état de plusieurs hauts responsables tués",
+          "explication": "La formulation 'faisant état de plusieurs hauts responsables tués' est ambiguë : la source L'Express affirme que les frappes 'ont coûté la vie à plusieurs hauts responsables iraniens' (fait affirmé par le média), tandis que France Info attribue le bilan aux 'autorités iraniennes' ('Les autorités iraniennes font état de dizaines de morts'). L'article ne précise pas qui avance ce bilan, ni s'il s'agit d'un fait établi ou d'une affirmation partiesane. En contexte de guerre, le bilan de victimes doit être attribué."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Israël a confirmé le 2 janvier avoir ciblé le guide suprême iranien Mojtaba Khamenei lors d'une offensive conjointe avec les États-Unis, dont le sort reste inconnu.",
+          "explication": "La source Ouest-France dit 'Sa mort n'a, pour l'heure, pas été confirmée' et France Info dit 'Le sort du guide suprême, Mojtaba Khamenei, reste au cœur des incertitudes'. Dire 'dont le sort reste inconnu' est acceptable, mais la formulation du titre ('Israël confirme avoir visé') pourrait laisser entendre un succès de l'attaque. Le titre est toutefois fidèle aux sources qui utilisent 'confirmé/affirmé avoir visé/ciblé', donc le problème est limité."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Israël confirme avoir visé le guide suprême iranien Mojtaba Khamenei",
+    "n_sources": 4,
+    "n_mots": 165,
+    "titre_rss": "Frappes en Iran : Israël confirme avoir visé Mojtaba Khamenei",
+    "matiere_faits_distincts": 1017,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "etats-unis-israel-frappes-iran-janvier-2027",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-02T17:17:34",
+    "article_type": "breve",
+    "titre": "Les États-Unis et Israël lancent une nouvelle offensive contre l'Iran",
+    "n_sources": 5,
+    "n_mots": 207,
+    "titre_rss": "Trump dit que la guerre se poursuivra jusqu'à la \"destruction de la machine de guerre iranienne\"",
+    "matiere_faits_distincts": 887,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "frappes-israelo-americaines-iran-eisenkot",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T17:23:01",
+    "problemes_initiaux": 3,
+    "tentatives": 2,
+    "problemes_residuels_style": 9,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "plus de 200 avions israéliens ont participé à la première vague de bombardements dans la nuit de vendredi à samedi, ciblant des installations nucléaires et militaires",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'armée américaine a, de son côté, frappé plus de 1 000 cibles pour environ 350 missions et près d'un millier de munitions, a indiqué le général Dan Caine, chef d'état-major américain.",
+          "ecart": "La source dit « le plan prévoyait » (planification) ; l'article dit « a frappé » (fait accompli). Différence de statut entre intention et réalisation."
+        },
+        {
+          "phrase": "Le nouveau Premier ministre israélien Gadi Eisenkot a décrit une opération « intense et ciblée » visant à infliger des dégâts durables aux capacités de Téhéran.",
+          "ecart": ""
+        },
+        {
+          "phrase": "les forces armées iraniennes ont ouvert le feu sur des cibles",
+          "ecart": ""
+        },
+        {
+          "phrase": "les Gardiens de la Révolution ont affirmé avoir frappé huit navires dans le Golfe et aux abords du détroit d'Ormuz",
+          "ecart": ""
+        },
+        {
+          "phrase": "Israël a suspendu l'ensemble de son trafic aérien civil.",
+          "ecart": "La source précise « jusqu'à nouvel ordre » ; l'article présente la suspension comme définitive."
+        },
+        {
+          "phrase": "Emmanuel Macron a annoncé l'envoi d'une frégate de défense aérienne en Méditerranée orientale pour protéger Chypre, directement exposée aux frappes iraniennes.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Washington n'a recensé aucune victime américaine, a précisé le porte-parole de la Maison Blanche Mike Waltz.",
+          "ecart": ""
+        },
+        {
+          "phrase": "déclenchant des tirs de missiles iraniens vers le territoire israélien et l'activation du Dôme de fer",
+          "ecart": "La source décrit le Dôme de fer comme un système « désormais bien connu des Israéliens » ; l'article suggère que son activation est un fait nouveau déclenché par ces frappes."
+        }
+      ],
+      "date_evenement": "2027-01-02",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "L'armée américaine a, de son côté, frappé plus de 1 000 cibles pour environ 350 missions et près d'un millier de munitions, a indiqué le général Dan Caine, chef d'état-major américain.",
+          "explication": "La source [2] dit « Le plan prévoyait plus de 350 missions et sorties pour frapper plus de 1000 cibles avec près d'un millier de munitions » — il s'agit du plan, pas d'un bilan de frappes accomplies. L'article transforme une intention planifiée en fait réalisé (« a frappé » au lieu de « le plan prévoyait de frapper »)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Israël a suspendu l'ensemble de son trafic aérien civil.",
+          "explication": "La source [4] précise « suspendu samedi jusqu'à nouvel ordre tous les vols » ; l'article omet la limitation temporelle « jusqu'à nouvel ordre », présentant la suspension comme définitive."
+        },
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le 2 janvier 2027, Israël et les États-Unis ont mené conjointement des frappes contre plusieurs villes iraniennes, déclenchant des tirs de missiles iraniens vers le territoire israélien et l'activation du Dôme de fer.",
+          "explication": "La source [1] décrit le Dôme de fer comme un système « désormais bien connu des Israéliens », déjà opérationnel avant ces frappes. Le verbe « déclenchant […] l'activation du Dôme de fer » suggère à tort que son activation est une conséquence nouvelle de ces frappes, alors qu'il s'agit d'un système en place."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Israël et les États-Unis lancent une offensive conjointe contre l'Iran",
+    "n_sources": 4,
+    "n_mots": 202,
+    "titre_rss": "Frappes en Iran : le nouveau premier ministre israélien Gadi Eisenkot se pose déjà en chef de guerre",
+    "matiere_faits_distincts": 1536,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 7,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "crans-montana-commemoration-anniversaire-incendie-constellation",
+    "statut": "rejete_sensible",
+    "date": "2027-01-02T17:28:58",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire en cours visant des personnes nommément mises en cause (Jessica et Jacques Moretti, maire de Crans-Montana), non définitivement jugées.",
+    "article_type": "breve",
+    "titre": "Crans-Montana commémore un an après l'incendie du bar Le Constellation",
+    "n_sources": 5,
+    "n_mots": 193,
+    "titre_rss": "Crans-Montana commémore les 41 victimes de l'incendie du bar Le Constellation",
+    "matiere_faits_distincts": 2550,
+    "matiere_redondance": 0.16,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "gaza-frappes-israeliennes-18-morts-1er-janvier-2027",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T17:41:20",
+    "problemes_initiaux": 3,
+    "tentatives": 3,
+    "problemes_residuels_style": 2,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Au moins 18 personnes, dont deux enfants, ont été tuées le 1er janvier 2027 dans des frappes et tirs israéliens à Gaza, selon les secours du territoire, constituant le bilan journalier le plus élevé depuis l'arrivée au pouvoir du Premier ministre Gadi Eisenkot.",
+          "ecart": ""
+        },
+        {
+          "phrase": "la frappe la plus meurtrière a touché une habitation dans le quartier d'Al-Tuffah, à l'est de Gaza-ville",
+          "ecart": ""
+        },
+        {
+          "phrase": "Sept membres de la famille Al-Khalili y ont péri, parmi eux un enfant de quatre ans et un adolescent de 15 ans.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Trois autres personnes ont été tuées dans une frappe à l'ouest du camp de réfugiés de Nousseirat, au centre du territoire.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Quatre personnes ont péri dans des frappes et tirs dans la région de Deir al-Balah, et une autre dans le nord de Gaza.",
+          "ecart": "TV5 Monde indique au moins sept personnes tuées à Deir al-Balah ; l'article retient le chiffre de 4 de RTS. Écart entre sources non signalé."
+        },
+        {
+          "phrase": "La Défense civile, organisation de secours opérant sous l'autorité du Hamas, a fait état de 20 personnes tuées au total selon TV5 Monde.",
+          "ecart": ""
+        },
+        {
+          "phrase": "L'armée israélienne a affirmé avoir mené plusieurs frappes et « éliminé plus de cinq terroristes, dont un sniper », tout en assurant avoir pris des mesures pour limiter les préjudices causés aux civils.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Libération recense plus de 1 800 Gazaouis tués depuis la trêve conclue en octobre 2025.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Quatre personnes ont péri dans des frappes et tirs dans la région de Deir al-Balah, et une autre dans le nord de Gaza.",
+          "explication": "TV5 Monde [1] indique « au moins sept personnes tuées » à Deir al-Balah, tandis que RTS [2] indique quatre ; l'article retient le chiffre de 4 sans signaler l'écart entre les deux sources. La somme des chiffres détaillés dans l'article (7+3+4+1=15) ne correspond ni au « 18 » du titre ni au « 20 » de la Défense civile, sans qu'aucune réconciliation ne soit proposée."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "La Défense civile, organisation de secours opérant sous l'autorité du Hamas, a fait état de 20 personnes tuées au total selon TV5 Monde.",
+          "explication": "La Défense civile est présentée comme opérant « sous l'autorité du Hamas », ce qui met en contexte une affiliation politique, mais aucune position du Hamas n'est rapportée dans l'article, ni comme réponse aux frappes, ni sur les accusations croisées mentionnées dans les sources (Israël et le Hamas s'accusant mutuellement de violer la trêve)."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "",
+          "explication": "Les quatre sources (TV5 Monde, RTS, Le HuffPost, Libération) reprennent la même dépêche AFP (TV5 Monde : « Par AFP » ; RTS : « afp/miro »). Elles ne comptent pas comme quatre sources indépendantes mais comme quatre reprises d'un seul document primaire (l'AFP). Le champ qualite_sources les classe en 2 secondaires et 2 tertiaires, ce qui est incohérent avec la réalité d'une seule dépêche d'agence relayée quatre fois."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Au moins 18 morts à Gaza dans des frappes israéliennes le 1er janvier",
+    "n_sources": 4,
+    "n_mots": 210,
+    "titre_rss": "Gaza : 15 morts dont deux enfants dans des frappes israéliennes",
+    "matiere_faits_distincts": 1928,
+    "matiere_redondance": 0.08,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "diego-orecchioni-victoire-slalom-geant-kranjska-gora-doubles-francais",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T17:46:28",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 6,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Diego Orecchioni, 26 ans, a remporté le slalom géant de Coupe du monde de Kranjska Gora, en Slovénie, le samedi 2 janvier, devançant de 8 centièmes son compatriote Léo Anguenot.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon ICI, Le Monde, France Info et Le Figaro, ce doublé français en géant n'était plus survenu depuis octobre 2019, lorsque Alexis Pinturault et Mathieu Faivre s'étaient imposés à Sölden.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Orecchioni, né à Lannemezan dans les Hautes-Pyrénées et skieur du club de Courchevel, n'avait jamais monté sur un podium en Coupe du monde, son meilleur résultat étant une 14ᵉ place à Copper Mountain aux États-Unis en novembre.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "Treizième d'une première manche où 28 skieurs s'étaient séparés de moins d'une seconde, il a réalisé une seconde descente décisive, favorisée par des chutes de neige et un brouillard qui ont rendu les conditions difficiles pour les derniers partants.",
+          "ecart": "L'article dit 'de moins d'une seconde' alors que la source dit 'dans la même seconde' — nuance mineure, pas un changement de sens."
+        },
+        "faits_4": {
+          "phrase": "Le Brésilien Lucas Pinheiro Braathen, leader de la course au globe de cristal, complète le podium à 12 centièmes.",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "Anguenot, sixième des JO de Milan Cortina, s'était classé 22ᵉ de la manche initiale avant une remontée lui permettant d'occuper la deuxième marche.",
+          "ecart": "L'article dit 'sixième des JO de Milan Cortina' alors que la source précise 'meilleur géantiste français aux JO de Milan Cortina (6ᵉ)' — l'article sous-entend un classement général alors que la source indique un classement parmi les géantistes français."
+        },
+        "faits_6": {
+          "phrase": "Il s'agit du deuxième succès français de l'hiver, après celui de Paco Rassat en slalom le 23 décembre à Madonna di Campiglio.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2027-01-02",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Anguenot, sixième des JO de Milan Cortina, s'était classé 22ᵉ de la manche initiale avant une remontée lui permettant d'occuper la deuxième marche.",
+          "explication": "La source [1] dit « meilleur géantiste français aux JO de Milan Cortina l'hiver dernier (6ᵉ) », ce qui indique un classement parmi les géantistes français, et non un classement général aux JO. L'article reformule en « sixième des JO de Milan Cortina », ce qui sous-entend un classement global et est donc inexact."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Coupe du monde de ski alpin : doublé français en slalom géant à Kranjska Gora",
+    "n_sources": 4,
+    "n_mots": 201,
+    "titre_rss": "Ski alpin. « Ça ouvre l’appétit ! » : Diego Orecchioni savoure sa première victoire surprise en Coupe du monde",
+    "matiere_faits_distincts": 1830,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 0,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "ventes-voitures-neuves-hausse-2026-electrique",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T17:51:45",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "1 739 059 voitures particulières neuves ont été immatriculées en France en 2026, contre 1 632 140 en 2025.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les véhicules électriques représentent 35 % des immatriculations annuelles selon Le Point",
+          "ecart": ""
+        },
+        {
+          "phrase": "dont le titre évoque une progression de 86 % des ventes de modèles électriques sur l'année",
+          "ecart": ""
+        },
+        {
+          "phrase": "En décembre, les immatriculations totales ont bondi de 18,3 % sur le mois selon La Croix.",
+          "ecart": "L'article dit « sur le mois » alors que la source dit « par rapport à l'année précédente » (comparaison annuelle, non mensuelle)."
+        },
+        {
+          "phrase": "L'explosion des prix du carburant a favorisé ce basculement vers l'électrique, indique RFI.",
+          "ecart": "L'article omet « notamment », présentant la hausse des prix comme LA cause principale alors que la source l'indique comme un facteur parmi d'autres."
+        },
+        {
+          "phrase": "De nombreux automobilistes ont fait le choix de passer plus rapidement à l'électrique, selon la même source.",
+          "ecart": "La source dit « Français », l'article dit « automobilistes » — changement de périmètre non anodin (les Français ne sont pas tous automobilistes et inversement)."
+        }
+      ],
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "En décembre, les immatriculations totales ont bondi de 18,3 % sur le mois selon La Croix.",
+          "explication": "La source La Croix indique « bondi de 18,3 % en décembre par rapport à l'année précédente » (comparaison interannuelle), et non « sur le mois » (comparaison mensuelle) — l'article change la nature de la comparaison."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "L'explosion des prix du carburant a favorisé ce basculement vers l'électrique, indique RFI.",
+          "explication": "La source RFI dit « favorisé notamment par l'explosion des prix du carburant » ; l'article omet « notamment », transformant un facteur parmi d'autres en cause principale, ce qui simplifie le rôle attribué à ce facteur."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "De nombreux automobilistes ont fait le choix de passer plus rapidement à l'électrique, selon la même source.",
+          "explication": "La source RFI dit « De nombreux Français ont fait le choix de passer plus rapidement à l'électrique » ; l'article remplace « Français » par « automobilistes », ce qui change le périmètre de la population concernée."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les ventes de voitures neuves rebondissent de 6,55 % en France en 2026",
+    "n_sources": 4,
+    "n_mots": 122,
+    "titre_rss": "Les ventes de voiture neuves en hausse en France en 2026, portées par l'électrique",
+    "matiere_faits_distincts": 1796,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "biathlon-relais-feminin-france-victoire-pokljuka",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-02T18:00:46",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite",
+      "article_sans_date"
+    ],
+    "titre": "Victoire de l'équipe de France féminine au relais de biathlon de Pokljuka",
+    "n_sources": 4,
+    "n_mots": 146,
+    "titre_rss": "Les Françaises écrasent la concurrence et s'imposent sur le relais de Pokljuka en Coupe du monde de biathlon",
+    "matiere_faits_distincts": 958,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "colombie-bombardement-narcotrafiquants-31-morts",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T18:10:31",
+    "problemes_initiaux": 2,
+    "tentatives": 3,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Un bombardement de l'armée colombienne contre un groupe de narcotrafiquants dans le nord du pays a fait au moins 31 morts le 1er janvier 2027, selon un bilan provisoire annoncé par le président Abelardo de la Espriella.",
+          "ecart": "Le bilan de 31 morts est confirmé par les sources [1] et [2] (bilan mis à jour). Le résumé est cohérent avec les sources les plus récentes."
+        },
+        "faits_1": {
+          "phrase": "Selon RFI, 20 Minutes, Mediapart et Libération, le raid aérien a été mené par l'armée colombienne dans le nord de la Colombie et visait un groupe de narcotrafiquants.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Le président de la Espriella a revendiqué publiquement cette frappe, survenue le premier jour de l'année.",
+          "ecart": ""
+        },
+        "faits_3": {
+          "phrase": "Le bilan communiqué par la présidence était provisoire au moment de la publication.",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "RFI indique que, malgré cette offensive, la Colombie connaît une recrudescence des violences dans le pays.",
+          "ecart": "La source précise que l'offensive est engagée 'depuis son arrivée au pouvoir en août dernier', ce qui ancre la recrudescence dans un contexte précis que l'article simplifie en 'malgré cette offensive' (référence au seul bombardement)."
+        }
+      },
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "RFI indique que, malgré cette offensive, la Colombie connaît une recrudescence des violences dans le pays.",
+          "explication": "La source [1] dit « Malgré l'offensive militaire engagée depuis son arrivée au pouvoir en août dernier, la Colombie connaît une forte recrudescence des violences » — l'offensive fait référence à la politique globale du président depuis août, pas uniquement au bombardement du 1er janvier. L'article réduit cette référence à « cette offensive » (le raid du jour), ce qui simplifie excessivement et déforme le sens : la recrudescence est constatée malgré des mois d'offensive militaire, pas malgré un seul bombardement."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon RFI, 20 Minutes, Mediapart et Libération, le raid aérien a été mené par l'armée colombienne dans le nord de la Colombie et visait un groupe de narcotrafiquants.",
+          "explication": "Les sources [3] (Mediapart) et [4] (Libération) sont toutes deux des dépêches de l'AFP (Mediapart l'indique explicitement : « Dépêche Agence France-Presse »). Elles rapportent le même événement avec le même bilan initial (29 morts) issu de la même déclaration présidentielle. Les comptabiliser comme 4 sources secondaires indépendantes gonfle artificiellement le nombre de sources réelles distinctes."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Au moins 31 morts dans un bombardement de l'armée colombienne contre des narcotrafiquants",
+    "n_sources": 4,
+    "n_mots": 110,
+    "titre_rss": "Colombie : 31 morts dans une frappe de l'armée contre un groupe de trafiquants de drogue",
+    "matiere_faits_distincts": 488,
+    "matiere_redondance": 0.1,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "etats-unis-frappes-iran-congres-democrate",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T18:18:22",
+    "problemes_initiaux": 3,
+    "tentatives": 3,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Les États-Unis et Israël ont mené samedi des frappes conjointes contre l'Iran, un jour avant que les démocrates ne prennent le contrôle du Congrès, selon France 24 et RTBF.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon RTBF et France 24, Donald Trump a annoncé depuis Mar-a-Lago, en Floride, une attaque par missiles et drones qu'il a qualifiée de rare dans l'ère militaire moderne.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les frappes, menées conjointement avec Israël, ont été relancées samedi après des mois d'accalmie au Moyen-Orient.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le président américain a justifié cette opération par le comportement qu'il qualifie d'insolent de l'Iran, l'accusant notamment de préparer des assassinats de responsables politiques américains et de planifier des attaques chimiques.",
+          "ecart": ""
+        },
+        {
+          "phrase": "RFI rapporte que Trump a présenté ces frappes comme deux fois plus puissantes que celles menées presque un an auparavant.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Les démocrates, qui prennent le contrôle du Congrès ce dimanche, ont annoncé leur intention de présenter un projet de loi pour stopper le conflit dès la semaine prochaine.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Hakeem Jeffries, chef de la majorité démocrate à la Chambre des représentants, a affirmé que tous les moyens seraient utilisés pour mettre fin à cette guerre.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Constitution confère au Congrès le pouvoir de déclarer la guerre, et toute intervention militaire sans autorisation formelle ne peut excéder 60 jours, selon les dispositions issues de la réforme de 1973.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Trump a toutefois indiqué en novembre qu'il userait de son droit de veto, nécessitant une majorité des deux tiers dans chaque chambre pour être contourné.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Il a en particulier accusé Téhéran d'avoir préparé des assassinats de responsables politiques américains, et a accusé Téhéran de planifier des attaques chimiques.",
+          "explication": "L'Iran est accusé nommément par Trump d'assassinats et d'attaques chimiques, mais aucune position ni riposte de l'Iran n'est rapportée dans l'article, alors que la source France 24 mentionne explicitement « Téhéran riposte » dans son titre."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Le président américain a justifié cette opération par le comportement qu'il qualifie d'insolent de l'Iran, l'accusant notamment de préparer des assassinats de responsables politiques américains et de planifier des attaques chimiques.",
+          "explication": "La structure et le vocabulaire reprennent étroitement l'extrait RTBF : « Il a justifié ces frappes [...] par le comportement selon lui "
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "La Constitution confère au Congrès le pouvoir de déclarer la guerre, et toute intervention militaire sans autorisation formelle ne peut excéder 60 jours, selon les dispositions issues de la réforme de 1973.",
+          "explication": "Reprend la structure et le vocabulaire de l'extrait RTBF : « c'est tout de même au Congrès que la Constitution confère le pouvoir de déclarer la guerre. Un pouvoir qui a été renforcé en 1973 [...] Cette intervention ne doit pas durer plus de 60 jours sans autorisation formelle du Congrès. »"
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les États-Unis frappent l'Iran au lendemain du basculement démocrate au Congrès",
+    "n_sources": 3,
+    "n_mots": 235,
+    "titre_rss": "Frappes contre l’Iran : Donald Trump engage un bras de fer avec les démocrates",
+    "matiere_faits_distincts": 822,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "californie-tempete-inondations-el-nino",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T18:24:39",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Une tempête alimentée par El Niño a frappé le sud de la Californie le 1er janvier 2027",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "les précipitations ont atteint jusqu'à 5 centimètres par heure dans certaines zones du sud de l'État",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Deux barrages autour de Los Angeles ont dépassé leur niveau maximal et ont dû utiliser leurs déversoirs pour éviter un débordement, une première depuis 2004.",
+          "ecart": "L'attribution 'selon le Los Angeles Times' pour le fait 'une première depuis 2004' est absente dans l'article"
+        },
+        "faits_3": {
+          "phrase": "Plus de 600 incidents ont été signalés aux pompiers de la ville",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "plus de 18 000 habitants se trouvaient privés d'électricité",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "Des glissements de terrain ont entraîné la fermeture d'une route dans les canyons près de Malibu et l'effondrement d'une section d'autoroute dans la forêt nationale d'Angeles.",
+          "ecart": "L'article lie l'effondrement de l'autoroute aux glissements de terrain ; la source mentionne l'effondrement séparément sans en indiquer la cause"
+        },
+        "faits_6": {
+          "phrase": "Une tornade a endommagé un parc de maisons mobiles à Oxnard",
+          "ecart": ""
+        },
+        "faits_7": {
+          "phrase": "deux maisons mobiles sont tombées dans une rivière à Santa Clarita",
+          "ecart": ""
+        },
+        "faits_8": {
+          "phrase": "La parade des roses de Pasadena et le Rose Bowl ont été reportés à samedi.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Des glissements de terrain ont entraîné la fermeture d'une route dans les canyons près de Malibu et l'effondrement d'une section d'autoroute dans la forêt nationale d'Angeles.",
+          "explication": "La source [1] mentionne les deux événements séparément (« Des glissements de terrain ont provoqué la fermeture d'une route dans les canyons près de Malibu. Une section d'une autoroute dans la forêt nationale d'Angeles s'est également effondrée. ») sans attribuer l'effondrement de l'autoroute aux glissements de terrain ; l'article lie les deux faits par « ont entraîné… et l'effondrement », établissant un lien causal que la source ne pose pas."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "formule_vague",
+          "phrase_exacte": "Deux barrages autour de Los Angeles ont dépassé leur niveau maximal et ont dû utiliser leurs déversoirs pour éviter un débordement, une première depuis 2004.",
+          "explication": "La source [1] attribue ce fait au Los Angeles Times (« une première depuis 2004 selon le Los Angeles Times ») ; l'article présente cette information comme un constat sans attribution, alors que le Los Angeles Times n'est pas dans les sources autorisées et que l'information en découle."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La Californie frappée par une tempête alimentée par El Niño",
+    "n_sources": 3,
+    "n_mots": 173,
+    "titre_rss": "États-Unis: la Californie frappée par une tempête et des inondations",
+    "matiere_faits_distincts": 1948,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "onu-budget-2027-3-39-milliards-dollars",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T18:28:18",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "phrases_controlees": [
+          {
+            "phrase": "Le vote est intervenu à l'issue de plusieurs semaines de négociations au sein de la Cinquième Commission, chargée des questions administratives et budgétaires.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le projet initial présenté en octobre par le secrétaire général António Guterres s'élevait à 3,302 milliards de dollars, soit une baisse de 40,8 millions par rapport à 2026.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Ce budget ne couvre ni les agences spécialisées comme l'UNICEF ou l'OMS, ni les opérations de maintien de la paix et les opérations humanitaires.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Dans le cadre de l'initiative de réforme ONU80, lancée en 2025, 3 116 postes ont déjà été supprimés au sein du Secrétariat.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Pour 2027, 44 fonctions supplémentaires doivent être transférées vers des lieux d'affectation moins coûteux, principalement à Nairobi, et des services administratifs seront regroupés à Genève, Vienne et Addis-Abeba.",
+            "ecart": "L'article omet Nairobi dans la liste des villes de regroupement (Genève, Vienne, Addis-Abeba) alors que la source [3] inclut explicitement Nairobi parmi les quatre villes."
+          }
+        ],
+        "date_evenement": "2026-12-31"
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Pour 2027, 44 fonctions supplémentaires doivent être transférées vers des lieux d'affectation moins coûteux, principalement à Nairobi, et des services administratifs seront regroupés à Genève, Vienne et Addis-Abeba.",
+          "explication": "La source [3] indique que les services administratifs seront regroupés à « Genève, Nairobi, Vienne et Addis-Abeba » (quatre villes), alors que l'article omet Nairobi de cette liste, ne mentionnant que trois villes."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "",
+          "explication": "Les sources [1] et [3] sont toutes deux issues d'ONU Info (news.un.org), le même média institutionnel ; elles sont comptées comme deux sources indépendantes dans le champ nb_sources (4) et la répartition qualite_sources (2 primaires), alors qu'elles proviennent d'une même entité éditoriale."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "L'ONU adopte un budget 2027 de 3,39 milliards de dollars en baisse",
+    "n_sources": 4,
+    "n_mots": 161,
+    "titre_rss": "L’ONU adopte un budget 2027 de 3,39 milliards de dollars, en baisse",
+    "matiere_faits_distincts": 1884,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 9,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "guterres-quitte-onu-sans-successeur-designe",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T18:40:15",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "António Guterres a quitté le siège des Nations unies à New York le 30 décembre 2026, à l'issue de dix ans de mandat, sans qu'aucun successeur n'ait été désigné par le Conseil de sécurité.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon ONU Info, BFM TV et Libération, le Portugais de 77 ans a quitté les lieux sous les applaudissements de ses collaborateurs.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Catherine Pollard, diplomate guyanienne et numéro deux de l'organisation, prend la direction intérimaire des Nations unies à compter du 1er janvier 2027, faute d'accord sur un remplaçant.",
+          "ecart": "La source [1] distingue clairement Amina Mohammed comme 'numéro deux' de Catherine Pollard, qui est présentée séparément comme la personne assurant l'intérim. L'article attribue le titre de 'numéro deux' à Pollard alors que la source l'attribue à Mohammed."
+        },
+        "faits_3": {
+          "phrase": "Le Conseil de sécurité avait organisé un dixième scrutin à bulletin secret le 30 novembre sans départager huit candidats, dont cinq femmes.",
+          "ecart": ""
+        },
+        "faits_4": {
+          "phrase": "La Costaricienne Rebeca Grynspan, qui dirige la CNUCED, se présentait en tête des candidatures mais se heurtait à l'opposition de deux membres permanents.",
+          "ecart": ""
+        },
+        "faits_5": {
+          "phrase": "Avant son départ, Guterres avait présenté le 18 décembre le bilan de sa réforme administrative « ONU80 », qui a entraîné des réductions d'effectifs et des coupes budgétaires.",
+          "ecart": ""
+        },
+        "faits_6": {
+          "phrase": "La crise financière de l'organisation, aggravée par des impayés américains, avait contraint la direction à supprimer une partie des postes.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2026-12-30",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Catherine Pollard, diplomate guyanienne et numéro deux de l'organisation, prend la direction intérimaire des Nations unies à compter du 1er janvier 2027, faute d'accord sur un remplaçant.",
+          "explication": "La source [1] identifie Amina Mohammed comme 'numéro deux' de l'ONU et Catherine Pollard comme la personne assurant l'intérim à partir du 1er janvier ; l'article confond les deux personnes en attribuant à Pollard le titre de 'numéro deux' qui revient à Mohammed dans l'extrait : 'sa numéro deux, Amina Mohammed, mais aussi Catherine Pollard, la Guyanienne qui, le 1er janvier, deviendra la première femme à diriger les Nations Unies, à titre intérimaire'."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "António Guterres quitte l'ONU après dix ans sans successeur désigné",
+    "n_sources": 5,
+    "n_mots": 174,
+    "titre_rss": "« Il a tenté » : le départ d'António Guterres laisse l'Onu sans boussole pour le climat",
+    "matiere_faits_distincts": 2059,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 6,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 2,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 3,
+    "sens": [
+      0
+    ]
   }
 ]
