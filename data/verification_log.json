@@ -120661,5 +120661,573 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "tempete-eric-400000-foyers-sans-electricite-france",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T07:05:08",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "400 000 foyers étaient privés de courant à 15 heures, la Bretagne en tête avec 90 000 coupures, suivie de la Bourgogne-Franche-Comté (62 000), des Pays de la Loire (44 000), de la Normandie (36 000) et du Centre-Val de Loire (30 000), selon le bilan d'Enedis.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Une rafale de 140 km/h a été mesurée dans le Finistère, selon Euronews.",
+          "ecart": "La source [2] utilise le conditionnel « aurait été mesurée », indiquant une information non confirmée ; l'article la reformule à l'indicatif « a été mesurée », présentant le chiffre comme un fait établi."
+        },
+        {
+          "phrase": "Plus de 1 500 techniciens d'Enedis et de ses prestataires ont été prémobilisés pour les interventions.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le village de Paillet, à une trentaine de kilomètres au sud-est de Bordeaux, a été touché par le débordement du ruisseau du Laubès, selon La Croix.",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Gironde recensait déjà une quarantaine de routes inondées ou barrées.",
+          "ecart": "La source mentionne trois catégories (inondées, barrées, à la circulation aménagée) ; l'article n'en retient que deux, omettant « à la circulation aménagée »."
+        },
+        {
+          "phrase": "Le trafic ferroviaire a été perturbé dans plusieurs régions, y compris en Île-de-France, et une cinquantaine d'automobilistes ont été pris en charge dans les Hautes-Alpes après avoir été bloqués sur la route nationale.",
+          "ecart": "La source précise « l'itinéraire de délestage de la route nationale », pas simplement « la route nationale » ; la source dit « usagers de la route » et non « automobilistes »."
+        }
+      ],
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Une rafale de 140 km/h a été mesurée dans le Finistère, selon Euronews.",
+          "explication": "La source [2] écrit « Une rafale aurait d'ailleurs été mesurée à 140 km/h dans le département du Finistère » (conditionnel, information non confirmée) ; l'article reformule à l'indicatif « a été mesurée », transformant une donnée incertaine en fait établi."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "La Gironde recensait déjà une quarantaine de routes inondées ou barrées.",
+          "explication": "La source [1] indique « une quarantaine de routes inondées, barrées ou à la circulation aménagée » — trois catégories ; l'article n'en retient que deux en les présentant comme exhaustives (« inondées ou barrées »), omettant la troisième catégorie « à la circulation aménagée »."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "une cinquantaine d'automobilistes ont été pris en charge dans les Hautes-Alpes après avoir été bloqués sur la route nationale.",
+          "explication": "La source [1] dit « une cinquantaine d'usagers de la route […] bloqués sur l'itinéraire de délestage de la route nationale » ; l'article restreint à « automobilistes » (les usagers de la route incluent motocyclistes, etc.) et simplifie « l'itinéraire de délestage de la route nationale » en « la route nationale », ce qui change le sens de l'itinéraire concerné."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "La tempête Éric prive 400 000 foyers français d'électricité",
+    "n_sources": 3,
+    "n_mots": 183,
+    "titre_rss": "La tempête Éric balaie la France, 400 000 foyers sans électricité",
+    "matiere_faits_distincts": 1361,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 5,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 17,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "etats-unis-israel-attaque-conjointe-iran-janvier-2027",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T07:09:19",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 8,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2027-01-02",
+        "phrases": [
+          {
+            "phrase": "Les États-Unis et Israël ont mené dans la nuit du 1er au 2 janvier une opération militaire conjointe contre l'Iran, ciblant des sites nucléaires, militaires et des hauts responsables à Téhéran, Machhad et d'autres villes du pays.",
+            "ecart": ""
+          },
+          {
+            "phrase": "l'opération a débuté peu après minuit heure de Beyrouth par des frappes à Machhad, deuxième ville d'Iran, avant de gagner Téhéran et plusieurs autres localités.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le commandement militaire américain pour le Moyen-Orient a indiqué que les forces américaines ont largué une bombe GBU-43, surnommée « Mother of All Bombs », sur une île iranienne utilisée par les gardiens de la révolution.",
+            "ecart": "L'article tronque la justification de la cible (menace pays voisins + navires détroit d'Ormuz), ce qui allège le contexte du Centcom."
+          },
+          {
+            "phrase": "L'armée israélienne a confirmé avoir tenté d'assassiner le guide suprême iranien, Mojtaba Khamenei, dont le sort demeure inconnu.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les frappes ont également visé les domiciles du premier vice-président, du président du Parlement et de plusieurs ministres.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Environ trois heures plus tard, une contre-offensive iranienne a été menée par les gardiens de la révolution sous le nom de code « la victoire éclatante », qui a tiré des missiles en direction de Tel-Aviv, Dubaï et de l'Irak.",
+            "ecart": "La source dit « Des déflagrations ont été entendues » et « l'armée a fait état de missiles iraniens tirés vers le pays » ; l'article affirme catégoriquement que les gardiens « ont tiré des missiles en direction de Tel-Aviv, Dubaï et de l'Irak », transformant des déflagrations entendues et des tirs signalés vers le seul Israël en tirs confirmés vers trois destinations."
+          },
+          {
+            "phrase": "La Jordanie a signalé des violations de son espace aérien.",
+            "ecart": "La source précise qu'il s'agissait de missiles ; l'article dit « violations de son espace aérien », formulation plus vague."
+          },
+          {
+            "phrase": "Le président américain Donald Trump a décrit l'attaque comme combinant missiles, frappes aériennes et drones, d'une ampleur selon lui rare dans l'histoire militaire moderne.",
+            "ecart": ""
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Environ trois heures plus tard, une contre-offensive iranienne a été menée par les gardiens de la révolution sous le nom de code « la victoire éclatante », qui a tiré des missiles en direction de Tel-Aviv, Dubaï et de l'Irak.",
+          "explication": "La source [1] indique que « des déflagrations ont été entendues » et que « l'armée a fait état de missiles iraniens tirés vers le pays » (Israël uniquement) ; l'article transforme ces éléments en une affirmation catégorique que des missiles ont été tirés vers trois destinations (Tel-Aviv, Dubaï et l'Irak), alors que la source ne confirme pas formellement des tirs vers Dubaï et l'Irak, ni même des missiles confirmés (seulement des déflagrations entendues)."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "L'armée israélienne a confirmé avoir tenté d'assassiner le guide suprême iranien, Mojtaba Khamenei, dont le sort demeure inconnu.",
+          "explication": "L'Iran, pays visé par l'opération et auteur de la riposte, n'est pas cité comme acteur ayant réagi à l'attaque elle-même (au-delà de la contre-offensive militaire) ; aucune déclaration officielle iranienne n'est rapportée ni aucune indication que sa réaction diplomatique ou politique n'était pas disponible."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "Le commandement militaire américain pour le Moyen-Orient a indiqué que les forces américaines ont largué une bombe GBU-43, surnommée « Mother of All Bombs », sur une île iranienne utilisée par les gardiens de la révolution.",
+          "explication": "La source [1] précise que l'île était utilisée « pour menacer les pays voisins de la région et les navires commerciaux transitant par le détroit d'Ormuz » ; l'article tronque cette justification en coupant la phrase après « gardiens de la révolution », ce qui présente une cible sans en donner la raison avancée par le Centcom lui-même."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite",
+      "article_sans_date"
+    ],
+    "titre": "États-Unis et Israël frappent l'Iran, Téhéran riposte par des missiles",
+    "n_sources": 4,
+    "n_mots": 214,
+    "titre_rss": "Les États-Unis et Israël lancent une attaque conjointe contre l’Iran, “ravivant une guerre coûteuse”",
+    "matiere_faits_distincts": 1436,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "crans-montana-hommage-anniversaire-incendie-constellation",
+    "statut": "rejete_sensible",
+    "date": "2027-01-02T07:11:30",
+    "sujet_sensible": true,
+    "raison": "L'article nomme Jessica et Jacques Moretti, propriétaires et gérants du bar dont les responsabilités sont examinées par le ministère public dans une enquête judiciaire en cours (mise en examen selon les sources non citées). Il s'agit d'une affaire pénale visant des personnes nommément identifiées, non définitivement jugées.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "article_sans_date"
+    ],
+    "titre": "Crans-Montana : Cassis promet vérité et justice aux 41 victimes de l'incendie",
+    "n_sources": 4,
+    "n_mots": 146,
+    "titre_rss": "Incendie de Crans-Montana : « Vous avez droit à la justice », assure le président suisse aux proches des victimes",
+    "matiere_faits_distincts": 2305,
+    "matiere_redondance": 0.08,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 13,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "cuba-reconnait-fabrication-drones-site-bombarde-havane",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-02T07:13:41",
+    "article_type": "breve",
+    "titre": "Cuba admet la fabrication de drones sur le site bombardé par les États-Unis",
+    "n_sources": 3,
+    "n_mots": 168,
+    "titre_rss": "Cuba admet la fabrication de drones défensifs sur le site bombardé",
+    "matiere_faits_distincts": 1593,
+    "matiere_redondance": 0.2,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 8,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "ventes-voitures-neuves-rebond-655-2026-france",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-02T07:18:21",
+    "article_type": "breve",
+    "titre": "Les ventes de voitures neuves rebondissent de 6,55 % en 2026 en France",
+    "n_sources": 3,
+    "n_mots": 153,
+    "titre_rss": "Automobile : les ventes de voitures neuves ont rebondi de 6,55 % en 2026",
+    "matiere_faits_distincts": 1361,
+    "matiere_redondance": 0.08,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "nouvel-an-821-vehicules-incendies-552-interpellations",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-02T07:20:40",
+    "article_type": "breve",
+    "titre": "821 véhicules incendiés lors de la nuit du Nouvel An en France",
+    "n_sources": 5,
+    "n_mots": 154,
+    "titre_rss": "Nouvel An : Le ministère de l’Intérieur recense 821 véhicules incendiés et plus de 550 interpellations",
+    "matiere_faits_distincts": 1439,
+    "matiere_redondance": 0.09,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 5,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "trump-droits-douane-voitures-canadiennes-35-pourcent",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T07:26:02",
+    "problemes_initiaux": 1,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "phrases_controlees": [
+          {
+            "phrase": "Le 31 décembre, Donald Trump a signé deux décrets relevant de 25% à 35% les droits de douane sur les automobiles et pièces détachées importées du Canada, tout en créant un taux réduit à 10% pour les constructeurs investissant aux États-Unis.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon Le Temps, Le Figaro et TV5 Monde, l'accord de libre-échange ACEUM, qui englobe près de 80% des exportations canadiennes vers les États-Unis, prévoit en théorie une exonération de surtaxes.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les deux décrets signés par le président américain ciblent les véhicules, camions et pièces concernés par ce cadre commercial.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le nouveau taux de 35% sera effectif une semaine après la publication au Journal officiel.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le second décret instaure une surtaxe réduite à 10% pour tout constructeur, quelle que soit son origine, qui engagerait avant fin 2027 des démarches pour créer ou augmenter sa production aux États-Unis.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Le Premier ministre canadien Mark Carney a qualifié ces mesures de « totalement injustifiées », les jugeant contraires aux obligations américaines au titre de l'ACEUM.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Donald Trump avait annoncé en août une hausse de ces taxes après l'échec des négociations avec Ottawa.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les États-Unis appliquent un taux de 25% sur l'ensemble des véhicules importés depuis le retour de Trump à la Maison-Blanche, abaissé à 15% pour les constructeurs européens, japonais et sud-coréens grâce à des accords bilatéraux.",
+            "ecart": ""
+          }
+        ],
+        "observations": [
+          "L'article reprend très fidèlement la formulation de TV5 Monde pour la phrase sur le second décret (quasi mot pour mot).",
+          "Le résumé omet la mention de la Maison-Blanche (source [3]) selon laquelle la taxe ne s'appliquerait qu'à la part non américaine du véhicule — information importante absente de l'article.",
+          "L'annonce d'août est confirmée par les sources [1] et [3]."
+        ]
+      },
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Le second décret instaure une surtaxe réduite à 10% pour tout constructeur, quelle que soit son origine, qui engagerait avant fin 2027 des démarches pour créer ou augmenter sa production aux États-Unis.",
+          "explication": "Reproduction quasi mot pour mot de la phrase de TV5 Monde : « Le second décret instaure une surtaxe de 10% pour tout constructeur, quelle que soit son origine, qui engagerait avant fin 2027 des démarches pour créer ou augmenter sa production aux États-Unis. » — seul le mot « réduite » est ajouté, la structure et le vocabulaire sont identiques."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Trump porte à 35% les droits de douane sur les voitures canadiennes",
+    "n_sources": 3,
+    "n_mots": 213,
+    "titre_rss": "États-Unis: Donald Trump relève à 35% les droits de douane sur les voitures canadiennes",
+    "matiere_faits_distincts": 1405,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "raul-castro-cuba-surmonter-obstacles-nouvel-an",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T07:30:31",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 3,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Raúl Castro, 95 ans, a affirmé le 1er janvier que Cuba pouvait surmonter tous les obstacles, dans sa première déclaration publique depuis la frappe aérienne américaine sur La Havane.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon Euronews, RFI, Le Monde et The Guardian, l'ancien président cubain, qui a quitté le pouvoir en 2018, a publié un message de Nouvel An transmis par les médias d'État.",
+          "ecart": ""
+        },
+        "faits_2": {
+          "phrase": "Il s'y est dit convaincu qu'un meilleur 2027 était possible et que les Cubains, unis par le devoir, avanceraient et surmonteraient les difficultés.",
+          "ecart": "L'article omet « et les principes » mais c'est un raccourci mineur ne changeant pas le sens."
+        },
+        "faits_3": {
+          "phrase": "Le message intervient quelques jours après une frappe aérienne américaine ordonnée par Donald Trump contre un chantier naval de La Havane, ciblé selon lui pour abriter des armements représentant une menace pour les États-Unis — une affirmation rejetée par Cuba.",
+          "ecart": "L'article omet « et mise en doute par des analystes », ce qui atténue la portée du fait mais ne crée pas d'affirmation fausse."
+        },
+        "faits_4": {
+          "phrase": "Trump a déclaré que son administration était en discussions avec La Havane et a évoqué le départ probable de la famille Castro du pouvoir.",
+          "ecart": "La source dit « prédiction » et « j'imagine qu'ils en iront », pas « départ probable ». « Probable » est plus fort que « prédiction » ou « j'imagine », mais la différence est minime."
+        },
+        "faits_5": {
+          "phrase": "Le président cubain Miguel Díaz-Canel a de son côté promis un dialogue respectueux et sérieux, tout en excluant de s'agenouiller devant l'empire.",
+          "ecart": ""
+        }
+      },
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "ciblé selon lui pour abriter des armements représentant une menace pour les États-Unis — une affirmation rejetée par Cuba.",
+          "explication": "La source [1] précise que l'affirmation de Trump est « rejetée par Cuba ET MISE EN DOUTE PAR DES ANALYSTES » ; l'article omet la mise en doute par des analystes, ce qui présente la version de Trump comme simplement contestée par un État sans mentionner le scepticisme supplémentaire des experts."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "a évoqué le départ probable de la famille Castro du pouvoir",
+          "explication": "La source [1] rapporte une « prédiction » de Trump et une citation « j'imagine qu'ils en iront », ce qui ne constitue pas une affirmation de probabilité mais une simple conjecture ; « probable » renforce indûment le niveau de certitude exprimé par Trump."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Euronews, RFI, Le Monde et The Guardian",
+          "explication": "Les quatre sources (Euronews, RFI, Le Monde, The Guardian) rapportent le même événement — le message de Nouvel An de Raúl Castro — et leurs titres sont quasi identiques, ce qui suggère qu'elles dérivent toutes de la même dépêche (probablement AFP ou Reuters) ; elles ne constituent donc pas quatre sources indépendantes mais une seule information primaire relayée quatre fois."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "nb_sources: 4",
+          "explication": "Le compteur affiche 4 sources mais les extraits montrent que les quatre médias reprennent le même contenu (mêmes faits, même structure, titres identiques), ce qui porte le nombre réel de sources indépendantes à 1 (la dépêche d'origine)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Raúl Castro promet que Cuba surmontera tous les obstacles",
+    "n_sources": 4,
+    "n_mots": 168,
+    "titre_rss": "Raúl Castro assure que Cuba vaincra « tous les obstacles »",
+    "matiere_faits_distincts": 754,
+    "matiere_redondance": 0.08,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "trump-exhume-communist-control-act-1954-cuba",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T07:35:45",
+    "problemes_initiaux": 4,
+    "tentatives": 3,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Donald Trump a demandé jeudi à son secrétaire à la Justice d'appliquer le Communist Control Act, loi anticommuniste de 1954, aux personnes et organisations liées au régime cubain, quatre jours après les frappes américaines sur Cuba.",
+          "ecart": "L'article dit 'liées au régime cubain' alors que la source dit 'liées au régime communiste cubain' — l'adjectif 'communiste' est omis, ce qui élargit le ciblage de manière significative."
+        },
+        {
+          "phrase": "Le texte, qui remonte à la fin de la période du maccarthysme, limite les droits du Parti communiste des États-Unis et expose à des poursuites toute personne qui adhère sciemment à une organisation visant le renversement du gouvernement.",
+          "ecart": "La source précise 'le gouvernement américain' et 'de tout [groupe] successeur' ; l'article omet 'américain' et la mention du groupe successeur. L'omission de 'américain' est mineure dans un article français mais la suppression du 'successeur' élargit indûment la portée."
+        },
+        {
+          "phrase": "D'après Radio-Canada, cette initiative fait suite à la condamnation de l'attaque par les Socialistes démocrates d'Amérique (DSA), formation politique dont font partie le maire de New York Zohran Mamdani et la députée Alexandria Ocasio-Cortez.",
+          "ecart": "La source dit 'font partie des principaux visages' ; l'article dit 'dont font partie' — sens globalement équivalent, pas d'écart substantiel."
+        },
+        {
+          "phrase": "La première intervention militaire américaine sur l'île remonte à 1961.",
+          "ecart": "La source dit 'depuis 1961' (implyant qu'il y a eu une intervention en 1961 et aucune depuis) ; l'article dit 'la première intervention militaire américaine sur l'île remonte à 1961' — ce qui est une reformulation acceptable du même fait."
+        }
+      ],
+      "date_evenement": "2026-12-31",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "resume",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Donald Trump a demandé jeudi à son secrétaire à la Justice d'appliquer le Communist Control Act, loi anticommuniste de 1954, aux personnes et organisations liées au régime cubain, quatre jours après les frappes américaines sur Cuba.",
+          "explication": "La source [1] dit 'liées au régime communiste cubain' ; l'article omet l'adjectif 'communiste', ce qui élargit le ciblage de Trump à tout régime cubain et non spécifiquement au régime communiste — une nuance substantielle dans le contexte d'une loi anticommuniste."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Le texte, qui remonte à la fin de la période du maccarthysme, limite les droits du Parti communiste des États-Unis et expose à des poursuites toute personne qui adhère sciemment à une organisation visant le renversement du gouvernement.",
+          "explication": "La phrase reprend très étroitement la structure et le vocabulaire de la source [1] ('Ce texte remonte à la fin de la période du maccarthysme aux États-Unis', 'Il limite les droits du Parti communiste des États-Unis', 'expose à des poursuites toute personne qui, sciemment et délibérément, [y] adhère') sans guillemets ni reformulation suffisante."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Le DSA avait qualifié l'opération d'« agression raciste et impérialiste » dans un communiqué publié mardi.",
+          "explication": "La source [1] dit 'qualifiant l'opération d'agression raciste et impérialiste' et 'dans un communiqué publié mardi' — la structure et le vocabulaire sont repris sans reformulation notable, bien que la citation entre guillemets soit présente."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Radio-Canada, Le Monde et France Info",
+          "explication": "Les trois sources (Radio-Canada, Le Monde, France Info) reprennent le même ensemble de faits issus d'une note de la Maison-Blanche et d'un communiqué du DSA — elles ne sont pas indépendantes les unes des autres mais dérivent toutes de la même source primaire (la note présidentielle et le communiqué DSA). Le compteur de 3 sources indépendantes est trompeur."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Trump demande l'application d'une loi anticommuniste de 1954 contre les liens avec Cuba",
+    "n_sources": 3,
+    "n_mots": 153,
+    "titre_rss": "Frappes sur Cuba : le « Communist Control Act », cette loi de la guerre froide que Trump veut exhumer",
+    "matiere_faits_distincts": 2031,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 2,
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "grece-interdiction-reseaux-sociaux-moins-15-ans",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-02T07:38:25",
+    "article_type": "breve",
+    "titre": "La Grèce interdit les réseaux sociaux aux moins de 15 ans depuis ce 1er janvier",
+    "n_sources": 3,
+    "n_mots": 94,
+    "titre_rss": "En Grèce, les réseaux sociaux désormais interdits aux moins de 15 ans, une première dans l’UE",
+    "matiere_faits_distincts": 1447,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 3,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 3,
+    "nature_contenu": "decision_officielle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "onu-budget-2027-3-39-milliards",
+    "statut": "conforme_du_premier_coup",
+    "date": "2027-01-02T07:50:48",
+    "article_type": "breve",
+    "titre": "L'ONU adopte un budget 2027 de 3,39 milliards de dollars en baisse",
+    "n_sources": 2,
+    "n_mots": 189,
+    "titre_rss": "L’ONU adopte un budget 2027 de 3,39 milliards de dollars, en baisse",
+    "matiere_faits_distincts": 2941,
+    "matiere_redondance": 0.04,
+    "matiere_donnees_chiffrees": 10,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 2,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 2,
+    "sens": [
+      0
+    ]
   }
 ]

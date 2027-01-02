@@ -20,7 +20,7 @@
   <link rel="alternate" type="application/rss+xml" title="Les Faits — RSS" href="/feed.xml"/>
   <title>CMA CGM investit 700 millions de dollars à Mombasa — Les Faits</title>
   <base href="/"/>
-  <!--vitesse--><link rel="preload" href="/src/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin/><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}},{"not":{"selector_matches":"a[href*='#'],a[target],a[download]"}}]},"eagerness":"moderate"}]}</script><!--/vitesse--><link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=16"/>
+  <!--vitesse--><link rel="preload" href="/src/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin/><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}},{"not":{"selector_matches":"a[href*='#'],a[target],a[download]"}}]},"eagerness":"moderate"}]}</script><link rel="expect" href="/articles/cma-cgm-investit-mombasa.html#photo" blocking="render"/><!--/vitesse--><link rel="stylesheet" href="/src/style.css?v=8"/><link rel="stylesheet" href="/src/v4.css?v=17"/>
   <script>
 (function(){var s=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');
   // Header scroll shadow
@@ -71,6 +71,23 @@ var r=d.filter(function(a){return tous(a.titre+" "+[].concat(a.resume||[]).join(
 r=r.filter(function(a){return !z(a)}).concat(r.filter(z));$("pg3qn").textContent=r.length?"":"Rien trouvé. Essayez un autre mot.";
 $("pg3qr").innerHTML=r.slice(0,20).map(function(a){return '<a href="/articles/'+a.slug+'.html"><span class="pg3-im"><img loading="lazy" decoding="async" src="/assets/images/'+a.slug+'-480.webp" alt="" onerror="this.remove()"></span><span>'+e(a.titre)+'<small><b class="r--'+a.categorie+'">'+(C[a.categorie]||"")+'</b> · '+e((a.date||"").split(",")[0].replace(/^1 /,"1er "))+'</small></span></a>'}).join("");$("pg3qr").scrollTop=0;c.add("r");reste()})};
 document.querySelectorAll(".pg3-nav a:not([id]),.pg3-me a").forEach(function(a){if(a.pathname===location.pathname&&!a.hash)a.setAttribute("aria-current","page")});
+/* La photo touchée va à sa place dans la brève, et y revient au retour (01/01, avec Sablio). La page est
+   là et se clique dès la première image ; un navigateur qui ne sait pas faire l'ouvre comme avant.
+   Un téléphone trop lent à le préparer (plus de 70 ms) ne le refait plus de la visite. */
+var memo={};try{memo=sessionStorage;memo.vole=memo.vole||""}catch(x){memo={}}
+if(memo.lent)document.head.appendChild(document.createElement("style")).textContent="@view-transition{navigation:none}";
+var vue=function(m){var b=m&&m.getBoundingClientRect();return b&&b.width&&b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth?m:null},
+tete=function(){return vue(document.querySelector(".art__hero"))},
+photo=function(u){var l=document.querySelectorAll('a[href$="'+u+'"]'),i,m;if(u.indexOf("/articles/"))return null;for(i=0;i<l.length;i++)if(m=vue(l[i].querySelector("img:not(.halo)")))return m;return null},
+vole=function(t,m){if(!m)return t.skipTransition();var r=document.documentElement.classList;m.classList.add("vole");r.toggle("revient",!m.matches(".art__hero"));var f=function(){m.classList.remove("vole");r.remove("revient")};t.finished.then(f,f)},
+chemin=function(e){return new URL(e.url).pathname};
+addEventListener("pageswap",function(e){var t=e.viewTransition,a=e.activation;if(!t)return;if(!a||!a.entry)return t.skipTransition();
+var c=photo(chemin(a.entry));memo.vole=c?chemin(a.entry)+" "+c.currentSrc:"";vole(t,a.navigationType==="traverse"?tete()||c:c||tete())});
+addEventListener("pagereveal",function(e){var t=e.viewTransition,a=window.navigation&&navigation.activation,h=document.querySelector(".art__hero"),v=(memo.vole||"").split(" "),d=performance.now();
+/* la petite photo, déjà chargée, attend derrière la grande : pas de trou gris à l'ouverture */
+if(h&&!h.complete&&v[0]===location.pathname&&v[1])h.style.background='url("'+v[1]+'") center/cover';
+if(!t)return;t.ready.then(function(){if(performance.now()-d>70)memo.lent=1}).catch(function(){});if(!a||!a.from)return t.skipTransition();
+var c=photo(chemin(a.from));vole(t,a.navigationType==="traverse"?c||tete():tete()||c)});
 /* Safari et Firefox : la page visée est chargée dès qu'on pose le doigt (26/12). */
 if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))){var vus={};["touchstart","mouseover"].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest("a[href]");if(!a||a.origin!==location.origin||a.hash||a.target||!/(\/|\.html)$/.test(a.pathname)||vus[a.href])return;vus[a.href]=1;fetch(a.href).catch(function(){})},{passive:true})})}
 })();</script><!--/pg3-barre-->
@@ -121,7 +138,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();
 </div>
   
   <div class="art__rule"></div>
-  <figure style="margin-bottom:28px"><img class="art__hero" src="assets/images/cma-cgm-investit-mombasa.jpg" alt="Illustration : CMA CGM investit 700 millions de dollars à Mombasa" loading="eager" fetchpriority="high" style="aspect-ratio:16/9;object-fit:cover"/></figure>
+  <figure style="margin-bottom:28px"><img id="photo" class="art__hero" src="assets/images/cma-cgm-investit-mombasa.jpg" alt="Illustration : CMA CGM investit 700 millions de dollars à Mombasa" loading="eager" fetchpriority="high" style="aspect-ratio:16/9;object-fit:cover"/></figure>
   <p class="art__resume">Le géant français du transport maritime CMA CGM a annoncé un investissement de 700 millions de dollars pour construire un nouveau terminal et des installations logistiques à Mombasa, au Kenya. Ce projet s’inscrit dans une offensive plus large de CMA CGM en Afrique, où l’entreprise marseillaise a déjà inauguré un pôle à Abidjan, en Côte d’Ivoire. L’accord a été signé en présence des présidents Emmanuel Macron et William Ruto, et vise à moderniser et à développer le port de Mombasa, qui est un accès convoité vers une région enclavée en forte croissance.</p>
   <h2 class="art__h2">Les faits</h2><p>Selon le journal Le Monde, CMA CGM a proposé de construire un nouveau terminal et des installations logistiques sur le « hub » portuaire kényan, saturé mais qui constitue un accès convoité vers une région enclavée en forte croissance. D’après l’article, ce projet s’inscrit dans une offensive plus large de CMA CGM en Afrique, où l’entreprise marseillaise a déjà inauguré un pôle à Abidjan, en Côte d’Ivoire. Selon Afrik, l’accord a été signé en présence des présidents Emmanuel Macron et William Ruto, et vise à moderniser et à développer le port de Mombasa, qui est un accès convoité vers une région enclavée en forte croissance. D’après Construction Review Online, le montant de l’investissement est de 700 millions d’euros, et le projet devrait créer des emplois et stimuler l’économie locale. Selon Breakbulk News, l’accord a été signé dans le cadre du sommet Africa Forward, qui a eu lieu à Nairobi, et qui vise à promouvoir les échanges commerciaux et les investissements entre l’Afrique et la France.</p>
   <h2 class="art__h2">Contexte</h2><p>Le port de Mombasa est l’un des plus importants de la région, et il joue un rôle crucial dans le commerce international. Selon le journal Le Monde, le port est saturé, mais il constitue un accès convoité vers une région enclavée en forte croissance. D’après l’article, la région est en pleine croissance, et le port de Mombasa est un point de passage clé pour les marchandises qui transitent par la région. Selon Afrik, l’accord entre CMA CGM et le gouvernement kényan vise à moderniser et à développer le port, et à améliorer les infrastructures logistiques. D’après Construction Review Online, le projet devrait créer des emplois et stimuler l’économie locale, et il devrait également améliorer la compétitivité du port de Mombasa par rapport aux autres ports de la région.</p>
