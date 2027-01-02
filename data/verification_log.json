@@ -122160,5 +122160,473 @@
     "sens": [
       0
     ]
+  },
+  {
+    "slug": "etats-unis-moab-ile-iranienne-frappe",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T19:15:37",
+    "problemes_initiaux": 2,
+    "tentatives": 1,
+    "problemes_residuels_style": 1,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Les États-Unis ont largué le 2 janvier la bombe conventionnelle GBU-43/B, surnommée « mère de toutes les bombes », sur une île iranienne du golfe Persique, selon La Croix, RTS et TV5 Monde.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon La Croix, RTS et TV5 Monde, l'engin pèse près de 10 tonnes, dont neuf d'explosifs, et son pouvoir destructif est comparable à 11 tonnes de TNT.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Long de neuf mètres pour un mètre de diamètre, il s'agit de la plus grosse arme guidée par satellite GPS jamais larguée par avion, depuis un appareil de transport de type C-130.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Le commandement central américain pour le Moyen-Orient (Centcom) a indiqué que la cible était « utilisée par les Gardiens de la Révolution pour menacer les pays voisins ainsi que les navires commerciaux transitant par le détroit d'Ormuz », sans en révéler le nom.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Selon RTS, il s'agit de l'île de Farsi, une petite île de 0,25 km² située à l'extrémité nord du golfe Persique, à une centaine de kilomètres des côtes iraniennes et saoudiennes.",
+          "ecart": ""
+        },
+        {
+          "phrase": "Développée en 2002-2003 au début de la guerre en Irak, la MOAB n'avait été utilisée qu'une seule fois auparavant, en 2017 en Afghanistan, causant plus de 90 morts parmi les djihadistes de l'État islamique.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2027-01-02",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "Développée en 2002-2003 au début de la guerre en Irak, la MOAB n'avait été utilisée qu'une seule fois auparavant, en 2017 en Afghanistan, causant plus de 90 morts parmi les djihadistes de l'État islamique.",
+          "explication": "La phrase reprend la structure et l'essentiel du vocabulaire des sources [1] et [2] (« Développée en 2002-2003 dans les premiers mois de la guerre en Irak, elle a finalement été utilisée pour la première fois dans l'est de l'Afghanistan en 2017 […] faisant plus de 90 morts parmi les djihadistes de l'EI ») sans guillemets ni reformulation suffisante."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le commandement central américain pour le Moyen-Orient (Centcom) a indiqué que la cible était « utilisée par les Gardiens de la Révolution pour menacer les pays voisins ainsi que les navires commerciaux transitant par le détroit d'Ormuz », sans en révéler le nom.",
+          "explication": "Les Gardiens de la Révolution iraniens sont mis en cause comme menaçant les pays voisins et les navires commerciaux, mais aucune réponse iranienne n'est rapportée dans l'article, ni aucune mention de leur absence de réaction."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les États-Unis larguent la MOAB sur une île iranienne dans le golfe Persique",
+    "n_sources": 3,
+    "n_mots": 199,
+    "titre_rss": "Les États-Unis larguent leur \"mère de toutes les bombes\" sur une île iranienne",
+    "matiere_faits_distincts": 1615,
+    "matiere_redondance": 0.28,
+    "matiere_donnees_chiffrees": 2,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 3,
+    "couverture": 15,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "tempete-eric-vigilance-rouge-levée-sud-ouest",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T19:19:05",
+    "problemes_initiaux": 4,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": [
+        {
+          "phrase": "Selon La Croix, RFI et La Libre Belgique, treize départements demeuraient en vigilance orange à 8 heures",
+          "ecart": ""
+        },
+        {
+          "phrase": "cinq dans le Sud-Ouest et deux en Corse pour pluie-inondation ou crues, six dans les Alpes pour neige-verglas ou avalanches",
+          "ecart": ""
+        },
+        {
+          "phrase": "Enedis a fait état d'une baisse par rapport aux 550 000 clients touchés vendredi soir",
+          "ecart": "L'article dit 'clients' (reprend la source [1]) mais le titre et le résumé disent 'foyers' — les deux termes sont utilisés de façon interchangeable dans l'article pour désigner la même donnée, ce qui est cohérent avec la source."
+        },
+        {
+          "phrase": "grâce à des opérations de réalimentation réalisées à distance",
+          "ecart": ""
+        },
+        {
+          "phrase": "La Gironde a enregistré des cumuls de pluie dépassant 120 mm par endroits, soit l'équivalent de plus d'un mois de précipitations",
+          "ecart": ""
+        },
+        {
+          "phrase": "entraînant l'évacuation de 300 personnes selon la préfecture",
+          "ecart": ""
+        },
+        {
+          "phrase": "À Langoiran, la maternité du CHU de Bordeaux a été inondée",
+          "ecart": "La source [2] dit que la maternité du CHU a eu une coupure d'électricité suite à l'inondation d'un quartier de Bordeaux, et que des patientes et bébés ont été transférés. L'article localise l'événement à Langoiran alors que la source place la maternité du CHU de Bordeaux à Bordeaux même. Langoiran est une commune distincte de Bordeaux."
+        },
+        {
+          "phrase": "une quinzaine de nouveau-nés ont été transférés dans l'hôpital pédiatrique",
+          "ecart": ""
+        },
+        {
+          "phrase": "Un homme de 67 ans a été retrouvé mort noyé dans le Lot-et-Garonne",
+          "ecart": ""
+        },
+        {
+          "phrase": "une personne âgée de 85 ans a été découverte décédée à son domicile à Langoiran, sans lien avec les inondations confirmé à ce stade par le parquet de Bordeaux",
+          "ecart": "L'article dit 'sans lien avec les inondations confirmé à ce stade par le parquet de Bordeaux' — formulation ambiguë qui pourrait se lire comme 'le parquet a confirmé l'absence de lien' alors que la source dit que le parquet ne peut PAS confirmer un lien. La formulation de l'article est maladroite mais le sens voulu est probablement 'le lien n'est pas confirmé'. Grammaticalement, 'sans lien avec les inondations confirmé par le parquet' est ambiguë."
+        },
+        {
+          "phrase": "La Libre Belgique fait état d'une dizaine de blessés au total depuis vendredi, dont cinq graves",
+          "ecart": ""
+        },
+        {
+          "phrase": "Entre 500 et 700 arbres sont tombés sur les voies ferrées, perturbant fortement le trafic SNCF.",
+          "ecart": ""
+        }
+      ],
+      "date_evenement": "2027-01-02",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "À Langoiran, la maternité du CHU de Bordeaux a été inondée",
+          "explication": "La source [2] place la maternité du CHU de Bordeaux à Bordeaux (inondation d'un quartier de sa ville), et non à Langoiran. L'article confond les deux localités en rattachant la maternité du CHU de Bordeaux à Langoiran, alors que Langoiran est une commune distincte de Bordeaux."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "fait_tranche_arbitrairement",
+          "phrase_exacte": "une personne âgée de 85 ans a été découverte décédée à son domicile à Langoiran, sans lien avec les inondations confirmé à ce stade par le parquet de Bordeaux",
+          "explication": "La formulation est ambiguë et pourrait se lire comme une confirmation par le parquet de l'absence de lien, alors que la source [2] dit que le parquet 'a indiqué ne pas pouvoir, à ce stade, confirmer que ce décès est en lien avec les inondations' — c'est-à-dire que le lien n'est ni confirmé ni infirmé. La formulation de l'article tranche dans un sens non établi."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "incoherence_inter_sections",
+          "phrase_exacte": "Enedis a fait état d'une baisse par rapport aux 550 000 clients touchés vendredi soir",
+          "explication": "Le titre et le résumé utilisent 'foyers' (350 000 foyers) tandis que les faits utilisent 'clients' pour la valeur antérieure (550 000 clients). La source [1] elle-même utilise 'clients' pour le chiffre de vendredi soir et 'foyers' pour celui du samedi matin, ce qui crée une incohérence terminologique dans l'article entre le résumé ('foyers') et les faits ('clients') pour désigner la même réalité."
+        },
+        {
+          "bloc": 3,
+          "section": "faits",
+          "type": "paraphrase_structurelle",
+          "phrase_exacte": "La Gironde a enregistré des cumuls de pluie dépassant 120 mm par endroits, soit l'équivalent de plus d'un mois de précipitations, entraînant l'évacuation de 300 personnes selon la préfecture.",
+          "explication": "La phrase reprend très étroitement la structure et le vocabulaire de la source [2] : 'La Gironde [...] a enregistré des cumuls exceptionnels de pluie - plus de 120 mm par endroits, soit l'équivalent de plus d'un mois de précipitations -, qui ont entraîné l'évacuation de 300 personnes, selon la préfecture.' La reformulation est minimale (suppression de 'exceptionnels', changement de tirets)."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Tempête Éric : la vigilance rouge levée, 350 000 foyers encore sans électricité",
+    "n_sources": 3,
+    "n_mots": 220,
+    "titre_rss": "Tempête Éric : fin de la vigilance rouge, 350 000 foyers encore privés d’électricité",
+    "matiere_faits_distincts": 1608,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 11,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "crans-montana-commemoration-41-victimes-incendie-constellation",
+    "statut": "rejete_sensible",
+    "date": "2027-01-02T19:31:29",
+    "sujet_sensible": true,
+    "raison": "Affaire judiciaire pénale en cours visant des personnes nommément identifiées (Jessica et Jacques Moretti, maire de Crans-Montana) non définitivement jugées.",
+    "article_type": "breve",
+    "titre": "Crans-Montana : un an après l'incendie du Constellation, l'enquête progresse lentement",
+    "n_sources": 6,
+    "n_mots": 209,
+    "titre_rss": "Crans-Montana commémore les 41 victimes de l'incendie du bar Le Constellation",
+    "matiere_faits_distincts": 2512,
+    "matiere_redondance": 0.17,
+    "matiere_donnees_chiffrees": 4,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 6,
+    "nature_contenu": "actualite_factuelle"
+  },
+  {
+    "slug": "macron-fregate-defense-aerienne-protection-chypre",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T19:40:44",
+    "problemes_initiaux": 4,
+    "tentatives": 2,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2027-01-02",
+        "phrases": [
+          {
+            "phrase": "Emmanuel Macron a annoncé le 2 janvier l'envoi en Méditerranée orientale d'une frégate de défense aérienne pour protéger Chypre, directement exposée aux frappes iraniennes dans le cadre de la reprise des hostilités entre les États-Unis, Israël et l'Iran.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon Le Parisien, La Libre Belgique, Nice-Matin et 20 Minutes, la décision a été prise à l'issue d'un échange entre Emmanuel Macron et le président chypriote Nikos Christodoulides.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Avant cette annonce, deux projectiles avaient été interceptés au-dessus de la base aérienne britannique d'Akrotiri et un troisième était tombé en mer.",
+            "ecart": "L'article ne mentionne pas que l'information provient du porte-parole de la République de Chypre ; les faits sont présentés comme des constats de la rédaction."
+          },
+          {
+            "phrase": "Le Monde rapporte que Macron a convoqué un week-end une réunion de defense et de sécurité nationale et appelé a l'arrêt des frappes américaines et israéliennes sur l'Iran.",
+            "ecart": ""
+          },
+          {
+            "phrase": "La France a par ailleurs conseillé a ses ressortissants de quitter l'Irak, selon un communiqué de son ambassade a Bagdad.",
+            "ecart": ""
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "accusation_presentee_comme_fait",
+          "phrase_exacte": "Avant cette annonce, deux projectiles avaient été interceptés au-dessus de la base aérienne britannique d'Akrotiri et un troisième était tombé en mer.",
+          "explication": "La source [2] attribue ces informations au porte-parole de la République de Chypre (« ce même porte-parole avait annoncé que deux projectiles avaient été interceptés »), mais l'article les reformule en constats factuels sans attribution."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "acteur_mis_en_cause_sans_reponse",
+          "phrase_exacte": "Le Monde rapporte que Macron a convoqué un week-end une réunion de defense et de sécurité nationale et appelé a l'arrêt des frappes américaines et israéliennes sur l'Iran.",
+          "explication": "Les États-Unis et Israël sont mis en cause comme auteurs de frappes sur l'Iran sans que leur réponse ou réaction ne soit rapportée, ni qu'une mention d'indisponibilité ne figure."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "source_derivee_comptee_comme_primaire",
+          "phrase_exacte": "Selon Le Parisien, La Libre Belgique, Nice-Matin et 20 Minutes, la décision a été prise à l'issue d'un échange entre Emmanuel Macron et le président chypriote Nikos Christodoulides.",
+          "explication": "Les quatre médias cités dans cette phrase reprennent tous la même déclaration de Macron sur X (source [2] : « a précisé M. Macron sur X ») ; ils ne sont pas des sources indépendantes mais des reprises d'un même communiqué, ce qui gonfle artificiellement le nombre de sources confirmant ce fait."
+        },
+        {
+          "bloc": 2,
+          "section": "faits",
+          "type": "compteur_incoherent",
+          "phrase_exacte": "",
+          "explication": "Le champ qualite_sources classe 3 sources comme « secondaires » et 2 comme « tertiaires », ce qui est incohérent : les cinq médias listés (Le Parisien, La Libre Belgique, Nice-Matin, 20 Minutes, Le Monde) sont des médias d'information et devraient tous être classés comme secondaires."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Macron envoie une frégate de défense aérienne protéger Chypre",
+    "n_sources": 5,
+    "n_mots": 136,
+    "titre_rss": "Guerre en Iran : Emmanuel Macron annonce l’envoi d’une « frégate de défense aérienne » afin d’assurer la « protection de Chypre »",
+    "matiere_faits_distincts": 502,
+    "matiere_redondance": 0.02,
+    "matiere_donnees_chiffrees": 0,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 5,
+    "couverture": 4,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      1,
+      0
+    ]
+  },
+  {
+    "slug": "ventes-voitures-neuves-rebond-6-55-pourcent-2026",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T19:43:26",
+    "problemes_initiaux": 1,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "date_evenement": "2027-01-01",
+        "phrases": [
+          {
+            "phrase": "Les immatriculations de voitures neuves en France ont progressé de 6,55 % sur l'année 2026, portées par l'électrique, selon ICI, La Croix et Le Figaro.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Selon ICI, La Croix et Le Figaro, 1 739 059 voitures particulières ont été immatriculées en 2026, contre 1 632 140 en 2025, d'après les chiffres de la Plateforme automobile (PFA).",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les véhicules électriques ont représenté 34,9 % des immatriculations annuelles, tandis que les hybrides ont couvert 47,2 % du marché.",
+            "ecart": ""
+          },
+          {
+            "phrase": "En décembre, les immatriculations ont atteint 204 597 unités, en progression de 18,3 % sur un an.",
+            "ecart": ""
+          },
+          {
+            "phrase": "Les constructeurs chinois ont conquis 12 % du marché français, contre 10 % au niveau européen selon l'ACEA, une part qui a triplé en deux ans.",
+            "ecart": "L'article juxtapose 12% (France) et 10% (Europe) avec 'contre', comme si c'étaient deux chiffres de la même source ACEA, alors que le 12% provient d'une porte-parole PFA et le 10% de l'ACEA. De plus, 'une part qui a triplé en deux ans' se rapporte grammaticalement au 10% européen (3→10%) mais est placé après le 12% français, ce qui peut induire en erreur."
+          },
+          {
+            "phrase": "Flavien Neuvy, directeur de l'observatoire Cetelem, a jugé auprès de l'AFP qu'un cap avait été franchi pour les immatriculations de voitures électriques.",
+            "ecart": ""
+          }
+        ]
+      },
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase_exacte": "Les constructeurs chinois ont conquis 12 % du marché français, contre 10 % au niveau européen selon l'ACEA, une part qui a triplé en deux ans.",
+          "explication": "La formulation 'une part qui a triplé en deux ans' est grammaticalement rattachée au 10% européen (source ACEA : 'la part de marché des constructeurs chinois a triplé en deux ans, de 3 à 10 %'), mais placée après la mention du 12% français, ce qui peut laisser croire que c'est le 12% qui a triplé. De plus, la construction '12 % du marché français, contre 10 % au niveau européen selon l'ACEA' juxtapose deux chiffres de sources différentes (12% = porte-parole PFA, 10% = ACEA) comme s'ils provenaient de la même source, ce qui est trompeur."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Les ventes de voitures neuves rebondissent de 6,55 % en 2026 en France",
+    "n_sources": 3,
+    "n_mots": 139,
+    "titre_rss": "2026, une année électrique pour les ventes de voitures",
+    "matiere_faits_distincts": 1570,
+    "matiere_redondance": 0.01,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "colombie-bombardement-armee-narcotrafiquants-31-morts",
+    "statut": "corrige_automatiquement",
+    "date": "2027-01-02T19:51:43",
+    "problemes_initiaux": 3,
+    "tentatives": 1,
+    "problemes_residuels_style": 0,
+    "rapport_initial": {
+      "controle": {
+        "resume": {
+          "phrase": "Un bombardement de l'armée colombienne contre un groupe de narcotrafiquants dans le nord du pays a fait au moins 31 morts le 1er janvier, selon un bilan annoncé par le président Abelardo de la Espriella.",
+          "ecart": ""
+        },
+        "faits_1": {
+          "phrase": "Selon RFI, 20 Minutes et Mediapart, le raid aérien a été mené par l'armée colombienne dans la nuit du 31 décembre au 1er janvier.",
+          "ecart": "L'expression « dans la nuit du 31 décembre au 1er janvier » n'apparaît pas textuellement dans les extraits, mais est cohérente avec le titre de 20 Minutes (« nuit du Nouvel An ») et la date du 1er janvier."
+        },
+        "faits_2": {
+          "phrase": "Le président, arrivé au pouvoir en août 2026, a revendiqué cette opération dès sa publication.",
+          "ecart": "La date exacte « août 2026 » n'est pas dans les extraits mais est une déduction raisonnable depuis « août dernier » (article daté de janvier 2027)."
+        },
+        "faits_3": {
+          "phrase": "Libération indique que le dirigeant s'est décrit comme d'extrême droite.",
+          "ecart": "La source dit qu'il EST d'extrême droite (description journalistique), pas qu'il s'est lui-même décrit ainsi. L'article inverse le sujet du verbe."
+        },
+        "faits_4": {
+          "phrase": "RFI précise que, malgré l'offensive militaire engagée depuis son arrivée, la Colombie connaît une recrudescence des violences.",
+          "ecart": "L'article omet « forte » devant « recrudescence », atténuant légèrement le propos de la source."
+        }
+      },
+      "date_evenement": "2027-01-01",
+      "conforme": false,
+      "sujet_sensible": false,
+      "sujet_sensible_raison": "",
+      "angle_insuffisant": false,
+      "angle_insuffisant_raison": "",
+      "nature_contenu": "actualite_factuelle",
+      "problemes": [
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase": "Libération indique que le dirigeant s'est décrit comme d'extrême droite.",
+          "explication": "La source [4] dit « le dirigeant d'extrême droite du pays » (description journalistique), et RFI [1] dit « Le président colombien d'extrême droite, Abelardo de la Espriella ». L'article inverse le sujet : ce n'est pas le dirigeant qui se décrit ainsi, mais les médias qui le qualifient ainsi. Attribuer cette auto-description au dirigeant est une erreur factuelle."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "chiffre_errone",
+          "phrase": "RFI précise que, malgré l'offensive militaire engagée depuis son arrivée, la Colombie connaît une recrudescence des violences.",
+          "explication": "La source RFI (fournie, non citée) dit « une forte recrudescence des violences ». L'article omet « forte », atténuant le propos de la source."
+        },
+        {
+          "bloc": 1,
+          "section": "faits",
+          "type": "incoherence_inter_sections",
+          "phrase": "Selon RFI, 20 Minutes et Mediapart, le raid aérien a été mené par l'armée colombienne dans la nuit du 31 décembre au 1er janvier.",
+          "explication": "Mediapart [3] titre « 29 morts » et Libération [4] titre « au moins 29 tuées », tandis que RFI [1] et 20 Minutes [2] disent « au moins 31 morts ». L'article cite Mediapart parmi les sources du fait sans signaler que ce média rapporte un bilan inférieur (29 contre 31), ni ne mentionne Libération dont le titre contredit le chiffre retenu."
+        }
+      ]
+    },
+    "article_type": "breve",
+    "titre": "Au moins 31 morts dans un bombardement de l'armée colombienne dans le nord",
+    "n_sources": 4,
+    "n_mots": 101,
+    "titre_rss": "Colombie : 31 morts dans une frappe de l'armée contre un groupe de trafiquants de drogue",
+    "matiere_faits_distincts": 528,
+    "matiere_redondance": 0.09,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 6,
+    "couverture": 3,
+    "nature_contenu": "actualite_factuelle",
+    "age_evenement_j": 1,
+    "sens": [
+      0
+    ]
+  },
+  {
+    "slug": "bons-reflexes-fuite-donnees-personnelles-cyberattaques",
+    "statut": "rejete_qualite",
+    "date": "2027-01-02T20:19:42",
+    "angle_insuffisant": true,
+    "raison": "L'article ne contient aucune donnée chiffrée propre à l'événement daté (républication du Monde le 30 décembre, multiplication des cyberattaques). Il se limite à décrire des conseils génériques de protection sans quantifier le phénomène ni identifier d'incident précis déclencheur.",
+    "article_type": "breve",
+    "avertissements_garde_fous": [
+      "titre_de_mauvaise_qualite"
+    ],
+    "titre": "Les bons réflexes à adopter face aux fuites de données personnelles",
+    "n_sources": 4,
+    "n_mots": 173,
+    "titre_rss": "Les bons réflexes à avoir en cas de fuite de données",
+    "matiere_faits_distincts": 3251,
+    "matiere_redondance": 0.0,
+    "matiere_donnees_chiffrees": 1,
+    "n_sources_injectees": 8,
+    "n_sources_trouvees": 8,
+    "n_sources_pertinentes": 4,
+    "couverture": 1,
+    "nature_contenu": "actualite_factuelle"
   }
 ]
